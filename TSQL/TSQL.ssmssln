@@ -5,6 +5,8 @@ Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "TSQL", "TSQL\TSQL.ssmssqlpr
 EndProject
 Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "QDB", "QDB\QDB.ssmssqlproj", "{93A6C4D7-4758-48CF-8F35-83746B84F325}"
 EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "QDB.Purge", "QDB.Purge\QDB.Purge.ssmssqlproj", "{59E05F30-3EBF-44BC-8FE8-61363093AEC2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Default|Default = Default|Default
@@ -12,7 +14,8 @@ Global
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{3AAE1AF4-DC93-462A-A92A-E45A462D2BC5}.Default|Default.ActiveCfg = Default
 		{93A6C4D7-4758-48CF-8F35-83746B84F325}.Default|Default.ActiveCfg = Default
-		{38E17676-3529-48C9-88C9-1878C578A6B1}.Default|Default.ActiveCfg = Default
+		{59E05F30-3EBF-44BC-8FE8-61363093AEC2}.Default|Default.ActiveCfg = Default
+		{0F1B81B6-401B-489D-9A9A-2718AF070E4C}.Default|Default.ActiveCfg = Default
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
