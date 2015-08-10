@@ -32,9 +32,9 @@ WHILE 1 = 1
 		select @deleted = @@ROWCOUNT
 
 
-
-		print 'Deleted: ' +  CAST(@deleted As nVarChar)
+		
 		print 'To Delete: ' + CAST(@purge as nvarchar)
+		print 'Deleted: ' +  CAST(@deleted As nVarChar)
 
 		IF @deleted = 0
             BREAK
