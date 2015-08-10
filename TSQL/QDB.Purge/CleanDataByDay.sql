@@ -17,6 +17,7 @@ select [From]=DATEADD(second,  min(Time), {d '1970-01-01'})
 	, [MinFromToday] = datediff(d,GETDATE(),  DATEADD(second, min(time), {d '1970-01-01'}) )
 	, [To]= DATEADD(second, max(time), {d '1970-01-01'})
 	, [MaxFromToday] = datediff(d,GETDATE(), DATEADD(second, max(time), {d '1970-01-01'}) )
+	,Total = count(*)
 	   from Data
 
 WHILE 1 = 1
@@ -24,7 +25,7 @@ WHILE 1 = 1
 		select @purge= count(*)   FROM Data
 		WHERE [Time] < @KeepTime
 
-		DELETE TOP ( 10000 ) dbo.Data
+		DELETE TOP ( @NumberToDel ) dbo.Data
 		FROM Data
 			WHERE [Time] < @KeepTime
 
@@ -40,3 +41,10 @@ WHILE 1 = 1
     END
 
 	print 'Done'
+
+select [From]=DATEADD(second,  min(Time), {d '1970-01-01'}) 
+	, [MinFromToday] = datediff(d,GETDATE(),  DATEADD(second, min(time), {d '1970-01-01'}) )
+	, [To]= DATEADD(second, max(time), {d '1970-01-01'})
+	, [MaxFromToday] = datediff(d,GETDATE(), DATEADD(second, max(time), {d '1970-01-01'}) )
+	,Total = count(*)
+	   from Data
