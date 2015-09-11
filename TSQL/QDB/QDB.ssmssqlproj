@@ -31,10 +31,16 @@
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
+        <FileNode Name="FSDB_GetEventsList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FSDB_GetEventsList.sql</FullPath>
+        </FileNode>
         <FileNode Name="FSDB_GetTOPColumn.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:172.16.88.91\PRODDB1:False:netiq</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>172.16.88.91\PRODDB1</AssociatedConnSrvName>
-          <AssociatedConnUserName>netiq</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
+          <AssociatedConnUserName />
           <FullPath>FSDB_GetTOPColumn.sql</FullPath>
         </FileNode>
         <FileNode Name="FSDB_GetTOPList.sql">
