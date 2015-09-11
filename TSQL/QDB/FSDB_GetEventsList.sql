@@ -6,6 +6,7 @@ GO
 -- Author:		<Foreshow,Slowhand>
 /*
 EXEC [dbo].[FSDB_GetEventsList] @ServerName ='', @Status='Open', @JobName = '', @AgeMinutes =0
+EXEC [dbo].[FSDB_GetEventsList] @ServerName ='',  @JobName = 'SQL_%', @Status='Open', @AgeMinutes =0
 EXEC [dbo].[FSDB_GetEventsList]  @ServerName ='', @JobName = '', @AgeMinutes =0
 EXEC [dbo].[FSDB_GetEventsList]  @ServerName ='', @JobName = 'NT_CpuLoaded', @AgeMinutes =0
 EXEC [dbo].[FSDB_GetEventsList]  @ServerName ='', @Status='Closed', @JobName = 'NT_CpuLoaded', @AgeMinutes =0
