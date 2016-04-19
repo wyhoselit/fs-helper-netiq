@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="AlertView">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="W7WEBDEV\SQLEXPRESS:W7WEBDEV\slowhand_huang">
+          <Created>2013-02-06T13:41:55.1347656+08:00</Created>
+          <Type>SQL</Type>
+          <Server>W7WEBDEV\SQLEXPRESS</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB>QDB</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="Dev.fnGetParentObjFromName.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Dev.fnGetParentObjFromName.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Dev.vNewAlert.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Dev.vNewAlert.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Dev.vUpdateAlert.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Dev.vUpdateAlert.sql</FullPath>
+        </FileNode>
+        <FileNode Name="03.vUpdateAlert.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>03.vUpdateAlert.sql</FullPath>
+        </FileNode>
+        <FileNode Name="02.Testing.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>02.Testing.sql</FullPath>
+        </FileNode>
+        <FileNode Name="02.vNewAlert.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>02.vNewAlert.sql</FullPath>
+        </FileNode>
+        <FileNode Name="01.fnGetParentObjFromName.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>01.fnGetParentObjFromName.sql</FullPath>
+        </FileNode>
+        <FileNode Name="01.CreateView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>01.CreateView.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery1.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7WEBDEV\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7WEBDEV\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>SQLQuery1.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>
