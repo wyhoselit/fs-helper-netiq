@@ -1,0 +1,39 @@
+﻿@model IEnumerable<NetIQWebAPP.ViewModels.TopGroup>
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<h2>@ViewBag.Message</h2>
+
+<table border="0" cellpadding="0" cellspacing="0">
+    <tr>
+        <td>
+        </td>
+@foreach (var item in Model)
+{
+   <td> @item.Name (@item.Machines.Count)</td> 
+}
+
+<td>Total</td>
+<td>Fail Rate</td>
+
+    </tr>
+    <tr>
+        <td>
+        Serve
+        </td>
+@foreach (var item in Model)
+{
+   <td> @item.Machines.Count
+    </td> 
+}
+    </tr>
+
+
+
+</table>
+
+
+
+

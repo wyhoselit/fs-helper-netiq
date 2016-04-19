@@ -1,0 +1,7 @@
+D:\WEBAPP\NetIQWebAPP\NetIQWebAPP\bin\NetIQWebAPP.dll
+D:\WEBAPP\NetIQWebAPP\NetIQWebAPP\bin\NetIQWebAPP.pdb
+D:\WEBAPP\NetIQWebAPP\NetIQWebAPP\bin\EntityFramework.dll
+D:\WEBAPP\NetIQWebAPP\NetIQWebAPP\bin\EntityFramework.xml
+D:\WEBAPP\NetIQWebAPP\NetIQWebAPP\obj\Debug\ResolveAssemblyReference.cache
+D:\WEBAPP\NetIQWebAPP\NetIQWebAPP\obj\Debug\NetIQWebAPP.dll
+D:\WEBAPP\NetIQWebAPP\NetIQWebAPP\obj\Debug\NetIQWebAPP.pdb

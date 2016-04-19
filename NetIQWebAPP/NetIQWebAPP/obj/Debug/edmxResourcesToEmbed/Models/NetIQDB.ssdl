@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QDBModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2005" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+  <EntityContainer Name="QDBModelStoreContainer">
+    <EntitySet Name="Event" EntityType="QDBModel.Store.Event" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="EventDetail" EntityType="QDBModel.Store.EventDetail" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Job" EntityType="QDBModel.Store.Job" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Object" EntityType="QDBModel.Store.Object" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="ObjectType" EntityType="QDBModel.Store.ObjectType" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="ViewHierarchy" EntityType="QDBModel.Store.ViewHierarchy" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Views" EntityType="QDBModel.Store.Views" store:Type="Tables" Schema="dbo" />
+    <AssociationSet Name="EventDetail_EventID_fk" Association="QDBModel.Store.EventDetail_EventID_fk">
+      <End Role="Event" EntitySet="Event" />
+      <End Role="EventDetail" EntitySet="EventDetail" />
+    </AssociationSet>
+    <AssociationSet Name="Object_TypeID_fk" Association="QDBModel.Store.Object_TypeID_fk">
+      <End Role="ObjectType" EntitySet="ObjectType" />
+      <End Role="Object" EntitySet="Object" />
+    </AssociationSet>
+    <AssociationSet Name="ViewHierarchy_ObjID_fk" Association="QDBModel.Store.ViewHierarchy_ObjID_fk">
+      <End Role="Object" EntitySet="Object" />
+      <End Role="ViewHierarchy" EntitySet="ViewHierarchy" />
+    </AssociationSet>
+    <AssociationSet Name="ViewHierarchy_ViewID_fk" Association="QDBModel.Store.ViewHierarchy_ViewID_fk">
+      <End Role="Views" EntitySet="Views" />
+      <End Role="ViewHierarchy" EntitySet="ViewHierarchy" />
+    </AssociationSet>
+    <AssociationSet Name="Views_RootObjID_fk" Association="QDBModel.Store.Views_RootObjID_fk">
+      <End Role="Object" EntitySet="Object" />
+      <End Role="Views" EntitySet="Views" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Event">
+    <Key>
+      <PropertyRef Name="EventID" />
+    </Key>
+    <Property Name="EventID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="ParentEventID" Type="int" />
+    <Property Name="JobID" Type="int" />
+    <Property Name="MachineObjID" Type="int" Nullable="false" />
+    <Property Name="MachineName" Type="varchar" Nullable="false" MaxLength="128" />
+    <Property Name="Status" Type="int" Nullable="false" />
+    <Property Name="LastOccurTime" Type="int" Nullable="false" />
+    <Property Name="ObjID" Type="int" />
+    <Property Name="KPName" Type="varchar" MaxLength="256" />
+    <Property Name="Severity" Type="int" Nullable="false" />
+    <Property Name="EventMsg" Type="varchar" MaxLength="255" />
+    <Property Name="Occurrence" Type="int" Nullable="false" />
+    <Property Name="IconID" Type="int" />
+    <Property Name="ModificationTime" Type="int" Nullable="false" />
+    <Property Name="ChildComment" Type="int" />
+    <Property Name="RootSrvObjID" Type="int" Nullable="false" />
+    <Property Name="Value" Type="float" />
+    <Property Name="QDW_Flag" Type="tinyint" />
+    <Property Name="DepJobID" Type="int" />
+    <Property Name="ElementID" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="EventDetail">
+    <Key>
+      <PropertyRef Name="EventID" />
+    </Key>
+    <Property Name="EventID" Type="int" Nullable="false" />
+    <Property Name="DropKPObjID" Type="int" />
+    <Property Name="FirstOccurTime" Type="int" Nullable="false" />
+    <Property Name="UserStatusID" Type="int" />
+    <Property Name="TypeObjName" Type="varchar" MaxLength="169" />
+    <Property Name="Comment" Type="varchar" MaxLength="255" />
+    <Property Name="AgentMsgshort" Type="varchar" MaxLength="255" />
+    <Property Name="AgentMsglong" Type="text" />
+    <Property Name="AckTime" Type="int" />
+    <Property Name="AckUserID" Type="varbinary" MaxLength="85" />
+    <Property Name="AJobID" Type="int" />
+    <Property Name="ActionIdxString" Type="varchar" MaxLength="255" />
+    <Property Name="ReservedInteger1" Type="int" />
+    <Property Name="ReservedInteger2" Type="int" />
+    <Property Name="ReservedVarchar1" Type="varchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="Job">
+    <Key>
+      <PropertyRef Name="JobID" />
+    </Key>
+    <Property Name="JobID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="KSName" Type="varchar" Nullable="false" MaxLength="256" />
+    <Property Name="ParentJobID" Type="int" />
+    <Property Name="VirtualJobID" Type="int" />
+    <Property Name="VersID" Type="int" Nullable="false" />
+    <Property Name="LangID" Type="int" Nullable="false" />
+    <Property Name="OrigViewID" Type="int" />
+    <Property Name="Status" Type="int" />
+    <Property Name="MachineObjID" Type="int" />
+    <Property Name="DropKPObjID" Type="int" />
+    <Property Name="SubmitUserID" Type="varbinary" MaxLength="85" />
+    <Property Name="SubmitTime" Type="int" />
+    <Property Name="StopUserID" Type="varbinary" MaxLength="85" />
+    <Property Name="StopTime" Type="int" />
+    <Property Name="PauseUserID" Type="varbinary" MaxLength="85" />
+    <Property Name="PauseTime" Type="int" />
+    <Property Name="RestartUserID" Type="varbinary" MaxLength="85" />
+    <Property Name="RestartTime" Type="int" />
+    <Property Name="MCPauseTime" Type="int" />
+    <Property Name="LastRunTime" Type="int" />
+    <Property Name="ModificationTime" Type="int" />
+    <Property Name="ChildCount" Type="int" Nullable="false" />
+    <Property Name="ChildRunningCount" Type="int" Nullable="false" />
+    <Property Name="ChildOpenCount" Type="int" Nullable="false" />
+    <Property Name="ChildStopCount" Type="int" Nullable="false" />
+    <Property Name="ChildErrorCount" Type="int" Nullable="false" />
+    <Property Name="IconID" Type="int" />
+    <Property Name="SourceID" Type="int" />
+    <Property Name="BuildID" Type="varchar" MaxLength="20" />
+    <Property Name="PropID" Type="int" />
+    <Property Name="QDW_Flag" Type="tinyint" />
+    <Property Name="ReservedInteger1" Type="int" />
+    <Property Name="ReservedInteger2" Type="int" />
+    <Property Name="ReservedVarchar1" Type="varchar" MaxLength="255" />
+    <Property Name="MasterJobID" Type="int" />
+    <Property Name="NodeID" Type="int" />
+    <Property Name="DisplayAs" Type="nvarchar" MaxLength="256" />
+  </EntityType>
+  <EntityType Name="Object">
+    <Key>
+      <PropertyRef Name="ObjID" />
+    </Key>
+    <Property Name="ObjID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="varchar" Nullable="false" MaxLength="128" />
+    <Property Name="TypeID" Type="int" Nullable="false" />
+    <Property Name="DiscoveryTime" Type="int" Nullable="false" />
+    <Property Name="Status" Type="int" Nullable="false" />
+    <Property Name="Platform" Type="int" Nullable="false" />
+    <Property Name="Proxy" Type="int" Nullable="false" />
+    <Property Name="C1EventCount" Type="int" Nullable="false" />
+    <Property Name="C2EventCount" Type="int" Nullable="false" />
+    <Property Name="C3EventCount" Type="int" Nullable="false" />
+    <Property Name="C4EventCount" Type="int" Nullable="false" />
+    <Property Name="JobCount" Type="int" Nullable="false" />
+    <Property Name="RootMachineObjID" Type="int" />
+    <Property Name="String1" Type="varchar" MaxLength="128" />
+    <Property Name="String2" Type="varchar" MaxLength="128" />
+    <Property Name="String3" Type="varchar" MaxLength="128" />
+    <Property Name="String4" Type="varchar" MaxLength="128" />
+    <Property Name="String5" Type="varchar" MaxLength="128" />
+    <Property Name="String6" Type="varchar" MaxLength="128" />
+    <Property Name="String7" Type="varchar" MaxLength="128" />
+    <Property Name="String8" Type="varchar" MaxLength="128" />
+    <Property Name="ModificationTime" Type="int" Nullable="false" />
+    <Property Name="RootSrvObjID" Type="int" />
+    <Property Name="QDW_Flag" Type="tinyint" />
+    <Property Name="IsValid" Type="int" Nullable="false" StoreGeneratedPattern="Computed" />
+    <Property Name="IsMachine" Type="int" Nullable="false" StoreGeneratedPattern="Computed" />
+  </EntityType>
+  <EntityType Name="ObjectType">
+    <Key>
+      <PropertyRef Name="TypeID" />
+    </Key>
+    <Property Name="TypeID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="varchar" Nullable="false" MaxLength="40" />
+    <Property Name="IconID" Type="int" Nullable="false" />
+    <Property Name="Header1" Type="varchar" MaxLength="20" />
+    <Property Name="Header2" Type="varchar" MaxLength="20" />
+    <Property Name="Header3" Type="varchar" MaxLength="20" />
+    <Property Name="Header4" Type="varchar" MaxLength="20" />
+    <Property Name="Header5" Type="varchar" MaxLength="20" />
+    <Property Name="Header6" Type="varchar" MaxLength="20" />
+    <Property Name="Header7" Type="varchar" MaxLength="20" />
+    <Property Name="Header8" Type="varchar" MaxLength="20" />
+    <Property Name="ComponentID" Type="int" />
+    <Property Name="VTypeID" Type="int" />
+  </EntityType>
+  <EntityType Name="ViewHierarchy">
+    <Key>
+      <PropertyRef Name="ViewID" />
+      <PropertyRef Name="ObjID" />
+    </Key>
+    <Property Name="ViewID" Type="int" Nullable="false" />
+    <Property Name="ObjID" Type="int" Nullable="false" />
+    <Property Name="ParentObjID" Type="int" />
+    <Property Name="IconID" Type="int" Nullable="false" />
+    <Property Name="ModificationTime" Type="int" />
+    <Property Name="Status" Type="int" Nullable="false" />
+    <Property Name="QDW_Flag" Type="tinyint" />
+  </EntityType>
+  <EntityType Name="Views">
+    <Key>
+      <PropertyRef Name="ViewID" />
+    </Key>
+    <Property Name="ViewID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="varchar" Nullable="false" MaxLength="20" />
+    <Property Name="CreateUserID" Type="varbinary" Nullable="false" MaxLength="85" />
+    <Property Name="CreateTime" Type="int" Nullable="false" />
+    <Property Name="MapID" Type="int" />
+    <Property Name="RootObjID" Type="int" Nullable="false" />
+    <Property Name="ModificationTime" Type="int" Nullable="false" />
+    <Property Name="ViewType" Type="varchar" MaxLength="40" />
+    <Property Name="Status" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="EventDetail_EventID_fk">
+    <End Role="Event" Type="QDBModel.Store.Event" Multiplicity="1" />
+    <End Role="EventDetail" Type="QDBModel.Store.EventDetail" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Event">
+        <PropertyRef Name="EventID" />
+      </Principal>
+      <Dependent Role="EventDetail">
+        <PropertyRef Name="EventID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Object_TypeID_fk">
+    <End Role="ObjectType" Type="QDBModel.Store.ObjectType" Multiplicity="1" />
+    <End Role="Object" Type="QDBModel.Store.Object" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ObjectType">
+        <PropertyRef Name="TypeID" />
+      </Principal>
+      <Dependent Role="Object">
+        <PropertyRef Name="TypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="ViewHierarchy_ObjID_fk">
+    <End Role="Object" Type="QDBModel.Store.Object" Multiplicity="1" />
+    <End Role="ViewHierarchy" Type="QDBModel.Store.ViewHierarchy" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Object">
+        <PropertyRef Name="ObjID" />
+      </Principal>
+      <Dependent Role="ViewHierarchy">
+        <PropertyRef Name="ObjID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="ViewHierarchy_ViewID_fk">
+    <End Role="Views" Type="QDBModel.Store.Views" Multiplicity="1" />
+    <End Role="ViewHierarchy" Type="QDBModel.Store.ViewHierarchy" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Views">
+        <PropertyRef Name="ViewID" />
+      </Principal>
+      <Dependent Role="ViewHierarchy">
+        <PropertyRef Name="ViewID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Views_RootObjID_fk">
+    <End Role="Object" Type="QDBModel.Store.Object" Multiplicity="1" />
+    <End Role="Views" Type="QDBModel.Store.Views" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Object">
+        <PropertyRef Name="ObjID" />
+      </Principal>
+      <Dependent Role="Views">
+        <PropertyRef Name="RootObjID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>
