@@ -1,0 +1,138 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="PageContent.master.cs"
+    Inherits="ChartSelection" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <style>
+        .tdleft
+        {
+            width: 90px;
+            text-align: right;
+            padding-left: 10px;
+            height: 30px;
+            padding-right: 2px;
+        }
+        .inputcss
+        {
+            border: 1px solid #929292;
+            background-color: #F6F6F6;
+            height: 20px;
+            width: 150px;
+        }
+        td
+        {
+            font-size: 13px;
+        }
+        .gtitle
+        {
+            color: #FFFFFF;
+            font-size: 14px;
+            background-repeat: repeat-x;
+        }
+        .gtitle img
+        {
+            margin-right: 3px;
+        }
+        .gridhead
+        {
+            background-image: url(images/gridheadbg.gif);
+            color: #303143;
+            height: 30px;
+            font-size: 13px;
+        }
+        #pathurl
+        {
+            background-image: url(images/flag_red.png);
+            background-repeat: no-repeat;
+            padding-left: 20px;
+            margin-top: 2px;
+            margin-bottom: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #232323;
+        }
+        .grida
+        {
+            border: 0px;
+        }
+        .grida th
+        {
+            background-image: url(images/gridheadbg.gif);
+            color: #303143;
+            height: 30px;
+            font-size: 13px;
+            border-left: 1px solid #E1E1E1;
+            border-right: 1px solid #E1E1E1;
+            border-top: 0px solid #E1E1E1;
+        }
+        .grida td
+        {
+            height: 30px;
+            border: 1px solid #E1E1E1;
+            padding-left: 10px;
+        }
+        body
+        {
+            padding: 0px;
+            margin: 0px;
+        }
+        select
+        {
+            width: 150px;
+        }
+        .buttoncss
+        {
+            background-image: url(images/btnbg.jpg);
+            border: 0px;
+            width: 63px;
+            height: 22px;
+            background-repeat: no-repeat;
+            color: #fff;
+            font-size: 13px;
+        }
+        .buttoncss1
+        {
+            background-image: url(images/btnbg1.jpg);
+            border: 0px;
+            width: 90px;
+            height: 22px;
+            background-repeat: no-repeat;
+            color: #fff;
+            font-size: 13px;
+        }
+        .buttoncss img
+        {
+            vertical-align: middle;
+        }
+        .buttoncss1 img
+        {
+            vertical-align: middle;
+        }
+        .tdclass
+        {
+            border: 0.5px solid #DBDBDB;
+        }
+        /* .buttoncss
+        {
+            background-image: url(images/btnbg.jpg);
+            border: 0px;
+            width: 63px;
+            height: 22px;
+            background-repeat: no-repeat;
+            color: #fff;
+        }*/</style>
+    <base target="_self"></base>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnableScriptGlobalization="True"
+            EnableScriptLocalization="true" />
+        <asp:ContentPlaceHolder ID="chart" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+    </form>
+</body>
+</html>

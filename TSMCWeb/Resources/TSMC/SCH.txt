@@ -1,0 +1,47 @@
+CREATE TABLE [dbo].[Department](
+	[DEPTID] [nvarchar](30) NULL,
+	[DESCR] [nvarchar](180) NULL,
+	[TW_CHINESE_DESCR] [nvarchar](180) NULL,
+	[DESCRSHORT] [nvarchar](30) NULL,
+	[MANAGER_ID] [nvarchar](33) NULL,
+	[TW_SITE_CODE] [nvarchar](12) NULL,
+	[DEPT_LEVEL] [nvarchar](30) NULL,
+	[REPORT_TO] [nvarchar](60) NULL,
+	[TW_COST_CENTRE_CD] [nvarchar](30) NULL,
+	[LOCATION] [nvarchar](30) NULL
+) ON [PRIMARY]
+
+
+
+
+====================================================
+
+CREATE TABLE [dbo].[Employee](
+	[EMPLID] [nvarchar](33) NOT NULL,
+	[NAME] [nvarchar](150) NOT NULL,
+	[TW_ENGLISH_NAME] [nvarchar](150) NULL,
+	[TW_EMAIL_ADDRESS] [nvarchar](150) NULL,
+	[DEPTID] [nvarchar](30) NULL,
+	[TW_SHIFT_CODE] [nvarchar](12) NULL,
+	[TW_USERNAME] [nvarchar](30) NULL,
+	[PHONE] [nvarchar](72) NULL,
+	[HIRE_DT] [datetime] NULL,
+	[TW_EE_CATEGORY] [nvarchar](9) NULL,
+	[SEX] [nvarchar](3) NULL,
+	[TW_SITE_CODE] [nvarchar](12) NULL,
+	[TW_WORKSTATION_CD] [nvarchar](12) NULL,
+	[SUPERVISOR_ID] [nvarchar](33) NULL,
+	[MANAGER_ID] [nvarchar](33) NULL,
+	[DEPTNAME] [nvarchar](90) NULL,
+	[DEPTNAME_ABBRV] [nvarchar](30) NULL,
+	[MANAGER_LEVEL] [nvarchar](6) NULL,
+	[TW_ORG_TITLE] [nvarchar](1) NULL,
+ CONSTRAINT [PK_Employee] PRIMARY KEY CLUSTERED 
+(
+	[EMPLID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+========================================================================================
+E0526690	李仙元	Shainyuan	Y_SHAIN@tsmc.com	00F01K02	72DN	Y_SHAIN	763-4980	NULL	IDL				021319	021319				
+=========================================================================================
+00F01K02	Water, Mechanical & Electrical Engineering Section	水機電工程課	FACEP	004163	00000100	SECT	00F01K00		F12P45

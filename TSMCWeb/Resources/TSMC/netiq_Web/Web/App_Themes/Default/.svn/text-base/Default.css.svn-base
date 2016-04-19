@@ -1,0 +1,324 @@
+﻿a{ outline:none; }
+
+#mc .tab table{border-collapse:collapse;/*cellspacing=0 */}
+
+#page{margin-left:30px;}
+
+/* 選單*/
+#menu {
+	padding-top:180px;
+	height: 40px;
+}
+#menu a {
+  color: #C0C4AB;
+  text-decoration: none;
+  font: 14px arial, sans-serif;
+}
+#menu a:hover {color: white;}
+#menu ul {margin:0; padding-top: 5px;}
+#menu li {display: inline; padding: 0px 15px;}
+
+/* 次選單*/
+#list {
+float: left;
+width: 150px;
+padding: 10px;
+background:#ffffff; 
+border:1px solid #898563;}
+#list ul {
+	margin: 0;
+	padding-left: 18px;
+	list-style: url(images/pages/doc.gif);
+}
+#list li {
+	border-bottom:1px dotted #898563;}
+#list a {
+    display:block;
+	padding: 3px 0;
+	font-size: 14px;
+	color: #a97443;
+	line-height:1.2;
+	text-decoration: none;
+	text-align: left;
+
+}
+#list a:hover {
+	background:#f6f6d7; 
+}
+
+/* 第三選單*/
+#item {float: left;}
+#item ul {
+	margin: 0;
+	width: 150px;
+	padding: 0;
+	list-style: none;
+	background:#ffffff; 
+	border:solid #898563;
+	border-width:0 3px 3px 0;
+}
+#item li {
+	border-bottom:1px dotted #898563;}
+#item a {
+    display:block;
+	padding: 10px;
+	font-size: 12px;
+	color: #a97443;
+	line-height:1.2;
+	text-decoration: none;
+	text-align: left;
+}
+#item a:hover, #item .c a:hover{
+	color:#FFFFFF;
+	background: #898563;
+} 
+#item .c a{
+    display:block;
+	padding: 10px;
+	font-size: 12px;
+	color: #a97443;
+	line-height:1.2;
+	text-decoration: none;
+	text-align: left;
+	background:#f6f6d7;
+}
+
+#item img {margin-top:10px;}
+
+/*內容*/
+#shadow{
+	float:left;
+	}
+#content{
+	width:910px;
+	background-color:#FFFFFF;
+	padding:10px;
+	border-top:4px solid #333333;
+	float:left;
+	}
+/*內容-搜尋列*/
+#line{margin:10px 0 0 100px;}
+#line a{margin-left:15px;}
+/*內容-表單*/
+.scroll {
+	margin-top:15px;
+	padding:10px;
+	height: 190px;
+	overflow: auto; 
+}
+.scroll table{width:860px; background-color:#FFFFFF;}
+.scroll thead{
+    color:#FFFFFF;
+	background-image:url(images/pages/bg_td.jpg); background-repeat:repeat-x;
+	}
+.scroll th{ font:12px bold; text-align:center; vertical-align:middle; height:30px; border:1px 1px 3px 1px; border-color:  #c8161d/*ym100c20 */;}
+.scroll tbody{}
+.scroll td{padding: 5px; vertical-align:middle; border:1px solid #666666;}
+.scroll td a{color: #333333; text-decoration: none;}
+.scroll td a:hover{ color: #CC0033;}
+
+.c1{ background-color:#CED9DB;}
+
+
+.icon {padding: 0px 2px;}
+.icon a{text-decoration: none;}
+
+/* 選單二 */
+#nav {
+  margin-top:40px;
+  background: url(images/pages/bg_tilte2.jpg) no-repeat;
+  width: 100%;
+  height:80px;
+}
+
+#nav ul {
+	margin: 0;
+	padding: 5px 20px;
+	list-style: none;
+	}
+#nav li {
+	display: inline; 
+}
+#nav a {
+	display: block;
+	float: left;
+	width: 140px;
+	margin-right:5px;
+	padding: 4px 0 ;
+	border:1px solid #cc2016;
+	text-decoration: none;
+	text-align: center;
+	font-size:14px;
+	color: #660000;
+	background-color: #C15141;
+}
+#nav .list{
+	display: block;
+	float: left;
+	width: 140px;
+	margin-right:5px;
+	padding: 4px 0 6px ;
+	border:solid #cc2016;
+	border-width: 1px  2px  0 1px ;
+	text-decoration: none;
+	text-align: center;
+	font-size:14px;
+	color: #660000;
+	background-color: #ffffff;
+}
+#nav a:hover {
+	background: #cc2016;
+	color:#FFFFFF; 
+}
+
+#navb {
+	float:right;
+	margin-right:38px;
+	margin-top:30px;
+}
+#navb a {display: block;
+	width: 74px;
+	height:33px;
+	padding:0;
+	border:0 #ffffff;
+	background-color: #ffffff;}
+#navb a:hover {background-color: #ffffff;}
+
+/* 版權 */
+#copyright {
+    border-top:2px solid #666666;
+	margin-top:0px;
+	padding: 5px 20px;
+	text-decoration: none;
+	line-height:1.5;
+	text-align: center;
+}
+#copyright a {
+	text-decoration: none;
+	color: #CC0033;
+}
+
+#copyright a:hover {
+	text-decoration: underline; 
+}
+
+
+/* 清除語法 */
+div.spacer { margin:0; padding:0;}
+
+/*import頁面用-內容*/
+#content_import{
+	width:910px;
+	height:600px;
+	background-color:#FFFFFF;
+	padding:10px;
+	border-top:4px solid #333333;
+	float:left;
+	}
+
+/*import-表單*/
+#import {margin:10px 0 0; width:872px;}
+#import table{background:url(images/pages/table_bg.jpg) repeat-y; }
+#import th{
+   background:url(images/pages/table_thead.jpg) no-repeat;
+   font:14px bold;
+   color:#FFFFFF;
+   text-align:center;
+   vertical-align:middle; 
+   height:31px;}
+#import .button{background-color:#feebc8; padding:10px; width:97%; margin:2px;}
+#import .button ul {
+	margin: 0 20px;
+	list-style: url(images/pages/icon01.gif);
+
+}
+#import .button li {	
+    display:inline;
+	}
+#import .button a {
+    display:block;
+	float: left;
+	width:90px;
+	height:24px;
+	margin:0 10px;
+	font-size: 12px;
+	color: #000033;
+	text-decoration: none;
+	text-align: center;
+	vertical-align:middle;
+	padding:5px;
+	background:url(images/pages/button.png) no-repeat;
+}
+#import .button a:hover {
+	background:url(images/pages/button_r.png) no-repeat;
+	color:#333333;
+}
+
+.import{}
+.import table{margin:0 10px;}
+.import tbody{}
+.import td{
+   padding: 8px;
+   font:11px;
+   border-bottom:1px dotted #666666;}
+.import td a{color: #333333; text-decoration: none;}
+.import td a:hover{ color: #CC0033;}
+.import .title{ background-color:#CED9DB; width:150px; border-right: 2px solid #516975;}
+
+ /* 下拉選單 */
+ #jumpMenu1, #textfield{
+    width:200px;
+	font-size:11px;
+	color:#333333;
+	line-height:1.5;}
+	
+/*report-搜尋列*/
+#line2{margin:10px 0 20px 20px;}
+#line2 a{margin-left:15px;}
+
+/*MCRadar1-表單*/
+#mc {margin:0px 0 0; width:100%;}
+#mc .tab{margin-bottom:0px;}
+#mc .tab table{width:100%; border:1px solid #666666;}
+
+#mc .tab td{padding-left: 5px; vertical-align:middle; border-bottom:1px dotted #666666; border-right:1px solid #666666;height:30px; }
+#
+mc .tab td a{color: #0033cc; text-decoration: underline;}
+#mc .tab td a:hover{ color: #CC0033;}
+
+.th{
+   background-color:#FFFF99;
+   font:12px bold;
+   text-align:center;
+   vertical-align:middle; }
+.c2{color:#0033CC;}
+.t1{ text-align:left; line-height:1.2; padding-left:15px;}
+table.query {
+}
+
+td.field {
+    background-color:#F7F7DE;
+}
+
+td.input {
+    background-color:white;
+}
+
+td.header {
+    font-family: 標楷體,新細明體; 
+    font-size: 16pt; 
+    color: Red
+}
+
+ .gridhead th{ background-image:url(images/gridheadbg.gif); color:#000;}
+ 
+ .conditioncaption
+ {
+ 	width:60px;
+ 	text-align:right;
+ 	padding-right:2px
+ }
+ .conditionfield
+ {
+ 	width:100px;
+ }

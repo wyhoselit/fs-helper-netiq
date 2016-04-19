@@ -1,0 +1,222 @@
+.body { background-repeat : repeat-x; background-attachment : fixed; background-image: url(/chinese/_img/_fixed/backgr.gif);}
+
+.table { border-collapse: collapse;}
+
+.td { border: 1px solid #CCCCCC;}
+
+.pic { border: 1px solid #CCCCCC; padding: 2px}
+
+.button {color: #444444; background: #FFFFFF; font-size: 12px; font-family: "Arial", "Helvetica", "sans-serif"; border: 1px solid #FFFFFF}
+
+.menuBackgr1 {background-image : url(/chinese/_img/_fixed/backgrMenu1.gif); background-repeat : repeat-x; background-position:bottom; background-color:#FFFFFF; padding: 16px 10px 16px 10px; font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #000000; } 
+
+.menuBackgrF1 {background-image : url(/chinese/_img/_fixed/m_C.gif); background-repeat : repeat-x; background-position:bottom; background-color:#FFFFFF; font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 17px; color: #999999; } 
+
+.menuBackgr4 {background-color:#FFFFFF; font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #000000; } 
+
+.menuBackgr2 {background-image : url(/chinese/_img/_fixed/backgrMenu2.gif); background-repeat : repeat-x; background-position:top; background-color:#979797; border-left: 4px solid #F50000; padding: 16px 6px 16px 6px; font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #CCCCCC; } 
+
+.menuBackgr3 {background-image : url(/chinese/_img/_fixed/backgrMenu2.gif); background-repeat : repeat-x; background-position:top; background-color:#979797; border-right: 4px solid #F50000; padding: 16px 6px 16px 6px; font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #CCCCCC; } 
+
+.search {font-family: "Verdana", "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #7D7D7D; background-color: #2E2E2E; padding-left: 8px; padding-top: 1px; height: 16px; width: 158px; border-top: 1px solid #555555; border-bottom: 1px solid #555555; border-left: 1px solid #555555; border-right: 1px solid #000000;}
+
+.subscribe {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #666666; background-color: #FFFFFF; padding-left: 8px; padding-top: 1px; width: 240px; border-top: 1px solid #CCCCCC; border-bottom: 1px solid #CCCCCC; border-left: 1px solid #CCCCCC; border-right: 1px solid #CCCCCC;}
+
+.newsFinder {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #666666; border: 1px solid #CCCCCC;}
+
+.contentBg  {background-image : url(/chinese/_img/_fixed/backgrContentH0.gif); background-repeat : repeat-x; background-position:top;}
+
+.rlBg  {background-image : url(/chinese/_img/_fixed/backgrRL.jpg); background-repeat : no-repeat; background-position:left-top; background-color:#F6F6F6 }
+
+.serviceBg  {background-image : url(/chinese/_img/_fixed/backgrServiceH0.gif); background-repeat : no-repeat; background-position:top; background-color:#E5E5E5 }
+
+.navSep {font-family: "Arial", "Helvetica", "sans-serif";FONT-SIZE: 10pt;color: #6D6D6D;font-weight: normal;}
+
+.navC {font-family: "Verdana", "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #f50000;font-weight: normal;}
+
+.tiContent {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 21px; color: #000000; font-weight: bold; }
+
+.tiContentM {
+	font-family: "Arial", "Helvetica", "sans-serif";
+	font-size: 12px;
+	color: #000000;
+	line-height: 19px;
+	font-weight: bold;
+}
+
+.tiContentL {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 14px; color: #000000; line-height: 21px; font-weight: bold; }
+
+.tiStock {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 16px; color: #777777; line-height: 21px; font-weight: bold; }
+
+.tiContentNews {
+	font-family: "Arial", "Helvetica", "sans-serif";
+	font-size: 14px;
+	color: #F50000;
+	padding-top:6px;
+	padding-bottom:6px;
+	font-weight: bold;
+}
+
+.tiNews {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 20px; line-height: 28px; color: #F50000;font-weight: normal;}
+
+.txIntro {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 13px; line-height: 19px; color: #777777;font-weight: normal;}
+
+.txIntroL {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 14px; line-height: 20px; color: #444444;font-weight: normal;}
+
+.txContent {
+	font-family: "Arial", "Helvetica", "sans-serif";
+	font-size: 12px;
+	line-height: 18px;
+	color: #444444;
+}
+
+.txSG {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 15px; color: #999999;font-weight: normal; }
+
+.news {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #999999; padding: 6px 5px 6px 1px;}
+
+.newsH {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #999999;}
+
+.relatedInfo {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 18px; color: #555555; padding: 0px 0px 10px 2px;}
+
+.ft {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 19px; color: #888888; font-weight: normal}
+
+.path {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #BBBBBB; font-weight: normal}
+
+.tiNW {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 13px; color: #FFFFFF;font-weight: normal;}
+
+
+.menuLinkB {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 20px; color: #FFFFFF; font-weight: bold;text-decoration: none;}
+.menuLinkB:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 20px; color: #FFFFFF; font-weight: bold; text-decoration: underline;}
+
+.menuLinkW1 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 17px; color: #333333; font-weight: normal;text-decoration: none;}
+.menuLinkW1:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 17px; color: #F50000; font-weight: normal;text-decoration: none;}
+
+.menuLinkW2 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 17px; color: #888888; font-weight: normal;text-decoration: none;}
+.menuLinkW2:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 17px; color: #F50000; font-weight: normal;text-decoration: none;}
+
+.menuLinkW3 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 16px; color: #999999; font-weight: normal;text-decoration: none;}
+.menuLinkW3:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 16px; color: #F50000; font-weight: normal;text-decoration: none;}
+
+.navLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #999; font-weight: normal;text-decoration: none;}
+.navLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #F50000; font-weight: normal; text-decoration: none;}
+
+.navSLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #F50000; font-weight: normal; text-decoration: none;}
+.navSLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #F50000; font-weight: normal; text-decoration: underline;}
+
+.mNavLink1 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #000000; font-weight: normal;text-decoration: none;}
+.mNavLink1:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #F50000; font-weight: normal;text-decoration: none;}
+
+.mNavLink1R {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #f50000; font-weight: bold;text-decoration: none;}
+.mNavLink1R:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #F50000; font-weight: bold;text-decoration: none;}
+
+.mNavLink2 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #666666; font-weight: normal;text-decoration: none;}
+.mNavLink2:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #F50000; font-weight: normal;text-decoration: none;}
+
+.mNavLink2R {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #f50000; font-weight: bold;text-decoration: none;}
+.mNavLink2R:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #F50000; font-weight: bold;text-decoration: none;}
+
+.mNavLink3 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #999999; font-weight: normal;text-decoration: none;}
+.mNavLink3:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #F50000; font-weight: normal;text-decoration: none;}
+
+.mNavLink3R {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #f50000; font-weight: bold;text-decoration: none;}
+.mNavLink3R:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #F50000; font-weight: bold;text-decoration: none;}
+
+.CatagoryLink1 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 14px; line-height: 20px; color: #F50000; font-weight: bold;text-decoration: none;}
+.CatagoryLink1:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 14px; line-height: 20px; color: #F50000; font-weight: bold;text-decoration: underline;}
+
+.CatagoryLink2 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 13px; line-height: 17px; color: #F50000; font-weight: bold;text-decoration: none;}
+.CatagoryLink2:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 13px; line-height: 17px; color: #F50000; font-weight: bold;text-decoration: underline;}
+
+.CatagoryLink3 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 16px; color: #666666; font-weight: normal;text-decoration: none;}
+.CatagoryLink3:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 16px; color: #F50000; font-weight: normal;text-decoration: underline;}
+
+.newsLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 17px; color: #444444; font-weight: normal;text-decoration: none;}
+.newsLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 17px; color: #F50000; font-weight: normal;text-decoration: none; }
+
+.rlLink1 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #555555; font-weight: normal;text-decoration: none;}
+.rlLink1:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #F50000; font-weight: normal;text-decoration: underline; }
+
+.rlLink2 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #555555; font-weight: normal;text-decoration: underline;}
+.rlLink2:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #F50000; font-weight: normal;text-decoration: none; }
+
+.txContentLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #777777; font-weight: normal;text-decoration: underline;}
+.txContentLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #F50000; font-weight: normal; text-decoration: underline;}
+
+.HContentLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 16px; color: #444444; font-weight: normal;text-decoration: none;}
+.HContentLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 16px; color: #F50000; font-weight: normal; text-decoration: underline;}
+
+.HtContentLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 14px; color: #444444; font-weight: normal;text-decoration: none;}
+.HtContentLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 14px; color: #F50000; font-weight: normal; text-decoration: none;}
+
+.ftLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #CCCCCC; font-weight: normal; text-decoration: none;}
+.ftLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #FFFFFF; font-weight: normal; text-decoration: underline;}
+
+.ftLink2 {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 19px; color: #888888; font-weight: normal; text-decoration: none;}
+.ftLink2:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; line-height: 19px; color: #CCCCCC; font-weight: normal; text-decoration: underline;}
+
+.pathLink {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #BBBBBB; font-weight: normal; text-decoration: none;}
+.pathLink:hover {font-family: "Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #BBBBBB; font-weight: normal; text-decoration: underline;}
+
+
+/* OLD-----------------------------------------------*/
+
+.bkheading18 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #2E2E2E; font-size: 18px;line-height: 155%; text-decoration: none; font-weight: bold}
+.bkheading18 A:link{color:#2E2E2E; text-decoration: none; }
+.bkheading18 A:visited{color:#2E2E2E; text-decoration: none; }
+.bkheading18 A:hover{color:#FE4005; text-decoration: none; }
+
+.rdheading18 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #B90201; font-size: 18px;line-height: 155%; text-decoration: none; font-weight: bold}
+.rdheading18 A:link{color:#2E2E2E; text-decoration: none; }
+.rdheading18 A:visited{color:#2E2E2E; text-decoration: none; }
+.rdheading18 A:hover{color:#FE4005; text-decoration: none; }
+
+.rdheading14 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #B90201; font-size: 14px;line-height: 165%; text-decoration: none; font-weight: bold}
+.rdheading14 A:link{color:#B90201; text-decoration: none; }
+.rdheading14 A:visited{color:#B90201; text-decoration: none; }
+.rdheading14 A:hover{color:#424242; text-decoration: none; }
+
+.bkheading12 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #2E2E2E; font-size: 12px;line-height: 160%; text-decoration: none; font-weight: bold}
+.bkheading12 A:link{color:#2E2E2E; text-decoration: none; }
+.bkheading12 A:visited{color:#2E2E2E; text-decoration: none; }
+.bkheading12 A:hover{color:#FE4005; text-decoration: none; }
+
+.rdheading12 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #f50000; font-size: 14px;line-height: 160%; text-decoration: none; font-weight: bold}
+.rdheading12 A:link{color:#f50000; text-decoration: none; }
+.rdheading12 A:visited{color:#f50000; text-decoration: none; }
+.rdheading12 A:hover{color:#f50000; text-decoration: underline; }
+
+.rdheading13 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #B90201; font-size: 13px;line-height: 160%; text-decoration: none; font-weight: bold}
+.rdheading13 A:link{color:#B90201; text-decoration: none; }
+.rdheading13 A:visited{color:#B90201; text-decoration: none; }
+.rdheading13 A:hover{color:#424242; text-decoration: none; }
+
+.bktext12 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #393939; font-style: normal; font-size: 12px;line-height: 155%}
+.bktext12 A:link{color:#393939; text-decoration: underline; }
+.bktext12 A:visited{color:#393939; text-decoration: underline; }
+.bktext12 A:hover{color:#FE4005; text-decoration: none; }
+
+.rdtext12 { font-family: "Arial", "Helvetica", "sans-serif" ;color: #B90201; font-style: normal; font-size: 12px;line-height: 155%}
+.rdtext12 A:link{color:#B90201; text-decoration: underline; }
+.rdtext12 A:visited{color:#B90201; text-decoration: underline; }
+.rdtext12 A:hover{color:#424242; text-decoration: none; }
+
+.grtext12 { font-family: "Arial", "Helvetica", "sans-serif" ;color: #969494; font-style: normal; font-size: 12px;line-height: 155%}
+.grtext12 A:link{color:#969494; text-decoration: underline; }
+.grtext12 A:visited{color:#969494; text-decoration: underline; }
+.grtext12 A:hover{color:#FE4005; text-decoration: none; }
+
+.bktext11 { font-family: "Arial", "Helvetica", "sans-serif" ; color: #393939; font-style: normal; font-size: 11px;line-height: 155%}
+.bktext11 A:link{color:#393939; text-decoration: underline; }
+.bktext11 A:visited{color:#393939; text-decoration: underline; }
+.bktext11 A:hover{color:#FE4005; text-decoration: none; }
+
+.rdtext11 { font-family: "Arial", "Helvetica", "sans-serif"; color: #B90201; font-style: normal; font-size: 11px;line-height: 155%}
+.rdtext11 A:link{color:#B90201; text-decoration: underline; }
+.rdtext11 A:visited{color:#B90201; text-decoration: underline; }
+.rdtext11 A:hover{color:#424242; text-decoration: none; }
+
+.grtext11 { font-family: "Arial", "Helvetica", "sans-serif"; color: #969494; font-style: normal; font-size: 11px;line-height: 155%}
+.grtext11 A:link{color:#969494; text-decoration: underline; }
+.grtext11 A:visited{color:#969494; text-decoration: underline; }
+.grtext11 A:hover{color:#FE4005; text-decoration: none; }
+

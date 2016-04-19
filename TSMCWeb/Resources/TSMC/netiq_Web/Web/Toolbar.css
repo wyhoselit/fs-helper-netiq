@@ -1,0 +1,90 @@
+
+#vista_toolbar
+{
+    padding-right: 0px;
+    padding-left: 0px;
+    float: left;
+    padding-bottom: 0px;
+    margin: 0px;
+    font: 14px 'Trebuchet MS' , 'Arial';
+    padding-top: 0px;
+}
+#vista_toolbar .toolbar
+{
+    padding-right: 10px;
+    padding-left: 10px;
+    float: left;
+    background-image: url(back.gif);
+    padding-bottom: 0px;
+    margin: 0px;
+    width: 100%;
+    line-height: 30px;
+    padding-top: 4px;
+    background-repeat: repeat-x;
+    list-style-type: none;	
+}
+#vista_toolbar LI
+{
+    padding-right: 0px;
+    display: inline;
+    padding-left: 0px;
+    padding-bottom: 0px;
+    padding-top: 0px;
+}
+#vista_toolbar li
+{
+    padding-right: 3px;
+    padding-left: 0px;
+    float: left;
+    padding-bottom: 0px;
+    color: #fff;
+	font-weight:bold;
+    padding-top: 0px;
+    text-decoration: none;
+}
+
+.liv SPAN
+{
+    padding-right: 3px;
+    padding-left: 3px;
+    float: left;
+    padding-bottom: 0px;
+    color:#C40003;
+    padding-top: 0px;
+    text-decoration: none;
+	cursor:pointer;
+	margin-left:3px;
+}
+#vista_toolbar SPAN
+{
+    padding-right: 10px;
+    display: block;
+    padding-left: 7px;
+    float: none;
+    padding-bottom: 0px;
+    padding-top: 0px;
+    	margin-left:3px;
+}
+#vista_toolbar SPAN IMG
+{
+    margin: 6px 4px 0px 0px;
+    border-top-style: none;
+    border-right-style: none;
+    border-left-style: none;
+    border-bottom-style: none;
+}
+.liv SPAN Input
+{
+    margin: 5px 4px 0px 0px;
+}
+.liv
+{
+    background: url(ToolbarImg/left.gif) no-repeat left center;
+
+}
+.liv SPAN
+{
+    background: url(ToolbarImg/right.gif) no-repeat right center;
+}
+
+
