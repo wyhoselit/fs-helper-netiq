@@ -211,15 +211,22 @@ namespace TSMC.Repository
             Employee emp = DataContext.Employees.FirstOrDefault(
                                             e => e.TW_USERNAME.Equals(loginname, StringComparison.CurrentCultureIgnoreCase)
                             );
-            if (DataContext.Maillists.Any(m => m.IsManager == true && m.active == true))
+            try
             {
-                if (DataContext.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true))
+                if (DataContext.Maillists.Any(m => m.IsManager == true && m.active == true))
+                {
+                    if (DataContext.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true))
+                        _roles.Add("MaillistAdm");
+                }
+                else
                     _roles.Add("MaillistAdm");
-            }
-            else
-                _roles.Add("MaillistAdm");
 
-            return _roles.ToArray();
+                return _roles.ToArray();
+            }
+            catch (Exception)
+            {
+                return _roles.ToArray();
+            }
         }
 
         public List<ViewMaillist> GetTSMCALL()
@@ -288,14 +295,21 @@ namespace TSMC.Repository
             Employee emp = DataContext.Employees.FirstOrDefault(
                                                                 e => e.TW_USERNAME.Equals(loginname, StringComparison.CurrentCultureIgnoreCase)
                                                                 );
-            if (DataContext.Maillists
+            try
+            {
+                if (DataContext.Maillists
                    .Any(m => m.IsManager == true && m.active == true))
-            {
-                return DataContext.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true);
+                {
+                    return DataContext.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true);
+                }
+                else
+                {
+                    return true;
+                }
             }
-            else
+            catch (Exception)
             {
-                return true;
+                return false;
             }
         }
 
