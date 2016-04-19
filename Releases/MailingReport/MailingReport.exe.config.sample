@@ -26,7 +26,7 @@
     <add key="errReportArgs" value="1 netiq [MESSAGE]" />
   </appSettings>
   <connectionStrings>
-    <add name="TSMCDBContext" connectionString="Data Source=localhost;                             Initial Catalog=FSMSDB;                             user id=netiq;password=netiq;" providerName="System.Data.SqlClient" />
+    <add name="TSMCDBContext" connectionString="Data Source=localhost;                             Initial Catalog=TSMCDB;                             user id=netiq;password=netiq;" providerName="System.Data.SqlClient" />
   </connectionStrings>
   <entityFramework>
     <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework">
