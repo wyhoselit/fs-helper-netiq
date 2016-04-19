@@ -1,0 +1,3 @@
+﻿namespace NetIQWebAPP.Repository.ViewModels
+{
+}

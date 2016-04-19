@@ -1,0 +1,205 @@
+﻿@model NetIQWebAPP.Models.ViewServerList
+@{
+    ViewBag.Title = "FSMS - ServerList";
+}
+@section CSS{
+    @Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+    @Content.CSS("DataTable/demo_table_jui.css", Url)
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+}
+@Html.Partial("_serverListPath")
+
+@using (@Html.BeginForm())
+{
+    <input name="rootid" type="hidden" value="@Request["rootid"]" />
+    <input name="severity" type="hidden" value="@Request["severity"]" />
+    <input name="startDate" type="hidden" value="@Request["startDate"]" />
+    <input name="endDate" type="hidden" value="@Request["endDate"]" />
+}
+<div class="MainEvent">
+    <table border="0" width="100%" class="display" id="serverlist">
+        <thead>
+            <tr>
+                <th class="header">
+                </th>
+                <th class="header">
+                    電腦名稱
+                </th>
+                <th class="header">
+                    工作數目
+                </th>
+                <th class="header">
+                    事件數目
+                </th>
+                <th class="header">
+                    未處理
+                </th>
+                <th class="header">
+                    處理中
+                </th>
+                <th class="header">
+                    已結案
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Servers.OrderByDescending(s => s.EventCount))
+            {
+
+                var thisEventNum = item.EventCount; //Model.getEventCount(item.MachObjID);
+                var thisClass = (thisEventNum> 0) ? Model.getTopStatus(item.Name, null).SeverityName : "AllPass";
+
+                if ((Request["eventonly"] == "1" && thisEventNum> 0)
+                        || (Request["eventonly"] == "0" || Request["eventonly"] == null)
+                    )
+                {
+                <tr id="@(item.MachObjID)"  class="@thisClass clickable Report">
+                    <td class="clickable">
+                        <img class="detail" src="@Url.Content("~/Content/DataTable/images/details_open.png")" alt="expand/collapse" rel="@item.MachObjID" />
+                    </td>
+                    <td  class="@thisClass ">
+                        @item.Name
+                    </td>
+                    <td  class="@thisClass" align="right" id="Job_@(item.MachObjID)">@item.JobCount
+                    </td>
+                    <td  class="@thisClass" align="right" id="All_@(item.MachObjID)">@thisEventNum
+                    </td>
+                    <td  class="@thisClass" align="right" id="EventOpen_@(item.MachObjID)">
+                        <font color="@Model.getTopStatus(item.Name, 0).Color">@Model.getEventCount(item.Name, 0)</font>
+                    </td>
+                    <td  class="@thisClass" align="right" id="EventAck_@(item.MachObjID)">
+                        <font color="@Model.getTopStatus(item.Name, 1).Color">@Model.getEventCount(item.Name, 1)</font>
+                    </td>
+                    <td  class="@thisClass" align="right" id="EventColsed_@(item.MachObjID)">
+                        <font color="@Model.getTopStatus(item.Name, 2).Color">@Model.getEventCount(item.Name, 2)</font>
+                    </td>
+                </tr>
+                }
+
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>
+                </th>
+                <th class="header">
+                    電腦名稱
+                </th>
+                <th class="header">
+                    工作數目
+                </th>
+                <th class="header">
+                    事件數目
+                </th>
+                <th class="header">
+                    未處理
+                </th>
+                <th class="header">
+                    處理中
+                </th>
+                <th class="header">
+                    已結案
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+@Html.Partial("_serverListPath")
+@section onReady{
+     function callIframe(id ,url, callback) { //, callback
+            var height = 400;// $(window).height() - 500;
+
+        $($('#load_'+id )).append('<iframe id="m_' + id +'" frameborder="0" width="100%" height="'+ height + '"></iframe>');
+
+        $('iframe#m_'+id).log("iframe").attr('src', url);
+        $('iframe#m_'+id).load(function() 
+        {
+            callback(this);
+        });
+    }
+
+	var oTable; 
+	var anOpen = [];
+
+				$('#serverlist tbody tr').live( 'click', function () {
+					if ( $(this).hasClass( 'details' ) ) {
+						return;
+					}
+					var nTr = this;
+					var i = $.inArray( nTr, anOpen );
+					if ( i === -1 ) {
+								
+						var rootid = $('input[name=rootid]').val();
+			            var startdate = $('input[name=startDate]').val();
+			            var enddate = $('input[name=endDate]').val();
+			            var severity = $('input[name=severity]').val();
+						var mid = $('img', this).attr("rel");
+                        $('img', this).log("Image: ");
+
+			            var url = GetPath("Home/JobList") + "&rootid=" + rootid + "&mid=" + mid + "&severity=" + severity + "&startdate=" + startdate + "&enddate="+ enddate;
+			
+						$('img', this).attr( 'src', "@Url.Content("~/Content/DataTable/images/details_close.png")" );
+
+
+
+						var nDetailsRow = oTable.fnOpen( nTr,$('<div class="innerDetails"><div id="load_'+ mid +'" class="insideLoading"></div></div>')  , 'details' );
+                        
+                        callIframe(mid, url, function(){
+                                $('#load_'+mid).removeClass('insideLoading');
+                                
+                        } );
+
+						nDetailsRow.className += ' '+nTr.className;
+                        $('div.innerDetails', nDetailsRow).slideDown();
+                        $('div.innerDetails', nDetailsRow).slideDown('fast', function () {
+                        //$('.dataTables_scrollBody').scrollTo($(this));
+                        $("dataTables_scrollBody").scrollTop(nTr.offsetTop);
+
+                          //  this.log("tr img").scrollTop(nTr.offsetTop);
+
+                        });
+
+
+
+						anOpen.push( nTr );
+					}
+					else {
+						$('img', this).attr( 'src',  "@Url.Content("~/Content/DataTable/images/details_open.png")" );
+							oTable.fnClose( nTr );
+							anOpen.splice( i, 1 );
+						}
+				} );
+				
+
+	oTable = $('#serverlist').dataTable({
+        
+		"bJQueryUI": true,
+        "sDom": '<"H"fr>tC<"F"ip>',
+		"bPaginate": false,
+		"bProcessing": false,
+        "bInfo": false,
+        "aaSorting": [[ 3, "desc" ], [1,"asc"] ],
+		"aoColumns": [
+                         {
+                            "sDefaultContent": "",
+							"sClass": "control center",
+                            "bSearchable": false,
+                            "bSortable": false
+						},
+			null,
+			null,
+			null,
+			null,
+			null,
+			null
+		]
+	}
+	);
+	new FixedHeader( oTable );
+}
+@section scripts{
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.dataTables.min.js", Url)
+    @Content.Script("Libs/FixedHeader.min.js", Url)
+    @Content.Script("webapp.js", Url)
+}

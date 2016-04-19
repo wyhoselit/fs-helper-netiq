@@ -1,0 +1,17 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+
+@{
+    ViewBag.Title = "Error";
+}
+
+<h2>
+    Sorry, an error occurred while processing your request.
+</h2>
+
+<div class=error>
+    @Html.Partial("_contact")
+</div>
+<span class=error>
+@Model.Exception.Message (@Model.ControllerName/@Model.ActionName
+)
+</span>
