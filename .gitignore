@@ -160,3 +160,4 @@ $RECYCLE.BIN/
 .hg
 *.hgignore
 /signed
+/ReportingServices/ReportingServices/*.data

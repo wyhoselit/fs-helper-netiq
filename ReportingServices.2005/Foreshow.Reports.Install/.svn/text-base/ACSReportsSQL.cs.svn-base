@@ -1,0 +1,3250 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Foreshow.Reports.ACS.Install
+{
+    partial class Form1
+    {
+        #region [InstallACS_SP]
+        private void Install_ACS()
+        {
+
+
+            if (_serverName.Length == 0 && _acsdb.Length == 0) return;
+
+            if (_auth == "Windows")
+            {
+                this._connectString = "Data Source=" + this._serverName + "," + _dbport + "; Initial Catalog=" + _acsdb + ";Integrated Security=SSPI;Trusted_Connection=true;";
+            }
+            else
+            {
+                this._connectString = "Data Source=" + this._serverName + "," + _dbport + "; Initial Catalog=" + _acsdb + ";User ID=" + _uid + ";Password=" + _pwd + ";Trusted_Connection=false;";
+            }
+            myLogger.Add("Connecting to " + _serverName);
+
+            statusmsg.Text = "Connecting to " + _serverName;
+
+            sqlserverconnect();
+
+            if (!_error)
+            {
+                myLogger.Add("----------------------------------------");
+                myLogger.Add("Created Procedure and Function.");
+ 
+                myLogger.Add("\tcreate fn_DelimitedSplit8K");
+                create_fn_DelimitedSplit8K();
+
+                myLogger.Add("\tcreate fn_ParseText2Table");
+                create_fn_ParseText2Table();
+
+                myLogger.Add("\tcreate_FS_EVENTDESCRIPTION");
+                create_FS_EVENTDESCRIPTION();
+
+                myLogger.Add("\tcreate_FS_WellKnownSID");
+                create_FS_WellKnownSID();
+
+                myLogger.Add("\tcreate_fs_Domain_Tracking");
+                create_fs_Domain_Tracking();
+
+                myLogger.Add("\tcreate_fs_Domain_Access_fail");
+                create_fs_Domain_Access_fail();
+
+                myLogger.Add("\tcreate_FS_Domain_Authorization_Changed");
+                create_FS_Domain_Authorization_Changed();
+
+                myLogger.Add("\tcreate_FS_Domain_LoginFail");
+                create_FS_Domain_LoginFail();
+
+                myLogger.Add("\tcreate_FS_Domain_LoginLogout");
+                create_FS_Domain_LoginLogout();
+            }
+            if (!_error)
+            {
+                myLogger.Add("Check Created Procedure.");
+
+                SqlCommand cmd = new SqlCommand(@"SELECT name,Type FROM sysobjects 
+                                                     WHERE (type = 'P' AND name like 'FS_Domain%') or 
+                                                        ( (Type='TF' or Type='FN' or Type = 'IF') and (name = 'fn_DelimitedSplit8K' or name like 'FS_%') )
+                                            ", _sqlconn);
+
+
+                SqlDataReader rdr = cmd.ExecuteReader();
+                int num = 0;
+                string msg = string.Empty;
+                while (rdr.Read())
+                {
+
+                    msg += "\t" + rdr[0] + "\n";
+                    num++;
+                    myLogger.Add("\t "+ rdr[0]);
+
+                }
+                if (num == 8)
+                {
+                    statusmsg.Text = "預存程序建立完成 @ " + _serverName;
+                    statusmsg.ForeColor = Color.CadetBlue;
+                    // MessageBox.Show("預存程序建立完成\n\n" + _serverName +"\n\n" + msg);
+                    myLogger.Add("預存程序建立完成 @ " + _serverName);
+                }
+                else
+                {
+                    myLogger.Add("預存程序建立不完整 @ " + _serverName);
+
+                    statusmsg.Text = "預存程序建立不完整 @ " + _serverName;
+                    statusmsg.ForeColor = Color.DarkRed;
+                    //MessageBox.Show("預存程序建立不完整\n" + _serverName + "\n\n" + msg);
+
+                }
+                rdr.Close();
+
+                myLogger.Add("----------------------------------------");
+            }
+            //statusmsg.Text = "Disconnect: " + _serverName;
+            if (_sqlconn != null)
+                _sqlconn.Close();
+            myLogger.Add("Disconnected:  " + _serverName);
+            //statusmsg.Text = "Connection State: " + _sqlconn.State.ToString();
+
+
+        }
+        #endregion [InstallACS_SP]
+
+
+        #region UninstallACS_SP
+
+
+        private void deleteStoredProcedure()
+        {
+
+
+            if (_serverName.Length == 0 && _acsdb.Length == 0) return;
+
+            if (autentication.SelectedValue.ToString() == "Windows")
+            {
+                this._connectString = "Data Source=" + this._serverName + "," + _dbport + "; Initial Catalog=" + _acsdb + ";Integrated Security=SSPI;Trusted_Connection=true;";
+            }
+            else
+            {
+                this._connectString = "Data Source=" + this._serverName + "," + _dbport + "; Initial Catalog=" + _acsdb + ";User ID=" + _uid + ";Password=" + _pwd + ";Trusted_Connection=false;";
+            }
+            statusmsg.Text = "Connecting to " + _serverName;
+            myLogger.Add("Connecting to " + _serverName);
+
+            sqlserverconnect();
+            myLogger.Add("Connected to " + _serverName);
+            if (!_error)
+            {
+                myLogger.Add("Delete FS_Domain_Authorization_Changed");
+                sqlCmd(@"
+                IF OBJECT_ID ( 'dbo.FS_Domain_Authorization_Changed', 'P' ) IS NOT NULL 
+                    DROP PROCEDURE dbo.FS_Domain_Authorization_Changed;
+                ");
+
+                myLogger.Add("Delete FS_Domain_Access_Fail");
+                sqlCmd(@"
+                IF OBJECT_ID ( 'dbo.FS_Domain_Access_Fail', 'P' ) IS NOT NULL 
+                    DROP PROCEDURE dbo.FS_Domain_Access_Fail;
+                ");
+
+                myLogger.Add("Delete FS_Domain_LoginFail");
+                sqlCmd(@"
+                IF OBJECT_ID ( 'dbo.FS_Domain_LoginFail', 'P' ) IS NOT NULL 
+                    DROP PROCEDURE dbo.FS_Domain_LoginFail;
+                ");
+
+                myLogger.Add("Delete FS_Domain_LoginLogout");
+                sqlCmd(@"
+                IF OBJECT_ID ( 'dbo.FS_Domain_LoginLogout', 'P' ) IS NOT NULL 
+                    DROP PROCEDURE dbo.FS_Domain_LoginLogout;
+                ");
+
+                myLogger.Add("Delete FS_Domain_Tracking");
+                sqlCmd(@"
+                IF OBJECT_ID ( 'dbo.FS_Domain_Tracking', 'P' ) IS NOT NULL 
+                    DROP PROCEDURE dbo.FS_Domain_Tracking;
+                ");
+
+                myLogger.Add("Delete fn_DelimitedSplit8K");
+                sqlCmd(@"
+                 IF OBJECT_ID('dbo.fn_DelimitedSplit8K') IS NOT NULL 
+	                DROP FUNCTION dbo.fn_DelimitedSplit8K
+                ");
+
+                myLogger.Add("Delete fn_ParseText2Table");
+                sqlCmd(@"
+                 IF OBJECT_ID('dbo.fn_ParseText2Table') IS NOT NULL 
+	                DROP FUNCTION dbo.fn_ParseText2Table
+                ");
+
+
+                myLogger.Add("Delete FS_EVENTDESCRIPTION");
+                sqlCmd(@"
+                    IF OBJECT_ID ( N'dbo.FS_EVENTDESCRIPTION', N'FN' ) IS NOT NULL 
+                        DROP Function dbo.FS_EVENTDESCRIPTION;
+                     ");
+
+                myLogger.Add("Delete FS_WellKnownSID");
+                sqlCmd(@"
+                        IF OBJECT_ID ( N'dbo.FS_WellKnownSID', N'TF' ) IS NOT NULL 
+                            DROP Function dbo.FS_WellKnownSID;
+                    ");
+
+
+            }
+            //statusmsg.Text = "Disconnect: " + _serverName;
+            if (_sqlconn != null)
+                this._sqlconn.Close();
+
+            myLogger.Add("Disconnect: " + _serverName);
+        }
+
+        #endregion UninstallACS_SP
+
+
+
+        #region [SP Code]
+        private void create_fn_DelimitedSplit8K()
+        {
+            statusmsg.Text = "Creating fn_DelimitedSplit8K";
+
+            sqlCmd(@"
+  IF OBJECT_ID('dbo.fn_DelimitedSplit8K') IS NOT NULL 
+	DROP FUNCTION dbo.fn_DelimitedSplit8K
+ GO
+ CREATE FUNCTION dbo.fn_DelimitedSplit8K
+--===== Define I/O parameters
+        (
+        @pString    VARCHAR(8000),
+        @pDelimiter CHAR(1)
+        )
+RETURNS TABLE
+AS
+RETURN
+WITH --Inline CTE Driven Tally Table produces values up to 10K... enough to cover VARCHAR(8000).
+      E1(N) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL 
+                SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL 
+                SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1),--10
+      E2(N) AS (SELECT 1 FROM E1 a, E1 b),   --100
+      E4(N) AS (SELECT 1 FROM E2 a, E2 b),   --10,000
+cteTally(N) AS (SELECT ROW_NUMBER() OVER (ORDER BY N) FROM E4)
+--===== Do the split
+ SELECT ROW_NUMBER() OVER (ORDER BY N) AS ItemNumber,
+        RTRIM(LTRIM(SUBSTRING(@pString, N, CHARINDEX(@pDelimiter, @pString + @pDelimiter, N) - N) )) AS Item
+   FROM cteTally
+  WHERE N < LEN(@pString) + 2
+    AND SUBSTRING(@pDelimiter + @pString, N, 1) = @pDelimiter
+;
+
+GO
+GRANT SELECT ON dbo.[fn_DelimitedSplit8K] TO AdtServer
+GO
+
+");
+
+        }
+
+        private void create_fn_ParseText2Table()
+        {
+            statusmsg.Text = "Creating fn_ParseText2Table";
+
+            sqlCmd(@"
+
+--IF OBJECT_ID ( N'dbo.fn_ParseText2Table', N'TF' ) IS NOT NULL 
+--    DROP Function dbo.fn_ParseText2Table;
+--GO
+IF OBJECT_ID ( N'dbo.fn_ParseText2Table', N'TF' ) IS NOT NULL 
+    DROP Function dbo.fn_ParseText2Table;
+GO
+
+
+create   function dbo.fn_ParseText2Table 
+ (
+ @p_SourceText  varchar(8000)
+ ,@p_Delimeter varchar(100) = ',' --default to comma delimited.
+
+ )
+RETURNS @retTable TABLE 
+ (
+  Position  int identity(1,1)
+ ,Int_Value int 
+ ,Num_value Numeric(18,3)
+ ,txt_value varchar(2000)
+ )
+AS
+/*
+********************************************************************************
+Purpose: Parse values from a delimited string
+  & return the result as an indexed table
+Copyright 1996, 1997, 2000, 2003 Clayton Groom (Clayton_Groom@hotmail.com)
+Posted to the public domain Aug, 2004
+06-17-03 Rewritten as SQL 2000 function.
+ Reworked to allow for delimiters > 1 character in length 
+ and to convert Text values to numbers
+********************************************************************************
+*/
+BEGIN
+ DECLARE @w_Continue  int
+  ,@w_StartPos  int
+  ,@w_Length  int
+  ,@w_Delimeter_pos int
+  ,@w_tmp_int  int
+  ,@w_tmp_num  numeric(18,3)
+  ,@w_tmp_txt   varchar(2000)
+  ,@w_Delimeter_Len tinyint
+ if len(@p_SourceText) = 0
+ begin
+  SET  @w_Continue = 0 -- force early exit
+
+ end 
+ else
+ begin
+ -- parse the original @p_SourceText array into a temp table
+
+  SET  @w_Continue = 1
+  SET @w_StartPos = 1
+  SET @p_SourceText = RTRIM( LTRIM( @p_SourceText))
+  SET @w_Length   = DATALENGTH( RTRIM( LTRIM( @p_SourceText)))
+  SET @w_Delimeter_Len = len(@p_Delimeter)
+ end
+ WHILE @w_Continue = 1
+ BEGIN
+  SET @w_Delimeter_pos = CHARINDEX( @p_Delimeter
+      ,(SUBSTRING( @p_SourceText, @w_StartPos
+      ,((@w_Length - @w_StartPos) + @w_Delimeter_Len)))
+      )
+ 
+  IF @w_Delimeter_pos > 0  -- delimeter(s) found, get the value
+
+  BEGIN
+   SET @w_tmp_txt = LTRIM(RTRIM( SUBSTRING( @p_SourceText, @w_StartPos 
+        ,(@w_Delimeter_pos - 1)) ))
+   if isnumeric(@w_tmp_txt) = 1
+   begin
+    set @w_tmp_int = cast( cast(@w_tmp_txt as numeric) as int)
+    set @w_tmp_num = cast( @w_tmp_txt as numeric(18,3))
+   end
+   else
+   begin
+    set @w_tmp_int =  null
+    set @w_tmp_num =  null
+   end
+   SET @w_StartPos = @w_Delimeter_pos + @w_StartPos + (@w_Delimeter_Len- 1)
+  END
+  ELSE -- No more delimeters, get last value
+
+  BEGIN
+   SET @w_tmp_txt = LTRIM(RTRIM( SUBSTRING( @p_SourceText, @w_StartPos 
+      ,((@w_Length - @w_StartPos) + @w_Delimeter_Len)) ))
+   if isnumeric(@w_tmp_txt) = 1
+   begin
+    set @w_tmp_int = cast( cast(@w_tmp_txt as numeric) as int)
+    set @w_tmp_num = cast( @w_tmp_txt as numeric(18,3))
+   end
+   else
+   begin
+    set @w_tmp_int =  null
+    set @w_tmp_num =  null
+   end
+   SELECT @w_Continue = 0
+  END
+  INSERT INTO @retTable VALUES( @w_tmp_int, @w_tmp_num, @w_tmp_txt )
+ END
+RETURN
+END
+GO
+SET QUOTED_IDENTIFIER OFF 
+GO
+SET ANSI_NULLS ON 
+GO
+
+
+GRANT SELECT ON dbo.[fn_DelimitedSplit8K] TO AdtServer
+GO
+
+
+");
+
+        }
+
+        private void create_fs_Domain_Tracking()
+        {
+            statusmsg.Text = "Creating FS_Domain_Tracking";
+
+            sqlCmd(@"
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		<Foreshow,Slowhand>
+-- Date:		2010/5/19
+-- =============================================
+--IF OBJECT_ID ( 'dbo.FS_Domain_Tracking', 'P' ) IS NOT NULL 
+--    DROP PROCEDURE dbo.FS_Domain_Tracking;
+/*
+528,538,540,551,
+562,560,563,564,566,
+608,609,
+612,
+624,626,627,628,629,
+630,631,632,633,634,635,636,637,638,639,
+641,642,643,644,
+660,
+4624,
+4634,
+4647,
+4656,
+4662,
+4720,4722,4723,4724,4725,4726,4727,4728,4729,
+4730,4731,4732,4733,4734,4735,4737,4738,
+4754,4755,4756,4757,4758,
+4764,4765,4766,4767,
+4780,4781,
+4794,
+5376,5377
+
+
+*/
+
+--528,538,540,551,560,562-564,566,608,609,612,624,626-639,641,644,660,4624,4662,4634,4647,4656,4720,4722-4735,4737,4738,4754-4758,4764,4765,4766,4767,4780,4781,4794,5376,5377
+-- GO
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_Domain_Tracking')
+	BEGIN
+		EXECUTE ('CREATE PROCEDURE dbo.FS_Domain_Tracking AS RETURN 1')
+	END
+GO
+
+ALTER
+ PROCEDURE dbo.FS_Domain_Tracking
+	@StartDate datetime,
+	@EndDate datetime = NULL,
+	@AgentMachine nvarchar(max) = Null,
+	@user_SID nvarchar(max) = Null,
+	@UserDomain nvarchar(max) = Null,
+	@UserAccount nvarchar(max) = NULL,
+	@target_SID nvarchar(max) = NULL,
+	@targetDomain nvarchar(max) = NULL,
+	@targetUser nvarchar(max) = NULL,
+	@maxrow int = NULL
+WITH ENCRYPTION 
+AS
+BEGIN
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+  
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+  
+--remove hour min sec....
+if @EndDate is null 
+	set @EndDate = GETDATE()
+	
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+   if @user_SID is null set @user_SID = ''
+ if @UserAccount is null set @UserAccount = ''
+ if @UserDomain is null set @UserDomain = ''
+
+ if @target_SID is null set @target_SID = ''
+ if @targetUser is null set @targetUser = ''
+ if @targetDomain is null set @targetDomain = ''
+	-- comment: sp_password 
+ 
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+--Convert to UTC Time
+-- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
+-- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
+
+--Print @StartDate
+--Print @EndDate
+
+/*
+FS_Domain_Authorization_Changed
+	ClientDomain , ClientUser
+		608,609
+		,612
+		,624,626,627,628,629
+		,630,631,634,635,636,637,638,639
+		,641,643,644
+	/*PrimaryDomain, PrimaryUser*/
+		,4722,4723,4724,4725,4726
+		,4730,4731,4734,4735
+		,4754,4755,4758
+		,4764,4765,4766,4767
+		,4780,4781
+		,4794
+		,5376,5377
+		*/
+		
+WITH ACSData AS
+	(
+	Select AgentMachine, EventMachine
+		,CreationTime
+		,[UserSID] =(case when len(eventid)=3 then ClientSID else PrimarySID end) 
+		,[UserDomain] =(case when len(eventid)=3 then ClientDomain else PrimaryDomain end) 
+		,[UserAccount]=(case when len(eventid)=3 then ClientUser else PrimaryUser end)   
+		,TargetSID
+		,TargetDomain
+		,TargetUser
+		,EventId
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01 =''
+		,string02 =''
+		,string03 =''
+		,string04 =''
+		,string05 =''
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+		  FROM   AdtServer.dvHeader (NOLOCK)
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@target_SID,',') include_targetsid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetUser,',') targetUser
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetDomain,',') targetDomain
+	WHERE         
+	(
+		(CreationTime BETWEEN @StartDate AND @EndDate) 
+		AND 
+			EventId IN(
+							608,609
+							,612
+							,624,626,627,628,629
+							,630,631,634,635,636,637,638,639
+							,641,643,644
+							/*PrimaryDomain, PrimaryUser*/
+							,4722,4723,4724,4725,4726
+							,4730,4731,4734,4735
+							,4754,4755,4758
+							,4764,4765,4766,4767
+							,4780,4781
+							,4794
+							,5376,5377
+						)
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+	-- AND (
+	--			Right( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,1) <> '$'
+	--			) 
+	) -- Filter Event
+	AND
+		(
+			(
+				@user_SID <> '' and
+				(
+					 @user_SID = '[ALL]'  
+					or
+					case when len(eventid) =3 then ClientSid  else PrimarySID end like include_usersid.item 
+				)	-- userSID not '' and userSID
+			) -- userSID
+			OR 
+				(
+					(
+						@UserAccount <> '' and
+						(
+							@UserAccount = '[ALL]' 
+							or
+							case 
+								when charindex('@', ( case when len(eventid) =3 then ClientUser else PrimaryUser end)  )> 0
+								 then left( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else PrimaryUser end))-1)
+								else ( case when len(eventid) =3 then ClientUser else PrimaryUser end) 
+							end 
+								like userAccount.item 
+						)
+					) -- User Account not '' and Account
+					AND 
+						(
+							@UserDomain <> '' and
+							(
+								@UserDomain = '[ALL]' 
+								or
+								( case when len(eventid) =3 then ClientDomain else PrimaryDomain end)    like userDomain.item 
+							) -- User Domain
+						) -- UserDomain not '' and User Domain
+				) --User : SID or (Account & Domain)
+		) -- and USER
+	AND
+		(
+			(
+				@target_SID <> ''
+				and( 
+					 @target_SID = '[ALL]'  
+					or
+					targetSID like include_targetsid.item 
+				) 
+			) -- target SID
+			OR 
+			(
+				(
+					@targetUser <> '' 
+					AND
+						(
+							@targetUser = '[ALL]' 
+							or
+								case 
+									when charindex('@',targetUser )> 0 
+									then left( targetSID ,charindex('@',targetUser)-1)
+									else targetUser
+								end 
+							like targetUser.item 
+						)
+				) -- target User
+				AND 
+					(
+						@targetDomain <> '' and 
+						(
+							@targetDomain = '[ALL]' 
+							or
+								targetDomain 
+								   like targetDomain.item 
+						)
+					) -- target Domain
+			) -- target SID or (Target USer and Domain)
+		) -- and Target
+	UNION
+	/*
+	targetUser;String01
+		異動對象
+			targetUser
+		異動人員
+			string01
+		660
+		FS_Domain_Authorization_Changed
+			4728, 4729,4732, 4733, 
+			,4756, 4757
+			632, 633
+			4727,4737
+				 異動對象: & targetUser & vbCrLf & string02 & vbCrLf
+				*/ 
+
+		/*FROM ALL5
+		4727
+			string02
+		4737
+			string02
+		4728,4729
+			string01*/
+	Select AgentMachine, EventMachine
+		,CreationTime
+		,[UserSID] =(case when len(eventid)=3 then ClientSID else PrimarySID end) 
+		,[UserDomain] =(case when len(eventid)=3 then ClientDomain else PrimaryDomain end) 
+		,[UserAccount]=(case when len(eventid)=3 then ClientUser else PrimaryUser end)   
+		,TargetSID
+		,TargetDomain
+		,TargetUser
+		,EventId
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01
+		,string02 
+		,string03
+		,string04 
+		,string05
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+	  FROM   AdtServer.dvAll5 (NOLOCK)
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@target_SID,',') include_targetsid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetUser,',') targetUser
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetDomain,',') targetDomain
+	WHERE         
+	(
+		(CreationTime BETWEEN @StartDate AND @EndDate) 
+		AND 
+		EventId IN (
+			632,633	/*string01*/ 
+			,660 /*New*/
+			,4727,4737	/*string02*/ 
+			/*string01*/
+			,4728,4729	 
+			,4732,4733 
+			,4756,4757
+		)
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+	 --  AND ( Right( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,1) <> '$') 
+	) -- Filter Event Id
+	AND
+		(
+			(
+				@user_SID <> '' and
+				(
+					 @user_SID = '[ALL]'  
+					or
+					case when len(eventid) =3 then ClientSid  else PrimarySID end like include_usersid.item 
+				)
+			) -- SID
+			OR 
+			(
+				(
+					@UserAccount <> '' and
+					(
+						@UserAccount = '[ALL]' 
+						or
+						case 
+							when charindex('@', ( case when len(eventid) =3 then ClientUser else PrimaryUser end)  )> 0
+							 then left( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else PrimaryUser end))-1)
+							else ( case when len(eventid) =3 then ClientUser else PrimaryUser end) 
+						end 
+							like userAccount.item 
+					)
+				) -- Account
+				AND (
+						@UserDomain <> '' and
+						(
+							@UserDomain = '[ALL]' 
+							or
+							( case when len(eventid) =3 then ClientDomain else PrimaryDomain end)    like userDomain.item 
+						)
+					) -- Domain
+			) -- (User and DOmain)
+		)-- User SID or (User and DOmain)
+		AND
+			(
+			
+				(
+					@targetUser <> '' and
+					(
+						@targetUser = '[ALL]' 
+						or
+						case when eventid in (	4727,4737) then string02
+						else string01
+						end
+						like targetUser.item 
+					) -- not '' and ( string 01/02 like targetUser)
+				) -- string 01/02  
+				OR
+				(
+					(
+						@target_SID <> ''
+						and( 
+							 @target_SID = '[ALL]'  
+							or
+							targetSID like include_targetsid.item 
+						)
+					) -- target SID
+					OR 
+					(
+						(
+							@targetUser <> '' 
+							and
+								(
+									@targetUser = '[ALL]' 
+									or
+										case 
+											when charindex('@',targetUser )> 0 
+											then left( targetUser ,charindex('@',targetUser)-1)
+											else targetUser
+										end 
+										like targetUser.item 
+								) 
+						) -- target User
+						AND
+							(
+								@targetDomain <> '' and 
+								(
+									@targetDomain = '[ALL]' 
+									or
+										targetDomain 
+										   like targetDomain.item 
+								)
+							) -- target Domain
+					)  -- target SID OR (User and Domain)
+				) -- string01/02 OR target 
+			)	 --target 
+
+		/*
+		560,562,563,564,566,4662
+		
+		FS_Domain_Access_Fail
+		560, 
+			物件名稱: & string02 & vbCrLf & 存取物件程式: &  string04 & vbCrLf & 存取權限: &  string05 
+		4656
+			 物件名稱: & string02 & vbCrLf & 存取權限: &  string05 
+	New
+		562,563,564
+			物件名稱: & string02 & vbCrLf & 存取物件程式: &  string04 & vbCrLf & 存取權限: &  string05 
+			562:Description	Handle Closed: Object Server: %1 Handle ID: %2  Process ID: %3
+		566, 4662
+			物件型態: & string01 & vbCrLf & 物件名稱: &  string02 & vbCrLf & 修改屬性: & string03 
+		*/
+	UNION
+
+	Select AgentMachine, EventMachine
+		,CreationTime
+		,[UserSID] =(case when len(eventid)=3 then HeaderSID else PrimarySID end) 
+		,[UserDomain] =(case when len(eventid)=3 then HeaderDomain else PrimaryDomain end) 
+		,[UserAccount]=(case when len(eventid)=3 then HeaderUser else PrimaryUser end)   
+		,TargetSID
+		,TargetDomain
+		,TargetUser
+		,EventId
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01
+		,string02 
+		,string03
+		,string04 
+		,string05
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+	  FROM   AdtServer.dvAll5 (NOLOCK)
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@target_SID,',') include_targetsid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetUser,',') targetUser
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetDomain,',') targetDomain
+	WHERE
+	(        
+		(CreationTime BETWEEN @StartDate AND @EndDate) 
+		AND EventId IN (560,562,563,564,566,4662,4656)
+		AND ( @AgentMachine is null or 
+			@AgentMachine = '[ALL]' 
+			or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+			) -- Agent AND
+		AND [S/F]='S' 
+	--	AND (Right( (case when len(eventid)=3 then HeaderUser else PrimaryUser end)    ,1) <> '$') 
+	) -- WHERE
+	AND
+		(
+			(
+				@user_SID <> ''
+				 and (
+					@user_SID = '[ALL]'  
+					or
+					 headerSid  like include_usersid.item 
+				)-- SID and 
+			) --SID
+			OR 
+			(
+				(
+					 @UserAccount <> '' and
+					( 
+						@UserAccount = '[ALL]' 
+						or
+						case 
+							when charindex('@',  HeaderUser) > 0 then left(  HeaderUser ,charindex('@', HeaderUser)-1)
+							else  HeaderUser 
+						end 
+							like userAccount.item 
+					) -- User Account and
+				) -- User Account
+				AND 
+				(
+					@UserDomain <> '' and
+					(
+						@UserDomain = '[ALL]' 
+						or
+						 HeaderDomain   like userDomain.item 
+					) -- Userdomain and
+				)-- UserDomain AND User Account
+			) -- User SID OR (UserDomain and UserAccount)
+		) -- USER ACCOUNT		
+		AND
+			(
+				
+				(
+					@targetUser <> '' and
+					(
+						@targetUser = '[ALL]' 
+						or
+						string02		/*物件名稱*/
+						like targetUser.item 
+					) -- targetUser '' and
+				) -- targetUser string02 OR
+				OR
+				(
+					(
+						@target_SID <> ''
+						and
+						( 
+							@target_SID = '[ALL]'  
+							or
+							targetSID like include_targetsid.item 
+						) -- target SID and
+					) -- target SID
+					OR 
+					(
+						(
+							@targetUser <> '' and
+							(
+								@targetUser = '[ALL]' 
+								or
+									case 
+										when charindex('@',targetUser )> 0 
+										then left( targetUser ,charindex('@',targetUser)-1)
+										else targetUser
+									end
+									like targetUser.item 
+							) -- targetUser
+						)
+						AND (
+							@targetDomain <> '' and 
+							(
+								@targetDomain = '[ALL]' 
+								or
+								targetDomain 
+								   like targetDomain.item 
+							) -- target Domain
+						) --AND targetUser AND TargetDomain
+					) -- TargetSID OR (targetUser AND TargetDomain)
+				)	-- string02 OR TargetUSER
+			) -- USERAccount and TargetUSER
+		/*
+		FS_Domain_Authorization_Changed
+		
+		FROM ALL
+		642
+			string03 & vbCrLf &string05  & vbCrLf &string13
+		4720
+			string03 & vbCrLf & string05 & string07 & vbCrLf & string13 & vbCrLf & string19 & vbCrLf
+		4738
+			最近的密碼設定: & string03 & vbCrLf & 使用者帳戶控制: & string05 & vbCrLf &帳戶有效期: & string13 
+			*/
+			
+	UNION
+		
+		Select 
+		AgentMachine, EventMachine
+		,CreationTime
+		,[UserSID] =(case when len(eventid)=3 then ClientSID else PrimarySID end) 
+		,[UserDomain] =(case when len(eventid)=3 then ClientDomain else PrimaryDomain end) 
+		,[UserAccount]=(case when len(eventid)=3 then ClientUser else PrimaryUser end)   
+		,TargetSID
+		,TargetDomain
+		,TargetUser
+		,EventId
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01 
+		,string02
+		,string03
+		,string04
+		,string05 
+		,[string06]
+		,[string07]
+		,[string13]
+		,[string19]
+	  FROM   AdtServer.dvALL (NOLOCK)
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@target_SID,',') include_targetsid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@targetUser,',') targetUser
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@targetDomain,',') targetDomain
+	WHERE         
+	(
+		(CreationTime BETWEEN @StartDate AND @EndDate) 
+		AND 
+			EventId IN (
+					642 /*		string03 & vbCrLf &string05  & vbCrLf &string13*/
+					,4720		/*string03 & vbCrLf & string05 & string07 & vbCrLf & string13 & vbCrLf & string19 & vbCrLf*/
+					,4738 /*最近的密碼設定: & string03 & vbCrLf & 使用者帳戶控制: & string05 & vbCrLf &帳戶有效期: & string13 */
+					)
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+	--   AND (Right( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,1) <> '$') 
+	) -- EVENT ID
+	AND
+		(
+			(
+				@user_SID <> '' and
+				(
+					 @user_SID = '[ALL]'  
+					or
+					case when len(eventid) =3 then ClientSid  else PrimarySID end like include_usersid.item 
+				)
+			)
+			OR 
+			(
+				(
+					@UserAccount <> '' and
+					(
+						@UserAccount = '[ALL]' 
+						or
+						case 
+							when charindex('@', ( case when len(eventid) =3 then ClientUser else PrimaryUser end)  )> 0
+							 then left( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else PrimaryUser end))-1)
+							else ( case when len(eventid) =3 then ClientUser else PrimaryUser end) 
+						end 
+							like userAccount.item 
+					)
+				)
+				AND (
+					@UserDomain <> '' and
+					(
+						@UserDomain = '[ALL]' 
+						or
+						( case when len(eventid) =3 then ClientDomain else PrimaryDomain end)    like userDomain.item 
+					)
+				)
+			) -- USER SID or (Account and Domain)
+		) -- User
+		AND
+			(
+				(
+					@target_SID <> ''
+					and( 
+						 @target_SID = '[ALL]'  
+						or
+						targetSID like include_targetsid.item 
+					)
+				)
+				OR 
+				(
+					(
+						@targetUser <> '' and
+						(
+							@targetUser = '[ALL]' 
+							or
+								case 
+									when charindex('@',targetUser )> 0 
+									then left( targetSID ,charindex('@',targetUser)-1)
+									else targetUser
+								end 
+								like targetUser.item 
+							)
+					)
+					AND (
+						@targetDomain <> '' and 
+						(
+							@targetDomain = '[ALL]' 
+							or
+								targetDomain 
+								   like targetDomain.item 
+						)
+					)
+				) -- target SID or (User And Domain)
+			) -- target
+			
+	/*
+	528,538,551
+	Login Logout
+	*/
+
+	UNION
+	Select AgentMachine, EventMachine
+		,CreationTime
+		,[UserSID] = HeaderSID 
+		,[UserDomain] =HeaderDomain
+		,[UserAccount]=HeaderUser  
+		,TargetSID = ''
+		,TargetDomain= ''
+		,TargetUser= ''
+		,EventId
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01
+		,string02 
+		,string03
+		,string04 
+		,string05
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+	  FROM   AdtServer.dvAll5 (NOLOCK)
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	WHERE 
+	(        
+		(CreationTime BETWEEN @StartDate AND @EndDate ) 
+		AND eventid in (528,538,551) 
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+		and  string01 <> '3' 
+	--	and right(  HeaderUser,1) <>'$'
+	) -- Event
+	AND
+		(
+			(
+				@user_SID <> '' and 
+				(
+					 @user_SID = '[ALL]'  
+					or LTRIM(RTRIM(@user_SID)) = ',' 
+					or headerSid 
+					 like include_usersid.item 
+				)
+			) -- User SID
+			OR 
+			(
+				(
+					@UserAccount <> '' and 
+					(
+						@UserAccount = '[ALL]' 
+						or
+						case 
+							when charindex('@', HeaderUser )> 0 
+								then left( HeaderUser ,charindex('@', HeaderUser)-1)
+							else HeaderUser  
+						end
+							like userAccount.item 
+					)
+				) -- Account
+				AND
+					(
+						@UserDomain <> '' and
+						( 
+							@UserDomain = '[ALL]' 
+							 or HeaderDomain
+							  like userDomain.item 
+						)
+					) -- Domain
+			) -- User SID or (Account and Domain)
+		) -- User
+
+	--540
+	UNION
+
+	Select AgentMachine, EventMachine
+		,CreationTime
+		,[UserSID] = ClientSID 
+		,[UserDomain] =ClientDomain
+		,[UserAccount]=ClientUser  
+		,TargetSID= ''
+		,TargetDomain= ''
+		,TargetUser= ''
+		,EventId
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01
+		,string02 
+		,string03
+		,string04 
+		,string05
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+	  FROM   AdtServer.dvAll5 (NOLOCK)
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	WHERE 
+	(        
+		(CreationTime BETWEEN @StartDate AND @EndDate ) 
+		AND eventid in (540) 
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+		and string01 <> '3' 
+	--	and right(ClientUser,1) <>'$'
+	) -- Event
+	AND
+		(
+			(
+				@user_SID <> '' and 
+				(
+					 @user_SID = '[ALL]'  
+					or LTRIM(RTRIM(@user_SID)) = ',' 
+					or
+					 clientSid
+					 like include_usersid.item 
+				)
+			)
+			OR 
+			(
+				(
+					@UserAccount <> '' and 
+					(
+						@UserAccount = '[ALL]' 
+						or
+						(case 
+							when charindex('@',ClientUser)> 0 
+								then left(ClientUser,charindex('@',ClientUser)-1)
+							else ClientUser
+						end )
+								like userAccount.item 
+					)
+				) -- Account
+				AND 
+					(
+						@UserDomain <> '' and
+						( 
+							@UserDomain = '[ALL]' 
+							or
+							ClientDomain
+							  like userDomain.item 
+						)
+					) -- Domain
+			) -- User SID OR (Account and Domain)
+		) -- User
+
+	UNION
+	--4624,4634,4647
+	SELECT         
+	 AgentMachine, EventMachine
+		,CreationTime
+		,[UserSID] = TargetSID 
+		,[UserDomain] =TargetDomain
+		,[UserAccount]=TargetUser  
+		,TargetSID= ''
+		,TargetDomain= ''
+		,TargetUser= ''
+		,EventId
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01
+		,string02 
+		,string03
+		,string04 
+		,string05
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+	FROM             AdtServer.dvAll5  ( NOLOCK )
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	WHERE 
+	(        
+		(CreationTime BETWEEN @StartDate AND @EndDate ) 
+		AND eventid in (4624,4634,4647) 
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+		and string02 <> '3' 
+	--	and right( targetUser,1) <>'$'
+	) -- Event
+	AND
+		(
+			(
+				@user_SID <> '' and 
+				(
+					 @user_SID = '[ALL]'  
+					or LTRIM(RTRIM(@user_SID)) = ',' 
+					or
+					 targetSID 
+					 like include_usersid.item 
+				)
+			)
+			OR 
+			(
+				(
+					@UserAccount <> '' and 
+					(
+						@UserAccount = '[ALL]' 
+						or
+
+						(case 
+							when charindex('@', targetUser )> 0 
+								then left( targetUser ,charindex('@', targetUser )-1)
+							else  targetUser 
+						end )
+							like userAccount.item 
+					)
+				) -- Account
+				AND (
+					@UserDomain <> '' and
+					( 
+						@UserDomain = '[ALL]' 
+						or
+						targetDomain 
+						  like userDomain.item 
+					)
+				) -- Domain
+			) -- User SID OR (Account and Domain)
+		) -- User
+) -- With
+--select * from ACSData
+
+select 
+-- ALLRow
+[EventMachineTotal]
+,[Total]
+,[RowNumber]
+, AgentMachine, EventMachine
+	,CreationTime
+	,[UserSID]  
+	,[UserDomain]
+	,[UserAccount]  
+	,TargetSID
+	,TargetDomain
+	,TargetUser
+	,EventId
+	,EventDesc 
+	,string01
+	,string02 
+	,string03
+	,string04 
+	,string05
+	,[string06]
+	,[string07]
+	,[string13]
+	,[string19] From
+(
+select 
+[RowNumber] =  ROW_Number() OVER (PARTITION BY EventMachine ORDER BY CreationTime) 
+,[EventMachineTotal] =  Count(EventMachine) OVER (PARTITION BY EventMachine ) 
+,[Total] =  Count(EventMachine) OVER () 
+, * from ACSData
+) R where 
+(
+RowNumber  <= @maxrow
+OR @maxrow is null
+)
+
+
+ SET @Error = @@ERROR
+  
+QuitError:
+  RETURN @Error  
+END
+GO
+GRANT EXECUTE ON dbo.[FS_Domain_Tracking] TO AdtServer
+GO
+
+");
+        }
+        private void create_FS_Domain_Authorization_Changed()
+        {
+
+            statusmsg.Text = "Creating FS_Domain_Authorization_Changed";
+
+            sqlCmd(@"
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		<Foreshow,Slowhand>
+-- Date:		2010/5/19
+--608,609,612,624,626-639,641-644,4720,4727-4735,4737,4741,47424754-4758,4764,4722-4726,4738,4765-4767,4780,4781,4794,5376,5377
+-- =============================================
+--IF OBJECT_ID ( 'dbo.FS_Domain_Authorization_Changed', 'P' ) IS NOT NULL 
+--    DROP PROCEDURE dbo.FS_Domain_Authorization_Changed;
+-- GO
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_Domain_Authorization_Changed')
+	BEGIN
+		EXECUTE ('CREATE PROCEDURE dbo.FS_Domain_Authorization_Changed AS RETURN 1')
+	END
+GO
+
+ALTER
+ PROCEDURE dbo.FS_Domain_Authorization_Changed
+	@StartDate datetime,
+	@EndDate datetime = NULL,
+	@AgentMachine nvarchar(max) = Null,
+	@user_SID nvarchar(max) = Null,
+	@UserDomain nvarchar(max) = Null,
+	@UserAccount nvarchar(max) = NULL,
+	@target_SID nvarchar(max) = NULL,
+	@targetDomain nvarchar(max) = NULL,
+	@targetUser nvarchar(max) = NULL,
+	@maxrow int = NULL
+--WITH ENCRYPTION 
+AS
+BEGIN
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+  
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+  
+--remove hour min sec....
+if @EndDate is null 
+	set @EndDate = GETDATE()
+	
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+  
+ if @user_SID is null set @user_SID = ''
+ if @UserAccount is null set @UserAccount = ''
+ if @UserDomain is null set @UserDomain = ''
+
+ if @target_SID is null set @target_SID = ''
+ if @targetUser is null set @targetUser = ''
+ if @targetDomain is null set @targetDomain = ''
+ 
+  
+	-- comment: sp_password 
+ 
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+--Convert to UTC Time
+-- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
+-- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
+
+--Print @StartDate
+--Print @EndDate
+print '@AgentMachine:' + @AgentMachine
+print  @StartDate
+Print  @EndDate 
+  
+;WITH ACSData AS
+			(
+	/*From Header Filter TargetUser*/
+	Select 
+		AgentMachine,
+		EventMachine 
+		,CreationTime
+		,[UserSID] =(case when len(eventid)=3 then ClientSID else PrimarySID end) 
+		,[UserDomain] =(case when len(eventid)=3 then ClientDomain else PrimaryDomain end) 
+		,[UserAccount]=(case when len(eventid)=3 then ClientUser else PrimaryUser end)   
+		,[PrimaryUser] =PrimaryUser
+		,TargetSID
+		,TargetDomain
+		,TargetUser
+		,EventId 
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01 =''
+		,string02 =''
+		,string03 =''
+		,string04 =''
+		,string05 =''
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+	  FROM   AdtServer.dvHeader (NOLOCK)
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@target_SID,',') include_targetsid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetUser,',') targetUser
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@targetDomain,',') targetDomain
+	WHERE         
+	(
+		(CreationTime BETWEEN @StartDate AND @EndDate) 
+		AND 
+			EventId IN(
+							608,609
+							,612
+							,624,626,627,628,629
+							,630,631,634,635,636,637,638,639
+							,641,643,644
+							/*PrimaryDomain, PrimaryUser*/
+							,4722,4723,4724,4725,4726
+							,4730,4731,4734,4735
+							,4754,4755,4758
+							,4764,4765,4766,4767
+							,4780,4781
+							,4794
+							,5376,5377
+						)
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+	   --AND (
+				--Right( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,1) <> '$'
+		--		) 
+	) -- Filter Event
+	AND
+		(
+			(
+				@user_SID <> '' and
+				(
+					 @user_SID = '[ALL]'  
+					or
+					case when len(eventid) =3 then ClientSid  else PrimarySID end like include_usersid.item 
+				)	-- userSID not '' and userSID
+			) -- userSID
+			OR 
+				(
+					(
+						@UserAccount <> '' and
+						(
+							@UserAccount = '[ALL]' 
+							or
+							case 
+								when charindex('@', ( case when len(eventid) =3 then ClientUser else PrimaryUser end)  )> 0
+								 then left( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else PrimaryUser end))-1)
+								else ( case when len(eventid) =3 then ClientUser else PrimaryUser end) 
+							end 
+								like userAccount.item 
+						)
+					) -- User Account not '' and Account
+					AND 
+						(
+							@UserDomain <> '' and
+							(
+								@UserDomain = '[ALL]' 
+								or
+								( case when len(eventid) =3 then ClientDomain else PrimaryDomain end)    like userDomain.item 
+							) -- User Domain
+						) -- UserDomain not '' and User Domain
+				) --User : SID or (Account & Domain)
+		) -- and USER
+	AND
+		(
+			(
+				@target_SID <> ''
+				and( 
+					 @target_SID = '[ALL]'  
+					or
+					targetSID like include_targetsid.item 
+				) 
+			) -- target SID
+			OR 
+			(
+				(
+					@targetUser <> '' 
+					AND
+						(
+							@targetUser = '[ALL]' 
+							or
+								case 
+									when charindex('@',targetUser )> 0 
+									then left( targetSID ,charindex('@',targetUser)-1)
+									else targetUser
+								end 
+							like targetUser.item 
+						)
+				) -- target User
+				AND 
+					(
+						@targetDomain <> '' and 
+						(
+							@targetDomain = '[ALL]' 
+							or
+								targetDomain 
+								   like targetDomain.item 
+						)
+					) -- target Domain
+			) -- target SID or (Target USer and Domain)
+		) -- and Target
+	UNION
+		/*FROM ALL5
+		4727
+			string02
+		4737
+			string02
+		4728,4729
+			string01*/
+		Select 
+		AgentMachine,
+		EventMachine 
+		,CreationTime
+		,[UserSID] =(case when len(eventid)=3 then ClientSID else PrimarySID end) 
+		,[UserDomain] =(case when len(eventid)=3 then ClientDomain else PrimaryDomain end) 
+		,[UserAccount]=(case when len(eventid)=3 then ClientUser else PrimaryUser end)   
+		,[PrimaryUser] =PrimaryUser
+		,TargetSID
+		,TargetDomain
+		,TargetUser
+		,EventId 
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01
+		,string02 
+		,string03
+		,string04 
+		,string05
+		,[string06] =''
+		,[string07]=''
+		,[string13]=''
+		,[string19]=''
+	  FROM   AdtServer.dvAll5 (NOLOCK)
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@target_SID,',') include_targetsid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@targetUser,',') targetUser
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@targetDomain,',') targetDomain
+	WHERE         
+	(
+		(CreationTime BETWEEN @StartDate AND @EndDate) 
+		AND 
+		EventId IN (
+			632,633	/*string01*/ 
+			,660 /*New*/
+			,4727,4737	/*string02*/ 
+			/*string01*/
+			,4728,4729	 
+			,4732,4733 
+			,4756,4757
+		)
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+	   --AND ( Right( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,1) <> '$') 
+	) -- Filter Event Id
+	AND
+		(
+			(
+				@user_SID <> '' and
+				(
+					 @user_SID = '[ALL]'  
+					or
+					case when len(eventid) =3 then ClientSid  else PrimarySID end like include_usersid.item 
+				)
+			) -- SID
+			OR 
+			(
+				(
+					@UserAccount <> '' and
+					(
+						@UserAccount = '[ALL]' 
+						or
+						case 
+							when charindex('@', ( case when len(eventid) =3 then ClientUser else PrimaryUser end)  )> 0
+							 then left( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else PrimaryUser end))-1)
+							else ( case when len(eventid) =3 then ClientUser else PrimaryUser end) 
+						end 
+							like userAccount.item 
+					)
+				) -- Account
+				AND (
+						@UserDomain <> '' and
+						(
+							@UserDomain = '[ALL]' 
+							or
+							( case when len(eventid) =3 then ClientDomain else PrimaryDomain end)    like userDomain.item 
+						)
+					) -- Domain
+			) -- (User and DOmain)
+		)-- User SID or (User and DOmain)
+	AND
+		(
+		
+			(
+				@targetUser <> '' and
+				(
+					@targetUser = '[ALL]' 
+					or
+					case when eventid in (	4727,4737) then string02
+					else string01
+					end
+					like targetUser.item 
+				) -- not '' and ( string 01/02 like targetUser)
+			) -- string 01/02  
+			OR
+			(
+				(
+					@target_SID <> ''
+					and( 
+						 @target_SID = '[ALL]'  
+						or
+						targetSID like include_targetsid.item 
+					)
+				) -- target SID
+				OR 
+				(
+					(
+						@targetUser <> '' 
+						and
+							(
+								@targetUser = '[ALL]' 
+								or
+									case 
+										when charindex('@',targetUser )> 0 
+										then left( targetUser ,charindex('@',targetUser)-1)
+										else targetUser
+									end 
+									like targetUser.item 
+							) 
+					) -- target User
+					AND
+						(
+							@targetDomain <> '' and 
+							(
+								@targetDomain = '[ALL]' 
+								or
+									targetDomain 
+									   like targetDomain.item 
+							)
+						) -- target Domain
+				)  -- target SID OR (User and Domain)
+			) -- string01/02 OR target 
+		)	 --target 
+		
+		
+		/*
+		FROM ALL
+		642
+			string03 & vbCrLf &string05  & vbCrLf &string13
+		4720
+			string03 & vbCrLf & string05 & string07 & vbCrLf & string13 & vbCrLf & string19 & vbCrLf
+		4738
+			最近的密碼設定: & string03 & vbCrLf & 使用者帳戶控制: & string05 & vbCrLf &帳戶有效期: & string13 
+			*/
+			
+		UNION
+		
+		Select 
+		AgentMachine,
+		EventMachine 
+		,CreationTime
+		,[UserSID] =(case when len(eventid)=3 then ClientSID else PrimarySID end) 
+		,[UserDomain] =(case when len(eventid)=3 then ClientDomain else PrimaryDomain end) 
+		,[UserAccount]=(case when len(eventid)=3 then ClientUser else PrimaryUser end)   
+		,[PrimaryUser] =PrimaryUser
+		,TargetSID
+		,TargetDomain
+		,TargetUser
+		,EventId 
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) 
+		,string01 
+		,string02
+		,string03
+		,string04
+		,string05 
+		,[string06]
+		,[string07]
+		,[string13]
+		,[string19]
+	  FROM   AdtServer.dvALL (NOLOCK)
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@target_SID,',') include_targetsid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@targetUser,',') targetUser
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@targetDomain,',') targetDomain
+	WHERE         
+	(
+		(CreationTime BETWEEN @StartDate AND @EndDate) 
+		AND 
+			EventId IN (
+					642 /*		string03 & vbCrLf &string05  & vbCrLf &string13*/
+					,4720		/*string03 & vbCrLf & string05 & string07 & vbCrLf & string13 & vbCrLf & string19 & vbCrLf*/
+					,4738 /*最近的密碼設定: & string03 & vbCrLf & 使用者帳戶控制: & string05 & vbCrLf &帳戶有效期: & string13 */
+					,4741/* Computer Account Create*/
+					,4742/*ComputerAccount Changed*/
+					)
+		AND ( @AgentMachine is null or 
+					@AgentMachine = '[ALL]' 
+					or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+					)
+	   --AND (Right( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,1) <> '$') 
+	) -- EVENT ID
+	AND
+		(
+			(
+				@user_SID <> '' and
+				(
+					 @user_SID = '[ALL]'  
+					or
+					case when len(eventid) =3 then ClientSid  else PrimarySID end like include_usersid.item 
+				)
+			)
+			OR 
+			(
+				(
+					@UserAccount <> '' and
+					(
+						@UserAccount = '[ALL]' 
+						or
+						case 
+							when charindex('@', ( case when len(eventid) =3 then ClientUser else PrimaryUser end)  )> 0
+							 then left( (case when len(eventid) =3 then ClientUser else PrimaryUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else PrimaryUser end))-1)
+							else ( case when len(eventid) =3 then ClientUser else PrimaryUser end) 
+						end 
+							like userAccount.item 
+					)
+				)
+				AND (
+					@UserDomain <> '' and
+					(
+						@UserDomain = '[ALL]' 
+						or
+						( case when len(eventid) =3 then ClientDomain else PrimaryDomain end)    like userDomain.item 
+					)
+				)
+			) -- USER SID or (Account and Domain)
+		) -- User
+	AND
+		(
+			(
+				@target_SID <> ''
+				and( 
+					 @target_SID = '[ALL]'  
+					or
+					targetSID like include_targetsid.item 
+				)
+			)
+			OR 
+			(
+				(
+					@targetUser <> '' and
+					(
+						@targetUser = '[ALL]' 
+						or
+							case 
+								when charindex('@',targetUser )> 0 
+								then left( targetSID ,charindex('@',targetUser)-1)
+								else targetUser
+							end 
+							like targetUser.item 
+						)
+				)
+				AND (
+					@targetDomain <> '' and 
+					(
+						@targetDomain = '[ALL]' 
+						or
+							targetDomain 
+							   like targetDomain.item 
+					)
+				)
+			) -- target SID or (User And Domain)
+		) -- target
+) --WITH
+
+--select * from ACSData
+
+select 
+*  From
+(
+select 
+[RowNumber] =  ROW_Number() OVER (PARTITION BY EventMachine ORDER BY CreationTime) 
+,[EventMachineTotal] =  Count(EventMachine) OVER (PARTITION BY EventMachine ) 
+,[Total] =  Count(EventMachine) OVER () 
+, * from ACSData
+) R where 
+(
+RowNumber  <= @maxrow
+OR @maxrow is null
+)
+
+
+
+ SET @Error = @@ERROR
+
+  
+QuitError:
+  RETURN @Error  
+
+END
+GO
+
+GRANT EXECUTE ON dbo.[FS_Domain_Authorization_Changed] TO AdtServer
+GO
+
+");
+
+        }
+        private void create_fs_Domain_Access_fail()
+        {
+            statusmsg.Text = "Creating create_fs_Domain_Access_fail";
+
+            sqlCmd(@"
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		<Foreshow,Slowhand>
+-- Date:		2010/5/19
+-- 560,565,567-572,4656
+-- =============================================
+--IF OBJECT_ID ( 'dbo.FS_Domain_Access_Fail', 'P' ) IS NOT NULL 
+--    DROP PROCEDURE dbo.FS_Domain_Access_Fail;
+-- GO
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_Domain_Access_Fail')
+	BEGIN
+		EXECUTE ('CREATE PROCEDURE dbo.FS_Domain_Access_Fail AS RETURN 1')
+	END
+GO
+
+ALTER
+ PROCEDURE dbo.FS_Domain_Access_Fail
+	@StartDate datetime,
+	@EndDate datetime = NULL,
+	@AgentMachine nvarchar(max) = Null,
+	@user_SID nvarchar(max) = Null,
+	@UserDomain nvarchar(max) = Null,
+	@UserAccount nvarchar(max) = NULL,
+	@string02Exclude nvarchar(max) = NULL,
+	@string04Exclude nvarchar(max) = NULL,
+	@maxrow int = NULL
+WITH ENCRYPTION 
+AS
+BEGIN
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+  
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+  
+--remove hour min sec....
+if @EndDate is null 
+	set @EndDate = GETDATE()
+	
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+   if @user_SID is null set @user_SID = ''
+ if @UserAccount is null set @UserAccount = ''
+ if @UserDomain is null set @UserDomain = ''
+ if @string02Exclude is null set @string02Exclude = ''
+ if @string04Exclude is null set @string04Exclude=''
+	-- comment: sp_password 
+ 
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+--Convert to UTC Time
+-- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
+-- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
+
+--Print @StartDate
+--Print @EndDate
+/**
+Event: 570
+Application operation attempt:
+Application Name: Microsoft Operations Manager
+Application Instance ID: (0x00x43DD2)
+Object Name: GetUserRolesForOperationAndUser
+Scope Names: 2537b367-6d74-4110-b0b5-1f51c1b1b09e
+Client Name: <user name>
+Client Domain: <domain>
+Client Context ID: (0x00x2715D)
+Role: <role>
+Groups: <group>
+Operation Name: UserRole__Get (150)
+
+Event: 560
+Operating Systems 	Windows Server 2000
+Windows XP
+Windows Server 2003
+Category 	Object Access
+Type 	Success
+Failure
+Corresponding events
+in Windows 2008
+and Vista 	4656   
+
+	Object Open:
+    Object Server: Security
+    Object Type: File
+Object Name: C:\Documents and Settings\All Users\Application Data\Microsoft\Crypto\RSA\MachineKeys\786999f5617b331428135848d30802a1_95722ae1-5c2c-44ed-b461-2ffde378ef2f
+    New Handle ID: -
+    Operation ID: {0,1378043}
+    Process ID: 848
+    Primary User Name: SERVER$
+    Primary Domain: @HOMENETWORK
+    Primary Logon ID: (0x0,0x3E7)
+Client User Name: Administrator
+    Client Domain: SERVER
+    Client Logon ID: (0x0,0xE816)
+    Accesses READ_CONTROL
+        SYNCHRONIZE
+        WriteData (or AddFile)
+        AppendData (or AddSubdirectory or CreatePipeInstance)
+        WriteEA
+        ReadAttributes
+        WriteAttributes
+
+Privileges
+562,563,564 Type = Success
+
+*/
+
+WITH ACSData AS
+		(
+	SELECT  AgentMachine, 
+					EventMachine , 
+					CreationTime, 
+					 [UserDomain] =     HeaderDomain ,
+					 [UserAccount]  = HeaderUser, 
+					 [UserSID] = HeaderSid, 
+					 EventId ,
+					EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) ,
+					 [ObjectName] = string02  ,
+					 [ObjectProgram] = string01   ,
+					 [ObjectAccess] = string05
+	FROM             AdtServer.dvAll5 ( NOLOCK )
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@string02Exclude,'|')  string02Exclude
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@string04Exclude,'|') string04Exclude
+	WHERE
+				(        
+					(CreationTime BETWEEN @StartDate AND @EndDate) 
+					AND EventId IN (560,565,567,568,569,571)
+					AND ( @AgentMachine is null or 
+						@AgentMachine = '[ALL]' 
+						or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+						)
+					AND [S/F]='F' 
+					--AND (Right(HeaderUser,1) <> '$') 
+				)
+				AND
+				(
+					(
+						@user_SID <> '' and (
+						@user_SID = '[ALL]'  
+						or LTRIM(RTRIM(@user_SID)) = ',' 
+						or
+						 headerSid  like include_usersid.item 
+						)
+					)
+					OR 
+					(
+						 
+						(
+							 @UserAccount <> '' and
+							( 
+								@UserAccount = '[ALL]' 
+								or
+								case 
+									when charindex('@',  HeaderUser) > 0 then left(  HeaderUser ,charindex('@', HeaderUser)-1)
+									else  HeaderUser 
+								end 
+									like userAccount.item 
+								)
+						)
+						AND (
+							@UserDomain <> '' and
+							(
+							@UserDomain = '[ALL]' 
+							or
+							 HeaderDomain   like userDomain.item 
+							)
+						)
+					)
+				)
+				AND 
+				(
+					@string02Exclude='' or LTRIM(RTRIM(@string02Exclude)) = ',' or 
+					string02 not  like  string02Exclude.item
+				)
+			AND
+				(
+					@string04Exclude='' or LTRIM(RTRIM(@string04Exclude)) = ',' or 
+					 string04  not like string04Exclude.item
+				)
+	UNION
+	-- 570
+	SELECT  AgentMachine, 
+					EventMachine , 
+					CreationTime, 
+					 [UserDomain] =     HeaderDomain ,
+					 [UserAccount]  = HeaderUser, 
+					 [UserSID] = HeaderSid, 
+					 EventId ,
+					EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) ,
+					 [ObjectName] = string03 ,
+					 [ObjectProgram] = string01   ,
+					 [ObjectAccess] = ''  
+	FROM             AdtServer.dvAll5 ( NOLOCK )
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@string02Exclude,'|')  string02Exclude
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@string04Exclude,'|') string04Exclude
+	WHERE
+				(        
+					(CreationTime BETWEEN @StartDate AND @EndDate) 
+					AND EventId IN (570)
+					AND ( @AgentMachine is null or 
+						@AgentMachine = '[ALL]' 
+						or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+						)
+					AND [S/F]='F' 
+					--AND (Right(HeaderUser,1) <> '$') 
+				)
+				AND
+				(
+					(
+						@user_SID <> '' and (
+						@user_SID = '[ALL]'  
+						or LTRIM(RTRIM(@user_SID)) = ',' 
+						or
+						 headerSid   like include_usersid.item 
+						)
+					)
+					OR 
+					(
+						 
+						(
+							 @UserAccount <> '' and
+							( 
+								@UserAccount = '[ALL]' 
+								or
+								case 
+									when charindex('@',   HeaderUser  )> 0 then left( HeaderUser ,charindex('@', HeaderUser )-1)
+									else HeaderUser
+								end 
+									like userAccount.item 
+								)
+						)
+						AND (
+							@UserDomain <> '' and
+							(
+							@UserDomain = '[ALL]' 
+							or
+							 HeaderDomain   like userDomain.item 
+							)
+						)
+					)
+				)
+				AND 
+				(
+					@string02Exclude='' or LTRIM(RTRIM(@string02Exclude)) = ',' or 
+					 string03  not  like  string02Exclude.item
+				)
+			AND
+				(
+					@string04Exclude='' or LTRIM(RTRIM(@string04Exclude)) = ',' or 
+					 string01 not like string04Exclude.item
+				)
+	UNION
+	--4656
+	SELECT  AgentMachine, 
+					EventMachine , 
+					CreationTime, 
+					 [UserDomain] =     PrimaryDomain ,
+					 [UserAccount]  = PrimaryUser, 
+					 [UserSID] = PrimarySID, 
+					 EventId ,
+					EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F]) ,
+					 [ObjectName] = string02  ,
+					 [ObjectProgram] = ''  ,
+					 [ObjectAccess] = string05 
+	FROM             AdtServer.dvAll5 ( NOLOCK )
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@string02Exclude,'|')  string02Exclude
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@string04Exclude,'|') string04Exclude
+	WHERE
+				(        
+					(CreationTime BETWEEN @StartDate AND @EndDate) 
+					AND EventId IN (4656)
+					AND ( @AgentMachine is null or 
+						@AgentMachine = '[ALL]' 
+						or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+						)
+					AND [S/F]='F' 
+					--AND (Right(PrimaryUser,1) <> '$') 
+				)
+				AND
+				(
+					(
+						@user_SID <> '' and (
+						@user_SID = '[ALL]'  
+						or LTRIM(RTRIM(@user_SID)) = ',' 
+						or
+						PrimarySID like include_usersid.item 
+						)
+					)
+					OR 
+					(
+						 
+						(
+							 @UserAccount <> '' and
+							( 
+								@UserAccount = '[ALL]' 
+								or
+								case 
+									when charindex('@',   PrimaryUser   )> 0 
+										then left(PrimaryUser ,charindex('@', PrimaryUser )-1)
+									else  PrimaryUser  
+								end 
+									like userAccount.item 
+								)
+						)
+						AND (
+							@UserDomain <> '' and
+							(
+							@UserDomain = '[ALL]' 
+							or
+							 PrimaryDomain    like userDomain.item 
+							)
+						)
+					)
+				)
+				AND 
+				(
+					@string02Exclude='' or LTRIM(RTRIM(@string02Exclude)) = ',' or 
+					 string02 not  like  string02Exclude.item
+				)
+			AND
+				(
+					@string04Exclude='' or LTRIM(RTRIM(@string04Exclude)) = ',' or 
+					 string04 not like string04Exclude.item
+				)
+) -- WITH
+
+
+select 
+-- ALLRow
+*  From
+(
+select 
+[RowNumber] =  ROW_Number() OVER (PARTITION BY EventMachine ORDER BY CreationTime) 
+,[EventMachineTotal] =  Count(EventMachine) OVER (PARTITION BY EventMachine ) 
+,[Total] =  Count(EventMachine) OVER () 
+, * from ACSData
+) R where 
+(
+RowNumber  <= @maxrow
+OR @maxrow is null
+)
+
+
+ SET @Error = @@ERROR
+
+  
+QuitError:
+  RETURN @Error  
+
+END
+GO
+
+GRANT EXECUTE ON dbo.[FS_Domain_Access_Fail] TO AdtServer
+GO
+
+
+
+");
+
+
+        }
+        private void create_FS_Domain_LoginFail()
+        {
+            statusmsg.Text = "Creating FS_Domain_LoginFail";
+            sqlCmd(@"
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		<Foreshow,Slowhand>
+-- Date:		2010/5/19
+-- =============================================
+--IF OBJECT_ID ( 'dbo.FS_Domain_LoginFail', 'P' ) IS NOT NULL 
+--    DROP PROCEDURE dbo.FS_Domain_LoginFail;
+-- GO
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_Domain_LoginFail')
+	BEGIN
+		EXECUTE ('CREATE PROCEDURE dbo.FS_Domain_LoginFail AS RETURN 1')
+	END
+GO
+
+ALTER
+ PROCEDURE dbo.FS_Domain_LoginFail
+	@StartDate datetime,
+	@EndDate datetime = NULL,
+	@AgentMachine nvarchar(max) = Null,
+	@user_SID nvarchar(max) = Null,
+	@UserDomain nvarchar(max) = Null,
+	@UserAccount nvarchar(max) = NULL,
+	@maxrow int = NULL
+WITH ENCRYPTION 
+AS
+BEGIN
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+  
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+  
+--remove hour min sec....
+if @EndDate is null 
+	set @EndDate = GETDATE()
+	
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+ if @user_SID is null set @user_SID = ''
+ if @UserAccount is null set @UserAccount = ''
+ if @UserDomain is null set @UserDomain = ''
+
+ -- comment: sp_password 
+ 
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+--Convert to UTC Time
+-- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
+-- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
+
+--Print @StartDate
+--Print @EndDate
+
+WITH ACSData AS
+		(
+	SELECT  
+		id
+		, AgentMachine
+		, EventMachine 
+		, CreationTime 
+		, [UserDomain] =    case when len(EventId)=3 Then  PrimaryDomain  Else   TargetDomain End 
+		, [UserAccount] = case when len(EventId)=3 Then PrimaryUser Else TargetUser End   
+		,EventId 
+		,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F])
+		,PrimaryUser
+		,ClientUser
+		,String01
+		FROM             AdtServer.dvAll5  (NOLOCK)
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+		CROSS
+		APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+	WHERE       
+	(  
+		(CreationTime BETWEEN @StartDate AND @EndDate)
+		AND ( @AgentMachine is null or 
+				@AgentMachine = '[ALL]' 
+				or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+				)
+		AND EventId IN (529,531,532,533,534,535,539,4625) 
+		AND string01<>'3'
+		--AND  right( (case when len(eventid)=3 then PrimaryUser else targetUser end )  ,1) <> '$' 
+	) -- Event
+	AND
+		(
+			(
+				@user_SID <> '' and
+				(
+					 @user_SID = '[ALL]'  
+					or LTRIM(RTRIM(@user_SID)) = ',' 
+					or
+					case when len(eventid) =3 then PrimarySid  else TargetSID end like include_usersid.item 
+				)
+			) -- SID
+			OR 
+			(
+				(
+					@UserAccount <> '' and
+					(
+						@UserAccount = '[ALL]' 
+						or
+						case 
+							when charindex('@', ( case when len(eventid) =3 then PrimaryUser else TargetUser end)  )> 0
+							 then left( (case when len(eventid) =3 then PrimaryUser else TargetUser end) ,charindex('@',( case when len(eventid) =3 then PrimaryUser else TargetUser end))-1)
+							else ( case when len(eventid) =3 then PrimaryUser else TargetUser end) 
+						end 
+							like userAccount.item 
+					)
+				) -- User Account
+				AND (
+					@UserDomain <> '' and
+					(
+						@UserDomain = '[ALL]' 
+						or
+						( case when len(eventid) =3 then PrimaryDomain else TargetDomain end)    like userDomain.item 
+					)
+				) -- Domain
+			) -- SID OR (Account and Domain)
+		) -- User
+
+) --WITH
+
+select 
+*  From
+(
+select 
+[RowNumber] =  ROW_Number() OVER (PARTITION BY EventMachine ORDER BY CreationTime) 
+,[EventMachineTotal] =  Count(EventMachine) OVER (PARTITION BY EventMachine ) 
+,[Total] =  Count(EventMachine) OVER () 
+, * from ACSData
+) R where 
+(
+RowNumber  <= @maxrow
+OR @maxrow is null
+)
+
+
+
+ SET @Error = @@ERROR
+
+  
+QuitError:
+  RETURN @Error  
+
+END
+GO
+
+GRANT EXECUTE ON dbo.[FS_Domain_LoginFail] TO AdtServer
+GO
+
+
+
+");
+        }
+        private void create_FS_Domain_LoginLogout()
+        {
+            statusmsg.Text = "Creating FS_Domain_LoginLogout";
+            sqlCmd(@"
+--USE [OperationsManagerAC]
+--GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		<Foreshow,Slowhand>
+-- Date:		2010/5/19
+-- =============================================
+--IF OBJECT_ID ( 'dbo.FS_Domain_LoginLogout', 'P' ) IS NOT NULL 
+--    DROP PROCEDURE dbo.FS_Domain_LoginLogout;
+-- GO
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_Domain_LoginLogout')
+	BEGIN
+		EXECUTE ('CREATE PROCEDURE dbo.FS_Domain_LoginLogout AS RETURN 1')
+	END
+GO
+
+ALTER
+ PROCEDURE dbo.FS_Domain_LoginLogout
+	@StartDate datetime,
+	@EndDate datetime = NULL,
+	@AgentMachine nvarchar(max) = Null,
+	@user_SID nvarchar(max) = Null,
+	@UserDomain nvarchar(max) = Null,
+	@UserAccount nvarchar(max) = NULL,
+	@maxrow int = NULL
+WITH ENCRYPTION 
+AS
+BEGIN
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+  
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+  
+--remove hour min sec....
+if @EndDate is null 
+	set @EndDate = GETDATE()
+	
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+ if @user_SID is null set @user_SID = ''
+ if @UserAccount is null set @UserAccount = ''
+ if @UserDomain is null set @UserDomain = ''
+
+ -- comment: sp_password 
+ 
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+--Convert to UTC Time
+-- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
+-- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
+WITH ACSData AS
+		(
+		
+--Print @StartDate
+--Print @EndDate
+--528,538,551
+
+SELECT         
+    AgentMachine
+	, EventMachine
+    , CreationTime
+    , [UserDomain]=   HeaderDomain 
+    , [UserAccount]=  HeaderUser											  
+    , [UserSID] =   HeaderSid 
+	, EventId
+	,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F])
+	FROM             AdtServer.dvAll5  ( NOLOCK )
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+WHERE 
+(        
+	(CreationTime BETWEEN @StartDate AND @EndDate ) 
+	AND eventid in (528,538,551) 
+	AND ( @AgentMachine is null or 
+				@AgentMachine = '[ALL]' 
+				or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+				)
+	and  string01 <> '3' 
+	--and right(  HeaderUser,1) <>'$'
+) -- Event
+AND
+	(
+		(
+			@user_SID <> '' and 
+			(
+				 @user_SID = '[ALL]'  
+				or LTRIM(RTRIM(@user_SID)) = ',' 
+				or headerSid 
+				 like include_usersid.item 
+			)
+		) -- User SID
+		OR 
+		(
+			(
+				@UserAccount <> '' and 
+				(
+					@UserAccount = '[ALL]' 
+					or
+					case 
+						when charindex('@', HeaderUser )> 0 
+							then left( HeaderUser ,charindex('@', HeaderUser)-1)
+						else HeaderUser  
+					end
+						like userAccount.item 
+				)
+			) -- Account
+			AND
+				(
+					@UserDomain <> '' and
+					( 
+						@UserDomain = '[ALL]' 
+						 or HeaderDomain
+						  like userDomain.item 
+					)
+				) -- Domain
+		) -- User SID or (Account and Domain)
+	) -- User
+UNION
+-- 540
+SELECT         
+    AgentMachine
+	, EventMachine
+    , CreationTime
+    , [UserDomain]=  ClientDomain 
+    , [UserAccount]=  ClientUser 
+    , [UserSID] =  ClientSID 
+	, EventId
+	,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F])
+	FROM             AdtServer.dvAll5  ( NOLOCK )
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+WHERE 
+(        
+	(CreationTime BETWEEN @StartDate AND @EndDate ) 
+	AND eventid in (540) 
+	AND ( @AgentMachine is null or 
+				@AgentMachine = '[ALL]' 
+				or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+				)
+	and string01 <> '3' 
+	--and right(ClientUser,1) <>'$'
+) -- Event
+AND
+	(
+		(
+			@user_SID <> '' and 
+			(
+				 @user_SID = '[ALL]'  
+				or LTRIM(RTRIM(@user_SID)) = ',' 
+				or
+				 clientSid
+				 like include_usersid.item 
+			)
+		)
+		OR 
+		(
+			(
+				@UserAccount <> '' and 
+				(
+					@UserAccount = '[ALL]' 
+					or
+					(case 
+						when charindex('@',ClientUser)> 0 
+							then left(ClientUser,charindex('@',ClientUser)-1)
+						else ClientUser
+					end )
+							like userAccount.item 
+				)
+			) -- Account
+			AND 
+				(
+					@UserDomain <> '' and
+					( 
+						@UserDomain = '[ALL]' 
+						or
+						ClientDomain
+						  like userDomain.item 
+					)
+				) -- Domain
+		) -- User SID OR (Account and Domain)
+	) -- User
+UNION 
+--4624,4634,4647
+SELECT         
+    AgentMachine
+	, EventMachine
+    , CreationTime
+    , [UserDomain]=  TargetDomain
+    , [UserAccount]=  TargetUser 
+    , [UserSID] =  TargetSID 
+	, EventId
+	,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F])
+	FROM             AdtServer.dvAll5  ( NOLOCK )
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@user_SID,',') include_usersid
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserAccount,',') userAccount
+	CROSS
+	APPLY dbo.fn_DelimitedSplit8K(@UserDomain,',') userDomain
+WHERE 
+(        
+	(CreationTime BETWEEN @StartDate AND @EndDate ) 
+	AND eventid in (4624,4634,4647) 
+	AND ( @AgentMachine is null or 
+				@AgentMachine = '[ALL]' 
+				or AgentMachine in (select txt_value from dbo.fn_ParseText2Table(@AgentMachine,',') ) 
+				)
+	and string02 <> '3' 
+	--and right( targetUser,1) <>'$'
+) -- Event
+AND
+	(
+		(
+			@user_SID <> '' and 
+			(
+				 @user_SID = '[ALL]'  
+				or LTRIM(RTRIM(@user_SID)) = ',' 
+				or
+				 targetSID 
+				 like include_usersid.item 
+			)
+		)
+		OR 
+		(
+			(
+				@UserAccount <> '' and 
+				(
+					@UserAccount = '[ALL]' 
+					or
+
+					(case 
+						when charindex('@', targetUser )> 0 
+							then left( targetUser ,charindex('@', targetUser )-1)
+						else  targetUser 
+					end )
+						like userAccount.item 
+				)
+			) -- Account
+			AND (
+				@UserDomain <> '' and
+				( 
+					@UserDomain = '[ALL]' 
+					or
+					targetDomain 
+					  like userDomain.item 
+				)
+			) -- Domain
+		) -- User SID OR (Account and Domain)
+	) -- User
+) --WITH
+
+select 
+*  From
+(
+select 
+[RowNumber] =  ROW_Number() OVER (PARTITION BY EventMachine ORDER BY CreationTime) 
+,[EventMachineTotal] =  Count(EventMachine) OVER (PARTITION BY EventMachine ) 
+,[Total] =  Count(EventMachine) OVER () 
+, * from ACSData
+) R where 
+(
+RowNumber  <= @maxrow
+OR @maxrow is null
+)
+
+
+ SET @Error = @@ERROR
+
+  
+QuitError:
+  RETURN @Error  
+
+END
+GO
+
+GRANT EXECUTE ON dbo.[FS_Domain_LoginLogout] TO AdtServer
+GO
+
+
+
+");
+        }
+        private void create_FS_EVENTDESCRIPTION()
+        {
+            statusmsg.Text = "Creating FS_EVENTDESCRIPTION";
+
+            sqlCmd(@"
+IF OBJECT_ID ( N'dbo.FS_EVENTDESCRIPTION', N'FN' ) IS NOT NULL 
+    DROP Function dbo.FS_EVENTDESCRIPTION;
+GO
+
+SET QUOTED_IDENTIFIER OFF 
+GO
+SET ANSI_NULLS OFF 
+GO
+
+CREATE FUNCTION FS_EVENTDESCRIPTION
+(@EventID int, @SF char(1))
+RETURNS nvarchar(1000)
+AS
+BEGIN
+declare @Return nvarchar(1000)
+
+select @Return = 
+	CASE @EVENTID
+		WHEN 528 
+			THEN N'使用者已成功的登入電腦'
+		WHEN 529 
+			THEN N'登入失敗。嘗試以不明的使用者名稱，或已知使用者名稱與錯誤密碼登入。'
+
+		WHEN 530 
+			THEN N'登入失敗。使用者帳戶嘗試於允許的時間之外登入。'
+		WHEN 531 
+			THEN N'登入失敗。嘗試使用已停用的帳戶登入。'
+		WHEN 532 
+			THEN N'登入失敗。嘗試使用過期的帳戶登入。'
+		WHEN 533 
+			THEN N'登入失敗。不允許登入此電腦的使用者嘗試登入。'
+		WHEN 534 
+			THEN N'登入失敗。使用者嘗試以不允許的類型登入。'
+		WHEN 535 
+			THEN N'登入失敗。特定帳戶的密碼已過期。'
+		WHEN 538 
+			THEN N'使用者的登出程序已完成'
+		WHEN 539 
+			THEN N'登入失敗。嘗試登入時帳戶已鎖定。'
+		
+		WHEN 540 
+			THEN N'使用者已成功的登入網路'
+		WHEN 551 
+			THEN N'使用者啟動了登出程序'
+
+		WHEN 560 
+			THEN 
+				CASE @SF  WHEN 'F' THEN N'存取權授與已存在的物件失敗。' 
+				ELSE N'將存取權授與已存在的物件。' 
+				END
+		WHEN 562 
+			THEN  
+				CASE @SF  WHEN 'F' THEN N'物件的控制碼關閉失敗。' 
+				ELSE N'物件的控制碼已關閉。' 
+				END
+		WHEN 563 
+			THEN 
+				CASE @SF WHEN 'F' THEN N'嘗試開啟物件並刪除失敗。' 
+				ELSE  N'嘗試開啟物件並刪除之。' 
+				END
+		WHEN 564 
+			THEN  
+				CASE @SF WHEN 'F' THEN N'刪除受保護的物件失敗。' 
+				ELSE N'已刪除受保護的物件。' 
+				END
+		WHEN 565 THEN N'將存取權授與已存在的物件類型失敗。'
+		WHEN 566 
+			THEN N'發生一般物件操作。'
+		WHEN 567 
+			THEN  
+				CASE @SF WHEN 'F' THEN N'使用與控制碼相關的使用權限失敗。' 
+				ELSE N'已使用與控制碼相關的使用權限。'  
+				END
+		WHEN 568 THEN N'將存取權授與已存在的物件類型失敗。'
+		WHEN 569 THEN N'[授權管理員] 中的資源管理員嘗試建立用戶端內容失敗。'
+		WHEN 570 THEN N'用戶端嘗試存取物件失敗。'
+		WHEN 571 THEN N'[授權管理員] 應用程式已刪除用戶端內容失敗。'
+		WHEN 572 THEN N'系統管理員已初始化應用程式失敗。'
+		
+		WHEN 608 
+			THEN N'已指派使用者權限。'	
+		WHEN 609 
+			THEN N'使用者權限已移除。'
+
+		WHEN 612 
+			THEN N'稽核原則已變更。'
+
+		WHEN 624	
+			THEN N'使用者帳戶已建立。'
+		WHEN 626	
+			THEN N'使用者帳戶已啟用。'
+		WHEN 627	
+			THEN N'使用者密碼已變更。'
+		WHEN 628	
+			THEN N'使用者密碼已設定。'
+		WHEN 629	
+			THEN N'使用者帳戶已停用。'
+
+		WHEN 630	
+			THEN N'使用者帳戶已刪除。'
+		WHEN 631 
+			THEN N'通用群組已建立。'
+		WHEN 632 
+			THEN N'已將成員加入通用群組。'
+		WHEN 633 
+			THEN N'已從通用群組移除成員。'
+		WHEN 634 
+			THEN N'通用群組已刪除。 '
+		WHEN 635 
+			THEN N'已建立新的本機群組。'
+		WHEN 636 
+			THEN N'已將成員加入本機群組。'
+		WHEN 637 
+			THEN N'已從本機群組移除成員。'
+		WHEN 638 
+			THEN N'本機群組已刪除。'
+		WHEN 639 
+			THEN N'本機群組帳戶已變更。'
+
+		WHEN 641 
+			THEN N'通用群組帳戶已變更。'
+		WHEN 642 
+			THEN N'使用者帳戶已變更。'	
+		WHEN 643 
+			THEN N'網域原則已修改。'
+		WHEN 644 
+			THEN N'已自動鎖定使用者帳戶。'
+		WHEN 660 
+			THEN N'已將成員加入安全性萬用群組'
+
+		WHEN 4624 
+			THEN N'使用者已成功的登入電腦'
+		WHEN 4625 
+			THEN N'An account failed to log on.'
+		WHEN 4634 
+			THEN N'帳戶已經登出'
+
+		WHEN 4740 
+			THEN N'A user account was locked out.'
+		WHEN 4647 
+			THEN N'使用者啟始登出'
+
+		WHEN 4656 
+			THEN  
+				CASE @SF WHEN 'F' THEN N'A handle to an object was requested failed.' 
+				ELSE N'A handle to an object was requested.'  
+				END
+		WHEN 4662 
+			THEN N'已對物件執行操作。'
+
+		WHEN 4720 
+			THEN N'A user account was created.'
+		WHEN 4722 
+			THEN N'A user account was enabled.'
+		WHEN 4723 
+			THEN N'An attempt was made to change an account''s password.'
+		WHEN 4724 
+			THEN N'An attempt was made to reset an account''s password.'
+		WHEN 4725 
+			THEN N'A user account was disabled.'
+		WHEN 4726 
+			THEN N'A user account was deleted.'
+		WHEN 4727 
+			THEN N'A security-enabled global group was created.'
+		WHEN 4728 
+			THEN N'已新增成員到安全性啟用通用群組。'
+		WHEN 4729 
+			THEN N'已移除安全性啟用通用群組的成員。'
+
+		WHEN 4730 
+			THEN N'A security-enabled global group was deleted.'
+		WHEN 4731 
+			THEN N'A security-enabled local group was created.'
+		WHEN 4732 
+			THEN N'A member was added to a security-enabled local group.'
+		WHEN 4733 
+			THEN N'A member was removed from a security-enabled local group.'
+		WHEN 4734 
+			THEN N'A security-enabled local group was deleted.'
+		WHEN 4735 
+			THEN N'A security-enabled local group was changed.'
+		WHEN 4737 
+			THEN N'A security-enabled global group was changed.'
+		WHEN 4738 
+			THEN N'A user account was changed.'
+		WHEN 4741
+			THEN N'A Computer account was Created.'
+		WHEN 4742
+			THEN N'A Computer account was changed.'
+		WHEN 4754 
+			THEN N'A security-enabled universal group was created.'
+		WHEN 4755 
+			THEN N'A security-enabled universal group was changed.'
+		WHEN 4756 
+			THEN N'A member was added to a security-enabled universal group.'
+		WHEN 4757 
+			THEN N'A member was removed from a security-enabled universal group.'
+		WHEN 4758 
+			THEN N'A security-enabled universal group was deleted.'
+
+		WHEN 4764 
+			THEN N'A group''s type was changed.'
+		WHEN 4765 
+			THEN N'SID History was added to an account.'
+		WHEN 4766 
+			THEN N'An attempt to add SID History to an account failed.'
+		WHEN 4767 
+			THEN N'A user account was unlocked.'
+
+		WHEN 4780 
+			THEN N'The ACL was set on accounts which are members of administrators groups.'
+		WHEN 4781 
+			THEN N'The name of an account was changed:'
+
+		WHEN 4794 
+			THEN N'An attempt was made to set the Directory Services Restore Mode.'
+
+		WHEN 5376 
+			THEN N'Credential Manager credentials were backed up.'
+		WHEN 5377 
+			THEN N'Credential Manager credentials were restored from a backup.'
+
+END
+	return @Return
+END
+GO
+
+
+GRANT EXECUTE ON dbo.FS_EVENTDESCRIPTION TO AdtServer
+GO
+
+
+        ");
+        }
+        private void create_FS_WellKnownSID()
+        {
+            statusmsg.Text = "Creating FS_WellKnownSID";
+
+            sqlCmd(@"
+IF OBJECT_ID ( N'dbo.FS_WellKnownSID', N'TF' ) IS NOT NULL 
+    DROP Function dbo.FS_WellKnownSID;
+GO
+
+SET QUOTED_IDENTIFIER OFF 
+GO
+SET ANSI_NULLS OFF 
+GO
+create   function dbo.FS_WellKnownSID 
+(
+
+)
+RETURNS @retTable TABLE 
+ (
+ sid nvarchar(256)
+ , name nvarchar(256)
+ , description nvarchar(1000)
+ , type varchar(10)
+ )
+AS
+/*
+********************************************************************************
+http://support.microsoft.com/kb/243330
+********************************************************************************
+*/
+BEGIN
+
+insert into @retTable
+select 'S-1-0',N'Null Authority',N'An identifier authority.',NULL
+UNION ALL
+select 'S-1-0-0',N'Nobody',N'No security principal.',NULL
+UNION ALL
+select 'S-1-1',N'World Authority',N'An identifier authority.',NULL
+UNION ALL
+select 'S-1-1-0',N'Everyone',N'A group that includes all users, even anonymous users and guests. Membership is controlled by the operating system.',NULL
+UNION ALL
+select 'S-1-2',N'Local Authority',N'An identifier authority.',NULL
+UNION ALL
+select 'S-1-2-0',N'Local',N'A group that includes all users who have logged on locally.',NULL
+UNION ALL
+select 'S-1-2-1',N'Console Logon',N'A group that includes users who are logged on to the physical console.',NULL
+UNION ALL
+select 'S-1-3',N'Creator Authority',N'An identifier authority.',NULL
+UNION ALL
+select 'S-1-3-0',N'Creator Owner',N'A placeholder in an inheritable access control entry (ACE). When the ACE is inherited, the system replaces this SID with the SID for the object''s creator.',NULL
+UNION ALL
+select 'S-1-3-1',N'Creator Group',N'A placeholder in an inheritable ACE. When the ACE is inherited, the system replaces this SID with the SID for the primary group of the object''s creator. The primary group is used only by the POSIX subsystem.',NULL
+UNION ALL
+select 'S-1-3-2',N'Creator Owner Server',N'This SID is not used in Windows 2000.',NULL
+UNION ALL
+select 'S-1-3-3',N'Creator Group Server',N'This SID is not used in Windows 2000.',NULL
+UNION ALL
+select 'S-1-3-4',N'Owner Rights',N'A group that represents the current owner of the object. When an ACE that carries this SID is applied to an object, the system ignores the implicit READ_CONTROL and WRITE_DAC permissions for the object owner.',NULL
+UNION ALL
+select 'S-1-4',N'Non-unique Authority',N'An identifier authority.',NULL
+UNION ALL
+select 'S-1-5',N'NT Authority',N'An identifier authority.',NULL
+UNION ALL
+select 'S-1-5-1',N'Dialup',N'A group that includes all users who have logged on through a dial-up connection. Membership is controlled by the operating system.',NULL
+UNION ALL
+select 'S-1-5-2',N'Network',N'A group that includes all users that have logged on through a network connection. Membership is controlled by the operating system.',NULL
+UNION ALL
+select 'S-1-5-3',N'Batch',N'A group that includes all users that have logged on through a batch queue facility. Membership is controlled by the operating system.',NULL
+UNION ALL
+select 'S-1-5-4',N'Interactive',N'A group that includes all users that have logged on interactively. Membership is controlled by the operating system.',NULL
+UNION ALL
+select 'S-1-5-5-X-Y',N'Logon Session',N'A logon session. The X and Y values for these SIDs are different for each session.',NULL
+UNION ALL
+select 'S-1-5-6',N'Service',N'A group that includes all security principals that have logged on as a service. Membership is controlled by the operating system.',NULL
+UNION ALL
+select 'S-1-5-7',N'Anonymous',N'A group that includes all users that have logged on anonymously. Membership is controlled by the operating system.','account'
+UNION ALL
+select 'S-1-5-8',N'Proxy',N'This SID is not used in Windows 2000.',NULL
+UNION ALL
+select 'S-1-5-9',N'Enterprise Domain Controllers',N'A group that includes all domain controllers in a forest that uses an Active Directory directory service. Membership is controlled by the operating system.','group'
+UNION ALL
+select 'S-1-5-10',N'Principal Self',N'A placeholder in an inheritable ACE on an account object or group object in Active Directory. When the ACE is inherited, the system replaces this SID with the SID for the security principal who holds the account.',NULL
+UNION ALL
+select 'S-1-5-11',N'Authenticated Users',N'A group that includes all users whose identities were authenticated when they logged on. Membership is controlled by the operating system.','group'
+UNION ALL
+select 'S-1-5-12',N'Restricted Code',N'This SID is reserved for future use.',NULL
+UNION ALL
+select 'S-1-5-13',N'Terminal Server Users',N'A group that includes all users that have logged on to a Terminal Services server. Membership is controlled by the operating system.',NULL
+UNION ALL
+select 'S-1-5-14',N'Remote Interactive Logon',N'A group that includes all users who have logged on through a terminal services logon.',NULL
+UNION ALL
+select 'S-1-5-15',N'This Organization',N'A group that includes all users from the same organization. Only included with AD accounts and only added by a Windows Server 2003 or later domain controller.',NULL
+UNION ALL
+select 'S-1-5-17',N'This Organization',N'An account that is used by the default Internet Information Services (IIS) user.',NULL
+UNION ALL
+select 'S-1-5-18',N'Local System',N'A service account that is used by the operating system.','account'
+UNION ALL
+select 'S-1-5-19',N'Local Service',N'NT Authority','account'
+UNION ALL
+select 'S-1-5-20',N'Network Service',N'NT Authority','account'
+UNION ALL
+select 'S-1-5-21%-500',N'Administrator',N'A user account for the system administrator. By default, it is the only user account that is given full control over the system.','account'
+UNION ALL
+select 'S-1-5-21%-501',N'Guest',N'A user account for people who do not have individual accounts. This user account does not require a password. By default, the Guest account is disabled.','account'
+UNION ALL
+select 'S-1-5-21%-502',N'KRBTGT',N'A service account that is used by the Key Distribution Center (KDC) service.','account'
+UNION ALL
+select 'S-1-5-21%-512',N'Domain Admins',N'A global group whose members are authorized to administer the domain. By default, the Domain Admins group is a member of the Administrators group on all computers that have joined a domain, including the domain controllers. Domain Admins is the default owner of any object that is created by any member of the group.','group'
+UNION ALL
+select 'S-1-5-21%-513',N'Domain Users',N'A global group that, by default, includes all user accounts in a domain. When you create a user account in a domain, it is added to this group by default.','group'
+UNION ALL
+select 'S-1-5-21%-514',N'Domain Guests',N'A global group that, by default, has only one member, the domain''s built-in Guest account.','group'
+UNION ALL
+select 'S-1-5-21%-515',N'Domain Computers',N'A global group that includes all clients and servers that have joined the domain.','group'
+UNION ALL
+select 'S-1-5-21%-516',N'Domain Controllers',N'A global group that includes all domain controllers in the domain. New domain controllers are added to this group by default.','group'
+UNION ALL
+select 'S-1-5-21%-517',N'Cert Publishers',N'A global group that includes all computers that are running an enterprise certification authority. Cert Publishers are authorized to publish certificates for User objects in Active Directory.','group'
+UNION ALL
+select 'S-1-5-21%-518',N'Schema Admins',N'A universal group in a native-mode domain; a global group in a mixed-mode domain. The group is authorized to make schema changes in Active Directory. By default, the only member of the group is the Administrator account for the forest root domain.','group'
+UNION ALL
+select 'S-1-5-21%-519',N'Enterprise Admins',N'A universal group in a native-mode domain; a global group in a mixed-mode domain. The group is authorized to make forest-wide changes in Active Directory, such as adding child domains. By default, the only member of the group is the Administrator account for the forest root domain.','group'
+UNION ALL
+select 'S-1-5-21%-520',N'Group Policy Creator Owners',N'A global group that is authorized to create new Group Policy objects in Active Directory. By default, the only member of the group is Administrator.','group'
+UNION ALL
+select 'S-1-5-21%-553',N'RAS and IAS Servers',N'A domain local group. By default, this group has no members. Servers in this group have Read Account Restrictions and Read Logon Information access to User objects in the Active Directory domain local group.','group'
+UNION ALL
+select 'S-1-5-32-544',N'Administrators',N'A built-in group. After the initial installation of the operating system, the only member of the group is the Administrator account. When a computer joins a domain, the Domain Admins group is added to the Administrators group. When a server becomes a domain controller, the Enterprise Admins group also is added to the Administrators group.','group'
+UNION ALL
+select 'S-1-5-32-545',N'Users',N'A built-in group. After the initial installation of the operating system, the only member is the Authenticated Users group. When a computer joins a domain, the Domain Users group is added to the Users group on the computer.','group'
+UNION ALL
+select 'S-1-5-32-546',N'Guests',N'A built-in group. By default, the only member is the Guest account. The Guests group allows occasional or one-time users to log on with limited privileges to a computer''s built-in Guest account.','group'
+UNION ALL
+select 'S-1-5-32-547',N'Power Users',N'A built-in group. By default, the group has no members. Power users can create local users and groups; modify and delete accounts that they have created; and remove users from the Power Users, Users, and Guests groups. Power users also can install programs; create, manage, and delete local printers; and create and delete file shares.','group'
+UNION ALL
+select 'S-1-5-32-548',N'Account Operators',N'A built-in group that exists only on domain controllers. By default, the group has no members. By default, Account Operators have permission to create, modify, and delete accounts for users, groups, and computers in all containers and organizational units of Active Directory except the Builtin container and the Domain Controllers OU. Account Operators do not have permission to modify the Administrators and Domain Admins groups, nor do they have permission to modify the accounts for members of those groups.','group'
+UNION ALL
+select 'S-1-5-32-549',N'Server Operators',N'A built-in group that exists only on domain controllers. By default, the group has no members. Server Operators can log on to a server interactively; create and delete network shares; start and stop services; back up and restore files; format the hard disk of the computer; and shut down the computer.','group'
+UNION ALL
+select 'S-1-5-32-550',N'Print Operators',N'A built-in group that exists only on domain controllers. By default, the only member is the Domain Users group. Print Operators can manage printers and document queues.','group'
+UNION ALL
+select 'S-1-5-32-551',N'Backup Operators',N'A built-in group. By default, the group has no members. Backup Operators can back up and restore all files on a computer, regardless of the permissions that protect those files. Backup Operators also can log on to the computer and shut it down.','group'
+UNION ALL
+select 'S-1-5-32-552',N'Replicators',N'A built-in group that is used by the File Replication service on domain controllers. By default, the group has no members. Do not add users to this group.','group'
+UNION ALL
+select 'S-1-5-64-10',N'NTLM Authentication',N'A SID that is used when the NTLM authentication package authenticated the client',NULL
+UNION ALL
+select 'S-1-5-64-14',N'SChannel Authentication',N'A SID that is used when the SChannel authentication package authenticated the client.',NULL
+UNION ALL
+select 'S-1-5-64-21',N'Digest Authentication',N'A SID that is used when the Digest authentication package authenticated the client.',NULL
+UNION ALL
+select 'S-1-5-80',N'NT Service',N'An NT Service account prefix','account'
+UNION ALL
+select 'S-1-16-0',N'Untrusted Mandatory Level',N'An untrusted integrity level. ',NULL
+UNION ALL
+
+select 'S-1-16-4096',N'Low Mandatory Level',N'A low integrity level.',NULL
+UNION ALL
+
+select 'S-1-16-8192',N'Medium Mandatory Level',N'A medium integrity level.',NULL
+UNION ALL
+
+select 'S-1-16-8448',N'Medium Plus Mandatory Level',N'A medium plus integrity level.',NULL
+UNION ALL
+
+select 'S-1-16-12288',N'High Mandatory Level',N'A high integrity level.',NULL
+UNION ALL
+
+select 'S-1-16-16384',N'System Mandatory Level',N'A system integrity level.',NULL
+UNION ALL
+
+select 'S-1-16-20480',N'Protected Process Mandatory Level',N'A protected-process integrity level.',NULL
+UNION ALL
+
+select 'S-1-16-28672',N'Secure Process Mandatory Level',N'A secure process integrity level. ',NULL
+UNION ALL
+select N'S-1-5-32-554', N'BUILTIN\Pre-Windows 2000 Compatible Access', N'An alias added by Windows 2000. A backward compatibility group which allows read access on all users and groups in the domain.','group'
+UNION ALL
+select N'S-1-5-32-555', N'BUILTIN\Remote Desktop Users', N'An alias. Members in this group are granted the right to logon remotely.','group'
+UNION ALL
+select N'S-1-5-32-556', N'BUILTIN\Network Configuration Operators', N'An alias. Members in this group can have some administrative privileges to manage configuration of networking features.','group'
+UNION ALL
+select N'S-1-5-32-557', N'BUILTIN\Incoming Forest Trust Builders', N'An alias. Members of this group can create incoming, one-way trusts to this forest.','group'
+UNION ALL
+select N'S-1-5-32-558', N'BUILTIN\Performance Monitor Users', N'An alias. Members of this group have remote access to monitor this computer.','group'
+UNION ALL
+select N'S-1-5-32-559', N'BUILTIN\Performance Log Users', N'An alias. Members of this group have remote access to schedule logging of performance counters on this computer.','group'
+UNION ALL
+select N'S-1-5-32-560', N'BUILTIN\Windows Authorization Access Group', N'An alias. Members of this group have access to the computed tokenGroupsGlobalAndUniversal attribute on User objects.','group'
+UNION ALL
+select N'S-1-5-32-561', N'BUILTIN\Terminal Server License Servers', N'An alias. A group for Terminal Server License Servers. When Windows Server 2003 Service Pack 1 is installed, a new local group is created.','group'
+UNION ALL
+select N'S-1-5-32-562', N'BUILTIN\Distributed COM Users', N'An alias. A group for COM to provide computerwide access controls that govern access to all call, activation, or launch requests on the computer.','group'
+UNION ALL
+select N'S-1-5- 21%-498', N'Enterprise Read-only Domain Controllers', N'A Universal group. Members of this group are Read-Only Domain Controllers in the enterprise','group'
+UNION ALL
+select N'S-1-5- 21%-521', N'Read-only Domain Controllers', N'A Global group. Members of this group are Read-Only Domain Controllers in the domain','group'
+UNION ALL
+select N'S-1-5-32-569', N'BUILTIN\Cryptographic Operators', N'A Builtin Local group. Members are authorized to perform cryptographic operations.','group'
+UNION ALL
+select N'S-1-5-21%-571', N'Allowed RODC Password Replication Group', N'A Domain Local group. Members in this group can have their passwords replicated to all read-only domain controllers in the domain.','group'
+UNION ALL
+select N'S-1-5- 21%-572', N'Denied RODC Password Replication Group', N'A Domain Local group. Members in this group cannot have their passwords replicated to any read-only domain controllers in the domain','group'
+UNION ALL
+select N'S-1-5-32-573', N'BUILTIN\Event Log Readers', N'A Builtin Local group. Members of this group can read event logs from local machine.','group'
+UNION ALL
+select N'S-1-5-32-574', N'BUILTIN\Certificate Service DCOM Access', N'A Builtin Local group. Members of this group are allowed to connect to Certification Authorities in the enterprise. ','group'
+
+RETURN
+END
+GO
+SET QUOTED_IDENTIFIER OFF 
+GO
+SET ANSI_NULLS ON 
+GO
+
+
+GRANT SELECT ON dbo.[FS_WellKnownSID] TO AdtServer
+GO
+
+
+        ");
+        }
+
+        #endregion [SP Code]
+
+
+
+    }
+}

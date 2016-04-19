@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<asmv1:assembly xsi:schemaLocation="urn:schemas-microsoft-com:asm.v1 assembly.adaptive.xsd" manifestVersion="1.0" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xmlns:co.v2="urn:schemas-microsoft-com:clickonce.v2" xmlns="urn:schemas-microsoft-com:asm.v2" xmlns:asmv1="urn:schemas-microsoft-com:asm.v1" xmlns:asmv2="urn:schemas-microsoft-com:asm.v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:co.v1="urn:schemas-microsoft-com:clickonce.v1">
+  <asmv1:assemblyIdentity name="FSNetIQReport.exe" version="1.0.0.18" publicKeyToken="6809cefead47bb34" language="zh-TW" processorArchitecture="msil" type="win32" />
+  <description asmv2:iconFile="Report.ico" xmlns="urn:schemas-microsoft-com:asm.v1" />
+  <application />
+  <entryPoint>
+    <assemblyIdentity name="FSNetIQReport" version="1.0.0.10" language="neutral" processorArchitecture="msil" />
+    <commandLine file="FSNetIQReport.exe" parameters="" />
+  </entryPoint>
+  <trustInfo>
+    <security>
+      <applicationRequestMinimum>
+        <PermissionSet Unrestricted="true" ID="Custom" SameSite="site" />
+        <defaultAssemblyRequest permissionSetReference="Custom" />
+      </applicationRequestMinimum>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!--
+          UAC Manifest Options
+          If you want to change the Windows User Account Control level replace the 
+          requestedExecutionLevel node with one of the following.
+
+        <requestedExecutionLevel  level="asInvoker" uiAccess="false" />
+        <requestedExecutionLevel  level="requireAdministrator" uiAccess="false" />
+        <requestedExecutionLevel  level="highestAvailable" uiAccess="false" />
+
+         If you want to utilize File and Registry Virtualization for backward 
+         compatibility then delete the requestedExecutionLevel node.
+    -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <dependency>
+    <dependentOS>
+      <osVersionInfo>
+        <os majorVersion="4" minorVersion="10" buildNumber="0" servicePackMajor="0" />
+      </osVersionInfo>
+    </dependentOS>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="preRequisite" allowDelayedBinding="true">
+      <assemblyIdentity name="Microsoft.Windows.CommonLanguageRuntime" version="2.0.50727.0" />
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="FSNetIQReport.exe" size="812032">
+      <assemblyIdentity name="FSNetIQReport" version="1.0.0.10" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+        <dsig:DigestValue>fnyXwptgV6EqHdlgJQewEpS64qo=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <file name="FSNetIQReport.exe.config" size="1559">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>JktZgtfBhl4tzvPEtpZuU966PpE=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Report.ico" size="9662">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>Z+3ZFTRQN3RaI8Qfq6gTqado1AI=</dsig:DigestValue>
+    </hash>
+  </file>
+<publisherIdentity name="CN=FSHVLAB\administrator" issuerKeyHash="d8a6aeed31db66e54d03ee1c5f910f316a1bd19d" /><Signature Id="StrongNameSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>Ykabb6bcViqKq1ncvGtkgCS6YbI=</DigestValue></Reference></SignedInfo><SignatureValue>2nVkAIAvMy0NNTZ06IVYsen3rOeWaED1M1O14uzLPRtnTw/ViJhDw7qoBCYPPCRJisxxXOEuBDtYrhoGPDM2d6GMFjpdJPzJSRGJIAm810ixvPFWDwOWiCL/iSgUELa0VMkLfhAkER4Gdznj3MkaTk1fLbeHbvMFh/TesxQNFTc=</SignatureValue><KeyInfo Id="StrongNameKeyInfo"><KeyValue><RSAKeyValue><Modulus>4tmrwTUt7ireEhmCJVST3jHevhzRxB+MQMqel06MKhkP85oeMzy/PT4zsZEKI6prNZuHO78WyXNpPFVXvgaCiDJ+48KlU9xeQqzctRmAI/MCrfL4zFn5b7e0CNIbfauGj130bjuYNfMv5lbUMETf6+WXj0OV1Xynz/msA3BqDXE=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><msrel:RelData xmlns:msrel="http://schemas.microsoft.com/windows/rel/2005/reldata"><r:license xmlns:r="urn:mpeg:mpeg21:2003:01-REL-R-NS" xmlns:as="http://schemas.microsoft.com/windows/pki/2005/Authenticode"><r:grant><as:ManifestInformation Hash="b261ba2480646bbcdc59ab8a2a56dca66f9b4662" Description="" Url=""><as:assemblyIdentity name="FSNetIQReport.exe" version="1.0.0.18" publicKeyToken="6809cefead47bb34" language="zh-TW" processorArchitecture="msil" type="win32" /></as:ManifestInformation><as:SignedBy /><as:AuthenticodePublisher><as:X509SubjectName>CN=FSHVLAB\administrator</as:X509SubjectName></as:AuthenticodePublisher></r:grant><r:issuer><Signature Id="AuthenticodeSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>cb8edzreDoDWJIvEsURDeusiSh4=</DigestValue></Reference></SignedInfo><SignatureValue>iJB11VxdWfQx3a1eCweL32HqAIjlQHP+kmiqBL4uMoW3vHoSv9Tyney/fXa0ekWFpRUtMezlvTcckvFR00ZhVmOzKaP3/bU4W5z2pfPakuVXaZ3aoKnXVVTqwvsjK67HhlOZ6xrrzCVF22Jti3pJ/A/6zE6IiLd3XduJZxHtSOA=</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>4tmrwTUt7ireEhmCJVST3jHevhzRxB+MQMqel06MKhkP85oeMzy/PT4zsZEKI6prNZuHO78WyXNpPFVXvgaCiDJ+48KlU9xeQqzctRmAI/MCrfL4zFn5b7e0CNIbfauGj130bjuYNfMv5lbUMETf6+WXj0OV1Xynz/msA3BqDXE=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIB7TCCAVagAwIBAgIQPZCWh9tMOqZDGnygcFq0bTANBgkqhkiG9w0BAQUFADA1MTMwMQYDVQQDHioARgBTAEgAVgBMAEEAQgBcAGEAZABtAGkAbgBpAHMAdAByAGEAdABvAHIwHhcNMTExMTAyMDcyNzA1WhcNMTIxMTAxMTMyNzA1WjA1MTMwMQYDVQQDHioARgBTAEgAVgBMAEEAQgBcAGEAZABtAGkAbgBpAHMAdAByAGEAdABvAHIwgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAOLZq8E1Le4q3hIZgiVUk94x3r4c0cQfjEDKnpdOjCoZD/OaHjM8vz0+M7GRCiOqazWbhzu/FslzaTxVV74GgogyfuPCpVPcXkKs3LUZgCPzAq3y+MxZ+W+3tAjSG32rho9d9G47mDXzL+ZW1DBE3+vll49DldV8p8/5rANwag1xAgMBAAEwDQYJKoZIhvcNAQEFBQADgYEASSuzqtZKtsCifH9i0N7AMSiv9ZAYvuZaIjv1LARcISqSZ2zSiDlMHLhn5R0z1orOpiEamPkyLZUbW406HZqIYIL9VjNmCyEoIcWpzNu93bcfDTyOTvMdjw+kEj0dKRu/8mOsOCqLHaC/zqBFN082FKMFyQHlAV3I2M3dtlqjXPw=</X509Certificate></X509Data></KeyInfo></Signature></r:issuer></r:license></msrel:RelData></KeyInfo></Signature></asmv1:assembly>
