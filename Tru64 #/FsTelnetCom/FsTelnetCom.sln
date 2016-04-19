@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsTelnetCom", "FsTelnetCom.csproj", "{59664A26-2C91-433C-89C6-CA565DD261C3}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup", "Setup\Setup.vdproj", "{01FDCB88-C982-4ADD-A70E-6E15E53BD43A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelnetApp", "..\TelnetApp\TelnetApp.csproj", "{FFC01AB8-558F-4662-8070-F065BB366C33}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{59664A26-2C91-433C-89C6-CA565DD261C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59664A26-2C91-433C-89C6-CA565DD261C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59664A26-2C91-433C-89C6-CA565DD261C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59664A26-2C91-433C-89C6-CA565DD261C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01FDCB88-C982-4ADD-A70E-6E15E53BD43A}.Debug|Any CPU.ActiveCfg = Debug
+		{01FDCB88-C982-4ADD-A70E-6E15E53BD43A}.Release|Any CPU.ActiveCfg = Release
+		{01FDCB88-C982-4ADD-A70E-6E15E53BD43A}.Release|Any CPU.Build.0 = Release
+		{FFC01AB8-558F-4662-8070-F065BB366C33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFC01AB8-558F-4662-8070-F065BB366C33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFC01AB8-558F-4662-8070-F065BB366C33}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFC01AB8-558F-4662-8070-F065BB366C33}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
