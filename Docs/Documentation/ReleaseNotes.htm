@@ -1,0 +1,1653 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+  <HEAD>
+
+<!-- Template date: August 16, 2010 --> 
+
+<!--
+************************************************
+TITLE BAR
+************************************************
+ -->
+
+    <TITLE>AppManager 8 Release Notes</TITLE>
+	
+    <META http-equiv=Content-Type content="text/html; charset=windows-1252">
+    <META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+    <STYLE>	
+      BODY {
+        FONT-SIZE          : 10pt;
+        MARGIN             : -1px 0px 0px -1px;
+        COLOR              : #000000;
+        FONT-STYLE         : normal;
+        FONT-FAMILY        : Arial, Helvetica, sans-serif;
+        BACKGROUND-COLOR   : #ffffff;
+        TEXT-ALIGN         : left;
+        TEXT-DECORATION    : none
+      }
+      TABLE.Header {
+        BORDER-RIGHT       : 0px;
+        PADDING-RIGHT      : 0px;
+        BORDER-TOP         : 0px;
+        PADDING-LEFT       : 0px;
+        PADDING-BOTTOM     : 0px;
+        MARGIN             : 0px;
+        BORDER-LEFT        : 0px;
+        WIDTH              : 100%;
+        PADDING-TOP        : 0px;
+        BORDER-BOTTOM      : 0px;
+        BORDER-COLLAPSE    : collapse;
+        border-spacing     : 0px
+      }
+      TD.HeaderTitle {
+        BACKGROUND-COLOR   : #69a4e2;
+        vertical-align     : middle;
+        horizontal-align   : left
+      }
+      TD.HeaderText {
+        MARGIN-TOP         : 10px;
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 14pt;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-LEFT        : 10px;
+        COLOR              : #ffffff;
+        FONT-STYLE         : normal;
+        BACKGROUND-COLOR   : #1170cf;
+        vertical-align     : middle;
+        horizontal-align   : left
+      }
+      TD.FooterText {
+        BACKGROUND-COLOR   : #333333;
+        vertical-align     : middle;
+        horizontal-align   : left;
+        nowrap             : nowrap
+      }
+      P.HeaderText1 {
+        MARGIN-TOP         : 10px;
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 14pt;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-LEFT        : 10px;
+        COLOR              : #ffffff;
+        FONT-STYLE         : normal
+      }
+      P.HeaderText2 {
+        MARGIN-TOP         : 0px;
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 10pt;
+        MARGIN-BOTTOM      : 0px;
+        MARGIN-LEFT        : 10px;
+        COLOR              : #ffffff;
+        FONT-STYLE         : normal 
+      }
+      P.HeaderText3 {
+        MARGIN-TOP         : 10px;
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 9pt;
+        MARGIN-BOTTOM      : 0px;
+        MARGIN-LEFT        : 10px;
+        COLOR              : #ffffff;
+        FONT-STYLE         : normal 
+      }
+      P.cntSection {
+        MARGIN-TOP         : 10px;
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 9pt;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-LEFT        : 10px;
+        COLOR              : #ffffff;
+        FONT-STYLE         : normal
+      }
+      TABLE.Details {
+        BORDER-RIGHT       : 0px;
+        PADDING-RIGHT      : 0px;
+        BORDER-TOP         : 0px;
+        MARGIN-TOP         : 0px;
+        PADDING-LEFT       : 0px;
+        PADDING-BOTTOM     : 0px;
+        MARGIN-LEFT        : 0px;
+        BORDER-LEFT        : 0px;
+        WIDTH              : 100%;
+        MARGIN-RIGHT       : 0px;
+        PADDING-TOP        : 0px;
+        BORDER-BOTTOM      : 0px;
+        BORDER-COLLAPSE    : collapse;
+        border-spacing     : 0px
+      }
+      TD.Details {
+        vertical-align     : top;
+        horizontal-align   : left
+      }
+      TD.nav {
+        vertical-align     : top;
+        horizontal-align   : left;
+        BACKGROUND-COLOR   : #e6e6e6;
+      }
+      H2.Details {
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 12pt;
+        MARGIN             : 10px 15px;
+        COLOR              : #722946
+      }
+      TABLE.Footer {
+        BORDER-RIGHT       : 0px;
+        PADDING-RIGHT      : 0px;
+        BORDER-TOP         : 0px;
+        MARGIN-TOP         : 0px;
+        PADDING-LEFT       : 0px;
+        PADDING-BOTTOM     : 0px;
+        MARGIN-LEFT        : 0px;
+        BORDER-LEFT        : 0px;
+        WIDTH              : 100%;
+        MARGIN-RIGHT       : 0px;
+        PADDING-TOP        : 0px;
+        BORDER-BOTTOM      : 0px;
+        BORDER-COLLAPSE    : collapse;
+        HEIGHT             : 40px;
+        border-spacing     : 0px
+      }
+      P.Copyright {
+        MARGIN-TOP         : 10px;
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 7pt;
+        MARGIN-LEFT        : 15px;
+        COLOR              : #cacaca;
+        FONT-STYLE         : normal;
+        WHITE-SPACE        : nowrap
+      }
+      TD.Footer {
+        BORDER-RIGHT       : 0px;
+        PADDING-RIGHT      : 0px;
+        BORDER-TOP         : 0px;
+        MARGIN-TOP         : 0px;
+        PADDING-LEFT       : 0px;
+        PADDING-BOTTOM     : 0px;
+        MARGIN-LEFT        : 0px;
+        BORDER-LEFT        : 0px;
+        MARGIN-RIGHT       : 0px;
+        PADDING-TOP        : 0px;
+        BORDER-BOTTOM      : 0px;
+        BORDER-COLLAPSE    : collapse;
+        HEIGHT             : 40px;
+        border-spacing     : 0px;
+        BACKGROUND-COLOR   : #333333;
+      }
+      TD.FooterLogo {
+        BACKGROUND-COLOR   : #333333;
+        vertical-align     : top;
+        horizontal-align   : center
+      }
+      H1 {
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 14pt;
+        MARGIN             : 20px 15px 15px
+      }
+      H2 {
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 12pt;
+        MARGIN             : 24px 15px 10px;
+        COLOR              : #722946
+      }
+      H3 {
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 11pt;
+        MARGIN             : 18px 15px 10px 30px;
+        COLOR              : #A23A64
+      }
+      H4 {
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 10pt;
+        MARGIN             : 18px 15px 10px 30px;
+        TEXT-DECORATION    : underline;
+        COLOR              : #A23A64
+      }
+      P.HeaderText1 {
+        MARGIN-TOP         : 10px;
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 14pt;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-LEFT        : 10px;
+        COLOR              : #ffffff;
+        FONT-STYLE         : normal
+      }
+      A {
+        COLOR              : #003399;
+        TEXT-DECORATION    : none
+      }
+      A:visited {
+        COLOR              : #003399;
+        TEXT-DECORATION    : none
+      }
+      A:active {
+        COLOR              : #003399;
+        TEXT-DECORATION    : none
+      }
+      A:hover {
+        COLOR              : #1170cf;
+        TEXT-DECORATION    : underline
+      }
+      A:navcnt1 {
+        COLOR              : #003399;
+        FONT-FAMILY        : Verdana, Arial, Helvetica, sans-serif;
+        FONT-SIZE          : 9pt;
+        FONT-WEIGHT        : bold;
+        TEXT-DECORATION    : none
+      }
+      .navcnt1:hover {
+        color              : #1170cf;
+        text-decoration    : underline;
+      }
+      P {
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 10pt;
+        MARGIN             : 0px 15px 10px 30px
+      }
+      P.Indent {
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 10pt;
+        MARGIN             : 12px 45px
+      }
+      P.TaskIntro {
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 10pt;
+        MARGIN             : 6px 15px 10px 30px
+      }
+      P.dl {
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 10pt;
+        MARGIN             : 6px 15px 10px 0px
+      }
+      P.Table {
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 10pt;
+        MARGIN             : 6px
+      }
+      P.Legal {
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 8pt;
+        MARGIN-LEFT        : 14px;
+        MARGIN-TOP         : 0px;
+        MARGIN-BOTTOM      : 10px
+      }
+      P.top {
+        FONT-WEIGHT        : normal;
+        FONT-SIZE          : 8pt; MARGIN: 15px
+      }
+      UL {
+        MARGIN             : 0px 15px 10px 30px;
+        LIST-STYLE-TYPE    : disc
+      }
+      UL.Level2 {
+        MARGIN-TOP         : 6px;
+        LIST-STYLE-TYPE    : circle;
+        MARGIN-BOTTOM      : 6px;
+        MARGIN-LEFT        : 0px
+      }
+      UL.NumberList {
+        MARGIN             : 10px 0px;
+        LIST-STYLE-TYPE    : disc
+      }
+      UL.Table {
+        MARGIN             : 0px 15px 6px 0px;
+        LIST-STYLE-TYPE    : disc
+      }
+      LI {
+        MARGIN-TOP         : 0px;
+        MARGIN-BOTTOM      : 6px;
+        MARGIN-LEFT        : 30px
+      }
+      LI.Table {
+        MARGIN-TOP         : 0px;
+        MARGIN-BOTTOM      : 6px;
+        LIST-STYLE-TYPE    : disc
+      }
+      OL {
+        MARGIN             : 0px 15px 10px 30px;
+        LIST-STYLE-TYPE    : decimal
+      }
+      OL.Level2 {
+        MARGIN             : 6px 0px;
+        LIST-STYLE-TYPE    : lower-alpha
+      }
+      OL.table {
+        MARGIN             : 0px;
+        LIST-STYLE-TYPE    : decimal
+      }
+      DL {
+        MARGIN             : 0px 15px 10px 30px
+      }
+      DT {
+        MARGIN-TOP         : 6px;
+        FONT-WEIGHT        : bold;
+        MARGIN-BOTTOM      : 0px
+      }
+      DD {
+        MARGIN-BOTTOM      : 0px;
+        MARGIN-LEFT        : 30px
+      }
+      DL.Indent {
+        MARGIN-TOP         : 0px;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-LEFT        : 0px
+      }
+      DT.Indent {
+        MARGIN-TOP         : 6px;
+        FONT-WEIGHT        : bold;
+        MARGIN-BOTTOM      : 0px;
+        MARGIN-LEFT        : 0px
+      }
+      DD.Indent {
+        MARGIN-BOTTOM      : 0px;
+        MARGIN-LEFT        : 30px
+      }
+      TABLE {
+        MARGIN-TOP         : 6px;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-RIGHT       : 15px
+      }
+      TABLE.Contact {
+        MARGIN-TOP         : 6px;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-LEFT        : 30px
+      }
+      TH {
+        FONT-WEIGHT        : bold;
+        FONT-SIZE          : 10pt;
+        FONT-FAMILY        : Arial, Helvetica, sans-serif;
+        BACKGROUND-COLOR   : #e6e6e6
+      }
+      TR {
+        MARGIN-TOP         : 0px;
+        MARGIN-BOTTOM      : 10px
+      }
+      TD {
+        FONT-SIZE          : 10pt;
+        FONT-FAMILY        : Arial, Helvetica, sans-serif;
+        VERTICAL-ALIGN     : TOP
+      }
+      IMG {
+        MARGIN-TOP         : 0px;
+        MARGIN-BOTTOM      : 0px;
+        MARGIN-LEFT        : 0px
+      }
+      IMG.Inline {
+        MARGIN             : 0px
+      }
+      B {
+        FONT-WEIGHT        : bold
+      }
+      CITE {
+        FONT-STYLE         : italic
+      }
+      CODE {
+        FONT-SIZE          : 10pt;
+        FONT-FAMILY        : Courier New, Courier, monospace
+      }
+      I {
+        FONT-STYLE         : italic
+      }
+      KBD {
+        FONT-SIZE          : 10pt;
+        FONT-FAMILY        : Courier New, Courier, monospace
+      }
+      VAR {
+        FONT-STYLE         : italic
+      }
+      TABLE.Data {
+        MARGIN-TOP         : 6px;
+        MARGIN-BOTTOM      : 10px;
+        MARGIN-RIGHT       : 15px;
+        BORDER-WIDTH       : 3px;
+        BORDER-STYLE       : solid;
+        BORDER-COLOR       : black;
+        BORDER-COLLAPSE    : collapse;
+        BORDER-RIGHT-STYLE : none;
+        BORDER-LEFT-STYLE  : none;
+        PADDING            : 3px
+      }
+      TH.RightOpen {
+        BORDER-LEFT-WIDTH  : 1px;
+        BORDER-LEFT-STYLE  : solid;
+        PADDING            : 3px
+      }
+      TH.LeftOpen {
+        BORDER-RIGHT-WIDTH : 1px;
+        BORDER-RIGHT-STYLE : solid;
+        PADDING            : 3px
+      }
+      TD.Data {
+        BORDER-WIDTH       : 1px;
+        BORDER-STYLE       : solid;
+        BORDER-COLOR       : black;
+        BORDER-COLLAPSE    : collapse;
+        BORDER-TOP-STYLE   : solid;
+        PADDING            : 3px
+      }
+      TD.RightOpen {
+        BORDER-WIDTH       : 1px;
+        BORDER-STYLE       : solid;
+        BORDER-COLOR       : black;
+        BORDER-COLLAPSE    : collapse;
+        BORDER-TOP-STYLE   : solid;
+        BORDER-RIGHT-STYLE : none;
+        PADDING            : 3px
+      }
+      TD.LeftOpen {
+        BORDER-WIDTH       : 1px;
+        BORDER-STYLE       : solid;
+        BORDER-COLOR       : black;
+        BORDER-COLLAPSE    : collapse;
+        BORDER-TOP-STYLE   : solid;
+        BORDER-LEFT-STYLE  : none;
+        PADDING            : 3px
+      }
+      TD.BothOpen {
+        BORDER-WIDTH       : 1px;
+        BORDER-STYLE       : solid;
+        BORDER-COLOR       : black;
+        BORDER-COLLAPSE    : collapse;
+        BORDER-TOP-STYLE   : solid;
+        BORDER-LEFT-STYLE  : none;
+        BORDER-RIGHT-STYLE : none;
+        PADDING            : 3px
+      }
+      TD.BothOpenN {
+        BORDER-WIDTH       : 1px;
+        BORDER-STYLE       : solid;
+        BORDER-COLOR       : black;
+        BORDER-COLLAPSE    : collapse;
+        BORDER-TOP-STYLE   : solid;
+        BORDER-LEFT-STYLE  : none;
+        BORDER-RIGHT-STYLE : none;
+        PADDING            : 3px;
+        BACKGROUND-COLOR   : #e6e6e6
+      }
+      SUP.Emph {
+        FONT-WEIGHT        : bold;
+        COLOR              : blue
+      }
+    </STYLE>
+  </HEAD>
+  <body>
+    <A NAME="TOP"></A>
+
+<!--
+*************************************************
+HEADER AND DOCUMENT TITLE
+*************************************************
+ -->
+
+    <table class=Header cellspacing=0 border="0">
+      <tbody>
+        <tr><td class=HeaderTitle height=10>&nbsp;</td></tr>
+        <tr><td class=HeaderText><p class=HeaderText1 align=center>AppManager</p></td></tr>
+        <tr><td class=HeaderText><p class=HeaderText2 align=center>Version 8.0.1</p></td></tr>
+        <tr><td class=HeaderText><p class=HeaderText2 align=center>Release Notes</p></td></tr>
+        <tr><td class=HeaderText><p class=HeaderText3 align=center>Date Published: January 2012</p></td></tr>
+        <tr><td class=HeaderText>&nbsp;</td></tr>
+      </tbody>
+    </table>
+
+<!--
+*************************************************
+MAIN
+*************************************************
+ -->
+
+    <table class=Details border="0" cellspacing="0" cellpadding="0">
+      <tr>
+
+<!--
+*************************************************
+LEFT COLUMN NAVIGATION
+*************************************************
+ -->
+        <td width="200" class="nav" valign="top">
+          <p class="cntIntro">&nbsp;</P>
+          <P class="cntSection"><A HREF="#WhyInstallThisVersion"         class="navcnt1">Why Install This Version?</A></P>
+		  <P class="cntSection"><A HREF="#Changes"                       class="navcnt1">Changes to Expected Behavior</A></P>
+          <P class="cntSection"><A HREF="#AMVersionsSupportedForUpgrade" class="navcnt1">AppManager Versions Supported for Upgrade</A></P>
+          <P class="cntSection"><A HREF="#KnownIssues"                   class="navcnt1">Known Issues</A></P>
+		  <P class="cntSection"><A HREF="#AdditionstoDocumentation"      class="navcnt1">Additions to Documentation</A></P>
+          <P class="cntSection"><A HREF="#ContactInfo"                   class="navcnt1">Contact Information</A></P>
+          <P class="cntSection"><A HREF="#Legal"                         class="navcnt1">Legal Notice</A></P>
+	</td>
+        <td width="18">&nbsp;</td>
+
+<!--
+*************************************************
+RIGHT COLUMN WELCOME TEXT
+*************************************************
+ -->
+
+        <td valign="top">
+          <p class="cntIntro">&nbsp;</P>
+          <P>This version of the NetIQ AppManager product (AppManager) provides new features, improves usability, and resolves several previous issues. Many of these improvements were made in direct response to 
+            suggestions from our customers. We thank you for your time and valuable input. We hope you continue to help 
+            us ensure our products meet all your needs. You can post feedback in the 
+            <a href="http://community.netiq.com/forums/30.aspx" target="_new">AppManager forum</A> on 
+            Qmunity, our community Web site that also includes product notifications, blogs, and product user 
+            groups.</P>
+			
+		  <P>This version of AppManager does not include the issue resolutions included in the following version 7.<cite>x</cite> hotfixes:</P>
+		  <ul>
+		  <li>Hotfix 72840 for the Operator Console</li>
+		  <li>Hotfix 73018 for the management server</li>
+		  <li>Hotfix 73019 for the Web Console</li>
+		  <li>Hotfix 73020 for the Control Center console</li>
+		  </ul>
+		  
+          <P>This document outlines why you should install this version and identifies known issues. For more 
+            information about installing AppManager, see the <CITE>Installation Guide for AppManager</CITE>.</P>
+
+<!--
+*************************************************
+WHY INSTALL THIS VERSION
+*************************************************
+ -->
+
+          <A NAME="WhyInstallThisVersion"></A><H2>Why Install This Version?</H2>
+
+          <p>The NetIQ AppManager Suite is a comprehensive solution for managing, diagnosing, and analyzing performance, availability, and server health for a broad spectrum of operating environments, 
+		  applications, and server hardware.</p>
+          <p>AppManager provides system and application administrators with a central, easy-to-use console to view critical 
+            resources across the enterprise. With AppManager, administrative staff can monitor computer and application resources, 
+            check for potential problems, initiate and automate responsive actions, automate routine tasks, and gather performance 
+            data for real-time and historical reporting and analysis.</p>
+
+		  <p>This release of AppManager includes enhancements and new functionality designed to improve performance and usability, increase reliability, facilitate the management of dynamic environments, 
+		  and simplify module and Knowledge Script currency and distribution.</p>
+
+          <p>AppManager 8.0.1 includes the following features:</p>
+          <UL>
+            <LI><A HREF="#operatingsystems">Support for Current Operating Systems and Databases</A></LI>
+            <LI><A HREF="#remoteinstallation">Remote Database Installations</A></LI>
+            <LI><A HREF="#improvedsecurity">Security Improvements</A></LI>
+            <LI><A HREF="#ccfeatures">Control Center Improvements</A></LI>
+			<LI><A HREF="#AMHealthModule">New AppManager Health Module</A></LI>
+			<LI><A HREF="#AMHealthSQLJob">New AppManager Health Monitoring SQL Job</A></LI>
+			<LI><A HREF="#DeltaDiscovery">New Delta Discovery</A></LI>
+			<LI><A HREF="#MGI">Management Group Improvements</A></LI>
+			<LI><A HREF="#KSPropagation">New Knowledge Script Propagation Wizard</A></LI>
+			<LI><A HREF="#KSReplication">New Knowledge Script Replication</A></LI>
+			<LI><A HREF="#PackageUpdate">New Deployment Package Update Feature</A></LI>		
+			<LI><A HREF="#EventSeverity">New Event Severity Configuration Knowledge Script</A></LI>
+			<LI><A HREF="#VersionManagement">New Version Management Feature</A></LI>
+			<LI><A HREF="#AM7Repositories">Support for AppManager 7.<cite>x</cite> Repositories</A></LI>
+
+          </UL>
+
+          <a name="operatingsystems"></a><h3>Support for Current Operating Systems and Databases</h3>
+
+          <p>All components now include support for the following operating systems:</p>
+          <ul>
+            <li>Microsoft Windows Server 2008 (32- and 64-bit)
+            <li>Microsoft Windows Server 2008 R2
+          </ul>
+
+          <p>The Control Center console, Operator Console, and Windows agent now include support for Microsoft Windows 7 (32- and 64-bit).</p>
+
+          <p>The AppManager repository (QDB) and Control Center repository (CCDB) now include support for the following versions of 
+            Microsoft SQL Server:</p>
+          <ul>
+            <li>Microsoft SQL Server 2008 (32- and 64-bit)
+            <li>Microsoft SQL Server 2008 R2 (32- and 64-bit)
+          </ul>
+
+          <P>The following table lists all supported operating systems. If a component supports an operating system, it supports 
+            the 32- and 64-bit versions. Exceptions are noted. The Windows agent also supports Itanium versions, if 
+            available.</P>
+
+          <P><TABLE Class="Data" width="800">
+            <TR>
+              <TH Class="LeftOpen" rowspan="2">AppManager Component</TH>
+              <TH Class="RightOpen" colspan="7" align="center">Microsoft Windows Operating System</TH>
+            </TR>
+            <TR>
+              <TH Class="RightOpen" WIDTH="10%">XP</TH>
+              <TH Class="RightOpen" WIDTH="10%">Vista</TH>
+              <TH Class="RightOpen" WIDTH="10%">7</TH>
+             <TH Class="RightOpen" WIDTH="10%">Server 2003</TH>
+              <TH Class="RightOpen" WIDTH="10%">Server 2003 R2</TH>
+              <TH Class="RightOpen" WIDTH="10%">Server 2008</TH>
+              <TH Class="RightOpen" WIDTH="10%">Server 2008 R2</TH>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">AppManager repository (QDB)</TD>
+              <TD Class="Data" align="center" bgcolor="#e6e6e6" colspan="3" rowspan="7">&nbsp;</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Control Center repository (CCDB)</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Management server</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Web management server/Operator Web Console</TD>
+              <TD Class="Data" bgcolor="#e6e6e6" align="center"><B>X<SUP CLASS="Emph">1</SUP></B></TD>
+              <TD Class="Data" bgcolor="#e6e6e6" align="center"><B>X<SUP CLASS="Emph">1</SUP></B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+			<TR>
+              <TD Class="LeftOpen">Command queue service (CQS)</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Deployment Service</TD>
+              <TD Class="Data" bgcolor="#e6e6e6" align="center"><B>X<SUP CLASS="Emph">1</SUP></B></TD>
+              <TD Class="Data" bgcolor="#e6e6e6" align="center"><B>X<SUP CLASS="Emph">1</SUP></B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Deployment Web Service</TD>
+              <TD Class="Data" bgcolor="#e6e6e6" align="center"><B>X<SUP CLASS="Emph">1</SUP></B></TD>
+              <TD Class="Data" bgcolor="#e6e6e6" align="center"><B>X<SUP CLASS="Emph">1</SUP></B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Windows agent</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Control Center console</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Operator Console</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD CLASS="BothOpen" BGCOLOR="#E6E6E6" COLSPAN="8">
+                <P CLASS="Table"><B>Note</B></P>
+                <P CLASS="Table"><B><SUP CLASS="Emph">1</SUP></B>&nbsp;The Web management server, Deployment Service, and Deployment Web Service only support 
+                  the 32-bit versions of Windows 2003 and Windows 2003 R2.</P>
+              </TD>
+            </TR>
+          </TABLE></P>
+
+          <P>The following table lists the databases that the QDB and CCDB support. The repositories support the 32- and 64-bit versions of the databases.</P>
+
+          <P><TABLE Class="Data" width="600">
+            <TR>
+              <TH Class="LeftOpen" rowspan="2">AppManager Component</TH>
+              <TH Class="RightOpen" colspan="4" align="center">Microsoft SQL Server</TH>
+            </TR>
+            <TR>
+              <TH Class="RightOpen" WIDTH="15%">2005</TH>
+              <TH Class="RightOpen" WIDTH="15%">2008</TH>
+              <TH Class="RightOpen" WIDTH="15%">2008 R2</TH>
+            <TR>
+            <TR>
+              <TD Class="LeftOpen">AppManager repository</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+            <TR>
+              <TD Class="LeftOpen">Control Center repository</TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="Data" align="center"><B>X</B></TD>
+              <TD Class="RightOpen" align="center"><B>X</B></TD>
+            </TR>
+          </TABLE></P>
+
+          <p>For the most recent information about third-party software requirements, see the 
+            <a href="http://www.netiq.com/support/am/supportedproducts/default.asp" target="_new">AppManager Supported Products Web 
+            page</a>.</p>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+
+          <a name="remoteinstallation"></a><h3>Remote Database Installations</h3>
+
+          <p>With AppManager 8.0.1, you can install QDBs and the CCDB to remote SQL Servers in your environment. You no longer have to 
+            run the setup program on the SQL Server.</p>
+			
+		<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+
+          <a name="improvedsecurity"></a><h3>Security Improvements</h3>
+
+          <p>AppManager 8.0.1 offers new features that improve and simplify security administration.</p>
+
+          <h4>FIPS Compliance</h4>
+
+          <p>AppManager 8.0.1 offers enhanced protection against security threats and compliance with United States federal 
+            government standards by supporting Federal Information Processing Standards (FIPS).</p>
+
+          <p>AppManager FIPS compliance consists of the following components:</p>
+
+          <ul>
+            <li>FIPS-compliant algorithms for the <strong>Encrypted communications only</strong> and <strong>Authentication and encrypted communications</strong> 
+              security levels</li>
+            <li>Control Center console FIPS-only compliance flag</li>
+          </ul>
+
+          <p>For more information about implementing FIPS compliance, see the <cite>Control Center User Guide for AppManager</cite>.</p>
+
+          <h4>Simplified Control Center Security Administration</h4>
+
+          <p>AppManager version 8.0.1 offers the following improvements to Control Center security administration:</p>
+
+          <dl>
+            <dt>Global permission sets</dt>
+              <dd>Global permission sets allow you to assign permissions that apply to all management groups in Control 
+                Center, reducing the need to add users to the Administrator group in order to give them permissions in all 
+                management groups.</dd>
+           
+            <dt>Permission inheritance by child management groups</dt>
+              <dd>Permissions you assign to a management group automatically apply to all children of that management 
+                group, eliminating the need to assign user groups or permission sets individually on each child management 
+                group.</dd>
+
+            <dt>Removal of dependencies between permissions</dt>
+              <dd>Previously, permission to perform certain activities depended on permission to perform other 
+                activities. Removal of these dependencies makes it easier for administrators to delegate activities without 
+                providing more permissions than necessary.</dd>
+
+            <dt>Separation of combined permissions</dt>
+              <dd>To allow for separation of responsibilities, some permissions that were combined are now separate 
+                permissions. For example, the Allowed to start/stop/close jobs permission is now three separate 
+                permissions.</dd>
+
+            <dt>Permissions for delegating management group administration</dt>
+              <dd>New permissions have been added to allow administrators to delegate administration of a section of the 
+                management group hierarchy to specific users or user groups without having to give them full administrator 
+                permissions.</dd>
+
+            <dt>Knowledge Script category permissions</dt>
+              <dd>Knowledge Script category permissions have been added to Control Center to allow administrators to use 
+                the Control Center console to control access to specific Knowledge Script categories.</dd>
+
+            <dt>Creation of read-only QDB accounts in Control Center</dt>
+              <dd>You can use the Control Center console to create users and register them with QDBs, and then assign the 
+                users to user groups with the required permissions. If a user only needs to view event and job details and charts, 
+                you can assign the user to a group with the Read Only permission set.</dd>
+
+            <dt>Default groups and permission sets</dt>
+              <dd>The Control Center console has a default set of user groups and permission sets that you can copy or modify 
+                to develop your own groups and permission sets.</dd>
+          </dl>
+
+          <p>For more information about Control Center security administration, see the <cite>Administrator Guide for 
+            AppManager</cite>.</p>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+
+          <a name="ccfeatures"></a><h3>Control Center Improvements</h3>
+
+          <p>Many useful functions that previously were only available through the Operator Console are now available in Control Center. You can now 
+            use Control Center to perform the following functions:</p>
+          <ul>
+            <li>Find and delete objects in a tree view.</LI>
+            <li>View servers and details, as well as sub-objects and details, in a tree view.</LI>
+            <li>View object status in a tree view.</LI>
+            <li>Drag and drop Knowledge Scripts to create jobs.</LI>
+            <li>Restrict access to Knowledge Script categories, either globally or per management group.</LI>
+          </ul>
+
+          <p>The Control Center user interface has been completely updated for significant improvements in performance and ease of use. These improvements include:
+	  
+		  <dl>
+			<dt>Windows ribbon bar</dt>
+			<dd>The ribbon bar provides familiar and fast access to essential Control Center functionality.</dd>
+			
+			<dt>Local and server-based filters</dt>
+			<dd>Filters improve usability by allowing you to display only information that is relevant to the task you are attempting to perform. Server-based filters improve performance by shifting data-handling overhead from the console to the 
+			CCDB and limiting the amount of information the console needs to handle. Local filters increase efficiency by allowing you to further refine the data available in the console after applying any server-based filters.</dt>
+			
+			<dt>Charts tab</dt>
+			<dd>The Charts tab allows you to locate and chart real-time data streams related to specific servers within Control Center. The Charts tab is available in the Server Information pane and Service Map Object Information pane.</dd>
+		 </dl>
+		 
+		 <P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+		  
+
+          <a name="AMHEalthModule"><H3>New AppManager Health Module</H3></a>
+
+          <P>The AppManager Health module provides Knowledge Scripts for monitoring the health and availability of 
+            AppManager components, including QDBs, the CCDB, management servers, agent computers, the command queue service, the Deployment Service, and the Deployment Web 
+			Service. The setup program installs this module during QDB installation. The module includes four new Knowledge Scripts, two Knowledge Script 
+            Groups (KSGs), and two Discovery Knowledge Scripts.</P>
+
+          <P>The following AM Health Knowledge Scripts are available in this release:</P>
+
+          <DL>
+            <DT><code>Discovery_AMHealth</code></DT>
+			<DD>Discovers AppManager server resources (QDB, management server, and agent) and Control Center server resources (CCDB, command queue service, and Deployment Service) installed on Microsoft Windows servers.</DD>
+            <DT><code>Discovery_AMHealthUNIX</code></DT>
+			<DD>Discovers AppManager agent resources installed on UNIX servers.</DD>
+            <DT><code>CCComponentsHealth</code></DT>
+			<DD>Monitors the health and availability of SQL Server resources associated with Control Center components.</DD>
+            <DT><code>HeartbeatWin</code></DT>
+			<DD>Monitors the AppManager agent heartbeat signal and job execution in a Microsoft Windows environment.</DD>
+            <DT><code>HeartbeatUNIX</code></DT>
+			<DD>Monitors the AppManager agent heartbeat signal in a UNIX environment.</DD>
+            <DT><code>QDBComponentsHealth</code></DT>
+			<DD>Monitors the health and availability of SQL Server resources associated with the QDB and the management server.</DD>
+            <DT><code>HealthCheckAMAgentComponents</code> Recommended Knowledge Script Group</DT>
+			<DD>Includes the <code>HeartbeatWin</code> and <code>HeartbeatUNIX</code> Knowledge Scripts.</DD>
+            <DT><code>HealthCheckAMCoreComponents</code> Recommended Knowledge Script Group</DT>
+			<DD>Includes the <code>CCComponentsHealth</code> and <code>QDBComponentsHealth</code> Knowledge Scripts.<DD>
+          </DL>
+		  
+		  <P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+
+          <a name="AMHEalthSQLJob"><H3>New AppManager Health Monitoring SQL Job</H3></a>
+
+          <P>AppManager now includes a SQL job (<code>NetIQ MS HealthCheck</code>) that monitors the overall health of the agents and management servers in your environment. You can configure this SQL job in the Control Center console to 
+		  specify a variety of parameters, including when to raise events as a percentage of down agents or management servers and the severity of these events. For more information, see the Help.</P>
+
+   		  <P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+		  
+		  	<A name="DeltaDiscovery"><H3>New Delta Discovery</H3></A>
+			<P>
+			AppManager version 8.0.1 provides the option to perform delta discoveries, which are more efficient than regular discoveries and require fewer system and network resources since they only send information about 
+			changes to managed resources to the QDB. Faster and more efficient discoveries enable you to keep better pace with a dynamic environment since you can perform more discoveries with the same available resources.
+			</P>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+						
+			<A name="MGI"><H3>Management Group Improvements</H3></A>
+			<P>
+			You can now add managed computers to a management group on an ad hoc basis as well as based on a view, server group, or rule. Management groups now support drag and drop for other management groups as well as 
+			individual computers. They also support the inheritance of security settings from parent management group to child management groups.
+			</P>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>			
+			
+			<A name="KSPropagation"><H3>New Knowledge Script Propagation Wizard</H3></A>
+			<P>
+			The Knowledge Script Propagation wizard provides an easy way to ensure your enterprise has the most recent versions of Knowledge Scripts by allowing you to identify and select renamed Knowledge Scripts and 
+			determine whether to update only the Knowledge Script, the Knowledge Script and any ad hoc jobs, or the Knowledge Script and any corresponding Knowledge Script Group members. The wizard also enables you to 
+			determine whether to update the Knowledge Script code (the logic of the Knowledge Script), the Knowledge Script properties (items such as the schedule, monitoring values, and advanced options), or both.
+			</P>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+			
+			<A name="KSReplication"><H3>New Knowledge Script Replication</H3></A>
+			<P>
+			Control Center offers a new option to replicate any additions, changes, or deletions made to Knowledge Scripts in the primary QDB to all other QDBs, regardless of the console where the Knowledge Script changes are 
+			made. This option makes it simple to ensure that any Knowledge Script changes you make are consistent throughout your managed environment. 
+			</P>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>			
+			
+			<A name="PackageUpdate"><H3>New Deployment Package Update Feature</H3></A>
+		    <p>
+			Control Center now makes it easy to determine if you have the most recent version of a deployment package before you distribute that package in your environment. In the Deployment view, select a deployment package 
+			and then in the Tasks pane, select the <strong>Check for Deployment Package Updates</strong> option. If the deployment package is not up to date, you can download the latest version by clicking the link provided. 
+			For more information, see the <cite>Control Center User Guide for AppManager</cite>.
+			</p>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+			
+			<A name="EventSeverity"><H3>New Event Severity Configuration Knowledge Script</H3></A>
+		    <p>
+			The new <code>AMAdmin_ConfigAdminEvents</code> Knowledge Script allows you to update event severity settings for agent and management server events without having to manually edit the registry. For more information 
+			about this Knowledge Script, see the <cite>AppManager for Microsoft Windows Management Guide</cite>.
+			</p>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+			
+			<A name="VersionManagement"><H3>New Version Management Feature</H3></A>
+		    <p>
+			AppManager now tracks version information on installed AppManager components in your environment, including the Control Center console, command queue service, and Deployment Service. This version information makes 
+			it easier for you to manage your AppManager installation by helping to ensure you have the most current AppManager components installed.
+			</p>
+			
+			<P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A></p>
+	
+          <A name="AM7Repositories"><H3>Support for AppManager 7.<cite>x</cite> Repositories</H3></A>
+
+          <P>Hotfix 73278 or later is required to support AppManager 7.0.1, 7.0.3, and AppManager 7 Platform Update QDBs added to 
+            AppManager 8.0.1 Control Center. The hotfix provides SQL scripts to update the repository 
+            tables to be compatible with AppManager 8.0.1. This hotfix is available on the AppManager 8.0.1 installation media in  
+            the <code>Install\Related Components\AM704_QDB_HF73278</code> folder.</P>
+
+          <P CLASS="TaskIntro">To apply hotfix 73278 and update the CCDB to AppManager 
+            8.0.1:</P>
+
+          <OL>
+            <LI>Attach the version 7.<cite>x</cite> QDB to Control Center.</LI>
+            <LI>Apply hotfix 73278 to the version 7.<cite>x</cite> QDB.</LI>
+            <LI>Update the CCDB to version 8.0.1.</LI>
+          </OL>
+
+          <P><TABLE WIDTH="90%"><TR><TD CLASS="BothOpenN">
+            <P CLASS="Table"><B>Caution</B></P>
+            <P CLASS="Table">If you reverse the order of steps 1 and 2 and apply hotfix 73278 before attaching 
+              the version 7.<cite>x</cite> QDB to Control Center, you must reapply hotfix 73278 before updating the CCDB to version 8.0.1. Otherwise, Control Center will experience synchronization errors with the 
+              version 7.<cite>x</cite> QDB.</P>
+          </TD></TR></TABLE></P>
+		  
+		  <P class=top><A href="#WhyInstallThisVersion">Return to Why Install This Version</A>
+		  <BR>
+		  <A href="#top">Return to Top</A></P>
+		 
+<!--
+*************************************************
+CHANGES
+*************************************************
+-->
+
+         <A NAME="Changes"></A><H2>Changes to Expected Behavior</H2>
+		 
+		 <p>AppManager version 8.0.1 includes several changes to expected behavior. The following sections provide more information:</p>
+		 
+		 <UL>
+            <LI><A HREF="#filtersforviews">Filter Functionality for Views</A></LI>
+			<li><a href="#propertiespropagation">Properties Propagation for Action Knowledge Scripts</a></li>
+			<li><a href="#wildcards">Wildcard Characters *, %, and ? Use <kbd>Is Like</kbd> and <kbd>Is Not Like</kbd> Instead of <kbd>Equal</kbd> and <kbd>Not Equal</kbd></a></li>
+			<li><a href="#removedjobs">Control Center Repository Upgrade Removes Two SQL Jobs</a></li>
+			<li><a href="#removedSQLagentjob">NetIQ Policy for CCMP SQL Agent Job Is Removed</a></li>
+		</ul>
+		 
+		 <a name="filtersforviews"></a><H3>Filter Functionality for Views</H3>
+		 
+		 <p>AppManager version 8.0.1 includes changes to the way filters for views function:</p>
+		 
+		 <ul>
+		 <li>If you create a view with filters that use the same condition multiple times for the same field, AppManager treats the filters as an OR operation. For 
+		 example, a view based on the following filters:<BR>
+		 KS NOT EQUAL A<BR>
+		 KS NOT EQUAL B<BR>
+		 would include all Knowledge Scripts since the first filter would include Knowledge Script B and the second filter would include Knowledge Script A.  
+		 </li>
+		 
+		 <li>
+		 If you create a view with filters that use the <kbd>Is Like</kbd> or <kbd>Is Not Like</kbd> conditions and want the filters to return data that matches or does not match all or part of the specified value, 
+		 you must include the asterisk (*) wildcard character with the value. For example, to include any Knowledge Script beginning with ABC, you would create 
+		 the following filter:<BR>
+		 KSName Is Like ABC*
+		 </li>
+		 </ul>
+
+         <P class=top><A href="#Changes">Return to Changes to Expected Behavior</A>
+		 
+		 <A NAME="propertiespropagation"></A><H3>Properties Propagation for Action Knowledge Scripts</H3>
+		 
+		 <p>With AppManager version 8.0.1, when you change the properties of an Action Knowledge Script that belongs to a Knowledge Script Group, AppManager propagates the changes to each Knowledge Script Group member 
+		 to which you added the action and also to the monitoring policy jobs for the Knowledge Script Group.</p>
+	
+         <P class=top><A href="#Changes">Return to Changes to Expected Behavior</A>		 
+		 
+		 <A NAME="wildcards"></A><H3>Wildcard Characters *, %, and ? Use <kbd>Is Like</kbd> and <kbd>Is Not Like</kbd> Instead of <kbd>Equal</kbd> and <kbd>Not Equal</kbd></H3>
+
+         <p>With Control Center version 8.0.1, when you create filters that use the asterisk (*), percent sign (%), and question mark (?) wildcard characters, use the <kbd>Is Like</kbd> and 
+		 <kbd>Is Not Like</kbd> operators. With previous Control Center versions, filters with wildcard characters used the <kbd>Equal</kbd> and <kbd>Not Equal</kbd> operators.</p>
+		 
+		 <P class=top><A href="#Changes">Return to Changes to Expected Behavior</A>
+		 
+		  <A NAME="removedjobs"></A><H3>Control Center Repository Upgrade Removes Two SQL Jobs</H3>
+
+          <P>Upgrading a CCDB to version 8.0.1 removes the following SQL jobs:</P>
+
+          <UL>
+            <LI><code>NetIQ CC Minutely Task</code></LI>
+            <LI><code>NetIQ CC Upgrade QDB 6.0. to 7.0 Through Linked Server in CCDB Task</code></LI>
+          </UL>
+
+          <P>AppManager no longer requires these jobs. <small>(DOC291104)</small></P>
+		 
+	      <P class=top><A href="#Changes">Return to Changes to Expected Behavior</A>
+		 
+		  <A NAME="removedSQLagentjob"></A><H3>NetIQ Policy for CCMP SQL Agent Job Is Removed</H3>
+
+          <P>AppManager no longer includes SQL agent job <code>NetIQ Policy for CCMP</code>. <small>(DOC292008)</small></P>
+			      
+		  <P class=top><A href="#Changes">Return to Changes to Expected Behavior</A>
+		 <BR>
+		 <A href="#top">Return to Top</A></P>
+<!--
+*************************************************
+AM VERSIONS SUPPORTED FOR UPGRADE
+*************************************************
+ -->
+
+          <A NAME="AMVersionsSupportedForUpgrade"></A><H2>AppManager Versions Supported for Upgrade</H2>
+		  
+          <p>The Windows agent is the only component you can directly upgrade to AppManager 8.0.1 from version 6.0 or 7.0. To upgrade 
+            other version 6.0 or 7.0 components to version 8.0.1, you can either uninstall them before installing version 8.0.1, or 
+            first upgrade them to a supported AppManager version as described in the following table. For more information, see the <cite>Upgrade and Migration Guide for AppManager</cite>.</p>
+		  
+          <p><TABLE CLASS="Data" WIDTH="600">
+            <TR>
+              <TH CLASS="OpenLeft" WIDTH="40%" ALIGN="Left">Component</th>
+              <TH CLASS="OpenRight" WIDTH="60%" >AppManager Versions Supported for Upgrade</th>
+            </tr>
+            <TR>
+              <TD CLASS="LeftOpen">AppManager repository (QDB)</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.1<br> 7.0.3 <br>AppManager 7 Platform Update</TD>
+            </TR>
+            <TR>
+              <TD CLASS="LeftOpen">Management server</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.1<br> AppManager 7 Platform Update</TD>
+            </TR>
+            <TR>
+              <TD CLASS="LeftOpen">Web management server</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.1</TD>
+            </TR>
+			<TR>
+              <TD CLASS="LeftOpen">Control Center repository (CCDB)</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.4<br> AppManager 7 Platform Update</TD>
+            </TR>
+            <TR>
+              <TD CLASS="LeftOpen">Command queue service (CQS)</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.4<br> AppManager 7 Platform Update</TD>
+            </TR>
+            <TR>
+              <TD CLASS="LeftOpen">Deployment Service</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.4<br> AppManager 7 Platform Update</TD>
+            </TR>
+            <TR>
+              <TD CLASS="LeftOpen">Deployment Web Service</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.4<br> AppManager 7 Platform Update</TD>
+            </TR>
+            <TR>
+              <TD CLASS="LeftOpen">Control Center console</TD>
+              <TD CLASS="RightOpen" ALIGN="Center">7.0.4<br> AppManager 7 Platform Update</TD>
+            </TR>
+          </table></p>
+		  
+          <P class=top><A href="#top">Return to Top</A></P> 
+
+<!--
+*************************************************
+KNOWN ISSUES
+*************************************************
+ -->
+
+          <A NAME="KnownIssues"></A><H2>Known Issues</H2>
+
+          <P>NetIQ Corporation strives to ensure our products provide quality solutions for your enterprise software 
+            needs. The following issues are currently being researched. If you need further assistance with any issue, 
+            please contact <A HREF="http://www.netiq.com/support" target="_new">Technical Support</A>.</P>
+          <UL>
+            <LI><A HREF="#issue10">Deployment Service Might Not Start after Upgrade</A></LI>
+            <LI><A HREF="#issue25">Cluster Objects Not Displayed as Discovered Resources in Master View Snapshots</A></LI>
+            <LI><A HREF="#issue13">Removed Repositories Persist in Create New Rule Database List</A></LI>
+            <LI><A HREF="#issue14">NetIQ Configuration Checker Does Not Support 64-bit Windows 2008 or SQL Server 2008</A></LI>
+            <LI><A HREF="#issue16"><code>AMAdmin_UpgradeJobs</code> Knowledge Script Lists Jobs for Which No Upgrade Is Available</A></LI>
+            <LI><A HREF="#issue17">AppManager Roles Might Disappear from Security Manager after Creating or Importing Users from Control Center Console</A></LI>
+            <LI><A HREF="#issue24">The <code>AMHealth_HeartBeatWin</code> Knowledge Script Returns &ldquo;Unable to Process Jobs List&rdquo; for XP Computer</A></LI>
+            <LI><A HREF="#issue21"><code>Discovery_AMHealth</code> Knowledge Script Might Not Discover Roles</A></LI>
+            <LI><A HREF="#issue37">Web Console Does Not Disable Session after Session Timeout</A></LI>
+            <LI><A HREF="#issue38">Web Console Is Not FIPS-Compliant</A></LI>
+            <LI><A HREF="#issue40">Web Console Chart Component Does Not Support Internet Explorer 64-bit Versions</A></LI>
+            <LI><A HREF="#issue42">A Management Group Rule for &ldquo;Windows 2008 R2 Only&rdquo; Includes Windows 7</A></LI>
+            <LI><A HREF="#issue44">Service Map View Not Removed When QDB Removed</A></LI>
+            <LI><A HREF="#issue47">Canceling a Component Upgrade Does Not Restore Previous Version</A></LI>
+            <LI><A HREF="#issue49">Control Center on Case-sensitive SQL Server Allows Duplicated Case-insensitive QDBs</A></LI>
+            <LI><A HREF="#issue7">Operator Console Displays Two Objects after Management Server and Agent Installation Using FQDN or IP Address, and CCDB Role Not Discovered</A></LI>
+            <LI><A HREF="#issue20">Change to Case of Knowledge Script Parameters Not Detected While Job Is Running</A></LI>
+            <LI><A HREF="#issue26"><code>NT_Discovery</code> Knowledge Script Does Not Support Agents on XP and Vista FDCC Computers</A></LI>
+			<LI><A HREF="#issue53">Data in the Web Console Does Not Update</A></LI>
+			<LI><A HREF="#issue58">UNIX Agents No Longer Available When You Enforce FIPS Compliance in Control Center Console</a></LI>
+            <LI><A HREF="#issue2">Analysis Center Does Not Recognize Duplicated Management Group Names</A></LI>
+            <LI><A HREF="#issue3">Analysis Center Does Not Retain Management Group Hierarchical Relationships</A></LI>
+			<LI><A HREF="#issue60">Possible False AM Health Events</a></LI>
+			<LI><A HREF="#issue61">Passwords Do Not Support Some Extended ASCII Characters</a></LI>
+			<LI><A HREF="#issue62">Actions Not Generated on Destination Computer Using a Proxy Agent from a Different QDB</A></LI>
+			<LI><A HREF="#issue63">Monitoring Policy Jobs Stopped and Knowledge Script Group Members Erroneously Removed from Non-primary QDBs</A></LI>
+			<LI><A HREF="#issue64">Changes to Actions in Knowledge Script Groups Not Propagated to Monitoring Policies for Primary QDB</A></LI>
+		  </UL>
+<!-- ISSUE -->
+          <A NAME="issue10"></A><H3>Deployment Service Might Not Start after Upgrade</H3>
+
+          <P>The Deployment Service might not start after an upgrade from AppManager 7.<cite>x</cite> to AppManager 8.0.1 because the upgrade 
+            process might clear the Windows authentication password and leave registry key 
+            <code>HKEY_LOCAL_MACHINE\SOFTWARE\NetIQ\AppManager\Control Center\1.0\CCDB\WindowsAuthPass</code> with an 
+            empty value. <small>(ENG299565)</small></P>
+			
+			<P>To resolve this issue, reset the password for the Deployment Service.</p>
+			
+			<p class="taskintro">To reset the Deployment Service password for Windows authentication:</p>
+			<ol>
+				<li>From the command line, run the <code>DeploymentService.exe</code> file and specify the user name and password that you used when you installed the Deployment Service. 
+				<code>DeploymentService.exe</code> is located in the <code>..\Program Files\NetIQ\AppManager\Control Center\bin</code> folder. For example:</li>
+				<p class="indent"><code>DeploymentService.exe -setwindowsauth &lt;UserName&gt; &lt;Password&gt;</code></p>
+				<li>Start the Deployment Service.</li>
+			</ol>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue25"></A><H3>Cluster Objects Not Displayed as Discovered Resources in Master View Snapshots</H3>
+
+          <P>Add Discovered Resources does not display top-level cluster objects for snapshots of the Master view. There is no 
+            workaround for this issue. <small>(ENG287417)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue13"></A><H3>Removed Repositories Persist in Create New Rule Database List</H3>
+
+          <P>QDBs removed from an AppManager installation can persist in the Database list for the Create 
+            New Rule action. The QDB updates a table used to populate the list, but does not update the 
+            table when you remove the QDB.</P>
+
+          <P>If you create a rule for a QDB that was removed, the rule is not invoked while the QDB does not 
+            exist but will be invoked if you re-add the QDB. <small>(ENG289416)</small>
+ 
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue14"></A><H3>NetIQ Configuration Checker Does Not Support 64-Bit Windows 2008 or SQL Server 2008</H3>
+
+          <P>The NetIQ Configuration Checker does not support and will return incorrect results for the following environments:</P>
+
+          <UL>
+            <LI>Windows Server 2008 64-bit</LI>
+            <LI>SQL Server 2008 64-bit</LI>
+          </UL>
+
+          <P>NetIQ Corporation recommends that you do not use the Configuration Checker in 64-bit environments. <small>(ENG292151)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue16"></A><H3><code>AMAdmin_UpgradeJobs</code> Knowledge Script Lists Jobs for which No Upgrade Is Available</H3>
+
+          <P>Running the <code>AMAdmin_UpgradeJobs</code> Knowledge Script against an agent can return jobs for which no upgrade is available. 
+            This is because the Knowledge Script returns all agent jobs whose version is less than the Knowledge Script 
+            version. <small>(ENG285519)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue17"></A><H3>AppManager Roles Might Disappear from Security Manager after Creating or Importing Users from Control Center Console</H3>
+
+          <P>AppManager roles might disappear from the AppManager Security Roles in Security Manager after you create or import users from the 
+            Control Center console. All security roles except Read-Only User might disappear. You can resolve this 
+            issue by selecting <B>Security &gt; Generate Predefined Roles</B> to add the roles back. 
+            <small>(ENG288136)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue24"></A><H3>The <code>AMHealth_HeartBeatWin</code> Knowledge Script Returns &ldquo;Unable to Process Jobs List&rdquo; for XP Computer</H3>
+
+          <P>The <code>AMHealth_HeartBeatWin</code> Knowledge Script running against a Windows XP computer can fail to communicate with the 
+            agent and return the following message:</P>
+
+          <P Class="Indent"><code>AppManager V3.1: Unable to process job list - failed to retrieve joblist information.</code></P>
+
+          <P>This failure occurs because RPC on Windows XP requires that all RPC callers must be able to authenticate using NT 
+            LAN Manager (NTLM). The <code>AMHealth_HeartBeatWin</code> Knowledge Script uses RPC calls but does not authenticate using NTLM.</P>
+
+          <P>To work around this issue, set the following registry entries to zero and reboot the Windows XP computer:</P>
+
+          <p>
+<table class="Warning" cellspacing="0">
+<tr>
+	<td class="WarningIcon" nowrap></td>
+
+	<td class="WarningText">
+	<p class="WarningText">
+		<b>Warning</b><br />
+		Be careful when editing your Windows registry. If there is an error in your registry, your computer might
+become nonfunctional. If an error occurs, you can restore the registry to its state when you last
+successfully started your computer. For more information, see the Help for the Windows Registry Editor.
+	</p>
+	</td>
+</tr>
+</table>
+</p>
+
+		  
+		  <UL>
+            <LI><code>HKLM\Software\Policies\Microsoft\Windows NT\RPC\EnableAuthEpResolution</code></LI>
+            <LI><code>HKLM\Software\Policies\Microsoft\Windows NT\RPC\RestrictRemoteClients</code></LI>
+          </UL>
+
+          <P>This issue does not affect communication between the management server and the agent because the management server 
+            does not make RPC calls to the agent computer. <small>(DOC292709)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue21"></A><H3><code>Discovery_AMHealth</code> Knowledge Script Might Not Discover Roles</H3>
+
+          <P>You must upgrade the local agent component on QDB and CCDB computers to 
+            successfully run jobs from the new AppManager Health module. Otherwise, the <code>Discovery_AMHealth</code> Knowledge Script might not discover and display the repository roles in the Control Center and 
+            Operator Consoles. The installation process does not remind you to upgrade the repository agents. 
+            <small>(ENG300814)</small>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue37"></A><H3>Web Console Does Not Disable Session after Session Timeout</H3>
+
+          <P>The Web Console does not disable the session and return to the log on prompt after a session timeout. The session 
+            continues to be active and accessible. <small>(ENG291760)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue38"></A><H3>Web Console Is Not FIPS-Compliant</H3>
+
+          <P>The Web Console is not FIPS-compliant. SQL accounts are enabled for the Web Console even when the 
+            operating system is using FIPS-compliant algorithms for encryption, hashing, and signing. 
+            <small>(ENG291369)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue40"></A><H3>Web Console Chart Component Does Not Support Internet Explorer 64-bit Versions</H3>
+
+          <P>The Web Console Chart Component version 7.2 does not support Internet Explorer 64-bit versions. You can only use the 
+            component with 32-bit versions of Internet Explorer. <small>(DOC273793)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue42"></A><H3>A Management Group Rule for &ldquo;Windows 2008 R2 Only&rdquo; Includes Windows 7</H3>
+
+          <P>A management group based on the rule <B>NT Version > Windows 2008 R2 only</B> will include both Windows Server 2008 R2 
+            and Windows 7 computers. The version number used to evaluate the rule is the same for both operating systems. 
+            <small>(ENG291272)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue44"></A><H3>Service Map View Not Removed When QDB Removed</H3>
+
+          <P>Removing a QDB does not automatically remove a service map view belonging to the QDB. The 
+            service map view icon flashes in the Control Center console tree view and the service map view objects persist but no 
+            longer have any associated service map object information. The issue will be resolved within 24 hours when the Control Center repository daily task runs. 
+			To immediately resolve the issue, run the daily task. <small>(ENG302318)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue47"></A><H3>Canceling a Component Upgrade Does Not Restore Previous Version</H3>
+
+          <P>If you begin to update a previous version of an AppManager component and cancel the upgrade before it completes, the 
+            setup program removes the upgraded component but does not restore the previous version of the component. You cannot run the upgrade again 
+			to obtain a working component. You must reinstall the previous component. <small>(DOC299125)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue49"></A><H3>Control Center on Case-sensitive SQL Server Allows Duplicated Case-insensitive QDBs</H3>
+
+          <P>When a case-insensitive SQL server hosts a QDB and a case-sensitive SQL server hosts the CCDB, Control Center will not alert or prevent you from adding the QDB multiple times if 
+            you vary the name case to be unique under case-sensitive comparison.</P>
+
+          <P>For example, you can add the case-insensitive QDB named QDB01 to a case-sensitive CCDB as QDB01, 
+            qdb01, and Qdb01. Control Center creates three objects, QDB01, qdb01, and Qdb01, but the case-insensitive SQL server
+            resolves queries for the three objects to the QDB named QDB01. Control Center creates duplicate information, 
+            for example, agents and jobs, for each repository object.<P>
+
+          <P>Duplicate repository objects will report synchronization errors.</P>
+
+          <P>There is no workaround for this issue. NetIQ Corporation recommends that you consider case sensitivity when creating and naming 
+            AppManager and Control Center repositories. <small>(ENG303451)</small>
+
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue7"></A><H3>Operator Console Displays Two Objects after Management Server and Agent Installation Using FQDN or IP Address, and CCDB Role Not Discovered</H3>
+
+          <P>The Operator Console displays two objects after you install a management server and agent to a computer using the 
+            fully-qualified domain name or IP address. One object has the fully-qualified domain name or IP address and the second 
+            object has the NETBIOS name. After installation, the <code>Discovery_AMHealth</code> Knowledge Script does not discover the CCDB role. 
+			You can work around this issue by specifying the NETBIOS name during installation or deleting the unwanted duplicate object. <small>(ENG213340, ENG303092)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue20"></A><H3>Change to Case of Knowledge Script Parameters Not Detected While Job Is Running</H3>
+
+          <P>Although Knowledge Script parameters are case sensitive, AppManager does not detect a change to the case of a single character in a parameter while 
+            the Knowledge Script job is running and does not restart the job. To avoid this issue, change the case 
+            of multiple characters or change another string characteristic, for example, the spelling or length, in addition to 
+            the character case change. <small>(ENG297580)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue26"></A><H3><code>NT_Discovery</code> Knowledge Script Does Not Support Agents on XP and Vista FDCC Computers</H3>
+
+          <P>The <code>NT_Discovery</code> Knowledge Script does not support agents on Windows XP and Windows Vista computers running 
+            the Federal Desktop Core Configuration&nbsp;(FDCC).&nbsp;<small>(ENG288407)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+		  
+<!-- ISSUE -->	
+		  <A NAME="#issue53"></A><H3>Data in the Web Console Does Not Update</H3>
+		  <P>In some cases, chart data in the Web Console does not update after new data is available, even after attempting to manually refresh the data. A workaround for this 
+		  issue is to disable page caching in the Web browser. The steps to follow to disable caching vary from browser to browser. The steps for Internet Explorer 8.0 are provided here. <small>(ENG305405)</small></P>
+		  
+		  <P CLASS="TaskIntro">To disable page caching in Internet Explorer 8.0:</P>
+		  <ol>
+			<li>On the Tools menu, select <b>Internet Options</b>.</li>
+			<li>On the General tab, under Browsing history, click <b>Settings</b>.</li>
+			<li>Select the option to check for newer versions of stored pages <b>Every time I visit the webpage</b>.</li>
+			<li>Click <b>OK</b>, and then click <b>OK</b> again.</li>
+		  </ol>
+		  
+		  <p>Note that this setting disables caching for all Web pages, not just <code>.ASP</code> pages.</p>
+		  
+		 <p class=top><A href="#KnownIssues">Return to Known Issues</A></p>
+
+<!-- ISSUE -->
+          <A NAME="issue58"></A><H3>UNIX Agents No Longer Available When You Enforce FIPS Compliance in Control Center Console</H3>
+
+          <P>If you configure Control Center to use only FIPS-compliant algorithms for secure communication between AppManager components, you can no longer manage any UNIX resources in AppManager. 
+		  Version 7.1 of the UNIX agent does not support FIPS-compliant algorithms and cannot communicate with Control Center if you select the FIPS option. <small>(ENG307777)</small></P>
+		  
+		<p class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+		
+<!-- ISSUE -->
+          <A NAME="issue2"></A><H3>Analysis Center Does Not Recognize Duplicated Management Group Names</H3>
+
+          <P>Control Center allows you to create multiple management groups with the same name if they have different 
+            parents. Analysis Center does not recognize this distinction and assumes the names are duplicates. Analysis 
+            Center retains only the first of the duplicate management groups and discards the rest. 
+            <small>(ENG298598)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue3"></A><H3>Analysis Center Does Not Retain Management Group Hierarchical Relationships</H3>
+
+          <P>Analysis Center does not retain management group hierarchical relationships established in Control Center. 
+            For example, if Control Center displays management group MG2 as a child of management group MG1, Analysis 
+            Center does not retain this relationship and displays all management group instances in a single flat list. 
+            <small>(ENG298599)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A></P>
+
+<!-- ISSUE -->
+          <A NAME="issue60"></A><H3>Possible False AM Health Events</H3>
+		  
+		  <P>When installing the AppManager for Microsoft Windows module or upgrading from AppManager version 7.<cite>x</cite> to AppManager version 8.0.1, you might see false AM Health events indicating that an agent computer does not have the minimum 
+		  required version of the AppManager for Microsoft Windows module installed (version 7.6.209.0 or greater). These false errors occur when the <code>HealthCheckAMAgentComponents</code> Knowledge Script Group runs as a policy of the Agent Managed Computers management group 
+		  before you are able to install or upgrade the AppManager for Microsoft Windows module on the agent computer. By the time you complete the installation or upgrade, the agent computer has the correct version of the 
+		  AppManager for Microsoft Windows module even though the AM Health event indicates otherwise. You can safely ignore these false events. <small>(ENG305805)</small></P>
+		  
+		  <P class=top><A href="#KnownIssues">Return to Known Issues</A>
+
+<!-- ISSUE -->
+          <A NAME="issue61"></A><H3>Passwords Do Not Support Some Extended ASCII Characters</H3>
+
+          <P>The AppManager services, such as the Deployment Service, cannot encrypt the extended ASCII characters that you can type by combining the <strong>Alt</strong> key with the decimal equivalent of those characters. 
+		  For example, a superscript numeral 2, which you type by holding down the <strong>Alt</strong> key and typing <strong>253</strong>, cannot be encrypted. If you use these characters in your passwords, AppManager will not function correctly. <small>(DOC313301)</small></P>
+
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A>
+
+<!--- ISSUE -->
+		  <A NAME="issue62"></A><H3>Actions Not Generated on Destination Computer Using a Proxy Agent from a Different QDB</H3>		  
+		  
+		  <p>To run an action on a proxy agent, the proxy agent and the destination computer must belong to the same QDB. Even though Control Center allows you to select a proxy agent that belongs to a different QDB 
+		  than the destination computer and AppManager runs the Knowledge Script job and generates events on the destination computer, AppManager does not generate the action on the destination computer. <small>(DOC315626)</small></p>
+		  
+          <P class=top><A href="#KnownIssues">Return to Known Issues</A>
+
+<!--- ISSUE -->
+          <A NAME="issue63"></A><H3>Monitoring Policy Jobs Stopped and Knowledge Script Group Members Erroneously Removed from Non-primary QDBs</H3>
+		  
+		  <p>If you delete a Knowledge Script Group that is running as a monitoring policy on a management group that includes only servers from non-primary QDBs, even though the Queue Manager contains 
+		  a message that the deletion is not allowed because the Knowledge Script Group is part of a monitoring policy, AppManager removes the monitoring policy jobs from the servers and the 
+		  members of the Knowledge Script Group from the non-primary QDBs. <small>(ENG315637)</small></p>
+		  
+		  <P class=top><A href="#KnownIssues">Return to Known Issues</A>	  
+
+<!--- ISSUE -->
+          <A NAME="issue64"></A><H3>Changes to Actions in Knowledge Script Groups Not Propagated to Monitoring Policies for Primary QDB</H3>		  
+		  
+		  <P>When you change the properties of an Action Knowledge Script that belongs to a Knowledge Script Group, AppManager propagates the change to the Knowledge Script Group members but 
+		  does not propagate the change to monitoring policies for the Knowledge Script Group and does not restart the monitoring policy jobs for the primary QDB. AppManager does restart the 
+		  monitoring policy jobs for non-primary QDBs. <small>(DOC315625)</small></P>
+		  
+		  <P class=top><A href="#KnownIssues">Return to Known Issues</A>
+		  <BR>
+		  <A href="#top">Return to Top</A></P>
+
+<!-- ************************************************* -->
+<!--        Additions to Documentation section         -->
+<!-- ************************************************* -->
+
+<A NAME="AdditionstoDocumentation"></A>
+<H2>
+Additions to Documentation
+</H2>
+
+<p>The following are additions to the AppManager documentation for this release:</p>
+
+<ul>
+<LI><A HREF="#doc0">Modifying AM Health Monitoring for Individual Agents</A></LI>
+<LI><A HREF="#doc1">Recommended Order for Manually Stopping the Agent Services</A></LI>
+<LI><A HREF="#doc2">Installing Multiple Components on the Same Computer</A></LI>
+<LI><A HREF="#doc3">Installing Control Center Services on Version 7.<cite>x</cite> CCDB Computer When the Services Did Not Previously Exist</A></LI>
+</ul>
+
+<A NAME="doc0"></A><H3>Modifying AM Health Monitoring for Individual Agents</H3>
+
+<P>By default, the Control Center console monitors the health of every discovered AppManager agent. It does this with the <code>HealthCheckRuleForAgents</code> rule, which includes all agents 
+managed by a version 8.0.1 QDB in the Agent Managed Computers management group. To stop AM Health monitoring of an agent, modify the <code>HealthCheckRuleForAgents</code> rule to exclude the 
+agent you no longer want to monitor. <small>(DOC303472)</small></p>
+		  
+<P CLASS="TaskIntro">To exclude an agent from AM Health monitoring:</P>
+          <OL>
+            <LI>Start the Control Center console.</LI>
+            <LI>In the Enterprise Layout pane, click the <strong>Agent Managed Computers</strong> group.</LI>
+            <LI>In the Tasks pane, click <B>Management Group Properties > Members</B>.</LI>
+            <LI>In the Management Group Properties window, on the Members tab, click the <strong><code>HealthCheckRuleForAgents</code></strong> rule, and then click <B>Modify</B>.</LI>
+			<LI>Click the top level of the rule expression in the <b>Rule Expressions</b> field (the text "Has all of the following").</LI>
+			<LI>Click <B>New Template > Has NONE of the following</B>.</LI>
+			<LI>In the Expression Templates field, click the <strong>Computer List Match</strong> template, and then click <B>Add to Rule</B>.</LI>
+			<LI>In the Rule Expressions field, click <B>[Strings (delimited by ,)]</B></LI>.
+			<LI>Enter the name of the computer or computers with agents that you want to exclude from AM Health monitoring, separated by commas, and then click <B>OK</B>.</LI>
+			<LI>Click <B>OK</B> on the Modify Rule window.</LI>
+			<LI>Click <B>Yes</B> on the confirmation window.</LI>
+			<LI>Click <B>OK</B> on the Management Group Properties window.</LI>
+          </OL>
+		  
+<P class=top><A href="#AdditionstoDocumentation">Return to Additions to Documentation</A>
+		  
+<A NAME="doc1"></A><H3>Recommended Order for Manually Stopping the Agent Services</H3>
+
+<p>If you need to stop and start the NetIQ AppManager Client Resource Monitor (<code>NetIQmc</code>) and NetIQ AppManager Client Communication Manager (<code>NetIQccm</code>) agent services, 
+NetIQ Corporation recommends doing so in a specific order or you might encounter problems. <small>(ENG306997)</small></p>
+		  
+		  <P CLASS="TaskIntro">To stop and start agent services:</P>
+		  <ol>
+			<li>Stop the <code>NetIQmc</code> service.</li>
+			<li>Stop the <code>NetIQccm</code> service.</li>
+			<li>Start the <code>NetIQccm</code> service.</li>
+			<li>Start the <code>NetIQmc</code> service.</li>
+		  </ol>
+		  
+<P class=top><A href="#AdditionstoDocumentation">Return to Additions to Documentation</A>
+
+<A NAME="doc2"></A><H3>Installing Multiple Components on the Same Computer</H3>
+
+<p>If you install more than one AppManager component on the same computer, you must install the components in the same root directory structure. If your installation requires you to install to different root 
+directories on the same computer, such as upgrading an AppManager version 7.<cite>x</cite> installation where components are already installed in different directories, contact 
+<A HREF="http://www.netiq.com/support" target="_new">Technical Support</A> for a workaround. <small>(DOC306449)</small></P>
+
+<P class=top><A href="#AdditionstoDocumentation">Return to Additions to Documentation</A>
+
+<A NAME="doc3"></A><H3>Installing Control Center Services on Version 7.<cite>x</cite> CCDB Computer When the Services Did Not Previously Exist</H3>
+
+<P>On a computer where a version 7.<cite>x</cite> CCDB is installed but no AppManager services are installed, additional steps are required to install version 8.0.1 AppManager services such as the 
+command queue service or Deployment Service. The steps vary depending on whether you have already upgraded the CCDB to version 8.0.1. <small>(ENG307784)</small></P>
+		
+		<P class="TaskIntro">To install AppManager version 8.0.1 services if you have not upgraded the CCDB to version 8.0.1:</P>
+		<ol>
+			<li>On the CCDB computer, install the AppManager version 7.<cite>x</cite> service or services you want available as version 8.0.1 services.</li>
+			<li>Upgrade the CCDB and any services to version 8.0.1. For more information about upgrading, see the <I>Upgrade and Migration Guide for AppManager</I>.</li>
+		</ol>
+		
+		<P class="TaskIntro">To install AppManager version 8.0.1 services if you have already upgraded the CCDB to version 8.0.1:</P>
+		<ol>
+			<li>Use Microsoft SQL Server Management Studio to back up the CCDB. For more information about backing up and restoring AppManager databases, see the <I>Upgrade and Migration Guide for AppManager</I>.</li>
+			<li>Uninstall the CCDB using Control Panel.</li>
+			<li>Reinstall the CCDB using <code>AMSetup.exe</code>.</li>
+			<li>Use Microsoft SQL Server Management Studio to restore the backed up version 8.0.1 CCDB.</li>
+			<li>Install the AppManager version 8.0.1 services you want, such as the Deployment Service.</li>
+		</ol>
+		
+<P class=top><A href="#AdditionstoDocumentation">Return to Additions to Documentation</A>
+<BR>
+<A href="#top">Return to Top</A></P>
+
+<!---
+*************************************************
+CONTACT INFORMATION
+*************************************************
+ -->
+
+          <A NAME="ContactInfo"></A><H2>Contact Information</H2>
+
+          <P>Our goal is to provide documentation that meets your needs. If you have suggestions for improvements, 
+            please email <a href="mailto:Documentation-Feedback@netiq.com">Documentation-Feedback@netiq.com</a>. We 
+            value your input and look forward to hearing from you.</P>
+          <P>For detailed contact information, see the <a href="http://www.netiq.com/support/process.asp#phone" target="_new">Support Contact 
+            Information Web site</a>.</P>
+          <p>For interactive conversations with your peers and NetIQ experts, become an active member of 
+            <a href="http://community.netiq.com/" target="_new">Qmunity</a>, our community Web site that offers product forums, 
+            product notifications, blogs, and product user groups.</p>
+  
+          <P class=top><A href="#top">Return to Top</A></P>
+
+<!--
+*************************************************
+LEGAL NOTICE
+*************************************************
+ -->
+
+          <A NAME="Legal"></A><H2>Legal Notice</H2>
+
+          <P class="legal">NetIQ AppManager is covered by United States Patent No(s): 05829001, 05986653, 05999178, 06078324, 06397359,
+06408335.</P>
+		  
+		  <P class=Legal>THIS DOCUMENT AND THE SOFTWARE DESCRIBED IN THIS DOCUMENT ARE FURNISHED UNDER AND ARE SUBJECT 
+            TO THE TERMS OF A LICENSE AGREEMENT OR A NON-DISCLOSURE AGREEMENT. EXCEPT AS EXPRESSLY SET FORTH IN SUCH 
+            LICENSE AGREEMENT OR NON-DISCLOSURE AGREEMENT, NETIQ CORPORATION PROVIDES THIS DOCUMENT AND THE SOFTWARE 
+            DESCRIBED IN THIS DOCUMENT &quot;AS IS&quot; WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, 
+            INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR 
+            PURPOSE. SOME STATES DO NOT ALLOW DISCLAIMERS OF EXPRESS OR IMPLIED WARRANTIES IN CERTAIN TRANSACTIONS; 
+            THEREFORE, THIS STATEMENT MAY NOT APPLY TO YOU.</P>
+          <P class=Legal>This document and the software described in this document may not be lent, sold, or given away 
+            without the prior written permission of NetIQ Corporation, except as otherwise permitted by law. Except as 
+            expressly set forth in such license agreement or non-disclosure agreement, no part of this document or the 
+            software described in this document may be reproduced, stored in a retrieval system, or transmitted in any 
+            form or by any means, electronic, mechanical, or otherwise, without the prior written consent of NetIQ 
+            Corporation. Some companies, names, and data in this document are used for illustration purposes and may not 
+            represent real companies, individuals, or data.</P>
+          <P class=Legal>This document could include technical inaccuracies or typographical errors. Changes are 
+            periodically made to the information herein. These changes may be incorporated in new editions of this 
+            document. NetIQ Corporation may make improvements in or changes to the software described in this document 
+            at any time.</P>
+          <P class=Legal><B>&copy; 2012 NetIQ Corporation. All rights reserved.</B></P>
+          <P class=Legal>U.S. Government Restricted Rights: If the software and documentation are being acquired by or 
+            on behalf of the U.S. Government or by a U.S. Government prime contractor or subcontractor (at any tier), in 
+            accordance with 48 C.F.R. 227.7202-4 (for Department of Defense (DOD) acquisitions) and 48 C.F.R. 2.101 and 
+            12.212 (for non-DOD acquisitions), the government's rights in the software and documentation, including its 
+            rights to use, modify, reproduce, release, perform, display or disclose the software or documentation, will 
+            be subject in all respects to the commercial license rights and restrictions provided in the license 
+            agreement.</P>
+          <P class=Legal>Check&nbsp;Point, FireWall-1, VPN-1, Provider-1, and SiteManager-1 are trademarks or registered 
+            trademarks of Check&nbsp;Point Software Technologies Ltd.</P>
+          <P class=Legal>ActiveAudit, ActiveView, Aegis, AppManager, Change Administrator, Change Guardian, Compliance 
+            Suite, the cube logo design, Directory and Resource Administrator, Directory Security Administrator, Domain 
+            Migration Administrator, Exchange Administrator, File Security Administrator, Group Policy Administrator, 
+            Group Policy Guardian, Group Policy Suite, IntelliPolicy, Knowledge Scripts, NetConnect, NetIQ, the NetIQ 
+            logo, PSAudit, PSDetect, PSPasswordManager, PSSecure, Secure Configuration Manager, Security Administration 
+            Suite, Security Manager, Server Consolidator, VigilEnt, and Vivinet are trademarks or registered trademarks 
+            of NetIQ Corporation or its subsidiaries in the USA. All other company and product names mentioned are used 
+            only for identification purposes and may be trademarks or registered trademarks of their respective 
+            companies.</P>
+          <P class=Legal>For purposes of clarity, any module, adapter or other similar material ("Module") is licensed 
+            under the terms and conditions of the End User License Agreement for the applicable version of the NetIQ 
+            product or software to which it relates or interoperates with, and by accessing, copying or using a Module 
+            you agree to be bound by such terms. If you do not agree to the terms of the End User License Agreement you 
+            are not authorized to use, access or copy a Module and you must destroy all copies of the Module and contact 
+            NetIQ for further instructions.</P>
+          <P class=Legal>This product claims FIPS compliance by use of one or more of the Microsoft cryptographic 
+            components listed below. These components were certified by Microsoft and obtained FIPS certificates via 
+            the CMVP.</P>
+          <P class=Legal>893 Windows Vista Enhanced Cryptographic Provider (RSAENH)</P>
+          <P class=Legal>894 Windows Vista Enhanced DSS and Diffie-Hellman Cryptographic Provider (DSSENH)</P>
+          <P class=Legal>989 Windows XP Enhanced Cryptographic Provider (RSAENH)</P>
+          <P class=Legal>990 Windows XP Enhanced DSS and Diffie-Hellman Cryptographic Provider (DSSENH)</P>
+          <P class=Legal>997 Microsoft Windows XP Kernel Mode Cryptographic Module (FIPS.SYS)</P>
+          <P class=Legal>1000 Microsoft Windows Vista Kernel Mode Security Support Provider Interface (ksecdd.sys)</P>
+          <P class=Legal>1001 Microsoft Windows Vista Cryptographic Primitives Library (bcrypt.dll)</P>
+          <P class=Legal>1002 Windows Vista Enhanced Cryptographic Provider (RSAENH)</P>
+          <P class=Legal>1003 Windows Vista Enhanced DSS and Diffie-Hellman Cryptographic Provider (DSSENH)</P>
+          <P class=Legal>1006 Windows Server 2008 Code Integrity (ci.dll)</P>
+          <P class=Legal>1007 Microsoft Windows Server 2008 Kernel Mode Security Support Provider Interface (ksecdd.sys)</P>
+          <P class=Legal>1008 Microsoft Windows Server 2008</P>
+          <P class=Legal>1009 Windows Server 2008 Enhanced DSS and Diffie-Hellman Cryptographic Provider (DSSENH)</P>
+          <P class=Legal>1010 Windows Server 2008 Enhanced Cryptographic Provider</P>
+          <P class=Legal>1012 Windows Server 2003 Enhanced Cryptographic Provider (RSAENH)</P>
+          <P class=Legal>This product may also claim FIPS compliance by use of one or more of the Open SSL 
+            cryptographic components listed below. These components were certified by the Open Source Software 
+            Institute and obtained the FIPS certificates as indicated.</P>
+          <P class=Legal>918 - OpenSSL FIPS Object Module v1.1.2 - 02/29/2008 140-2 L1</P>
+          <P class=Legal>1051 - OpenSSL FIPS Object Module v 1.2 - 11/17/2008 140-2 L1</P>
+          <P class=Legal>1111 - OpenSSL FIPS Runtime Module v 1.2 - 4/03/2009 140-2 L1</P>
+          <P class=Legal>Note: Windows FIPS algorithms used in this product may have only been tested when the FIPS 
+            mode bit was set. While the modules have valid certificates at the time of this product release, it is the 
+            user's responsibility to validate the current module status.</P>
+          <P class=Legal>EXCEPT AS MAY BE EXPLICITLY SET FORTH IN THE APPLICABLE END USER LICENSE AGREEMENT, NOTHING 
+            HEREIN SHALL CONSTITUTE A WARRANTY AND ALL EXPRESS OR IMPLIED CONDITIONS, REPRESENTATIONS, AND WARRANTIES 
+            INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTY OR CONDITION OF FITNESS FOR A PARTICULAR PURPOSE ARE 
+            HEREBY EXCLUDED TO THE EXTENT ALLOWED BY APPLICABLE LAW AND ARE EXPRESSLY DISCLAIMED BY NETIQ, ITS 
+            SUPPLIERS AND LICENSORS.</P>
+
+          <P class=top><A href="#top">Return to Top</A></P>
+        <td width="18">&nbsp;</td>
+      </tr>
+
+<!--
+***************************************************
+FOOTER
+***************************************************
+ -->
+
+      <tr><td colspan="4" class="Footer">&nbsp;</td></tr>
+    </table>
+  </body>
+</html>
