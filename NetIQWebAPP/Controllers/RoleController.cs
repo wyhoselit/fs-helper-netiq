@@ -20,19 +20,12 @@ namespace NetIQWebAPP.Controllers
 
         public ActionResult Index()
         {
-            if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
-            {
-                //Denied.
-                return new RedirectResult("~/Home/Denied");
-            }
-
             ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
             return View();
         }
 
         public ActionResult Rolelist(JQueryDataTableParamModel param)
         {
-            //http://www.codeproject.com/Articles/155422/jQuery-DataTables-and-ASP-NET-MVC-Integration-Part
             var _allRoles = _roleRepo.GetAllRole();
 
             IEnumerable<ViewRole> filteredRoles;
@@ -147,7 +140,6 @@ namespace NetIQWebAPP.Controllers
         [HttpPost]
         public JsonResult GetRootList()
         {
-            //http://gunbladeiv.blogspot.tw/2011/06/part-2-mvc-3-and-datatables-with-inline.html
             try
             {
                 var rootids = _roleRepo.GetGroupList().Groups.Select(
@@ -285,7 +277,6 @@ namespace NetIQWebAPP.Controllers
 
         public int AddData(Role _role)
         {
-            //_role.active = (_role.active == "1") ? true : false;
             if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
             {
                 //Denied.

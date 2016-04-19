@@ -8,7 +8,6 @@
     @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
 }
 @Html.Partial("_serverListPath")
-
 @using (@Html.BeginForm())
 {
     <input name="rootid" type="hidden" value="@Request["rootid"]" />
@@ -47,9 +46,9 @@
             {
 
                 var thisEventNum = item.EventCount; //Model.getEventCount(item.MachObjID);
-                var thisClass = (thisEventNum> 0) ? Model.getTopStatus(item.Name, null).SeverityName : "AllPass";
+                var thisClass = (thisEventNum > 0) ? Model.getTopStatus(item.Name, null).SeverityName : "AllPass";
 
-                if ((Request["eventonly"] == "1" && thisEventNum> 0)
+                if ((Request["eventonly"] == "1" && thisEventNum > 0)
                         || (Request["eventonly"] == "0" || Request["eventonly"] == null)
                     )
                 {
@@ -106,73 +105,64 @@
 </div>
 @Html.Partial("_serverListPath")
 @section onReady{
-     function callIframe(id ,url, callback) { //, callback
+    function callIframe(id ,url, callback) { //, callback
             var height = 400;// $(window).height() - 500;
 
         $($('#load_'+id )).append('<iframe id="m_' + id +'" frameborder="0" width="100%" height="'+ height + '"></iframe>');
 
         $('iframe#m_'+id).log("iframe").attr('src', url);
-        $('iframe#m_'+id).load(function() 
+        $('iframe#m_'+id).load(function()
         {
             callback(this);
         });
     }
 
-	var oTable; 
+	var oTable;
 	var anOpen = [];
 
-				$('#serverlist tbody tr').live( 'click', function () {
-					if ( $(this).hasClass( 'details' ) ) {
-						return;
-					}
-					var nTr = this;
-					var i = $.inArray( nTr, anOpen );
-					if ( i === -1 ) {
-								
-						var rootid = $('input[name=rootid]').val();
-			            var startdate = $('input[name=startDate]').val();
-			            var enddate = $('input[name=endDate]').val();
-			            var severity = $('input[name=severity]').val();
-						var mid = $('img', this).attr("rel");
-                        $('img', this).log("Image: ");
+	$('#serverlist tbody tr').live( 'click', function () {
+		if ( $(this).hasClass( 'details' ) ) {
+			return;
+		}
+		var nTr = this;
+		var i = $.inArray( nTr, anOpen );
+		if ( i === -1 ) {
+			var rootid = $('input[name=rootid]').val();
+			var startdate = $('input[name=startDate]').val();
+			var enddate = $('input[name=endDate]').val();
+			var severity = $('input[name=severity]').val();
+			var mid = $('img', this).attr("rel");
+            $('img', this).log("Image: ");
 
-			            var url = GetPath("Home/JobList") + "&rootid=" + rootid + "&mid=" + mid + "&severity=" + severity + "&startdate=" + startdate + "&enddate="+ enddate;
-			
-						$('img', this).attr( 'src', "@Url.Content("~/Content/DataTable/images/details_close.png")" );
+			var url = GetPath("Home/JobList") + "&rootid=" + rootid + "&mid=" + mid + "&severity=" + severity + "&startdate=" + startdate + "&enddate="+ enddate;
 
+			$('img', this).attr( 'src', "@Url.Content("~/Content/DataTable/images/details_close.png")" );
 
+			var nDetailsRow = oTable.fnOpen( nTr,$('<div class="innerDetails"><div id="load_'+ mid +'" class="insideLoading"></div></div>')  , 'details' );
 
-						var nDetailsRow = oTable.fnOpen( nTr,$('<div class="innerDetails"><div id="load_'+ mid +'" class="insideLoading"></div></div>')  , 'details' );
-                        
-                        callIframe(mid, url, function(){
-                                $('#load_'+mid).removeClass('insideLoading');
-                                
-                        } );
+            callIframe(mid, url, function(){
+                    $('#load_'+mid).removeClass('insideLoading');
+            } );
 
-						nDetailsRow.className += ' '+nTr.className;
-                        $('div.innerDetails', nDetailsRow).slideDown();
-                        $('div.innerDetails', nDetailsRow).slideDown('fast', function () {
-                        //$('.dataTables_scrollBody').scrollTo($(this));
-                        $("dataTables_scrollBody").scrollTop(nTr.offsetTop);
+			nDetailsRow.className += ' '+nTr.className;
+            $('div.innerDetails', nDetailsRow).slideDown();
+            $('div.innerDetails', nDetailsRow).slideDown('fast', function () {
+            //$('.dataTables_scrollBody').scrollTo($(this));
+            $("dataTables_scrollBody").scrollTop(nTr.offsetTop);
 
-                          //  this.log("tr img").scrollTop(nTr.offsetTop);
+                //  this.log("tr img").scrollTop(nTr.offsetTop);
+            });
 
-                        });
-
-
-
-						anOpen.push( nTr );
-					}
-					else {
-						$('img', this).attr( 'src',  "@Url.Content("~/Content/DataTable/images/details_open.png")" );
-							oTable.fnClose( nTr );
-							anOpen.splice( i, 1 );
-						}
-				} );
-				
+			anOpen.push( nTr );
+		}
+		else {
+			$('img', this).attr( 'src',  "@Url.Content("~/Content/DataTable/images/details_open.png")" );
+				oTable.fnClose( nTr );
+				anOpen.splice( i, 1 );
+			}
+	} );
 
 	oTable = $('#serverlist').dataTable({
-        
 		"bJQueryUI": true,
         "sDom": '<"H"fr>tC<"F"ip>',
 		"bPaginate": false,
@@ -196,6 +186,7 @@
 	}
 	);
 	new FixedHeader( oTable );
+
 }
 @section scripts{
     @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)

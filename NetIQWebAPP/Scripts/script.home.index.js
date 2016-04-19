@@ -1,12 +1,12 @@
 ﻿$(document).ajaxStart(
                     function () {
                         $('#main').block(
-                        { message:  null} 
+                        { message: null }
                         );
                     }
                     )
                     .ajaxStop(
-                    function () { $('#main').unblock()}
+                    function () { $('#main').unblock() }
                     );
 
 $(document).ready(function () {
@@ -14,21 +14,16 @@ $(document).ready(function () {
     $('input[name=startDate]').val($('input[name=startDate]').val().replace(/-/g, '/'));
     $('input[name=endDate]').val($('input[name=endDate]').val().replace(/-/g, '/'));
     loadEventState();
-    }
+}
     );
 
-$(function(){
-        $('#startDate').change(
-            function () {
-                //    loadEventState();
-            }
-            );
+$(function () {
     $('#endDate').change(
             function () {
                 loadEventState();
             }
             );
-    
+
     $("#FilterType").buttonset();
 
     $('button:submit').button({
@@ -69,7 +64,7 @@ $(function(){
         $('#selectMonthView').hide();
         var value = $(this).val();
         switch (value) {
-            //default: 
+            //default:
             case 'date':
                 $('input[name=searchDate]').val($('input[name=endDate]').val());
                 $('#selectDateView').show();
@@ -151,9 +146,7 @@ $(function(){
             selectCurrentWeek();
         }
     });
-
 });
-
 
 function loadEventState() {
     debug("loadEventState: Current Date");
@@ -179,13 +172,8 @@ function loadEventState() {
             startdate: s,
             enddate: e
         },
-        beforeSend: function () {
-            // this is where we append a loading image
-            //$('#ajax-panel').html('<div class="loading">@Html.Image("~/Content/images/loading.gif", "Loading..", Url)</div>');
-        },
         success: function (data) {
             // successful request; do something with the data
-            //$('#ajax-panel').empty();
             $("#EventState").html(data);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -198,7 +186,6 @@ function loadEventState() {
         }
     });
 }
-
 
 function ChangeRole(roleid) {
     $('input[name=roleid]').val(roleid);
@@ -268,6 +255,3 @@ function setMonthDate() {
         debug("enddate: " + $('input[name=endDate]').val());
     }
 }
-
-
-

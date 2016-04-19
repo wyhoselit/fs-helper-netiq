@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace NetIQWebAPP.ViewModels
+﻿namespace NetIQWebAPP.ViewModels
 {
     /// <summary>
     /// Class that encapsulates most common parameters sent by DataTables plugin
@@ -12,7 +7,7 @@ namespace NetIQWebAPP.ViewModels
     {
         /// <summary>
         /// Request sequence number sent by DataTable, same value must be returned in response
-        /// </summary>       
+        /// </summary>
         public string sEcho { get; set; }
 
         /// <summary>
@@ -44,7 +39,5 @@ namespace NetIQWebAPP.ViewModels
         /// Comma separated list of column names
         /// </summary>
         public string sColumns { get; set; }
-
-
     }
 }

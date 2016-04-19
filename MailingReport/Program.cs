@@ -14,9 +14,6 @@ namespace MailingReport
     {
         private static class Program
         {
-            private static TSMCRepository _tsmcRepo = new TSMCRepository();
-            private static RoleRepository _roleRepo = new RoleRepository();
-
             [DllImport("kernel32.dll", SetLastError = true)]
             [return: MarshalAs(UnmanagedType.Bool)]
             private static extern bool AllocConsole();
@@ -40,6 +37,7 @@ namespace MailingReport
             [STAThread]
             private static void Main(string[] args)
             {
+                //DB Maintenance
                 var _roleClean = new RoleRepository().DBMaintenance();
                 Console.WriteLine(_roleClean.Message);
                 if (!_roleClean.Status) Console.WriteLine("Exception: {0}", _roleClean.ExceptionMessage);

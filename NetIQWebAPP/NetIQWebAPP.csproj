@@ -221,7 +221,6 @@
     <Content Include="grant.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Scripts\FixedHeader.min.js" />
     <Content Include="Scripts\Libs\cycle.js" />
     <Content Include="Scripts\Libs\FixedHeader.js" />
     <Content Include="Scripts\Libs\FixedHeader.min.js" />
@@ -305,7 +304,6 @@
     <Content Include="Views\Role\TSMCDEPT.cshtml" />
     <Content Include="Views\Role\TSMCEMP.cshtml" />
     <Content Include="Views\Home\Denied.cshtml" />
-    <Content Include="Views\Home\SelectRoleList.cshtml" />
     <Content Include="Views\Home\_serverListPath.cshtml" />
     <Content Include="Views\Shared\_contact.cshtml" />
     <Content Include="Views\Maillist\Maillog.cshtml" />

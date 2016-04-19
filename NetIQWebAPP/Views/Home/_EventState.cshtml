@@ -1,26 +1,24 @@
 ﻿@model NetIQWebAPP.Models.TopGroups
-
 <h1>@ViewBag.RoleName</h1>
-
-<table border="0" cellpadding="2" cellspacing="2" width="100%" id="EventState"  style = " table-layout:fixed; ">
+<table border="0" cellpadding="2" cellspacing="2" width="100%" id="EventState" style="table-layout: fixed;">
     <thead>
         <tr bgcolor="#dadada" height="40">
-            <th style="width:200px;">
+            <th style="width: 200px;">
                 @ViewBag.FilterDate
             </th>
             @foreach (var item in Model.Groups)
             {
 
                 <th>
-                    <a href="@Url.Action("ServerList", "Home", new { group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate ,roleid= ViewBag.roleid, rootid=ViewBag.rootid}, Request.Url.Scheme)">@item.Name</a>
+                    <a href="@Url.Action("ServerList", "Home", new { group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, roleid = ViewBag.roleid, rootid = ViewBag.rootid }, Request.Url.Scheme)">@item.Name</a>
                 </th>
 
             }
-            <th style="width:100px;">
-                <a href="@Url.Action("ServerList", "Home", new { startDate = ViewBag.StartDate, endDate = ViewBag.EndDate ,roleid= ViewBag.roleid, rootid=ViewBag.rootid }, Request.Url.Scheme)">
+            <th style="width: 100px;">
+                <a href="@Url.Action("ServerList", "Home", new { startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, roleid = ViewBag.roleid, rootid = ViewBag.rootid }, Request.Url.Scheme)">
                     Total</a>
             </th>
-            <th style="width:100px;">
+            <th style="width: 100px;">
                 Fail Rate
             </th>
         </tr>
@@ -56,7 +54,7 @@
                     <td align="center" bgcolor= "@bgColor">
                         @if (thisEvent > 0)
                         {
-                            <a href="@Url.Action("ServerList", "Home", new { roleid= ViewBag.roleid, rootid=ViewBag.rootid, severity = severity.SeverityName, group = g.ObjID, eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">
+                            <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, severity = severity.SeverityName, group = g.ObjID, eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">
                                 <font color="@fontColor">@thisEvent</font> </a>
                         }
                         else
@@ -116,25 +114,25 @@
                 <th>
                     @if (thisevent > 0)
                     {
-                        <a href="@Url.Action("ServerList", "Home", new { roleid= ViewBag.roleid, rootid=ViewBag.rootid, group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, eventonly = 1 }, Request.Url.Scheme)">@thisevent</a>
+                        <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, eventonly = 1 }, Request.Url.Scheme)">@thisevent</a>
                     }
                     else
                     {
                         @thisevent
                     }
-                    / <a href="@Url.Action("ServerList", "Home", new { roleid= ViewBag.roleid, rootid=ViewBag.rootid, group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Servers.Count</a>
+                    / <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Servers.Count</a>
                 </th>
             }
             <th>
                 @if (eventtotal > 0)
                 {
-                    <a href="@Url.Action("ServerList", "Home", new { roleid= ViewBag.roleid, rootid=ViewBag.rootid, eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@eventtotal</a>
+                    <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@eventtotal</a>
                 }
                 else
                 {
                     @eventtotal
                 }
-                / <a href="@Url.Action("ServerList", "Home", new {roleid= ViewBag.roleid, rootid=ViewBag.rootid,  startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@thistotal</a>
+                / <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@thistotal</a>
             </th>
             <th>
                 @{ rate = (thistotal > 0) ? Convert.ToDecimal(eventtotal) / Convert.ToDecimal(thistotal) : Convert.ToDecimal(0); }
@@ -144,5 +142,7 @@
     </tbody>
 </table>
 <br />
-<p align=center> 如需更詳細的資訊，請連接至 <a href="@Url.Action("Index", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid }, Request.Url.Scheme)"><font color="#cb1112">FSMS 電腦監控系統</font></a>
+<p align="center">
+    如需更詳細的資訊，請連接至 <a href="@Url.Action("Index", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid }, Request.Url.Scheme)">
+        <font color="#cb1112">FSMS 電腦監控系統</font></a>
 </p>

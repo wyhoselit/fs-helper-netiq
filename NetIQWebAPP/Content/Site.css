@@ -6,149 +6,148 @@ to use a different color start by replacing all instances of
 ----------------------------------------------------------*/
 @charset "utf-8";
 
-
 .headerbanner
 {
-    border-style: 0;
-    border-width: 0px;
-    padding: 0px;
-    margin: 0px;
-    background-position: left -12px;
-    display: block;
-    background-image: url('images/Banner.jpg');
-    background-repeat: no-repeat;
-    top: 0px;
-    line-height: 95px;
+	border-style: 0;
+	border-width: 0px;
+	padding: 0px;
+	margin: 0px;
+	background-position: left -12px;
+	display: block;
+	background-image: url('images/Banner.jpg');
+	background-repeat: no-repeat;
+	top: 0px;
+	line-height: 95px;
 }
 
 .mainmenu
 {
-    display: block;
-    background-image: url('images/backgrFooter.gif');
-    background-repeat: repeat-x;
-    height: 20px;
+	display: block;
+	background-image: url('images/backgrFooter.gif');
+	background-repeat: repeat-x;
+	height: 20px;
 }
 .menunav
 {
-    display: inline;
-    text-align: right;
-    float: right;
-    position: relative;
+	display: inline;
+	text-align: right;
+	float: right;
+	position: relative;
 }
 
 .path
 {
-    margin: 7px 0px 7px 0px;
-    border: 1px solid #e0e0e0;
-    padding: 7px 23px 7px 23px;
-    clear: none;
-    line-height: 1.3em;
-    background-color: #f4f4f4;
-    display: inline block;
-    color: #333;
-    vertical-align: middle;
-    font-weight: bold;
-    font-family: Arial, Helvetica, sans-serif;
+	margin: 7px 0px 7px 0px;
+	border: 1px solid #e0e0e0;
+	padding: 7px 23px 7px 23px;
+	clear: none;
+	line-height: 1.3em;
+	background-color: #f4f4f4;
+	display: inline block;
+	color: #333;
+	vertical-align: middle;
+	font-weight: bold;
+	font-family: Arial, Helvetica, sans-serif;
 }
 .path a:link, .path a:visited
 {
-    Color: #333;
-    font-weight: bold;
-    font-family: Arial, Helvetica, sans-serif;
+	Color: #333;
+	font-weight: bold;
+	font-family: Arial, Helvetica, sans-serif;
 }
 
 #logindisplay
 {
-    font-size: 1.1em;
-    display:inline-block;
-    float: left;
-    color: White;
-    vertical-align: middle;
-    line-height: 2.3em;
-    padding-left: 1.5em;
+	font-size: 1.1em;
+	display:inline-block;
+	float: left;
+	color: White;
+	vertical-align: middle;
+	line-height: 2.3em;
+	padding-left: 1.5em;
 }
 
 #logindisplay a:link {
-    color: white;
-    text-decoration: underline;
+	color: white;
+	text-decoration: underline;
 }
 
 #logindisplay a:visited {
-    color: white;
-    text-decoration: underline;
+	color: white;
+	text-decoration: underline;
 }
 
 #logindisplay a:hover {
-    color: white;
-    text-decoration: none;
+	color: white;
+	text-decoration: none;
 }
 
 /* TAB MENU
 ----------------------------------------------------------*/
 ul#menu
 {
-    padding: 0 0 2px;
-    position: relative;
-    margin: 0;
-    text-align: right;
+	padding: 0 0 2px;
+	position: relative;
+	margin: 0;
+	text-align: right;
 }
 
 ul#menu li
 {
-    display: inline;
-    list-style: none;
-    font-size: 1.2em;
-    font-weight: bold;
+	display: inline;
+	list-style: none;
+	font-size: 1.2em;
+	font-weight: bold;
 }
 ul#menu li.Menuselected, Menuselected, li.Menuselected a, Menuselected a
 {
-    background-position: bottom;
-    background-repeat: repeat-x;
-    font-weight: bold;
-    color: #f40000;
+	background-position: bottom;
+	background-repeat: repeat-x;
+	font-weight: bold;
+	color: #f40000;
 
-    background-image: url('images/menu_selected.png');
+	background-image: url('images/menu_selected.png');
 }
 ul#menu li#greeting {
-    padding: 10px 20px;
-    font-weight: bold;
-    text-decoration: none;
-    line-height: 2.8em;
-    color: #fff;
+	padding: 10px 20px;
+	font-weight: bold;
+	text-decoration: none;
+	line-height: 2.8em;
+	color: #fff;
 }
 
 ul#menu li a
 {
-    padding: 10px 20px;
-    font-weight: bold;
-    text-decoration: none;
-    line-height: 2.8em;
-    color: #FFFFFF;
-    border-radius: 4px 4px 0 0;
-    -webkit-border-radius: 4px 4px 0 0;
-    -moz-border-radius: 4px 4px 0 0;
+	padding: 10px 20px;
+	font-weight: bold;
+	text-decoration: none;
+	line-height: 2.8em;
+	color: #FFFFFF;
+	border-radius: 4px 4px 0 0;
+	-webkit-border-radius: 4px 4px 0 0;
+	-moz-border-radius: 4px 4px 0 0;
 }
 
 ul#menu li a:hover
 {
-    background-color: #fff;
-    text-decoration: none;
-    color: #F50000;
+	background-color: #fff;
+	text-decoration: none;
+	color: #F50000;
 }
 
 ul#menu li a:active {
-    background-color: #a6e2a6;
-    text-decoration: none;
+	background-color: #a6e2a6;
+	text-decoration: none;
 }
 
 header,
 footer,
 section {
-    display: block;
+	display: block;
 }
 
 #menucontainer {
-    margin-top: 30px;
+	margin-top: 30px;
 }
 
 .iframetab {
@@ -178,222 +177,222 @@ td.vertical-text {
 
 #ajax-panel
 {
-    background: #f5f5f5;
-    border: 1px #ddd solid;
-    padding: 20px;
-    margin: 0 0 5px 0;
+	background: #f5f5f5;
+	border: 1px #ddd solid;
+	padding: 20px;
+	margin: 0 0 5px 0;
 }
 
 /***** Ajax indicator ******/
 #ajax-indicator
 {
-    background-position: center;
-    position: absolute; /* fixed not supported by IE */
-    background-color: #eee;
-    border: 1px solid #bbb;
-    top: 35%;
-    left: 40%;
-    width: 20%;
-    font-weight: bold;
-    text-align: center;
-    padding: 0.6em;
-    z-index: 100;
-    filter: alpha(opacity=50);
+	background-position: center;
+	position: absolute; /* fixed not supported by IE */
+	background-color: #eee;
+	border: 1px solid #bbb;
+	top: 35%;
+	left: 40%;
+	width: 20%;
+	font-weight: bold;
+	text-align: center;
+	padding: 0.6em;
+	z-index: 100;
+	filter: alpha(opacity=50);
 }
 
 .lt-ie7 .insideLoading
 {
-    background: url('images/loadingsmall.gif') no-repeat center top;
-    display: inline-block;
-    height: 40px;
+	background: url('images/loadingsmall.gif') no-repeat center top;
+	display: inline-block;
+	height: 40px;
 }
 .insideLoading
 {
-    background-position: center top;
-    background-image: url('images/loadingsmall.gif');
-    background-repeat: no-repeat;
+	background-position: center top;
+	background-image: url('images/loadingsmall.gif');
+	background-repeat: no-repeat;
 }
 
 .loading
 {
-    background-position: center center;
-    position: absolute; /* fixed not supported by IE */
-    background-color: #eee;
-    border: 1px solid #bbb;
-    top: 35%;
-    left: 40%;
-    width: 20%;
-    font-weight: bold;
-    text-align: center;
-    padding: 0.6em;
-    z-index: 9999;
-    filter: alpha(opacity=50);
-    background-image: url('images/loadingsmall.gif');
-    background-repeat: no-repeat;
+	background-position: center center;
+	position: absolute; /* fixed not supported by IE */
+	background-color: #eee;
+	border: 1px solid #bbb;
+	top: 35%;
+	left: 40%;
+	width: 20%;
+	font-weight: bold;
+	text-align: center;
+	padding: 0.6em;
+	z-index: 9999;
+	filter: alpha(opacity=50);
+	background-image: url('images/loadingsmall.gif');
+	background-repeat: no-repeat;
 }
 
 .MainEvent
 {
-    padding: 2px;
-    width: 100%;
-    height: auto;
-    background-color: #FFFFFF;
-    display: block;
-    z-index: auto;
-    overflow: auto;
+	padding: 2px;
+	width: 100%;
+	height: auto;
+	background-color: #FFFFFF;
+	display: block;
+	z-index: auto;
+	overflow: auto;
 }
 
 .Log
 {
-     position:absolute;
-    bottom:0;
-    border-style: 1;
-    font-size: small;
-    text-align: left;
-    letter-spacing: 0.1em;
-    background-color: #EEEDEA;
-    padding: 1px;
-    margin: 1px;
-    width: 100%;
-    height: 100px;
-    display: block;
-    clear: both;
-    border-color: #999999;
-    border-width: 1px;
-    overflow: auto;
+	 position:absolute;
+	bottom:0;
+	border-style: 1;
+	font-size: small;
+	text-align: left;
+	letter-spacing: 0.1em;
+	background-color: #EEEDEA;
+	padding: 1px;
+	margin: 1px;
+	width: 100%;
+	height: 100px;
+	display: block;
+	clear: both;
+	border-color: #999999;
+	border-width: 1px;
+	overflow: auto;
 }
 .MachineDetail
 {
-    margin: 2px 1px 2px 5px;
-    padding: 1px;
-    display: inline-block;
-    overflow: auto;
-    background-color: #CCCCCC;
-    height: 300px;
-    width: 98%;
-    position: relative;
-    float: right;
+	margin: 2px 1px 2px 5px;
+	padding: 1px;
+	display: inline-block;
+	overflow: auto;
+	background-color: #CCCCCC;
+	height: 300px;
+	width: 98%;
+	position: relative;
+	float: right;
 }
 span.ui-icon
 {
-    float: left;
-    margin: 0 4px;
+	float: left;
+	margin: 0 4px;
 }
 
 .ui-button .ui-icon.ui-icon-week
 {
-    background-image: url(images/icon_week.png);
-    width: 15pt;
-    height: 15pt;
-    background-repeat: no-repeat;
+	background-image: url(images/icon_week.png);
+	width: 15pt;
+	height: 15pt;
+	background-repeat: no-repeat;
 }
 
 .ui-button .ui-icon.ui-icon-month
 {
-    background-image: url(images/icon_month.png);
-    width: 15pt;
-    height: 15pt;
-    background-repeat: no-repeat;
+	background-image: url(images/icon_month.png);
+	width: 15pt;
+	height: 15pt;
+	background-repeat: no-repeat;
 }
 
 .ui-button .ui-icon.ui-icon-date
 {
-    background-image: url(images/icon_date.png);
-     width: 15pt;
-    height: 15pt;
-    background-repeat: no-repeat;
+	background-image: url(images/icon_date.png);
+	 width: 15pt;
+	height: 15pt;
+	background-repeat: no-repeat;
    }
 tr.clickable, td.clickable
 {
-    cursor: pointer;
+	cursor: pointer;
 }
 /*
 NetIQ
 */
 .Severe
 {
-    color: #cb1112;
-    margin-left: 8px;
-    line-height: 18px;
+	color: #cb1112;
+	margin-left: 8px;
+	line-height: 18px;
 }
 .Warning
 {
-    color: #FF8A15;
-    margin-left: 8px;
-    line-height: 18px;
+	color: #FF8A15;
+	margin-left: 8px;
+	line-height: 18px;
 }
 
 .Informational
 {
-    color: #006699;
-    margin-left: 8px;
-    line-height: 18px;
+	color: #006699;
+	margin-left: 8px;
+	line-height: 18px;
 }
 
 .Diagnostic
 {
-    color: #CC00CC;
-    margin-left: 8px;
-    line-height: 18px;
+	color: #CC00CC;
+	margin-left: 8px;
+	line-height: 18px;
 }
 
 td.Head
 {
-    color: #000000;
-    background-color: #CACACA;
-    text-align: center;
-    border: solid 1px #e8eef4;
+	color: #000000;
+	background-color: #CACACA;
+	text-align: center;
+	border: solid 1px #e8eef4;
 }
 
 td.Severe ,tr.Severe
 {
-    color: #000000;
-    background-color: #FF9F9F;
-    padding-right: 4px;
+	color: #000000;
+	background-color: #FF9F9F;
+	padding-right: 4px;
 }
 
 td.Warning ,tr.Warning
 {
-    background-color: #FFFF2D;
-    padding-right: 4px;
-    color: #000000;
+	background-color: #FFFF2D;
+	padding-right: 4px;
+	color: #000000;
 }
 
 td.Informational ,tr.Informational
 {
-    background-color: #5BBDFF;
-    padding-right: 4px;
-    color: #000000;
+	background-color: #5BBDFF;
+	padding-right: 4px;
+	color: #000000;
 }
 
 td.Diagnostic ,tr.Diagnostic
 {
-    background-color: #FFC4FF;
-    padding-right: 4px;
-    color: #000000;
+	background-color: #FFC4FF;
+	padding-right: 4px;
+	color: #000000;
 }
 td.AllPass ,tr.AllPass
 {
-    padding-right: 4px;
+	padding-right: 4px;
 }
 
 th.header
 {
-    text-align: center;
-    vertical-align: middle;
-    margin: 4px;
-    line-height: 25px;
+	text-align: center;
+	vertical-align: middle;
+	margin: 4px;
+	line-height: 25px;
 }
 th.Bottom
 {
-    text-align: center;
-    margin: 4px;
-    line-height: 16px;
+	text-align: center;
+	margin: 4px;
+	line-height: 16px;
 }
 tr.Report
 {
-    line-height: 20pt;
-    vertical-align: middle !important;
+	line-height: 20pt;
+	vertical-align: middle !important;
 }
 /*
  TSMC
@@ -405,19 +404,19 @@ html.main {
 
 .Title
 {
-    margin-left: 4px;
-    vertical-align: top;
-    font-weight: bolder;
-    color: #F50000;
+	margin-left: 4px;
+	vertical-align: top;
+	font-weight: bolder;
+	color: #F50000;
 }
 .body
 {
-    text-align: center;
-    padding: 0px;
-    margin: 0px;
-    background-repeat: repeat-x;
-    background-attachment: fixed;
-    background-image: url(images/backgr.gif);
+	text-align: center;
+	padding: 0px;
+	margin: 0px;
+	background-repeat: repeat-x;
+	background-attachment: fixed;
+	background-image: url(images/backgr.gif);
 }
 
 body,h1,h2,h3,h4,h5,h6,p,ul,li,dl,dt,dd{
@@ -437,9 +436,9 @@ a{
 
 a:hover
 {
-    background-position: bottom;
-    color: #000;
-    text-decoration: underline;
+	background-position: bottom;
+	color: #000;
+	text-decoration: underline;
 }
 .clear{
 	height:0;
@@ -448,37 +447,37 @@ a:hover
 }
 
 p, ul {
-    margin-bottom: 20px;
-    line-height: 1.6em;
+	margin-bottom: 20px;
+	line-height: 1.6em;
 }
 
 /* HEADINGS
 ----------------------------------------------------------*/
 h1, h2, h3, h4, h5, h6 {
-    font-size: 1.5em;
-    color: #000;
+	font-size: 1.5em;
+	color: #000;
 }
 
 h1 {
-    font-size: 2em;
-    padding-bottom: 0;
-    margin-bottom: 0;
+	font-size: 2em;
+	padding-bottom: 0;
+	margin-bottom: 0;
 }
 
 h2 {
-    padding: 0 0 10px 0;
+	padding: 0 0 10px 0;
 }
 
 h3 {
-    font-size: 1.2em;
+	font-size: 1.2em;
 }
 
 h4 {
-    font-size: 1.1em;
+	font-size: 1.1em;
 }
 
 h5, h6 {
-    font-size: 1em;
+	font-size: 1em;
 }
 
 /* PRIMARY LAYOUT ELEMENTS
@@ -488,183 +487,183 @@ h5, h6 {
 page width. Or, you can specify an exact pixel width. */
 page, .page
 {
-    text-align: left;
-    padding: 0px;
-    width: 90%;
-    margin: 0 auto;
-    margin-left: auto;
-    margin-right: auto;
+	text-align: left;
+	padding: 0px;
+	width: 90%;
+	margin: 0 auto;
+	margin-left: auto;
+	margin-right: auto;
 }
 header, #header {
-    position: relative;
-    margin-bottom: 0px;
-    color: #F50000;
-    padding: 0;
+	position: relative;
+	margin-bottom: 0px;
+	color: #F50000;
+	padding: 0;
 }
 
 header h1, #header h1 {
-    font-weight: bold;
-    padding: 5px 0;
-    margin: 0;
-    color: #fff;
-    border: none;
-    line-height: 2em;
-    font-size: 32px !important;
-    text-shadow: 1px 1px 2px #111;
+	font-weight: bold;
+	padding: 5px 0;
+	margin: 0;
+	color: #fff;
+	border: none;
+	line-height: 2em;
+	font-size: 32px !important;
+	text-shadow: 1px 1px 2px #111;
 }
 
 #main
 {
-    clear: both;
-    padding: 5px 15px 15px 15px;
-    background-color: #fff;
-    border-radius: 4px 0 0 0;
-    -webkit-border-radius: 4px 0 0 0;
-    -moz-border-radius: 4px 0 0 0;
-    background-position: bottom;
-    background-image: url('images/backgrContentH0.gif');
-    background-repeat: repeat-x;
+	clear: both;
+	padding: 5px 15px 15px 15px;
+	background-color: #fff;
+	border-radius: 4px 0 0 0;
+	-webkit-border-radius: 4px 0 0 0;
+	-moz-border-radius: 4px 0 0 0;
+	background-position: bottom;
+	background-image: url('images/backgrContentH0.gif');
+	background-repeat: repeat-x;
 }
 
 .footer, #footer
 {
-    background-position: middle;
-    padding: 3px 15px 3px 3px;
-    clear: both;
-    background-color: #000000;
-    color: #999;
-    text-align: right;
-    line-height: 18px;
-    height: 18px;
-    margin: 0;
-    font-size: .9em;
-    background-image: url('images/backgrFooter.gif');
-    background-repeat: repeat-x;
-    height: 25px;
-    vertical-align: middle;
+	background-position: middle;
+	padding: 3px 15px 3px 3px;
+	clear: both;
+	background-color: #000000;
+	color: #999;
+	text-align: right;
+	line-height: 18px;
+	height: 18px;
+	margin: 0;
+	font-size: .9em;
+	background-image: url('images/backgrFooter.gif');
+	background-repeat: repeat-x;
+	height: 25px;
+	vertical-align: middle;
 }
 
 /* FORM LAYOUT ELEMENTS
 ----------------------------------------------------------*/
 
 fieldset {
-    border: 1px solid #ddd;
-    padding: 0 1.4em 1.4em 1.4em;
-    margin: 0 0 1em 0;
+	border: 1px solid #ddd;
+	padding: 0 1.4em 1.4em 1.4em;
+	margin: 0 0 1em 0;
 }
 
 legend {
-    font-size: 1.2em;
-    font-weight: bold;
+	font-size: 1.2em;
+	font-weight: bold;
 }
 
 textarea {
-    min-height: 75px;
+	min-height: 75px;
 }
 
 input[type="text"],
 input[type="password"] {
-    border: 1px solid #ccc;
-    padding: 2px;
-    font-size: 1.2em;
-    color: #444;
-    width: 200px;
+	border: 1px solid #ccc;
+	padding: 2px;
+	font-size: 1.2em;
+	color: #444;
+	width: 200px;
 }
 
 select {
-    border: 1px solid #ccc;
-    padding: 2px;
-    font-size: 1.2em;
-    color: #444;
+	border: 1px solid #ccc;
+	padding: 2px;
+	font-size: 1.2em;
+	color: #444;
 }
 
 input[type="submit"] {
-    font-size: 1.2em;
-    padding: 5px;
+	font-size: 1.2em;
+	padding: 5px;
 }
 
 /* TABLE
 ----------------------------------------------------------*/
 
 table {
-    border: solid 1px #ccc;
-    border-collapse: collapse;
+	border: solid 1px #ccc;
+	border-collapse: collapse;
 }
 
 table td {
-    padding: 5px;
-    border: solid 1px #ccc;
+	padding: 5px;
+	border: solid 1px #ccc;
 }
 
 table th {
-    padding: 6px 5px;
-    text-align: left;
-    background-color: #ddd;
-    border: solid 1px #ccc;
+	padding: 6px 5px;
+	text-align: left;
+	background-color: #ddd;
+	border: solid 1px #ccc;
 }
 
 /* MISC
 ----------------------------------------------------------*/
 .clear {
-    clear: both;
+	clear: both;
 }
 
 .error {
-    color: Red;
+	color: Red;
 }
 
 div#title {
-    display: block;
-    float: left;
-    text-align: left;
+	display: block;
+	float: left;
+	text-align: left;
 }
 
 /* Styles for validation helpers
 -----------------------------------------------------------*/
 .field-validation-error {
-    color: #ff0000;
+	color: #ff0000;
 }
 
 .field-validation-valid {
-    display: none;
+	display: none;
 }
 
 .input-validation-error {
-    border: 1px solid #ff0000;
-    background-color: #ffeeee;
+	border: 1px solid #ff0000;
+	background-color: #ffeeee;
 }
 
 .validation-summary-errors {
-    font-weight: bold;
-    color: #ff0000;
+	font-weight: bold;
+	color: #ff0000;
 }
 
 .validation-summary-valid {
-    display: none;
+	display: none;
 }
 
 /* Styles for editor and display helpers
 ----------------------------------------------------------*/
 .display-label,
 .editor-label {
-    margin: 1em 0 0 0;
+	margin: 1em 0 0 0;
 }
 
 .display-field,
 .editor-field {
-    margin: 0.5em 0 0 0;
+	margin: 0.5em 0 0 0;
 }
 
 .text-box {
-    width: 30em;
+	width: 30em;
 }
 
 .text-box.multi-line {
-    height: 6.5em;
+	height: 6.5em;
 }
 
 .tri-state {
-    width: 6em;
+	width: 6em;
 }
 
 /* TSMC
@@ -672,21 +671,21 @@ div#title {
 
 .copyright
 {
-    font-family: "Arial" , "Helvetica" , "sans-serif";
-    font-size: 11px;
-    line-height: 20px;
-    color: #888888;
-    font-weight: normal;
-    background-color: #FFFFFF;
-    text-align: center;
-    vertical-align: middle;
-    display: block;
+	font-family: "Arial" , "Helvetica" , "sans-serif";
+	font-size: 11px;
+	line-height: 20px;
+	color: #888888;
+	font-weight: normal;
+	background-color: #FFFFFF;
+	text-align: center;
+	vertical-align: middle;
+	display: block;
 }
 
 .serviceBg
 {
-    background-image: url(images/backgrServiceH0.gif);
-    background-repeat: repeat-x;
-    background-position: top;
-    background-color: #E5E5E5;
+	background-image: url(images/backgrServiceH0.gif);
+	background-repeat: repeat-x;
+	background-position: top;
+	background-color: #E5E5E5;
 }

@@ -5,9 +5,8 @@ using System.Linq;
 using System.Web.Mvc;
 using NetIQWebAPP.Models;
 using NetIQWebAPP.Repository;
-using TSMC.Repository;
-using System.Web;
 using TSMC.Models;
+using TSMC.Repository;
 
 namespace NetIQWebAPP.Controllers
 {
@@ -36,28 +35,24 @@ namespace NetIQWebAPP.Controllers
         //
         // GET: /
         //[AcceptVerbs(HttpVerbs.Get)]
-        public ActionResult Index(int? rootid, int?roleid, string startDate, string endDate, string FilterType)
+        public ActionResult Index(int? rootid, int? roleid, string startDate, string endDate, string FilterType)
         {
-            //ViewBag.isAdmin = false;
-
             ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
 
             //Get Roles change rootid to roleid? or add roleid , we need to know what's current Role user want
-            // GetRoles
-            // else => Denied
             var _loginEmp = _tsmcRepo.GetTSMCByLoginID(User.Identity.Name);
             if (_loginEmp == null)
             {
                 //Denied.
-                return View("Denied"); //new RedirectResult("~/Home/Denied");
+                return View("Denied");
             }
             var _rolelist = _roleRepo.GetUserRoles(_loginEmp);
-            
+
             TSMC.Models.Role _selectRole = null;
             if (_rolelist.Count == 0)
             {
                 //Denied.
-                return View("Denied");  //return new RedirectResult("~/Home/Denied");
+                return View("Denied");
             }
             else
             {
@@ -67,27 +62,26 @@ namespace NetIQWebAPP.Controllers
                 }
                 else if (rootid.HasValue)
                 {
-                   _selectRole = _rolelist.Find(r => r.rootid == Convert.ToInt32(rootid)) ;
+                    _selectRole = _rolelist.Find(r => r.rootid == Convert.ToInt32(rootid));
                 }
                 else
                 {
                     _selectRole = _rolelist.First();
                 }
-
             }
-            if (_selectRole == null) return View("Denied");  //return new RedirectResult("~/Home/Denied");
+            if (_selectRole == null) return View("Denied");
 
-            ViewBag.rootid = _selectRole.rootid ;
+            ViewBag.rootid = _selectRole.rootid;
             ViewBag.roleid = _selectRole.RoleId;
 
-            var firstDay     = _qdbRepo.GetEventFirstDate();
+            var firstDay = _qdbRepo.GetEventFirstDate();
             ViewBag.firstDay = firstDay.ToString("yyyy/MM/dd");
 
-            ViewBag.Yearslist = Enumerable.Range(firstDay.Year, (DateTime.Today.Year - firstDay.Year) == 0 ? 1 : (DateTime.Today.Year - firstDay.Year)+1)
+            ViewBag.Yearslist = Enumerable.Range(firstDay.Year, (DateTime.Today.Year - firstDay.Year) == 0 ? 1 : (DateTime.Today.Year - firstDay.Year) + 1)
                                            .OrderByDescending(year => year);
             ViewBag.Monthslist = Enumerable.Range(1, 12)
                                            .OrderBy(month => month);
-            
+
             IEnumerable<SelectListItem> items = _rolelist
                                                             .Select(r =>
                                                             new SelectListItem
@@ -123,38 +117,21 @@ namespace NetIQWebAPP.Controllers
                                                                 Selected = (r.RoleId.ToString() == roleid)
                                                             }
                                                             );
-            
-            //ViewBag.roleList = items;
 
             return PartialView(items);
         }
 
-        //http://odetocode.com/blogs/scott/archive/2010/01/18/drop-down-lists-and-asp-net-mvc.aspx
-        //public static IEnumerable<SelectListItem> ToSelectListItems(
-        //      this IEnumerable<TSMC.Models.Role> roles, int roleid)
-        //{
-        //    return
-        //        roles.OrderBy(r => r.RoleName)
-        //              .Select(r =>
-        //                  new SelectListItem
-        //                  {
-        //                      Selected = (r.RoleId == roleid),
-        //                      Text = r.RoleName,
-        //                      Value = r.RoleId.ToString()
-        //                  });
-        //}
-
         [AcceptVerbs(HttpVerbs.Get)]
         public ActionResult EventState(int? rootid, int? roleid, string startdate, string enddate)
         {
+            ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
+
             //Get Roles change rootid to roleid? or add roleid , we need to know what's current Role user want
-            // GetRoles
-            // else => Denied
             var _loginEmp = _tsmcRepo.GetTSMCByLoginID(User.Identity.Name);
             if (_loginEmp == null)
             {
                 //Denied.
-                return new RedirectResult("~/Home/Denied");
+                return View("Denied");
             }
             var _rolelist = _roleRepo.GetUserRoles(_loginEmp);
 
@@ -162,7 +139,7 @@ namespace NetIQWebAPP.Controllers
             if (_rolelist.Count == 0)
             {
                 //Denied.
-                return new RedirectResult("~/Home/Denied");
+                return View("Denied");
             }
             else
             {
@@ -178,13 +155,11 @@ namespace NetIQWebAPP.Controllers
                 {
                     _selectRole = _rolelist.First();
                 }
-
             }
-            if (_selectRole == null) return new RedirectResult("~/Home/Denied");
+            if (_selectRole == null) return View("Denied");
 
             ViewBag.rootid = _selectRole.rootid;
             ViewBag.roleid = _selectRole.RoleId;
-
 
             var _startdate = ConverttoDate(startdate);
             var _enddate = ConverttoDate(enddate).AddSeconds(86399);
@@ -197,30 +172,27 @@ namespace NetIQWebAPP.Controllers
             {
                 return PartialView("_AJAXEventState", _qdbRepo.GetTopGroup(_selectRole.rootid, _excludes, startdate, enddate));
             }
-            if(_rolelist.Count > 1)
+            if (_rolelist.Count > 1)
                 ViewBag.RoleName = _selectRole.RoleName;
             return PartialView("_EventState", _qdbRepo.GetTopGroup(_selectRole.rootid, _excludes, startdate, enddate));
         }
 
-
         [AcceptVerbs(HttpVerbs.Get)]
-        public ActionResult RoleEvent(int? roleid, string startdate, string enddate,string tk)
+        public ActionResult RoleEvent(int? roleid, string startdate, string enddate, string tk)
         {
             string _tk = RoleUtilities.CalculateMD5Hash(DateTime.Today.ToString("MMddhh"));
 
-            if (String.IsNullOrEmpty(tk) || (tk !=_tk) ) return HttpNotFound();
+            if (String.IsNullOrEmpty(tk) || (tk != _tk)) return HttpNotFound();
 
             if (!roleid.HasValue) return HttpNotFound();
 
             TSMC.Models.Role _selectRole = null;
-            _selectRole = _roleRepo.GetRole(Convert.ToInt32(roleid) );
-
+            _selectRole = _roleRepo.GetRole(Convert.ToInt32(roleid));
 
             if (_selectRole == null) return HttpNotFound();
 
             ViewBag.rootid = _selectRole.rootid;
             ViewBag.roleid = _selectRole.RoleId;
-
 
             var _startdate = ConverttoDate(startdate);
             var _enddate = ConverttoDate(enddate).AddSeconds(86399);
@@ -233,7 +205,6 @@ namespace NetIQWebAPP.Controllers
 
             return PartialView("_EventState", _qdbRepo.GetTopGroup(_selectRole.rootid, _excludes, startdate, enddate));
         }
-
 
         public ActionResult Joblist(int mid, string startDate, string endDate, string severity)
         {
@@ -258,11 +229,14 @@ namespace NetIQWebAPP.Controllers
 
         public ActionResult ServerList(int? rootid, int? roleid, string group, string severity, string startDate, string endDate, int? eventonly)
         {
+            ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
+
+            //Get Roles change rootid to roleid? or add roleid , we need to know what's current Role user want
             var _loginEmp = _tsmcRepo.GetTSMCByLoginID(User.Identity.Name);
             if (_loginEmp == null)
             {
                 //Denied.
-                return new RedirectResult("~/Home/Denied");
+                return View("Denied");
             }
             var _rolelist = _roleRepo.GetUserRoles(_loginEmp);
 
@@ -270,7 +244,7 @@ namespace NetIQWebAPP.Controllers
             if (_rolelist.Count == 0)
             {
                 //Denied.
-                return new RedirectResult("~/Home/Denied");
+                return View("Denied");
             }
             else
             {
@@ -286,9 +260,8 @@ namespace NetIQWebAPP.Controllers
                 {
                     _selectRole = _rolelist.First();
                 }
-
             }
-            if (_selectRole == null) return new RedirectResult("~/Home/Denied");
+            if (_selectRole == null) return View("Denied");
 
             ViewBag.rootid = _selectRole.rootid;
             ViewBag.roleid = _selectRole.RoleId;
@@ -306,7 +279,6 @@ namespace NetIQWebAPP.Controllers
 
             ViewBag.serverity = severityList.severity.FirstOrDefault(s => s.SeverityName == severity);
             ViewBag.eventonly = eventonly;
-            ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
             return View(Model);
         }
 
@@ -332,6 +304,5 @@ namespace NetIQWebAPP.Controllers
             ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
             return View();
         }
-
     }
 }

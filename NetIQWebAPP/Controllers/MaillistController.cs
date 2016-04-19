@@ -20,19 +20,21 @@ namespace NetIQWebAPP.Controllers
         }
 
         //
-        // GET: /Setting/
+        // GET: /Maillist/
         public ViewResult Index()
         {
             ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
             return View();
         }
 
+        [Authorize(Roles = "MaillistAdm")]
         public ActionResult Maillog()
         {
             ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
             return View();
         }
 
+        [Authorize(Roles = "MaillistAdm")]
         public ActionResult MaillogList(JQueryDataTableParamModel param)
         {
             var _allMaillog = _tsmcRepo.GetMaillog();
@@ -160,7 +162,7 @@ namespace NetIQWebAPP.Controllers
         }
 
         //
-        // POST: /Setting/Create
+        // POST: /Maillist/UpdateMaillist
 
         [HttpPost]
         [Authorize(Roles = "MaillistAdm")]

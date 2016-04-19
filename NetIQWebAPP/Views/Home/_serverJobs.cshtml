@@ -29,8 +29,8 @@
                                     .ThenByDescending(o => (o.Status & 0x1))
                                     )
         {
-          
-            var jClass = (j.TotalEvents > 0) ? "ks " +j.TotalEventsStatus.SeverityName : "AllPass";
+
+            var jClass = (j.TotalEvents > 0) ? "ks " + j.TotalEventsStatus.SeverityName : "AllPass";
 
             <tr class="@jClass">
                 <td>
@@ -63,4 +63,3 @@
         }
     </tbody>
 </table>
-

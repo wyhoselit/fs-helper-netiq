@@ -1,11 +1,9 @@
 ﻿using System;
-using System.Web.Mvc;
 using System.Web.Security;
 using TSMC.Repository;
 
 namespace NetIQWebAPP.Models.Membership
 {
-
     public class TSMCRoleProvider : RoleProvider
     {
         private readonly TSMCRepository _tsmcRepo = new TSMCRepository();
@@ -18,16 +16,12 @@ namespace NetIQWebAPP.Models.Membership
         public override string[] GetRolesForUser(string username)
         {
             //get all of the roles for a particular user
-            //return DependencyResolver.Current.GetService<IRoleProvider>().GetRolesForUser(username);
-            return  _tsmcRepo.GetRoleForUser(username);
+            return _tsmcRepo.GetRoleForUser(username);
         }
 
         public override bool IsUserInRole(string username, string roleName)
         {
-            //if user is a WebAdmin
-            //else if user is a SystemAdmin
             //return true or false based on matching role
-            //return DependencyResolver.Current.GetService<IRoleProvider>().IsUserInRole(username, roleName);
             return _tsmcRepo.IsUserInRole(username, roleName);
         }
 

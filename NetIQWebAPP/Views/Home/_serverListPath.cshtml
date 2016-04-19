@@ -1,9 +1,8 @@
 ﻿@model NetIQWebAPP.Models.ViewServerList
-           
 <div class="path">
     @Html.ActionLink("Home", "Index", "Home", new { rootid = Request["rootid"], startDate = Request["startDate"], endDate = Request["endDate"] }, Request.HttpMethod)
-(@ViewBag.RoleName) 
->> @Model.GroupName ( @Model.getEventMachine()/@Model.Servers.Count() ) <span class="@Request["severity"]">@((String.IsNullOrEmpty(Request["severity"])) ? "" : " : " + @ViewBag.serverity.SeverityDisplay)</span>
+    (@ViewBag.RoleName) >> @Model.GroupName ( @Model.getEventMachine()/@Model.Servers.Count()
+    ) <span class="@Request["severity"]">@((String.IsNullOrEmpty(Request["severity"])) ? "" : " : " + @ViewBag.serverity.SeverityDisplay)</span>
     @((Request["eventonly"] == "1") ? ": 事件電腦" : "")
     @Request["startDate"] ~ @Request["endDate"]
 </div>

@@ -1,23 +1,24 @@
 ﻿@model NetIQWebAPP.Models.TopGroups
-<table border="0" cellpadding="0" cellspacing="1" width="100%" id="EventState" class="tablesorter"  style = " table-layout:fixed; ">
+<table border="0" cellpadding="0" cellspacing="1" width="100%" id="EventState" class="tablesorter"
+    style="table-layout: fixed;">
     <thead>
         <tr bgcolor="#dadada" height="40">
-            <th class="header" style="width:200px;">
+            <th class="header" style="width: 200px;">
                 @ViewBag.FilterDate
             </th>
             @foreach (var item in Model.Groups)
             {
 
                 <th class="header">
-                    <a href="@Url.Action("ServerList", "Home", new {roleid= ViewBag.roleid, rootid=ViewBag.rootid,  group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Name</a>
+                    <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Name</a>
                 </th>
 
             }
-            <th class="header" style="width:100px;">
+            <th class="header" style="width: 100px;">
                 <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">
                     Total</a>
             </th>
-            <th class="header" style="width:100px;">
+            <th class="header" style="width: 100px;">
                 Fail Rate
             </th>
         </tr>
@@ -114,25 +115,25 @@
                 <th class="Bottom">
                     @if (thisevent > 0)
                     {
-                        <a href="@Url.Action("ServerList", "Home", new {roleid= ViewBag.roleid, rootid=ViewBag.rootid,  group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, eventonly = 1 }, Request.Url.Scheme)">@thisevent</a>
+                        <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, eventonly = 1 }, Request.Url.Scheme)">@thisevent</a>
                     }
                     else
                     {
                         @thisevent
                     }
-                    / <a href="@Url.Action("ServerList", "Home", new {roleid= ViewBag.roleid, rootid=ViewBag.rootid,  group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Servers.Count</a>
+                    / <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Servers.Count</a>
                 </th>
             }
             <th class="Bottom">
                 @if (eventtotal > 0)
                 {
-                    <a href="@Url.Action("ServerList", "Home", new {roleid= ViewBag.roleid, rootid=ViewBag.rootid,  eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@eventtotal</a>
+                    <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@eventtotal</a>
                 }
                 else
                 {
                     @eventtotal
                 }
-                / <a href="@Url.Action("ServerList", "Home", new {roleid= ViewBag.roleid, rootid=ViewBag.rootid,  startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@thistotal</a>
+                / <a href="@Url.Action("ServerList", "Home", new { roleid = ViewBag.roleid, rootid = ViewBag.rootid, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@thistotal</a>
             </th>
             <th class="Bottom">
                 @{ rate = (thistotal > 0) ? Convert.ToDecimal(eventtotal) / Convert.ToDecimal(thistotal) : Convert.ToDecimal(0); }

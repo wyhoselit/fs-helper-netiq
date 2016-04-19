@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DBModelStoreContainer" CdmEntityContainer="DBEntities">
+    <EntitySetMapping Name="Events">
+      <EntityTypeMapping TypeName="DBModel.Event">
+        <MappingFragment StoreEntitySet="Event">
+          <ScalarProperty Name="EventID" ColumnName="EventID" />
+          <ScalarProperty Name="ParentEventID" ColumnName="ParentEventID" />
+          <ScalarProperty Name="JobID" ColumnName="JobID" />
+          <ScalarProperty Name="MachineObjID" ColumnName="MachineObjID" />
+          <ScalarProperty Name="MachineName" ColumnName="MachineName" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="LastOccurTime" ColumnName="LastOccurTime" />
+          <ScalarProperty Name="ObjID" ColumnName="ObjID" />
+          <ScalarProperty Name="KPName" ColumnName="KPName" />
+          <ScalarProperty Name="Severity" ColumnName="Severity" />
+          <ScalarProperty Name="EventMsg" ColumnName="EventMsg" />
+          <ScalarProperty Name="Occurrence" ColumnName="Occurrence" />
+          <ScalarProperty Name="IconID" ColumnName="IconID" />
+          <ScalarProperty Name="ModificationTime" ColumnName="ModificationTime" />
+          <ScalarProperty Name="ChildComment" ColumnName="ChildComment" />
+          <ScalarProperty Name="RootSrvObjID" ColumnName="RootSrvObjID" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="QDW_Flag" ColumnName="QDW_Flag" />
+          <ScalarProperty Name="DepJobID" ColumnName="DepJobID" />
+          <ScalarProperty Name="ElementID" ColumnName="ElementID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EventDetails">
+      <EntityTypeMapping TypeName="DBModel.EventDetail">
+        <MappingFragment StoreEntitySet="EventDetail">
+          <ScalarProperty Name="EventID" ColumnName="EventID" />
+          <ScalarProperty Name="DropKPObjID" ColumnName="DropKPObjID" />
+          <ScalarProperty Name="FirstOccurTime" ColumnName="FirstOccurTime" />
+          <ScalarProperty Name="UserStatusID" ColumnName="UserStatusID" />
+          <ScalarProperty Name="TypeObjName" ColumnName="TypeObjName" />
+          <ScalarProperty Name="Comment" ColumnName="Comment" />
+          <ScalarProperty Name="AgentMsgshort" ColumnName="AgentMsgshort" />
+          <ScalarProperty Name="AgentMsglong" ColumnName="AgentMsglong" />
+          <ScalarProperty Name="AckTime" ColumnName="AckTime" />
+          <ScalarProperty Name="AckUserID" ColumnName="AckUserID" />
+          <ScalarProperty Name="AJobID" ColumnName="AJobID" />
+          <ScalarProperty Name="ActionIdxString" ColumnName="ActionIdxString" />
+          <ScalarProperty Name="ReservedInteger1" ColumnName="ReservedInteger1" />
+          <ScalarProperty Name="ReservedInteger2" ColumnName="ReservedInteger2" />
+          <ScalarProperty Name="ReservedVarchar1" ColumnName="ReservedVarchar1" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Jobs">
+      <EntityTypeMapping TypeName="DBModel.Job">
+        <MappingFragment StoreEntitySet="Job">
+          <ScalarProperty Name="JobID" ColumnName="JobID" />
+          <ScalarProperty Name="KSName" ColumnName="KSName" />
+          <ScalarProperty Name="ParentJobID" ColumnName="ParentJobID" />
+          <ScalarProperty Name="VirtualJobID" ColumnName="VirtualJobID" />
+          <ScalarProperty Name="VersID" ColumnName="VersID" />
+          <ScalarProperty Name="LangID" ColumnName="LangID" />
+          <ScalarProperty Name="OrigViewID" ColumnName="OrigViewID" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="MachineObjID" ColumnName="MachineObjID" />
+          <ScalarProperty Name="DropKPObjID" ColumnName="DropKPObjID" />
+          <ScalarProperty Name="SubmitUserID" ColumnName="SubmitUserID" />
+          <ScalarProperty Name="SubmitTime" ColumnName="SubmitTime" />
+          <ScalarProperty Name="StopUserID" ColumnName="StopUserID" />
+          <ScalarProperty Name="StopTime" ColumnName="StopTime" />
+          <ScalarProperty Name="PauseUserID" ColumnName="PauseUserID" />
+          <ScalarProperty Name="PauseTime" ColumnName="PauseTime" />
+          <ScalarProperty Name="RestartUserID" ColumnName="RestartUserID" />
+          <ScalarProperty Name="RestartTime" ColumnName="RestartTime" />
+          <ScalarProperty Name="MCPauseTime" ColumnName="MCPauseTime" />
+          <ScalarProperty Name="LastRunTime" ColumnName="LastRunTime" />
+          <ScalarProperty Name="ModificationTime" ColumnName="ModificationTime" />
+          <ScalarProperty Name="ChildCount" ColumnName="ChildCount" />
+          <ScalarProperty Name="ChildRunningCount" ColumnName="ChildRunningCount" />
+          <ScalarProperty Name="ChildOpenCount" ColumnName="ChildOpenCount" />
+          <ScalarProperty Name="ChildStopCount" ColumnName="ChildStopCount" />
+          <ScalarProperty Name="ChildErrorCount" ColumnName="ChildErrorCount" />
+          <ScalarProperty Name="IconID" ColumnName="IconID" />
+          <ScalarProperty Name="SourceID" ColumnName="SourceID" />
+          <ScalarProperty Name="BuildID" ColumnName="BuildID" />
+          <ScalarProperty Name="PropID" ColumnName="PropID" />
+          <ScalarProperty Name="QDW_Flag" ColumnName="QDW_Flag" />
+          <ScalarProperty Name="ReservedInteger1" ColumnName="ReservedInteger1" />
+          <ScalarProperty Name="ReservedInteger2" ColumnName="ReservedInteger2" />
+          <ScalarProperty Name="ReservedVarchar1" ColumnName="ReservedVarchar1" />
+          <ScalarProperty Name="MasterJobID" ColumnName="MasterJobID" />
+          <ScalarProperty Name="NodeID" ColumnName="NodeID" />
+          <ScalarProperty Name="DisplayAs" ColumnName="DisplayAs" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Objects">
+      <EntityTypeMapping TypeName="DBModel.Object">
+        <MappingFragment StoreEntitySet="Object">
+          <ScalarProperty Name="ObjID" ColumnName="ObjID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+          <ScalarProperty Name="DiscoveryTime" ColumnName="DiscoveryTime" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Platform" ColumnName="Platform" />
+          <ScalarProperty Name="Proxy" ColumnName="Proxy" />
+          <ScalarProperty Name="C1EventCount" ColumnName="C1EventCount" />
+          <ScalarProperty Name="C2EventCount" ColumnName="C2EventCount" />
+          <ScalarProperty Name="C3EventCount" ColumnName="C3EventCount" />
+          <ScalarProperty Name="C4EventCount" ColumnName="C4EventCount" />
+          <ScalarProperty Name="JobCount" ColumnName="JobCount" />
+          <ScalarProperty Name="RootMachineObjID" ColumnName="RootMachineObjID" />
+          <ScalarProperty Name="String1" ColumnName="String1" />
+          <ScalarProperty Name="String2" ColumnName="String2" />
+          <ScalarProperty Name="String3" ColumnName="String3" />
+          <ScalarProperty Name="String4" ColumnName="String4" />
+          <ScalarProperty Name="String5" ColumnName="String5" />
+          <ScalarProperty Name="String6" ColumnName="String6" />
+          <ScalarProperty Name="String7" ColumnName="String7" />
+          <ScalarProperty Name="String8" ColumnName="String8" />
+          <ScalarProperty Name="ModificationTime" ColumnName="ModificationTime" />
+          <ScalarProperty Name="RootSrvObjID" ColumnName="RootSrvObjID" />
+          <ScalarProperty Name="QDW_Flag" ColumnName="QDW_Flag" />
+          <ScalarProperty Name="IsValid" ColumnName="IsValid" />
+          <ScalarProperty Name="IsMachine" ColumnName="IsMachine" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ObjectTypes">
+      <EntityTypeMapping TypeName="DBModel.ObjectType">
+        <MappingFragment StoreEntitySet="ObjectType">
+          <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="IconID" ColumnName="IconID" />
+          <ScalarProperty Name="Header1" ColumnName="Header1" />
+          <ScalarProperty Name="Header2" ColumnName="Header2" />
+          <ScalarProperty Name="Header3" ColumnName="Header3" />
+          <ScalarProperty Name="Header4" ColumnName="Header4" />
+          <ScalarProperty Name="Header5" ColumnName="Header5" />
+          <ScalarProperty Name="Header6" ColumnName="Header6" />
+          <ScalarProperty Name="Header7" ColumnName="Header7" />
+          <ScalarProperty Name="Header8" ColumnName="Header8" />
+          <ScalarProperty Name="ComponentID" ColumnName="ComponentID" />
+          <ScalarProperty Name="VTypeID" ColumnName="VTypeID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ViewHierarchies">
+      <EntityTypeMapping TypeName="DBModel.ViewHierarchy">
+        <MappingFragment StoreEntitySet="ViewHierarchy">
+          <ScalarProperty Name="ViewID" ColumnName="ViewID" />
+          <ScalarProperty Name="ObjID" ColumnName="ObjID" />
+          <ScalarProperty Name="ParentObjID" ColumnName="ParentObjID" />
+          <ScalarProperty Name="IconID" ColumnName="IconID" />
+          <ScalarProperty Name="ModificationTime" ColumnName="ModificationTime" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="QDW_Flag" ColumnName="QDW_Flag" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Views">
+      <EntityTypeMapping TypeName="DBModel.View">
+        <MappingFragment StoreEntitySet="Views">
+          <ScalarProperty Name="ViewID" ColumnName="ViewID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="CreateUserID" ColumnName="CreateUserID" />
+          <ScalarProperty Name="CreateTime" ColumnName="CreateTime" />
+          <ScalarProperty Name="MapID" ColumnName="MapID" />
+          <ScalarProperty Name="RootObjID" ColumnName="RootObjID" />
+          <ScalarProperty Name="ModificationTime" ColumnName="ModificationTime" />
+          <ScalarProperty Name="ViewType" ColumnName="ViewType" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ViewServerObjects">
+      <EntityTypeMapping TypeName="DBModel.ViewServerObject">
+        <MappingFragment StoreEntitySet="ViewServerObject">
+          <ScalarProperty Name="ViewID" ColumnName="ViewID" />
+          <ScalarProperty Name="SrvObjID" ColumnName="SrvObjID" />
+          <ScalarProperty Name="MachObjID" ColumnName="MachObjID" />
+          <ScalarProperty Name="IconID" ColumnName="IconID" />
+          <ScalarProperty Name="ModificationTime" ColumnName="ModificationTime" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="QDW_Flag" ColumnName="QDW_Flag" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

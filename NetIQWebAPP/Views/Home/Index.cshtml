@@ -1,12 +1,10 @@
 ﻿@{
     ViewBag.Title = "Facility Server Management System";
 }
-
 @Html.Partial("_filterDate")
-
 <div id="EventState" align="center" class="MainEvent">
     <p align="center">
-        <img src="@Url.Content("~/Content/images/loading.gif")" alt="Loading.."/>
+        <img src="@Url.Content("~/Content/images/loading.gif")" alt="Loading.." />
     </p>
 </div>
 @section CSS{
@@ -15,14 +13,9 @@
 @section scripts{
     @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
     @Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url)
-    
     @Content.Script("Libs/jquery.blockUI.js", Url)
-    
-    
     @Content.Script("webapp.js", Url)
     @Content.Script("script.home.index.js", Url)
-
-    
     <script language="javascript" type="text/javascript">
         var firstday = "@ViewBag.firstDay"
     </script>
