@@ -66,9 +66,10 @@
                 <td>
                 </td>
                 <td class="serviceBg">
-                    Message:
+                    訊息:
                 </td>
-                <td colspan="5" class="serviceBg">@e.EventMsg
+                <td colspan="5" class="serviceBg">
+                    @Html.Raw(HttpUtility.HtmlDecode(@e.EventDetailMsg))
                 </td>
             </tr>
             if (!String.IsNullOrEmpty(e.EventDetail.Comment))

@@ -14,13 +14,11 @@ namespace NetIQWebAPP.Repository
 
             if (gServers.Count == 0) return events;
 
-            var _db = DataContext;
-
             var _sDate = ComLib.DateTimeToUnixTimestamp(startDate);
             var _eDate = ComLib.DateTimeToUnixTimestamp(endDate);
             var m = gServers.Select(s => s.Name);
 
-            events = (from e in _db.Events
+            events = (from e in DataContext.Events
                             .Include("EventDetail")
                       where (
                           e.EventDetail.FirstOccurTime != null
@@ -42,135 +40,126 @@ namespace NetIQWebAPP.Repository
 
         public ViewEventList GetEventByJobid(int jobid, int mid, string startDate, string endDate, string severity)
         {
-            using (var _db = DataContext)
-            {
-                var kpname = _db.Jobs.Find(jobid).KSName;
+            var kpname = DataContext.Jobs.Find(jobid).KSName;
 
-                var eventsList = new ViewEventList()
-                    {
-                        JobId = jobid,
-                        KSName = kpname,
-                        MachineObjectId = mid,
-                        MachineName = GetObject(mid).Name
-                    };
+            var eventsList = new ViewEventList()
+                {
+                    JobId = jobid,
+                    KSName = kpname,
+                    MachineObjectId = mid,
+                    MachineName = GetObject(mid).Name
+                };
 
-                if (jobid == 0) return eventsList;
-                var _startDate = ComLib.ConverttoDate(startDate);
-                var _endDate = ComLib.ConverttoDate(endDate).AddSeconds(86399);
+            if (jobid == 0) return eventsList;
+            var _startDate = ComLib.ConverttoDate(startDate);
+            var _endDate = ComLib.ConverttoDate(endDate).AddSeconds(86399);
 
-                var _sDate = ComLib.DateTimeToUnixTimestamp(_startDate);
-                var _eDate = ComLib.DateTimeToUnixTimestamp(_endDate);
+            var _sDate = ComLib.DateTimeToUnixTimestamp(_startDate);
+            var _eDate = ComLib.DateTimeToUnixTimestamp(_endDate);
 
-                var events = (from e in _db.Events
-                                .Include("EventDetail")
-                              where (
-                                  e.EventDetail.FirstOccurTime != null
-                                  && e.KPName == kpname
-                                  && e.MachineObjID == mid
-                                  && e.ParentEventID != null
-                                  &&
-                                    (
-                                       (e.LastOccurTime >= _sDate && e.LastOccurTime <= _eDate)
-                                       ||
-                                      (e.EventDetail.FirstOccurTime >= _sDate && e.EventDetail.FirstOccurTime <= _eDate)
-                                    )
-                                  )
-                              select e
-                         ).ToList();
-
-                eventsList.Events = events.Where(e => e.MySev.SeverityName == severity || String.IsNullOrEmpty(severity))
-                                .Select(e => new Event
-                                {
-                                    EventID = e.EventID,
-                                    EventMsg = e.EventMsg,
-                                    JobID = e.JobID,
-                                    LastOccurTime = e.LastOccurTime,
-                                    ModificationTime = e.ModificationTime,
-                                    Severity = e.Severity,
-                                    EventDetail = e.EventDetail,
-                                    ObjID = e.ObjID,
-                                    MachineName = e.MachineName,
-                                    MachineObjID = e.MachineObjID,
-                                    Status = e.Status,
-                                }
+            var events = (from e in DataContext.Events
+                            .Include("EventDetail")
+                          where (
+                              e.EventDetail.FirstOccurTime != null
+                              && e.KPName == kpname
+                              && e.MachineObjID == mid
+                              && e.ParentEventID != null
+                              &&
+                                (
+                                   (e.LastOccurTime >= _sDate && e.LastOccurTime <= _eDate)
+                                   ||
+                                  (e.EventDetail.FirstOccurTime >= _sDate && e.EventDetail.FirstOccurTime <= _eDate)
                                 )
-                                .ToList();
+                              )
+                          select e
+                     ).ToList();
 
-                return eventsList;
-            }
+            eventsList.Events = events.Where(e => e.MySev.SeverityName == severity || String.IsNullOrEmpty(severity))
+                            .Select(e => new Event
+                            {
+                                EventID = e.EventID,
+                                EventMsg = e.EventMsg,
+                                JobID = e.JobID,
+                                LastOccurTime = e.LastOccurTime,
+                                ModificationTime = e.ModificationTime,
+                                Severity = e.Severity,
+                                EventDetail = e.EventDetail,
+                                ObjID = e.ObjID,
+                                MachineName = e.MachineName,
+                                MachineObjID = e.MachineObjID,
+                                Status = e.Status,
+                            }
+                            )
+                            .ToList();
+
+            return eventsList;
         }
 
         public ViewEventList GetEventByKSname(string kpname, int mid, string startDate, string endDate, string severity)
         {
-            using (var _db = DataContext)
+            string mName = GetObject(mid).Name;
+
+            var eventsList = new ViewEventList()
             {
-                string mName = GetObject(mid).Name;
+                KSName = kpname,
+                MachineObjectId = mid,
+                MachineName = mName
+            };
 
-                var eventsList = new ViewEventList()
-                {
-                    KSName = kpname,
-                    MachineObjectId = mid,
-                    MachineName = mName
-                };
+            if (String.IsNullOrEmpty(kpname)) return eventsList;
+            var _startDate = ComLib.ConverttoDate(startDate);
+            var _endDate = ComLib.ConverttoDate(endDate).AddSeconds(86399);
 
-                if (String.IsNullOrEmpty(kpname)) return eventsList;
-                var _startDate = ComLib.ConverttoDate(startDate);
-                var _endDate = ComLib.ConverttoDate(endDate).AddSeconds(86399);
+            var _sDate = ComLib.DateTimeToUnixTimestamp(_startDate);
+            var _eDate = ComLib.DateTimeToUnixTimestamp(_endDate);
 
-                var _sDate = ComLib.DateTimeToUnixTimestamp(_startDate);
-                var _eDate = ComLib.DateTimeToUnixTimestamp(_endDate);
-
-                var events = (from e in _db.Events
-                                .Include("EventDetail")
-                              where (
-                                  e.EventDetail.FirstOccurTime != null
-                                  && e.KPName == kpname
-                                  && e.MachineName == mName
-                                  && e.ParentEventID != null
-                                  &&
-                                    (
-                                       (e.LastOccurTime >= _sDate && e.LastOccurTime <= _eDate)
-                                       ||
-                                      (e.EventDetail.FirstOccurTime >= _sDate && e.EventDetail.FirstOccurTime <= _eDate)
-                                    )
-                                  )
-                              select e
-                         ).ToList();
-
-                eventsList.Events = events.Where(e => e.MySev.SeverityName == severity || String.IsNullOrEmpty(severity))
-                                .Select(e => new Event
-                                {
-                                    EventID = e.EventID,
-                                    EventMsg = e.EventMsg,
-                                    JobID = e.JobID,
-                                    LastOccurTime = e.LastOccurTime,
-                                    ModificationTime = e.ModificationTime,
-                                    Severity = e.Severity,
-                                    EventDetail = e.EventDetail,
-                                    ObjID = e.ObjID,
-                                    MachineName = e.MachineName,
-                                    MachineObjID = e.MachineObjID,
-                                    Status = e.Status,
-                                }
+            var events = (from e in DataContext.Events
+                            .Include("EventDetail")
+                          where (
+                              e.EventDetail.FirstOccurTime != null
+                              && e.KPName == kpname
+                              && e.MachineName == mName
+                              && e.ParentEventID != null
+                              &&
+                                (
+                                   (e.LastOccurTime >= _sDate && e.LastOccurTime <= _eDate)
+                                   ||
+                                  (e.EventDetail.FirstOccurTime >= _sDate && e.EventDetail.FirstOccurTime <= _eDate)
                                 )
-                                .ToList();
+                              )
+                          select e
+                     ).ToList();
 
-                return eventsList;
-            }
+            eventsList.Events = events.Where(e => e.MySev.SeverityName == severity || String.IsNullOrEmpty(severity))
+                            .Select(e => new Event
+                            {
+                                EventID = e.EventID,
+                                EventMsg = e.EventMsg,
+                                JobID = e.JobID,
+                                LastOccurTime = e.LastOccurTime,
+                                ModificationTime = e.ModificationTime,
+                                Severity = e.Severity,
+                                EventDetail = e.EventDetail,
+                                ObjID = e.ObjID,
+                                MachineName = e.MachineName,
+                                MachineObjID = e.MachineObjID,
+                                Status = e.Status,
+                            }
+                            )
+                            .ToList();
+
+            return eventsList;
         }
 
         public DateTime GetEventFirstDate()
         {
-            using (var _db = DataContext)
-            {
-                var firstInt = _db.Events
+            var firstInt = DataContext.Events
                                 .Include("EventDetail")
                                 .Where(e => e.EventDetail.FirstOccurTime != null)
                                 .OrderBy(e => e.EventDetail.FirstOccurTime)
                                 .FirstOrDefault();
 
-                return ComLib.UnixTimeStampToDateTime(firstInt.EventDetail.FirstOccurTime);
-            }
+            return ComLib.UnixTimeStampToDateTime(firstInt.EventDetail.FirstOccurTime);
         }
 
         public ViewServerList GetJobList(int mid, string severity, string startDate, string endDate)
@@ -243,10 +232,8 @@ namespace NetIQWebAPP.Repository
             List<Machine> servers = new List<Machine>();
             if (objID.Count == 0) return servers;
 
-            var _db = DataContext;
-
             // all relate object
-            var lists = (from vh in _db.ViewHierarchies
+            var lists = (from vh in DataContext.ViewHierarchies
                                 .Include("Object")
                          where vh.ViewID == 0
                          && objID.Contains((int)vh.ParentObjID)
@@ -307,43 +294,40 @@ namespace NetIQWebAPP.Repository
             var _endDate = ComLib.ConverttoDate(endDate).AddSeconds(86399);
 
             var groupid = (group > 0) ? (int)group : (int)rootid;
-            using (var _db = DataContext)
+            if (group == 0)
             {
-                if (group == 0)
-                {
-                    rootid = rootid ?? 1;
+                rootid = rootid ?? 1;
 
-                    groupids = (from vh in _db.ViewHierarchies
-                                               .Include("Object")
-                                where vh.ParentObjID == rootid
-                                && vh.ViewID == 0
-                                && !(exclude.Contains(vh.Object.Name))
-                                &&
-                                (
-                                    vh.Object.ObjID != vh.Object.RootMachineObjID
-                                    || vh.Object.RootMachineObjID.HasValue == false
-                                )
-                                select vh.ObjID).ToList();
-                }
-                else
-                {
-                    groupids.Add((int)group);
-                }
-                var groupName = GetObject(groupid).Name;
-
-                //problem ? no groupid get
-                if (groupids.Count == 0) return serverlist;
-
-                var servers = GetMachine(groupids);
-
-                serverlist = new ViewServerList(
-                            servers,
-                            GetEvent(servers, _startDate, _endDate, severity),
-                            GetJobs(servers.Select(s => s.MachObjID).ToList())
-                    );
-                serverlist.GroupID = groupid;
-                serverlist.GroupName = groupName;
+                groupids = (from vh in DataContext.ViewHierarchies
+                                           .Include("Object")
+                            where vh.ParentObjID == rootid
+                            && vh.ViewID == 0
+                            && !(exclude.Contains(vh.Object.Name))
+                            &&
+                            (
+                                vh.Object.ObjID != vh.Object.RootMachineObjID
+                                || vh.Object.RootMachineObjID.HasValue == false
+                            )
+                            select vh.ObjID).ToList();
             }
+            else
+            {
+                groupids.Add((int)group);
+            }
+            var groupName = GetObject(groupid).Name;
+
+            //problem ? no groupid get
+            if (groupids.Count == 0) return serverlist;
+
+            var servers = GetMachine(groupids);
+
+            serverlist = new ViewServerList(
+                        servers,
+                        GetEvent(servers, _startDate, _endDate, severity),
+                        GetJobs(servers.Select(s => s.MachObjID).ToList())
+                );
+            serverlist.GroupID = groupid;
+            serverlist.GroupName = groupName;
 
             return serverlist;
         }
@@ -353,36 +337,34 @@ namespace NetIQWebAPP.Repository
             var _startDate = ComLib.ConverttoDate(startDate);
             var _endDate = ComLib.ConverttoDate(endDate).AddSeconds(86399);
             var tg = new TopGroups();
-            using (var _db = DataContext)
+            rootid = rootid ?? 1;
+
+            var g = (from vh in DataContext.ViewHierarchies
+                                       .Include("Object")
+                     where vh.ParentObjID == rootid
+                     && vh.ViewID == 0
+                     && !(exclude.Contains(vh.Object.Name))
+                     &&
+                     (
+                         vh.Object.ObjID != vh.Object.RootMachineObjID
+                         || vh.Object.RootMachineObjID.HasValue == false
+                     )
+                     select vh).ToList();
+
+            foreach (var item in g)
             {
-                rootid = rootid ?? 1;
-
-                var g = (from vh in _db.ViewHierarchies
-                                           .Include("Object")
-                         where vh.ParentObjID == rootid
-                         && vh.ViewID == 0
-                         && !(exclude.Contains(vh.Object.Name))
-                         &&
-                         (
-                             vh.Object.ObjID != vh.Object.RootMachineObjID
-                             || vh.Object.RootMachineObjID.HasValue == false
-                         )
-                         select vh).ToList();
-
-                foreach (var item in g)
-                {
-                    var gServers = GetMachine(new List<int>() { item.ObjID });
-                    tg.Groups.Add(
-                            new TopGroup
-                            {
-                                ObjID = item.ObjID,
-                                Name = item.Object.Name,
-                                Servers = gServers,
-                                Events = GetEvent(gServers, _startDate, _endDate, null)
-                            }
-                        );
-                }
+                var gServers = GetMachine(new List<int>() { item.ObjID });
+                tg.Groups.Add(
+                        new TopGroup
+                        {
+                            ObjID = item.ObjID,
+                            Name = item.Object.Name,
+                            Servers = gServers,
+                            Events = GetEvent(gServers, _startDate, _endDate, null)
+                        }
+                    );
             }
+
             return tg;
         }
     }

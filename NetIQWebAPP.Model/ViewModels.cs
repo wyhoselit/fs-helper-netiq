@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using System.Xml.Linq;
 
 namespace NetIQWebAPP.Models
 {
@@ -44,6 +45,65 @@ namespace NetIQWebAPP.Models
             }
         }
 
+        public virtual string EventDetailMsg
+        {
+            get
+            {
+                var message = this.EventDetail.AgentMsglong ?? this.EventDetail.AgentMsgshort ?? this.EventMsg;
+                try
+                {
+                    //Load xml
+                    XDocument xdoc = XDocument.Parse(message);
+                    var description = (string)xdoc.Root.Descendants("DESCRIPTION").Select(n => n.Value.ToString()).FirstOrDefault();
+                    if (string.IsNullOrEmpty(description))
+                    {
+                        description = xdoc.Root.Descendants("TABLE")
+                                                .Attributes("DESCRIPTION")
+                                                .Select(n => n.Value.ToString())
+                                                .SingleOrDefault();
+                    }
+                    var thheader = "";
+                    var header = from h in xdoc.Root.Descendants("CDEF")
+                                 select h;
+                    foreach (var h in header.Descendants().Select(n => n.Name).Distinct())
+                    {
+                        var type = (string)header.Elements(h.LocalName).Attributes("TYPE").FirstOrDefault();
+                        var name = (string)header.Elements(h.LocalName).Attributes("NAME").FirstOrDefault();
+
+                        thheader += "<th class=header>" + name + "</th>";
+                    }
+                    var tdbody = "";
+                    IEnumerable<XElement> row = from r in xdoc.Descendants("R")
+                                                select r;
+                    foreach (var r in row)
+                    {
+                        tdbody += "<tr>";
+                        foreach (var c in r.Descendants().Select(n => n.Name).Distinct())
+                        {
+                            var style = (string)r.Elements(c.LocalName).Attributes("STYLE").FirstOrDefault();
+                            tdbody += String.Format("<td style='{0}'>", style);
+                            tdbody += (string)r.Elements(c.LocalName).Select(n => n.Value).SingleOrDefault();
+                            tdbody += "</td>";
+                        }
+
+                        tdbody += "</tr>";
+                    }
+                    message = String.Format("<h3>{0}</h3>", description);
+                    message += "<table width=100% border=1>";
+                    message += thheader;
+                    message += tdbody;
+                    message += "</table>";
+                }
+                catch (Exception)
+                {
+                    message = message.Replace("<", " ");
+                    message = message.Replace(">", " ");
+                    message = message.Replace(Convert.ToChar(13).ToString(), "<BR/> ");
+                }
+
+                return message;
+            }
+        }
         public virtual Severity MySev
         {
             get

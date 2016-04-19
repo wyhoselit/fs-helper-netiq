@@ -66,6 +66,7 @@ namespace NetIQWebAPP.Controllers
             {
                 filteredMaillog = _allMaillog.Where(ml =>
                                             ml.MailTos.ToLower().Contains(param.sSearch.ToLower())
+                                            || (ml.MailTime.ToString("yyyy/MM/dd HH:mm").Contains(param.sSearch) )
                                             || (ml.Subject ?? "").ToLower().Contains(param.sSearch.ToLower())
                                             || (ml.Message ?? "").ToLower().Contains(param.sSearch.ToLower())
                                             || (ml.ExceptionMessage ?? "").ToLower().Contains(param.sSearch.ToLower())
@@ -77,7 +78,7 @@ namespace NetIQWebAPP.Controllers
             }
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
             Func<Maillog, string> orderingFunction = (ml =>
-                            sortColumnIndex == 0 ? ml.MailTime.ToString() :
+                            sortColumnIndex == 0 ? ml.MailTime.ToString("yyyy/MM/dd HH:mm") :
                             sortColumnIndex == 1 ? ml.MailTos :
                             sortColumnIndex == 2 ? ml.Subject :
                             sortColumnIndex == 3 ? ml.Message :
@@ -101,7 +102,7 @@ namespace NetIQWebAPP.Controllers
             }
 
             var result = displayedMaillog.Select(ml => new string[] {
-                                                                                       ml.MailTime.ToString("MMM/dd/yy HH:mm:ss"),
+                                                                                       ml.MailTime.ToString("yyyy/MM/dd HH:mm"),
                                                                                        ml.MailTos,
                                                                                        ml.Subject,
                                                                                        ml.Message,

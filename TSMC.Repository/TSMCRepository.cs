@@ -6,9 +6,6 @@ using System.Net.Mail;
 using TSMC.Models;
 using TSMC.ViewModels;
 
-using System.Data;
-
-
 namespace TSMC.Repository
 {
     public class TSMCRepository : RepositoryBase<TSMCDBContext>, ITSMCRepository
@@ -67,33 +64,28 @@ namespace TSMC.Repository
 
         public List<ViewMaillist> GetAllMaillist()
         {
-            using (var _db = DataContext)
-            {
-                
-                var _allMaillist = new List<ViewMaillist>();
+            var _allMaillist = new List<ViewMaillist>();
 
-                _allMaillist = (from ml in _db.Maillists
-                                where ml.EMPLID != String.Empty || ml.EMPLID != null
-                                join e in _db.Employees on ml.EMPLID equals e.EMPLID
-                                join d in _db.Departments on ml.DEPTID equals d.DEPTID
-                                select new ViewMaillist
-                                {
-                                    maillist = ml,
-                                    employee = e,
-                                    department = d
-                                }).ToList();
-                _allMaillist.AddRange((from ml in _db.Maillists
-                                       where ml.EMPLID == String.Empty || ml.EMPLID == null
-                                       join d in _db.Departments on ml.DEPTID equals d.DEPTID
-                                       select new ViewMaillist
-                                       {
-                                           maillist = ml,
-                                           department = d
-                                       }).ToList());
+            _allMaillist = (from ml in DataContext.Maillists
+                            where ml.EMPLID != String.Empty || ml.EMPLID != null
+                            join e in DataContext.Employees on ml.EMPLID equals e.EMPLID
+                            join d in DataContext.Departments on ml.DEPTID equals d.DEPTID
+                            select new ViewMaillist
+                            {
+                                maillist = ml,
+                                employee = e,
+                                department = d
+                            }).ToList();
+            _allMaillist.AddRange((from ml in DataContext.Maillists
+                                   where ml.EMPLID == String.Empty || ml.EMPLID == null
+                                   join d in DataContext.Departments on ml.DEPTID equals d.DEPTID
+                                   select new ViewMaillist
+                                   {
+                                       maillist = ml,
+                                       department = d
+                                   }).ToList());
 
-                return _allMaillist;
-            }
-
+            return _allMaillist;
         }
 
         public OperationStatus GetMaillist(MaillistType type)
@@ -142,11 +134,9 @@ namespace TSMC.Repository
 
         public List<Maillog> GetMaillog()
         {
-            using (var _db = DataContext)
-            {
-                return _db.Maillogs.ToList();
-            }
+            return DataContext.Maillogs.ToList();
         }
+
         public ViewMaillist GetMyMaillist(string _loginId)
         {
             var twusername = get_TWUsername(_loginId);
@@ -202,138 +192,116 @@ namespace TSMC.Repository
 
         public string getNameByLoginID(string _loginId)
         {
-            using (DataContext)
-            {
-                var loginname = get_TWUsername(_loginId);
+            var loginname = get_TWUsername(_loginId);
 
-                var _twUserName = DataContext.Employees
-                                                        .FirstOrDefault(e => e.TW_USERNAME == loginname);
-                if (_twUserName == null)
-                {
-                    return loginname;
-                }
-                return _twUserName.NAME;
+            var _twUserName = DataContext.Employees
+                                                    .FirstOrDefault(e => e.TW_USERNAME == loginname);
+            if (_twUserName == null)
+            {
+                return loginname;
             }
+            return _twUserName.NAME;
         }
 
         public string[] GetRoleForUser(string _loginId)
         {
-            using (DataContext)
+            var _roles = new List<string>() { };
+
+            var loginname = get_TWUsername(_loginId);
+            Employee emp = DataContext.Employees.FirstOrDefault(
+                                            e => e.TW_USERNAME.Equals(loginname, StringComparison.CurrentCultureIgnoreCase)
+                            );
+            if (DataContext.Maillists.Any(m => m.IsManager == true && m.active == true))
             {
-                var _roles = new List<string>() { };
-
-                var loginname = get_TWUsername(_loginId);
-                Employee emp = DataContext.Employees.FirstOrDefault(
-                                                e => e.TW_USERNAME.Equals(loginname, StringComparison.CurrentCultureIgnoreCase)
-                                );
-                if (DataContext.Maillists.Any(m => m.IsManager == true && m.active == true))
-                {
-                    if (DataContext.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true))
-                        _roles.Add("MaillistAdm");
-                }
-                else
+                if (DataContext.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true))
                     _roles.Add("MaillistAdm");
-
-                return _roles.ToArray();
             }
-            
+            else
+                _roles.Add("MaillistAdm");
+
+            return _roles.ToArray();
         }
 
         public List<ViewMaillist> GetTSMCALL()
         {
-            using (DataContext)
-            {
-                var _allTSMC = new List<ViewMaillist>();
-                _allTSMC = (from e in DataContext.Employees
-                            join d in DataContext.Departments on e.DEPTID equals d.DEPTID
-                            join mlist in DataContext.Maillists on e.EMPLID equals mlist.EMPLID into usermaillist
-                            from um in usermaillist.DefaultIfEmpty()
-                            select new ViewMaillist
-                            {
-                                employee = e,
-                                department = d,
-                                maillist = um
-                            }).ToList();
+            var _allTSMC = new List<ViewMaillist>();
+            _allTSMC = (from e in DataContext.Employees
+                        join d in DataContext.Departments on e.DEPTID equals d.DEPTID
+                        join mlist in DataContext.Maillists on e.EMPLID equals mlist.EMPLID into usermaillist
+                        from um in usermaillist.DefaultIfEmpty()
+                        select new ViewMaillist
+                        {
+                            employee = e,
+                            department = d,
+                            maillist = um
+                        }).ToList();
 
-                return _allTSMC;
-            }
+            return _allTSMC;
         }
 
         public Employee GetTSMCByLoginID(string _loginId)
         {
-            using (DataContext)
-            {
-                var loginname = get_TWUsername(_loginId);
+            var loginname = get_TWUsername(_loginId);
 
-                var _emp = DataContext.Employees
-                                .FirstOrDefault(e => e.TW_USERNAME == loginname);
+            var _emp = DataContext.Employees
+                            .FirstOrDefault(e => e.TW_USERNAME == loginname);
             return _emp;
-            }
-            
         }
+
         public List<ViewMaillist> GetTSMCDept()
         {
-            using (var _db = DataContext)
-            {
-                var _tsmcDep = new List<ViewMaillist>();
-                _tsmcDep = (from d in _db.Departments
-                            join mlist in _db.Maillists on new { dep = d.DEPTID, emp = String.Empty } equals new { dep = mlist.DEPTID, emp = mlist.EMPLID } into depmaillist
-                            from dm in depmaillist.DefaultIfEmpty()
-                            select new ViewMaillist
-                            {
-                                department = d,
-                                maillist = dm
-                            }).ToList();
+            var _tsmcDep = new List<ViewMaillist>();
+            _tsmcDep = (from d in DataContext.Departments
+                        join mlist in DataContext.Maillists on new { dep = d.DEPTID, emp = String.Empty } equals new { dep = mlist.DEPTID, emp = mlist.EMPLID } into depmaillist
+                        from dm in depmaillist.DefaultIfEmpty()
+                        select new ViewMaillist
+                        {
+                            department = d,
+                            maillist = dm
+                        }).ToList();
 
-                return _tsmcDep;
-            }
+            return _tsmcDep;
         }
 
         public List<ViewMaillist> GetTSMCEmp(string deptID)
         {
-            using (var _db = DataContext)
-            {
-                var _allTSMC = new List<ViewMaillist>();
-                _allTSMC = (from e in _db.Employees
-                            where (e.DEPTID == deptID)
-                            join d in _db.Departments on e.DEPTID equals d.DEPTID
-                            join mlist in _db.Maillists on e.EMPLID equals mlist.EMPLID into usermaillist
-                            from um in usermaillist.DefaultIfEmpty()
-                            select new ViewMaillist
-                            {
-                                employee = e,
-                                department = d,
-                                maillist = um
-                            }).ToList();
+            var _allTSMC = new List<ViewMaillist>();
+            _allTSMC = (from e in DataContext.Employees
+                        where (e.DEPTID == deptID)
+                        join d in DataContext.Departments on e.DEPTID equals d.DEPTID
+                        join mlist in DataContext.Maillists on e.EMPLID equals mlist.EMPLID into usermaillist
+                        from um in usermaillist.DefaultIfEmpty()
+                        select new ViewMaillist
+                        {
+                            employee = e,
+                            department = d,
+                            maillist = um
+                        }).ToList();
 
-                return _allTSMC;
-            }
+            return _allTSMC;
         }
 
         public bool IsUserInRole(string _loginId, string roleName)
         {
             var loginname = get_TWUsername(_loginId);
 
-            var _db = DataContext;
-
-            Employee emp = _db.Employees.FirstOrDefault(
+            Employee emp = DataContext.Employees.FirstOrDefault(
                                                                 e => e.TW_USERNAME.Equals(loginname, StringComparison.CurrentCultureIgnoreCase)
                                                                 );
-            if (_db.Maillists
+            if (DataContext.Maillists
                    .Any(m => m.IsManager == true && m.active == true))
             {
-                return _db.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true);
+                return DataContext.Maillists.Any(m => m.EMPLID == emp.EMPLID && m.IsManager == true && m.active == true);
             }
             else
             {
                 return true;
             }
         }
+
         public OperationStatus MaillingLog(OperationStatus optStatus)
         {
             var _optStatus = new OperationStatus { Status = true };
-
-            var _db = DataContext;
 
             var m = new MailMessage();
 
@@ -354,8 +322,8 @@ namespace TSMC.Repository
                 ExceptionInnerStackTrace = optStatus.ExceptionInnerStackTrace,
                 ExceptionStackTrace = optStatus.ExceptionInnerStackTrace
             };
-            _db.Maillogs.Add(mlog);
-            _db.SaveChanges();
+            DataContext.Maillogs.Add(mlog);
+            DataContext.SaveChanges();
 
             return _optStatus;
         }
@@ -365,109 +333,106 @@ namespace TSMC.Repository
             var _optStatus = new OperationStatus { Status = true };
             var thistype = type.Split('_')[0] ?? type;
             var maillist = new Maillist();
-            using (var _db = DataContext)
+            try
             {
-                try
+                if (type.StartsWith("DEPT", StringComparison.CurrentCultureIgnoreCase))
                 {
-                    if (type.StartsWith("DEPT", StringComparison.CurrentCultureIgnoreCase))
-                    {
-                        //department mode
-                        var dept = _db.Departments.First(d => d.DEPTID.Equals(id, StringComparison.CurrentCultureIgnoreCase));
-                        if (dept == null) return OperationStatus.CreateFromException("Cant find department information for " + id, null);
-                        maillist = _db.Maillists.FirstOrDefault(
-                                                                    m => m.DEPTID == dept.DEPTID
-                                                                        &&
-                                                                            (m.EMPLID == String.Empty || m.EMPLID == null))
-                                                ?? new Maillist
-                                                {
-                                                    EMPLID = String.Empty,
-                                                    DEPTID = dept.DEPTID,
-                                                    active = false,
-                                                    DailyReport = false,
-                                                    WeeklyReport = false,
-                                                    MonthlyReport = false,
-                                                    IsManager = false
-                                                };
-                    }
-                    else
-                    {
-                        //employee mode
-                        //get current employee.
-                        var emp = _db.Employees.First(e => e.EMPLID.Equals(id, StringComparison.CurrentCultureIgnoreCase));
-                        if (emp == null) return OperationStatus.CreateFromException("Cant find employee information for " + id, null);
-
-                        //get current maillist or create new.
-                        maillist = _db.Maillists.FirstOrDefault(m => m.EMPLID == emp.EMPLID && m.DEPTID == emp.DEPTID)
-                                               ?? new Maillist
-                                               {
-                                                   EMPLID = emp.EMPLID,
-                                                   DEPTID = emp.DEPTID,
-                                                   active = false,
-                                                   DailyReport = false,
-                                                   WeeklyReport = false,
-                                                   MonthlyReport = false,
-                                                   IsManager = false
-                                               };
-                    }
-                    if (maillist.DEPTID == null) return OperationStatus.CreateFromException("Maillist Init something wrong for id " + id, null);
-
-                    switch (thistype.ToLower())
-                    {
-                        case "active":
-                        case "deptactive":
-                            maillist.active = ischecked;
-                            break;
-
-                        case "dailyreport":
-                        case "deptdailyreport":
-
-                            //user need to active
-                            if (ischecked) maillist.active = ischecked;
-                            maillist.DailyReport = ischecked;
-                            break;
-
-                        case "weeklyreport":
-                        case "deptweeklyreport":
-
-                            //user need to active
-                            if (ischecked) maillist.active = ischecked;
-                            maillist.WeeklyReport = ischecked;
-                            break;
-
-                        case "monthlyreport":
-                        case "deptmonthlyreport":
-
-                            //user need to active
-                            if (ischecked) maillist.active = ischecked;
-                            maillist.MonthlyReport = ischecked;
-                            break;
-
-                        case "isadmin":
-                            maillist.IsManager = ischecked;
-                            break;
-
-                        default:
-                            return OperationStatus.CreateFromException("No Type Match to update:"
-                                                                                                          + "Type: " + thistype, null);
-                    }
-                    if (maillist.ID != 0)
-                    {
-                        _db.Maillists.Attach(maillist);
-                        _db.Entry(maillist).State = System.Data.EntityState.Modified;
-                    }
-                    else
-                    {
-                        _db.Maillists.Add(maillist);
-                    }
-
-                    _db.SaveChanges();
-                    _optStatus.OperationID = maillist;
+                    //department mode
+                    var dept = DataContext.Departments.First(d => d.DEPTID.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+                    if (dept == null) return OperationStatus.CreateFromException("Cant find department information for " + id, null);
+                    maillist = DataContext.Maillists.FirstOrDefault(
+                                                                m => m.DEPTID == dept.DEPTID
+                                                                    &&
+                                                                        (m.EMPLID == String.Empty || m.EMPLID == null))
+                                            ?? new Maillist
+                                            {
+                                                EMPLID = String.Empty,
+                                                DEPTID = dept.DEPTID,
+                                                active = false,
+                                                DailyReport = false,
+                                                WeeklyReport = false,
+                                                MonthlyReport = false,
+                                                IsManager = false
+                                            };
                 }
-                catch (Exception e)
+                else
                 {
-                    return OperationStatus.CreateFromException("Update Maillist Error:"
-                                                                                                         , e);
+                    //employee mode
+                    //get current employee.
+                    var emp = DataContext.Employees.First(e => e.EMPLID.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+                    if (emp == null) return OperationStatus.CreateFromException("Cant find employee information for " + id, null);
+
+                    //get current maillist or create new.
+                    maillist = DataContext.Maillists.FirstOrDefault(m => m.EMPLID == emp.EMPLID && m.DEPTID == emp.DEPTID)
+                                           ?? new Maillist
+                                           {
+                                               EMPLID = emp.EMPLID,
+                                               DEPTID = emp.DEPTID,
+                                               active = false,
+                                               DailyReport = false,
+                                               WeeklyReport = false,
+                                               MonthlyReport = false,
+                                               IsManager = false
+                                           };
                 }
+                if (maillist.DEPTID == null) return OperationStatus.CreateFromException("Maillist Init something wrong for id " + id, null);
+
+                switch (thistype.ToLower())
+                {
+                    case "active":
+                    case "deptactive":
+                        maillist.active = ischecked;
+                        break;
+
+                    case "dailyreport":
+                    case "deptdailyreport":
+
+                        //user need to active
+                        if (ischecked) maillist.active = ischecked;
+                        maillist.DailyReport = ischecked;
+                        break;
+
+                    case "weeklyreport":
+                    case "deptweeklyreport":
+
+                        //user need to active
+                        if (ischecked) maillist.active = ischecked;
+                        maillist.WeeklyReport = ischecked;
+                        break;
+
+                    case "monthlyreport":
+                    case "deptmonthlyreport":
+
+                        //user need to active
+                        if (ischecked) maillist.active = ischecked;
+                        maillist.MonthlyReport = ischecked;
+                        break;
+
+                    case "isadmin":
+                        maillist.IsManager = ischecked;
+                        break;
+
+                    default:
+                        return OperationStatus.CreateFromException("No Type Match to update:"
+                                                                                                      + "Type: " + thistype, null);
+                }
+                if (maillist.ID != 0)
+                {
+                    DataContext.Maillists.Attach(maillist);
+                    DataContext.Entry(maillist).State = System.Data.EntityState.Modified;
+                }
+                else
+                {
+                    DataContext.Maillists.Add(maillist);
+                }
+
+                DataContext.SaveChanges();
+                _optStatus.OperationID = maillist;
+            }
+            catch (Exception e)
+            {
+                return OperationStatus.CreateFromException("Update Maillist Error:"
+                                                                                                     , e);
             }
 
             return _optStatus;

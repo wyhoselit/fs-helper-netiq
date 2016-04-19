@@ -6,7 +6,7 @@ namespace NetIQWebAPP.Models.Membership
 {
     public class TSMCRoleProvider : RoleProvider
     {
-        private readonly TSMCRepository _tsmcRepo = new TSMCRepository();
+        private static ITSMCRepository _tsmcRepo = new TSMCRepository();
 
         public TSMCRoleProvider()
         {
