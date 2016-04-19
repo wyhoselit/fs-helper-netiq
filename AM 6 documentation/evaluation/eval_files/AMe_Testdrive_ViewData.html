@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Viewing data in a 3-D chart</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1063310"> </a><h2 class="Heading1">
+Viewing data in a 3-D chart
+</h2>
+<hr />
+<a name="wp1063312"> </a><p class="Body">
+To view data in a 3-D chart, you first need to create a Knowledge Script job that collects data. As the Knowledge Script job runs at its scheduled intervals, data points are collected in a data stream and stored in the AppManager repository.
+</p>
+<a name="wp1063318"> </a><p class="Body">
+For our test drive example, we configured the Knowledge Script job to collect data about the status of the MSDTC service. You can view this data as a chart in the Chart Console and the Operator Web Console. For our test drive example, let's create a 3-D chart of the data stream:
+</p>
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1063321"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the Graph Data tab in the List pane in the Operator Console.</li></div>
+<a name="wp1063322"> </a><div style="text-decoration: none" class="SmartList1"><li>Right-click a data stream icon in the Graph Data tab, and then click <b class="cBold">Create Chart</b>.</li></div>
+<p  class="StepText"><a name="1063323"> </a>
+A wizard prompts you for the information needed to create a chart. When you invoke the wizard by this method, it opens on the final page where you specify the title for the chart. For our test drive example, type <b class="cBold">First&#160;Chart</b> as the chart title.</p><a name="wp1063330"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <b class="cBold">Finish</b>.<b class="cBold"> </b>AppManager<b class="cBold"> </b>opens the NetIQ AppManager Chart Console and displays a thumbnail version of the chart. In the left pane, click <b class="cBold">First&#160;Chart</b> to display the full chart. The most recent data points appear in the chart. Use the horizontal scroll bar, if needed, to browse all of the data points.</li></div>
+<a name="wp1064236"> </a><div class="BulletText"><a href="firstchart13_t.html"><img src="Images/firstchart13_t.gif" height="97" width="195"/></a></div>
+</ol></div>
+<p ><a name="1063343"> </a>
+<span class="cBold">Note  </span>
+You can also display the collected data in the Graph pane of the Operator Console by dragging the data stream icon from the Graph<span style="font-weight: bold"> </span>Data tab in the List pane to the Graph pane in the Operator Console. For more information about graphs and charts, see the <em class="cEmphasis">User Guide </em>or online help.
+</p><a name="wp1063954"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1063958"> </a>
+<a  href="AMe_Testdrive.html">Taking a Test Drive</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

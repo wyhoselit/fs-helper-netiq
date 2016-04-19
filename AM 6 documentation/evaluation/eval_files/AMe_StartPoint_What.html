@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>What is AppManager StartPoint?</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1065652"> </a><h2 class="Heading1">
+What is AppManager StartPoint?
+</h2>
+<hr />
+<a name="wp1065648"> </a><p class="Body">
+NetIQ AppManager StartPoint consists of six Knowledge Script Groups designed to let you quickly implement monitoring of critical aspects of the Windows and UNIX operating systems, and Microsoft SQL Server, and to automate the process of generating reports based on the associated data. 
+</p>
+<a name="wp1066236"> </a><p class="Body">
+In the Master view of the Operator Console, the STARTPOINT tab of the Knowledge Script pane displays the StartPoint Knowledge Script Groups and corresponding Knowledge Scirpts.
+</p>
+<a name="wp1066584"> </a><p class="Body">
+<a href="startpoint_scripts_t.html"><img src="Images/startpoint_scripts_t.gif" height="69" width="195"/></a>
+</p>
+<a name="wp1065385"> </a><p class="Body">
+These scripts have been configured so that you should not have to alter any of the parameter settings in order to achieve a basic level of monitoring and reporting. 
+</p>
+<a name="wp1066165"> </a><p class="Body">
+Some of the parameter values in the StartPoint versions of the scripts have been modified from their original out-of-the-box values to enable the scripts to detect actual rather than potential problems.
+</p>
+<a name="wp1066166"> </a><p class="Body">
+For example, the schedules for the scripts have been altered so the scripts run more frequently, and some of the performance thresholds have been raised.
+</p>
+<a name="wp1066167"> </a><p class="Body">
+In addition, the number of times an event condition must be met before an event is raised has been increased. By raising this threshold, the scripts can more accurately determine when an anomaly has become a real problem. For example, there are legitimate spikes in CPU use when a process is carrying out a task, and you would not want to raise events under these circumstances. On the other hand, if a process is consuming a large percentage of CPU for an extended period, you might reasonably conclude that the process has become a runaway, and you would want to raise an event.
+</p>
+<a name="wp1066168"> </a><p class="Body">
+Online Help provides complete reference information for the StartPoint Knowledge Scripts that are included in each Knowledge Script Group.
+</p>
+<p ><a name="1066169"> </a>
+<span class="cBold">Note  </span>
+For the Knowledge Scripts whose event and data collection schedules are different, you may notice a difference in data values contained in the event messages and data values contained in the data streams. For example, StartPoint_UNIX_CpuLoaded runs every minute and is configured to raise an event if CPU usage exceeds 95 percent. The script is also configured to collect data every tenth iteration, and that data point is an average of every ten iterations (for example, 1-10, 11-20, and so on). If an event were raised on the third iteration because CPU usage was 97 percent, that value would be reflected in the event message; however, the data point returned for the tenth iteration might reflect a value of only 70 or 80 percent due to averaging.
+</p><a name="wp1066530"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1066534"> </a>
+<a  href="AMe_StartPoint.html">Deploying StartPoint</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Setting advanced job properties</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1063119"> </a><h2 class="Heading1">
+Setting advanced job properties
+</h2>
+<hr />
+<a name="wp1063121"> </a><p class="Body">
+You can specify criteria to filter duplicate events by configuring the number of times that a duplicate event condition must be detected during a specified number of job iterations before an event is raised. An event condition is considered a duplicate when an event condition is detected on the same object name with the same event message, severity, and Job ID as a previous event condition.
+</p>
+<a name="wp1063122"> </a><p class="Body">
+For our test drive example, we want an event to be raised each time the event condition is detected. Therefore, let's disable event collapsing (by default, it is enabled):
+</p>
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1063123"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <b class="cBold">Advanced</b> tab in the Properties for General_ServiceDown dialog box.</li></div>
+<a name="wp1063124"> </a><div style="text-decoration: none" class="SmartList1"><li>Clear <b class="cBold">Collapse duplicate events into a single event </b>in the Event options group.</li></div>
+<a name="wp1063125"> </a><div style="text-decoration: none" class="SmartList1"><li>Click another tab to change more properties, or click <b class="cBold">OK</b> to start the job.</li></div>
+</ol></div>
+<p ><a name="1063126"> </a>
+<span class="cBold">Note  </span>
+See the <span style="font-style: italic">User Guide</span> or online help for more information about event and data management options in the Advanced tab of the properties dialog box.
+</p><a name="wp1063895"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1063899"> </a>
+<a  href="AMe_Testdrive.html">Taking a Test Drive</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

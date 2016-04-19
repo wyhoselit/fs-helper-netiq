@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>AppManager installation</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1035714"> </a><h2 class="Heading1">
+AppManager installation
+</h2>
+<hr />
+<a name="wp1034946"> </a><p class="Body">
+The AppManager setup program has a pre-installation check feature. The pre-installation check verifies that the Windows computer on which you are about to install AppManager components passes all system requirements. The setup program writes the results of the pre-installation check to an HTML file that you can view in your Web browser.
+</p>
+<a name="wp1034948"> </a><p class="Body">
+Before you install any AppManager component, it's recommended that you run the pre-installation check.
+</p>
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1034985"> </a><div style="text-decoration: none" class="SmartList1"><li>Insert the AppManager installation CD into a CD drive.</li></div>
+<a name="wp1044153"> </a><div style="text-decoration: none" class="SmartList1"><li>The CD installer starts your default Web browser and opens the <b class="cBold">Welcome!</b> startup page. View the Flash-based demonstrations or click the <b class="cBold">Trial Setup</b> page to proceed:</li></div>
+<div class="StepBullet" style="text-decoration: none"><ul class="StepBullet" style="text-decoration: none">
+<a name="wp1044154"> </a><div style="text-decoration: none" class="StepBullet"><li style="list-style:square">In the Trial Setup page, click <b class="cBold">Begin AppManager Setup</b>. Note that the AppManager setup program, <code class="cCode">Setup.exe</code>, is located in the <code class="cCode">appmanager\setup</code> folder of the AppManager CD.</li></div></ul></div>
+<a name="wp1044487"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <b class="cBold">Next</b> in the Welcome screen.</li></div>
+<a name="wp1044488"> </a><div style="text-decoration: none" class="SmartList1"><li>Select <b class="cBold">Pre-Installation Check</b> to run the pre-installation check, and then click <b class="cBold">Next</b>. You should always run the pre-installation check before you actually install AppManager.</li></div>
+<a name="wp1044494"> </a><div style="text-decoration: none" class="SmartList1"><li>Select the folder where you want to install AppManager, and then click <span style="font-weight: bold">Next</span>. </li></div>
+<a name="wp1044444"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <b class="cBold">Select All </b>to select all the AppManager components, and then click <b class="cBold">Next</b>.</li></div>
+<a name="wp1035021"> </a><div style="text-decoration: none" class="SmartList1"><li>Follow the instructions on the screen.</li></div>
+<p  class="StepText"><a name="1035023"> </a>
+For more information about the options you see on the screen, see the <span style="font-style: italic">Installation Guide</span>. (An online version of this guide (<code class="cCode">install.pdf</code>) is included on the AppManager CD in the <code class="cCode">appmanager\documentation</code> folder.)</p><a name="wp1035057"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <b class="cBold">Yes</b> to view the results.</li></div>
+<p  class="StepText"><a name="1046650"> </a>
+You can view results later by opening the <code class="cCode">&lt;computer&gt;_results.htm</code> file in a Web browser. The file is located in the folder you specified in <a  href="AMe_Install_Install.html">Step 5</a> (the default directory is <code class="cCode">c:\Program Files\NetIQ\AppManager</code>).</p><p  class="StepText"><a name="1035058"> </a>
+If the pre-installation check report indicates there are requirement failures for a particular component, you'll need to update your configuration before you can successfully install that component.</p><a name="wp1050445"> </a><div style="text-decoration: none" class="SmartList1"><li>When you have satisfied the pre-installation requirements, repeat these steps to install AppManager. When you get to <a  href="AMe_Install_Install.html">Step 4</a>, select the option to <b class="cBold">Install Products</b>.</li></div>
+<p  class="StepText"><a name="1049752"> </a>
+For evaluation purposes, NetIQ recommends accepting the default values.</p><p  class="StepText"><a name="1046660"> </a>
+When prompted to configure the AppManager agent:</p><div class="StepBullet" style="text-decoration: none"><ul class="StepBullet" style="text-decoration: none">
+<a name="wp1045272"> </a><div style="text-decoration: none" class="StepBullet"><li style="list-style:square">Make sure <b class="cBold">Perform discovery</b> is selected. If you do not discover resources during setup, you can run the necessary Discovery Knowledge Scripts later.</li></div><a name="wp1050910"> </a><div style="text-decoration: none" class="StepBullet"><li style="list-style:square">Make sure <b class="cBold">Enable reporting capability</b> is selected. The report agent functionality is required to run standard reports.</li></div><p  class="StepText"><a name="1050933"> </a>
+<a href="agent_options_t.html"><img src="Images/agent_options_t.gif" height="98" width="195"/></a></p><a name="wp1045299"> </a><div style="text-decoration: none" class="StepBullet"><li style="list-style:square">Specify a domain account for the AppManager agent. You must configure the AppManager agent to run as a domain account to run AppManager Report Knowledge Scripts.</li></div></ul></div>
+<a name="wp1045300"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <span style="font-weight: bold">OK</span> when setup is complete.</li></div>
+</ol></div>
+<a name="wp1051130"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1051134"> </a>
+<a  href="AMe_Install.html">Installing AppManager</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

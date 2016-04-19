@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Selecting objects on which to run the job</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1063103"> </a><h2 class="Heading1">
+Selecting objects on which to run the job
+</h2>
+<hr />
+<a name="wp1063105"> </a><p class="Body">
+When you drop a Knowledge Script on a TreeView object that contains other objects (for example, a group that has multiple computers), the script runs by default on all the objects in the hierarchy that match the Knowledge Script type. Instead of having the job run on all objects of that type, you can select only those objects on which you want the job to run.
+</p>
+<a name="wp1063106"> </a><p class="Body">
+For our test drive example, let's monitor only the MSDTC service. To configure the job properties to monitor only the MSDTC service:
+</p>
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1063107"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <span style="font-weight: bold">Objects</span> tab in the Properties for General_ServiceDown dialog box.</li></div>
+<a name="wp1063108"> </a><div style="text-decoration: none" class="SmartList1"><li>Clear the objects on which you do not want the Knowledge Script to run, and leave the MSDTC service selected.</li></div>
+<a name="wp1064208"> </a><div class="BulletText"><a href="svcdwn_object5_t.html"><img src="Images/svcdwn_object5_t.gif" height="129" width="195"/></a></div>
+<a name="wp1063116"> </a><div style="text-decoration: none" class="SmartList1"><li>Click another tab to change more properties, or click <b class="cBold">OK</b> to start the job.</li></div>
+</ol></div>
+<a name="wp1063886"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1063890"> </a>
+<a  href="AMe_Testdrive.html">Taking a Test Drive</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

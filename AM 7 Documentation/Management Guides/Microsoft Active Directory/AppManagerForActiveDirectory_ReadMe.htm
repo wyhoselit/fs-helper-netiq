@@ -1,0 +1,462 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager for Microsoft Active Directory ReadMe File</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+<STYLE>
+BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	BACKGROUND-COLOR: #69a4e2; vertical-align: middle; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; vertical-align: middle; horizontal-align: left
+}
+TD.FooterText {
+	BACKGROUND-COLOR: #333333; vertical-align: middle; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	vertical-align: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	BACKGROUND-COLOR: #333333; vertical-align: top; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+
+<BODY>
+
+<!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager for Active Directory</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE>
+
+
+<!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A href="#why">What's New?</A> 
+        <LI><A href="#before">System Requirements</A> 
+        <LI><A href="#knownlimit">Known Issues</A> 
+        <LI><A href="#install">Installing AppManager for Active Directory</A> 
+        <LI><A href="#contact">Contacting NetIQ</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+ 
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version 
+ 		of AppManager that supports it (most likely AppManager 
+		version 5.0.1 with SP2).                               ******** -->
+
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager for Active Directory version 7.0</LI>
+        <LI>AppManager version 7.0</LI></UL> 
+</TD></TR></TBODY></TABLE><A name=why></A>
+<H2>What's New?</H2>
+
+<p>AppManager for Active Directory version 7.0 works with AppManager version 7.0.
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<!-- ************************************************** -->
+<!--            System Requirements Section             -->
+<!-- ************************************************** -->
+
+
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+
+<p>AppManager for Microsoft Windows Active Directory works with 
+AppManager version 7.0.
+
+<P>Microsoft Windows 2000, Windows 2003, and Windows 2003 x64 Active Directory servers are supported.
+
+<P>The AppManager Supported Products Web site contains complete 
+  and up-to-date information about supported environments for both the AppManager 
+  agent and application modules, which are listed separately: 
+  <A href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications" target="_new">
+  www.netiq.com/support/am/supportedproducts.asp#WinApplications</A>. 
+  </P>
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ Solutions from Attachmate provide quality solutions for your enterprise software needs. 
+
+<P>Be aware of the following known limitations as you run AppManager for Active 
+Directory:</p>
+<UL>
+
+ 
+ <LI><b>ServerHealth Knowledge Script performance affected</b>
+<p class=indent>The Microsoft WMI replication provider, 
+    ReplProv, affects the ability of the ServerHealth Knowledge 
+    Script to monitor replication health. See Microsoft 
+    Knowledge Base article 889054 for additional information. 
+    To resolve the issue, apply Windows Server 2003
+    Service Pack 1 or the ReplProv hotfix from Microsoft.
+    To obtain the hotfix, contact Microsoft technical support.
+
+ <LI><b>Updated Action_SMTPMailRpt Action Knowledge Script required for use with ReportADSI reports</b>
+<p class=indent>In order to use the Action_SMTPMailRpt Action Knowledge Script with the
+    ReportADSI reports after you install this update, you will need an updated version.
+    To obtain the update, contact 
+<A href="http://www.netiq.com/support" target=new>NetIQ Solutions Support</a>.
+
+ <LI><b>ReplicationLatency report object change requires re-discovery of Report Agent</b>
+<p class=indent>In order to use the ReportADSI_ReplicationLatency report after installation 
+    of this update, you must run the Discovery_ReportAgent Knowledge Script to re-discover 
+    the AppManager Repository on all Report Agent computers where you desire to run the 
+    ReplicationLatency report.
+
+ <LI><b>CacheHitRatio Knowledge Script removed from the Recommended Knowledge Script Groups</b>
+<p class=indent>Due to inconsistent reliability of the DS Name Cache hit rate 
+   NTDS counter, the CacheHitRatio Knowledge Script was removed from the RECOMMENDED 
+   AD and RECOMMENDED AD (all DCs) Knowledge Script Groups. This Knowledge Script is still
+   available in the AD Knowledge Script category but is not recommended for monitoring 
+   Windows 2003 Domain Controllers.  This Knowledge Script may be improved 
+   in a future release of AppManager for Active Directory.
+
+  <LI><b>Default settings not being applied at check-in</b>
+<p class=indent>There is a known issue with AppManager that causes the default
+    settings for Advanced Properties not to be applied to Knowledge
+    Scripts within a Knowledge Script Group when you perform Knowledge
+    Script check-in. This issue affects the Active Directory
+    RECOMMENDED Knowledge Script Groups.
+
+  <LI><b>Properties propagation creates new data streams from running jobs</b>
+<p class=indent>If you use properties propagation to update running jobs 
+    after upgrading to version 6.3 of AppManager for Active 
+    Directory, new data streams will be created for the following 
+    Knowledge Scripts: DCHealthMonitor, DomainConnectivity, NumberOfComputers, 
+    NumberOfDCs, NumberOfGCs, NumberOfGroups, NumberOfObjects, NumberOfPrintQueues, 
+    NumberOfUsers, NumberOfUsersLocked, PropertyWatch, ReplicationCheckByUSN, 
+    ReplSysVol, ResponseTime.
+
+  <LI><b>Failures when using McAfee VirusScan Enterprise 8.0i or later</b> 
+<p class=indent>If you are using McAfee VirusScan Enterprise 8.0i or later 
+    with the Script Scanner feature enabled, several of the 
+    Active Directory Knowledge Scripts may be blocked and fail 
+    to run properly. Disable the Script Scanner feature 
+    of VSE8i if you experience this problem. Contact McAfee 
+    technical support for assistance.
+
+  <LI><b>Failure occurs when the DNS hostname of the domain controller exceeds
+    64 characters</b>
+<p class=indent>The ReplicationLatency Knowledge Script does not support
+    a domain controller acting as an Injector if the fully
+    qualified DNS hostname of the domain controller exceeds
+    64 characters.
+
+  <LI><b>Knowledge Base Help fails to display</b>
+<p class=indent>If you are using AppManager Control Center 6.0 and Knowledge
+    Base 1.0, the Knowledge Base tab fails to display Help for a
+    Knowledge Script within a Knowledge Script Group. To view Help
+    for the Knowledge Script using the Knowledge Base, select the
+    Knowledge Script from the AD category.
+</UL>
+
+
+<!-- Hide for RR  
+
+<p><b>Limitations for AppManager 5.0.1 and earlier:</b> 
+<UL>
+  <LI><b>Updating the Active Directory TreeView</b>
+<p class=indent>After installing this version of AppManager for Active 
+    Directory on the repository to monitor any AppManager 
+    agents of version 5.0.1 or earlier, delete any 
+    old notated Active Directory trees (for example, 
+    "Active Directory Forest Root...") and old jobs.  
+    Then run the Discovery_ActiveDS Knowledge Script to display 
+    the updated Active Directory TreeView for each monitored 
+    domain controller.
+
+  <LI><b>Expand parent group before checking or clearing Knowledge Script parameters</b>
+<p class=indent>With AppManager 5.0.1, take care when checking or 
+    clearing Knowledge Script parameters that are nested within 
+    a Knowledge Script parameter folder. There is a known issue 
+    associated with the AppManager Operator Console that causes 
+    default values to be reset if a changed option is collapsed 
+    under its parent folder. When making changes to these types 
+    of parameters, leave the parent group expanded 
+    before you drop the Knowledge Script on the target computer.
+</UL>
+
+-->
+
+<P>If you need further assistance with any issue, 
+please contact NetIQ Solutions Support 
+(<A href="http://www.netiq.com/support">www.netiq.com/support</A>). </P>
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************************************************** -->
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+<!-- *******    Use this section to describe the procedures for
+		installing the module. If your module already has 
+		a Management Guide with an excellent set of installation
+		instructions, there's no need to duplicate those in-
+		structions here. You can instead keep the intro paragraphs
+		in this section and when you get to the "Take the follow-
+		ing steps" sentence, replace it and all the rest of the 
+		steps with a cross-reference to the MG or even to the 
+		AppManager Installation Guide.             **********  -->
+  
+
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager for Active Directory</H2>
+
+<P>See the AppManager <i>Installation Guide</i> for information on installing this module on your managed client computers. Application-specific instructions may also be available for this module. For more information, see the AppManager for Microsoft Active Directory <cite>Management Guide</cite>.
+</P>
+
+<h3>
+Reporting Installation Instructions
+</h3>
+<p>
+AppManager for Active Directory requires you to install an agent on the Active Directory computer. To access reports provided by AppManager for Active Directory, ensure you also install an agent with the reporting component enabled. The reporting component is an option included during agent installation.
+</p>
+
+
+<p>
+You can choose to install the reporting component on the Active Directory computer, or on a separate computer. If you install the reporting component on a separate computer, you must run the Active Directory module installation on both agent computers.  On the agent with the reporting component installed, the Active Directory module installation program indicates that the prerequisite check failed for this computer.  You can ignore this message and continue with the installation. 
+</p>
+
+
+<BR>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+
+<HR>
+
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support </H2>
+<P>Please contact us with your questions and comments. We look forward to 
+hearing from you. For support around the world, contact your local 
+partner. For a complete list of our partners, see our Web site. If you 
+cannot contact your partner, contact our NetIQ Solutions Support team. 
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5000<BR>888.323.6768 (only in the United States and Canada) 
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/" target=new>http://www.netiq.com/</A> 
+      </P></TD></TR></TBODY></TABLE>
+<br>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<BR>
+
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText>
+
+<!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved. 
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>
+

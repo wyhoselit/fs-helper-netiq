@@ -1,0 +1,461 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager for Cisco IP Telephony Security ReadMe File</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+<STYLE>
+BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	BACKGROUND-COLOR: #69a4e2; vertical-align: middle; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; vertical-align: middle; horizontal-align: left
+}
+TD.FooterText {
+	BACKGROUND-COLOR: #333333; vertical-align: middle; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	vertical-align: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	BACKGROUND-COLOR: #333333; vertical-align: top; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+
+<BODY>
+
+<!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager for Cisco IP Telephony Security</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE>
+
+
+<!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A href="#why">Overview</A> 
+        <LI><A href="#before">System Requirements</A> 
+        <LI><A href="#knownlimit">Known Issues</A> 
+        <LI><A href="#install">Installing AppManager for Cisco IPT Security</A> 
+<LI><A href="#workgroup">Using Control Center in Workgroup Environments</A> 
+<!-- Hide for RR; expose post-RR <LI><A href="#import">Importing the Knowledge Base Content Bundle</A>  -->
+
+	<!--<LI><A href="#upgradejobs">Upgrading Existing Jobs</A>-->
+        <LI><A href="#contact">Contacting NetIQ Solutions Support</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+ 
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version 
+ 		of AppManager that supports it (most likely AppManager 
+		version 5.0.1 with SP2).                               ******** -->
+
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager for Cisco IP Telephony Security version 7.0</LI>
+        <li>Managed object qCiscoIPTSecuritya4.dll </UL> 
+</TD></TR></TBODY></TABLE><A name=why></A>
+<H2>Overview</H2>
+
+<P>The NetIQ VoIP Security Solution offers the pairing of two NetIQ
+applications: AppManager and Security Manager, which together can
+help you secure your VoIP deployment while ensuring that performance
+and availability remain high. This integration enables you and your
+organization to monitor a VoIP environment in real-time to detect
+security threats and configuration changes.
+<p>As part of the solution, AppManager for Cisco IPT Security collects VoIP
+security data from Cisco IP telephony environments. For additional
+security event correlation, it can use the AppManager/Security Manager
+Connector to forward that data to Security Manager.
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<!-- ************************************************** -->
+<!--            System Requirements Section             -->
+<!-- ************************************************** -->
+
+
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+<P>AppManager 7.0
+
+  <p>AppManager for Cisco IPT Security was designed to be installed on any
+Windows-based Cisco IP telephony server. NetIQ has tested the module
+on the following servers: CallManager, Unity, ICM, ICD, IVR, Personal
+Assistant, and Unity Bridge.
+
+
+  <P>The <A href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications" target="_new">
+  AppManager Supported Products</A> Web site contains complete 
+  and up-to-date information about supported environments for both the agent and 
+  application modules, which are listed separately. 
+  </P>
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ Solutions from Attachmate provide quality solutions 
+for your enterprise software needs. AppManager for Cisco IPT Security had no known issues to report at the time of release. 
+If you need further assistance with any issue, 
+please contact <A href="http://www.netiq.com/support">NetIQ Solutions Support</A>. </P>
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************************************************** -->
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+
+
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager for Cisco IPT Security</H2>
+<p>The Cisco IPT Security module was designed to be installed on any Windows-based Cisco IP telephony servers. NetIQ has tested the module on the following servers: CallManager, Unity, ICM, ICD, IVR, Personal Assistant, and Unity Bridge. Should you install the module on any server that is not running one of these Cisco applications or that is not running Cisco Security Agent or Symantec AntiVirus applications, you will not be able to discover Cisco IPT Security objects in the TreeView pane of the Operator Console. 
+
+<p>You can install AppManager for Cisco IPT Security in one of the following ways:
+<ul><li>Use Control Center to install the module on a remote computer where an AppManager agent is installed. <b>Note:</b> Control Center is designed to install modules on computers deployed in domains, not in workgroups, which is the Cisco-recommended deployment model for several Cisco applications, such as CallManager and ICM. To use Control Center with your workgroups, you need to configure pass-through authentication. For more information, see <A href="#workgroup">Using Control Center in Workgroup Environments</A>. 
+<li>Run the AppManager setup program, and install the module when installing AppManager.
+<li>Use the command prompt to install the module silently.  </ul>
+<p>For more information about each method, see the AppManager <i>Installation Guide</i>.
+
+<p>You must update your AppManager repositories, each managed computer, and all console computers. The setup program updates all relevant AppManager components on a computer. Regardless of the installation method you choose, the general process is as follows. 
+
+<P><B>To install AppManager for Cisco IPT Security version 7.0</B>:</P>
+<OL>
+
+
+<li>On each managed computer, stop the Cisco Security Agent service (using <b>Control Panel > Administrative Tools > Services</b>). 
+
+<LI>Run setup on all repository computers to install Knowledge Scripts, reports, and object type information. For repositories running in a clustered environment, run setup on all nodes in the cluster.
+
+
+<LI>Run setup on the computer you will monitor. For applications running in a clustered environment, run setup on all nodes in the cluster.
+
+<li>Run setup on all Operator Console and Control Center Console computers to install the Help.
+
+<li>On each managed computer, restart the Cisco Security Agent service.
+
+<li>Run the Discovery_CiscoIPTSecurity Knowledge Script on each managed computer.
+
+</OL>
+
+
+
+
+
+
+
+
+
+
+
+<BR>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************* Importing KB Articles Section  ************ -->
+
+<!-- ******* Use this section to describe the procedures for importing 
+a .kbc file into your KB server. If the download that accompanies your 
+ReadMe includes any new or updated Knowledge Scripts, then it's likely 
+that the download will include a .kbc file. Use the following example 
+as just that -- an example. The name of your .kbc file will be different, 
+as will the name of your executable file. The steps, though, probably 
+won't change much, if at all. Delete this section if your download 
+doesn't include new or updated Knowledge Scripts.   *****************  -->
+
+<!-- Hide this section for RollingRock; expose it post-RR.
+<HR>
+<A name=import></A>
+<H2>Importing the Knowledge Base Content Bundle</H2>
+
+
+<p>If you have the NetIQ Knowledge Base 2.0 or above installed in your environment, 
+you can add the AppManager for [Application Name] Help content to
+your Knowledge Base server by taking the following steps: 
+
+<ol><li>Locate a file named <code>AM-English-[KS Category Name].kbc</code>, which you 
+unpacked when you extracted the contents of the download package.</li>
+
+<li>Copy the <code>.kbc</code> file to a directory on your Knowledge Base server, 
+such as <code>c:\temp\</code>.</li>
+
+<li>From a command prompt on the Knowledge Base server, <code>cd</code> to the Knowledge 
+Base Server <code>\bin</code> directory using the following command:
+<br>
+<code>cd C:\Program Files\NetIQ\Knowledge Base\Server\bin</code></li> 
+
+<li>Log in to the Knowledge Base server using the <code>KBTool.exe</code> utility: <br><code>KBTool.exe -login kb login=Administrator password=Administrator loginType=Windows</code></li><br>
+<br>
+<b>Note</b> This syntax assumes that you have not previously changed the default 
+password for the Administrator account using the KBTool utility.
+
+<li>Import the content bundle using the following command:
+<br> 
+<code>KBTool.exe -import content contentFile=c:\temp\AM-English-[KS Category Name].kbc</code></li>
+
+</ol>
+
+<P>The importing process will take a few moments to complete. The 
+<code>KBServerTrace.log</code> file contains any errors encountered during this process. 
+The <code>KBServerTrace.log</code> file is located by default in the 
+<code>C:\Program Files\NetIQ\Knowledge Base\Server\Log</code> folder. </P>
+
+
+-->
+
+<!-- these tags hide the "Return to top" stuff separately; again, remove them post-RR
+
+  <br>
+
+  <P class=top><A href="#top">Return to Top</A></P>
+
+-->
+
+<HR>
+<A name=workgroup></A>
+<H2>Using Control Center in Workgroup Environments</H2>
+<p>AppManager Control Center is designed to install modules on computers deployed in domains, not in workgroups, which is the Cisco-recommended deployment model for several Cisco applications. To use Control Center in a workgroup environment, you need to configure pass-through authentication. Pass-through authentication allows the workgroup computer to recognize and allow access to Control Center functions.
+<p><b>To configure pass-through authentication:</b>
+<ol><li>On the Control Center computer on which you have installed the NetIQ AppManager Deployment Service, create a local account that has administrative privileges. 
+<li>On the workgroup computer, create a local account with administrative privileges, using the <i>same</i> username and password that you assigned to the account you created in Step 1.
+<li>Use this username and password combination as your deployment credentials when you create your deployment rule in Control Center.
+
+</ol>
+
+
+<p>For more information about installing modules, see the AppManager <i>Installation Guide</i>.
+
+<BR>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+
+
+
+<HR>
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support</H2>
+<P>
+Please contact us with your questions and comments. We look forward to hearing from you. 
+
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Telephone:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> 
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  </TBODY></TABLE>
+<br>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<BR>
+
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText>
+
+<!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved. 
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>

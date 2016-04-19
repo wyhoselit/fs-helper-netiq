@@ -1,0 +1,427 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager for Citrix MetaFrame ReadMe File</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+<STYLE>
+BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	BACKGROUND-COLOR: #69a4e2; vertical-align: middle; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; vertical-align: middle; horizontal-align: left
+}
+TD.FooterText {
+	BACKGROUND-COLOR: #333333; vertical-align: middle; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	vertical-align: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	BACKGROUND-COLOR: #333333; vertical-align: top; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+
+<BODY>
+
+<!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager for Citrix MetaFrame</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE>
+
+
+<!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A href="#why">What's New?</A>
+        <LI><A href="#knownlimit">Known Issues</A>
+        <LI><A href="#before">System Requirements</A>
+        <LI><A href="#install">Installing AppManager for Citrix MetaFrame</A>
+        <LI><A href="#contact">Contacting NetIQ Solutions Support</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version
+ 		of AppManager that supports it (most likely AppManager
+		version 5.0.1 with SP2).                               ******** -->
+
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager for Citrix MetaFrame version 7.0</LI>
+        <!--<LI>AppManager version 7.0</LI></UL> -->
+ </TD> </TR> </TBODY></TABLE>
+
+ <A name=why></A>
+<H2>What's New?</H2>
+
+<P>This version of AppManager for Citrix MetaFrame provides the following:
+<UL>
+<LI>Monitors the health and availability of Citrix Server services in a designated farm. The MFXP_ServerFarmHealth 	Knowledge Script monitors the following Citrix MetaFrame Server services:
+<ul><LI>Client Network
+<LI>Encryption
+<LI>Independent Management Architecture</UL>
+<LI>Support for the following versions of Citrix MetaFrame:
+<UL><LI>Citrix MetaFrame XP Feature Release 2
+<LI>Citrix MetaFrame XP Feature Release 3
+<LI>Citrix Presentation Server 3 Enterprise Edition
+<LI>Citrix Presentation Server 3 Advanced Edition
+<LI>Citrix Presentation Server 4 Enterprise Edition
+<LI>Citrix Presentation Server 4 Advanced Edition</LI></UL>
+<LI>Windows 2000 Server and Advanced Server, with Service Pack 4
+<LI>Windows Server 2003 Standard Edition and Enterprise Edition</LI>
+</UL>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+<P>This release of AppManager for Citrix MetaFrame requires:
+<UL>
+<LI>AppManager version 7.0
+<LI>AppManager agent 7.0
+</UL>
+<p>One of the following Citrix MetaFrame versions:
+<ul>
+  <LI>Citrix MetaFrame Feature Release 2 and 3
+  <LI>Citrix Presentation Server 3 and 4 Enterprise Edition
+  <LI>Citrix Presentation Server 3 and 4 Standard Edition
+  <br><br>Later versions of Citrix MetaFrame, including service packs, may work properly with this module update, but they have not been tested.</P>
+ </UL>
+<P>One of the following operating systems:
+<UL>
+  <LI>Windows 2000 Server and Advanced Server, with Service Pack 4
+  <LI>Windows Server 2003 Standard Edition and Enterprise Edition</LI></UL>
+
+  <P>Other versions were not tested at the time of release, but may be supported later. The AppManager Supported
+    Products Web site contains a complete and up-to-date list of application versions:
+    <A href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications" target="_new">
+    www.netiq.com/support/am/supportedproducts.asp#WinApplications</A>.
+  </P>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ Solutions from Attachmate provide quality solutions
+for your enterprise software needs. The following known issues were reported as of
+the release of this module:
+<UL>
+<LI>The BytesTransferredPerUser Knowledge Script does not run successfully on MetaFrame installations that lack the MetaFrame Feature Release 2 (FR2). Instead of reporting the number of bytes transferred, it reports an error stating that "a required compatibility list was not met".
+This can occur even if a later feature release is installed. In MetaFrame XP, a feature release must be installed and configured as two separate steps. Therefore, it's possible to install MetaFrame Feature Release 3, for example, but to set the feature release setting on the server to Feature Release 1.
+
+The capabilities of a particular feature release level of MetaFrame XP are enabled only if the feature release level is configured appropriately for a server. To configure it, open the MetaFrame XP Management Console. Select the server from the tree view in the left pane. Right-click the server and select Set Feature Release Level from the menu. In the dialog box, set the feature release level. The BytesTransferredPerUser Knowledge Script will then run correctly on that server.This issue pertains to MetaFrame XP only.
+
+
+<LI>The ServerProcessesResourceHigh Knowledge Script won't terminate multiple processes that share the same name. It will terminate only a single instance of the process name on each script iteration. The remaining process(es) will be terminated on successive iterations, provided the process continues to exceed the resource thresholds.
+
+<LI>The LicenseInUseHigh Knowledge Script does not run successfully when a Windows 2003 license is shared on a Windows 2000 machine. The "Microsoft VB Script runtime error [line 203] Permission denied" error is generated. This issue pertains to Citrix Presentation Server 4.0 only.
+
+<LI>Citrix MetaFrame XP Feature Releases 2 and 3 contain memory leaks that may impact performance when running certain Knowledge Scripts against the MetaFrame XP server. Contact Citrix support and install the latest patches available.
+
+<LI>When you uninstall AppManager from a computer where Citrix MetaFrame Presentation Server 3.0 and later is installed, the Citrix XTE and IMA services may lock two DLLs in the <code>NetIQ\AppManager\bin directory</code>: <code>msvcr70.dll</code> and <code>mccnt.dll</code>.
+This prevents the agent from uninstalling cleanly, and the uninstallation fails. The best workaround is to stop those two services on the computer where the failure occurred.</LI></UL>
+
+
+
+<P>If you need further assistance with any issue,
+please contact NetIQ Technical Support
+(<A href="http://www.netiq.com/support">www.netiq.com/support</A>). </P>
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************************************************** -->
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+<!-- *******    Use this section to describe the procedures for
+		installing the module. If your module already has
+		a Management Guide with an excellent set of installation
+		instructions, there's no need to duplicate those in-
+		structions here. You can instead keep the intro paragraphs
+		in this section and when you get to the "Take the follow-
+		ing steps" sentence, replace it and all the rest of the
+		steps with a cross-reference to the MG or even to the
+		AppManager Installation Guide.             **********  -->
+
+
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager for Citrix MetaFrame</H2>
+
+<P>You must update your AppManager repositories, and each managed computer, and console computers. The setup program
+updates all relevant AppManager components on a computer. You need to run the setup program only once
+on any computer.
+<!--<P>This module updates an AppManager agent that is configured to monitor Citrix MetaFrame.
+<P>When you run the setup program, it automatically identifies and updates all
+relevant AppManager components on a computer. Therefore, you need to run the
+setup program only once on any computer. Install this module on AppManager 7.0 or later computers.
+
+<P>To properly install this module, you must update your AppManager repository
+database, console computers, and each managed client computer.
+
+<P>The AppManager for Citrix MetaFrame <i>Management Guide</i> contains instructions
+for installing the module.-->
+
+
+<!--  **********  The following information should normally be commented out, down to the
+end of the OL, if the module has a MG with installation instructions):  **********  -->
+
+
+<!-- <P><B>Take the following steps to install the module</B>:</P>
+<OL>
+<LI>Copy the download package (<code>AMxx_MFXP_xx.exe</code>) to your
+   computer. Place the copy in an empty <code>TEMP</code> folder.
+
+<LI>Run the executable file. This will unpack several files,
+   including this ReadMe file, into a folder you specify.
+   The default location is <code>C:\Program Files\NetIQ</code>.
+
+<P class="indent">Since you are reading this ReadMe file, you have probably
+   already completed Steps 1 and 2 successfully.</P>
+
+<LI>Run the setup program, <code>AMxx_MFXP_setup.exe</code>, on the computers
+   you plan to monitor. This updates the managed object on each
+   computer where NetBackup UNIX is installed.
+
+
+<LI>In addition, run the setup program on all repositories to
+   install the Knowledge Scripts, and on any console computers
+   where you will want to access the Online Help files.
+
+</OL>
+
+
+<P>The AppManager agent is stopped and restarted as part of the
+installation. Currently running jobs are not affected.-->
+
+
+<!--<P>To take advantage of the Knowledge Script enhancements provided with this module, you must upgrade any AppManager jobs that are currently running. See "<a href=#upgradejobs>Upgrading Existing Jobs</a>" for more information.</P>
+-->
+<BR>
+
+<!--  **********  Hide the following sentence if the module does not have a Management Guide with installation instructions:  **********  -->
+
+<P>For more information about how to install, see the <I>AppManager for Citrix Metaframe Management Guide</I>.</P>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<HR>
+
+
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support</H2>
+<P>
+Please contact us with your questions and comments. We look forward to hearing from you.
+
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Telephone:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A>
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  </TBODY></TABLE>
+<br>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<BR>
+
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText>
+
+<!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved.
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>

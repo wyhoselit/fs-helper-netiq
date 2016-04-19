@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+
+<WebWorksHelpTOC version="3.0">
+ <i l="AME_Intro.html" t=" Introducing the NetIQ AppManager Suite">
+  <i l="AME_Intro_What.html" t="What is AppManager?">
+   <i l="AME_Intro_What_Unique.html" t="What is unique about AppManager?" />
+  </i>
+  <i l="AME_Intro_How.html" t="How does AppManager work?">
+   <i l="AME_Intro_How_Console.html" t="Console" />
+   <i l="AME_Intro_How_Repository.html" t="Repository" />
+   <i l="AME_Intro_How_MS.html" t="Management server" />
+   <i l="AME_Intro_How_Agent.html" t="Agent" />
+   <i l="AME_Intro_How_Web.html" t="Web management server" />
+  </i>
+  <i l="AME_Intro_Reporting.html" t="Does AppManager provide reporting capabilities?" />
+  <i l="AME_Intro_Features.html" t="What are the major new features in AppManager 6.0?" />
+  <i l="AME_Intro_Eval.html" t="How can I evaluate features in AppManager?" />
+  <i l="AME_Intro_Contact.html" t="Whom do I contact for technical support and sales information?" />
+ </i>
+ <i l="AMe_Install.html" t=" Installing AppManager">
+  <i l="AMe_Install_Suggest.html" t="Pre-installation suggestions" />
+  <i l="AMe_Install_Req.html" t="System requirements for evaluating AppManager" />
+  <i l="file.html" t="Supported products" />
+  <i l="AMe_Install_Install.html" t="AppManager installation" />
+  <i l="AMe_Install_PostInstall.html" t="Post-installation steps" />
+ </i>
+ <i l="AMe_Working.html" t=" Working with AppManager">
+  <i l="AMe_Working_StartCon.html" t="Starting the Operator Console" />
+  <i l="eval_working3.html" t="Getting started with the Operator Console">
+   <i l="AMe_Working_Tree.html" t="TreeView pane" />
+   <i l="AMe_Working_GetStart_KS.html" t="Knowledge Script pane" />
+   <i l="AMe_Working_GetStart_List.html" t="List pane" />
+  </i>
+ </i>
+ <i l="AMe_Testdrive.html" t=" Taking a Test Drive">
+  <i l="AMe_Testdrive_Monitor.html" t="Starting a monitoring job" />
+  <i l="AMe_Testdrive_Schedule.html" t="Setting schedule parameters" />
+  <i l="AMe_Testdrive_Values.html" t="Setting the values to monitor" />
+  <i l="AMe_Testdrive_Correct.html" t="Specifying one or more corrective actions" />
+  <i l="AMe_Testdrive_Objects.html" t="Selecting objects on which to run the job" />
+  <i l="AMe_Testdrive_AdvProp.html" t="Setting advanced job properties" />
+  <i l="AMe_Testdrive_Status.html" t="Viewing job status" />
+  <i l="AMe_Testdrive_Events.html" t="Viewing events" />
+  <i l="AMe_Testdrive_ExpandE.html" t="Expanding and collapsing events" />
+  <i l="AMe_Testdrive_DetailsE.html" t="Viewing details about an event" />
+  <i l="AMe_Testdrive_RespondE.html" t="Responding to events" />
+  <i l="AMe_Testdrive_ViewData.html" t="Viewing data in a 3-D chart" />
+  <i l="AMe_Testdrive_CreateR.html" t="Creating a report" />
+  <i l="AMe_Testdrive_ViewR.html" t="Viewing a report" />
+ </i>
+ <i l="AMe_StartPoint.html" t=" Deploying StartPoint">
+  <i l="AMe_StartPoint_What.html" t="What is AppManager StartPoint?" />
+  <i l="AMe_StartPoint_Deploy.html" t="Deploying StartPoint" />
+ </i>
+</WebWorksHelpTOC>

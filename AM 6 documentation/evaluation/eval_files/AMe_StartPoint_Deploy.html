@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Deploying StartPoint</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1065424"> </a><h2 class="Heading1">
+Deploying StartPoint
+</h2>
+<hr />
+<a name="wp1066280"> </a><p class="Body">
+NetIQ recommends that you deploy StartPoint with your AppManager implementation. If you are planning to evaluate additional AppManager products, such as AppManager Control Center or Analysis Center, you should deploy StartPoint to improve the evaluation process of these products. For example, StartPoint data and events enable you to create more realistic Service Maps in AppManager Control Center.
+</p>
+<a name="wp1065896"> </a><p class="Body">
+Here are some guidelines for deploying StartPoint Knowledge and Report Script Groups.</p><div align="left">
+<table border=".5">
+  <caption></caption>
+  <tr align="left">    <th><a name="wp1066377"> </a><div class="CellHeading">
+To
+</div>
+</th>
+    <th><a name="wp1066379"> </a><div class="CellHeading">
+Deploy StartPoint
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp1066381"> </a><div class="CellBody">
+Collect data and raise events on the Windows operating system
+</div>
+</td>
+    <td><a name="wp1066383"> </a><div class="CellBody">
+<b class="cBold">KSG_NT</b> located in the StartPoint tab of the NT view
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1066385"> </a><div class="CellBody">
+Collect data and raise events on the UNIX operating system
+</div>
+</td>
+    <td><a name="wp1066387"> </a><div class="CellBody">
+<b class="cBold">KSG_UNIX</b> located in the StartPoint tab of the UNIX view
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1066389"> </a><div class="CellBody">
+Collect data and raise events on your SQL Server environment
+</div>
+</td>
+    <td><a name="wp1066391"> </a><div class="CellBody">
+<b class="cBold">KSG_SQL</b> located in the StartPoint tab of the SQL view
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1066393"> </a><div class="CellBody">
+Generate daily, weekly, and monthly reports based on the data collected by KSG_NT and KSG_UNIX Knowledge Script Groups
+</div>
+</td>
+    <td><a name="wp1066395"> </a><div class="CellBody">
+<b class="cBold">KSG_OS_Reports</b> located in the StartPoint tab of the Report view
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1066397"> </a><div class="CellBody">
+Generate daily, weekly, and monthly reports based on the data collected by the KSG_SQL Knowledge Script Group
+</div>
+</td>
+    <td><a name="wp1066399"> </a><div class="CellBody">
+<b class="cBold">KSG_SQL_Reports</b> located in the StartPoint tab of the Report view
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1066401"> </a><div class="CellBody">
+Collect data that can help you diagnose your SQL Server environment. For example if you have a known problem (like a high percentage of locks in use), this group collects data directly related to the problem and exposes the underlying cause (for example, which users are responsible for the most CPU or memory use)
+</div>
+</td>
+    <td><a name="wp1066403"> </a><div class="CellBody">
+<b class="cBold">KSG_SQL_Diag</b> located in the StartPoint tab of the SQL view
+</div>
+</td>
+</tr>
+</table>
+</div>
+<p class="Body">
+</p>
+<a name="wp1065981"> </a><p class="Body">
+To deploy StartPoint, look for the <b class="cBold">StartPoint</b> tab in the Knowledge Script pane:
+</p>
+<div class="Bullet1"><ul class="Bullet1">
+<a name="wp1066319"> </a><div class="Bullet1"><li>To run StartPoint monitoring jobs, simply drag a StartPoint Knowledge Script Group onto the computers you want.</li></div>
+<a name="wp1066146"> </a><div class="Bullet1"><li>To run StartPoint reports, in the Report view, drag the StartPoint report group onto the AppManager report agent.</li></div>
+<a name="wp1066600"> </a><div class="BulletText"><a href="startpoint_reports_t.html"><img src="Images/startpoint_reports_t.gif" height="91" width="195"/></a></div>
+<a name="wp1066334"> </a><div class="BulletText">Note that the StartPoint reports run on a daily, weekly, or monthly schedule and have a job status of Running (Scheduled) until a report runs at its scheduled time. You will not be able to view a report until after it runs. </div>
+<a name="wp1066358"> </a><div class="BulletText">To view a StartPoint report after it runs, in the Operator Console, click <b class="cBold">Extensions &gt; Report Viewer</b>. If you do not see a Report tab in the Operator Console, you must discover the report agent. See <a  href="AMe_Install_PostInstall.html">Post-installation steps</a> for more information.
+<br><br>For information about how to automate reporting tasks, such as deleting old reports, see the <a target='_new' href='../../reporting.pdf'>AppManager Reporting Guide</a>.</div>
+</ul></div>
+<a name="wp1066544"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1066548"> </a>
+<a  href="AMe_StartPoint.html">Deploying StartPoint</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

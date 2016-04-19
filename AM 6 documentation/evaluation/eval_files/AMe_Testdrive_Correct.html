@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Specifying one or more corrective actions</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1063067"> </a><h2 class="Heading1">
+Specifying one or more corrective actions
+</h2>
+<hr />
+<a name="wp1063069"> </a><p class="Body">
+Almost all Knowledge Scripts can initiate responsive actions, such as sending e-mail, running an external program, or sending a Simple Network Management Protocol (SNMP) trap. The parameters you specify in the Values tab of the Knowledge Script properties dialog box define the circumstances or conditions that trigger an action. In the Actions tab, you define what action to take. For example, if you want to receive a message when the MSDTC service is down, configure the General_ServiceDown Knowledge Script job to run the Action_Messenger Knowledge Script.
+</p>
+<a name="wp1063070"> </a><p class="Body">
+For our test drive example, let's set up a corrective action to create a message on your screen when the MSDTC service is detected down:
+</p>
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1063071"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <span style="font-weight: bold">Actions</span> tab in the Properties for General_ServiceDown dialog box.</li></div>
+<a name="wp1063072"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <b class="cBold">New</b> to create a new action, and then select Action_Messenger from the <b class="cBold">Action</b> list.</li></div>
+<p  class="StepText"><a name="1063073"> </a>
+Do not change the default values for the Location, Type, and Schedule columns. These default values configure the action to run on the management server computer the first time an event is raised.</p><p  class="StepText"><a name="1063097"> </a>
+<a href="svcdwn_action4_t.html"><img src="Images/svcdwn_action4_t.gif" height="117" width="194"/></a></p><a name="wp1063098"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <span style="font-weight: bold">Properties </span>to set the properties for the Messenger action. </li></div>
+<a name="wp1063099"> </a><div style="text-decoration: none" class="SmartList1"><li>Type the name of the Operator Console computer in the <b class="cBold">List of computers to receive message (separated by commas, no spaces) </b>parameter in the Properties for Action_Messenger dialog box. When the monitoring job detects that the MSDTC service is down, the job runs this Action Knowledge Script and displays a Messenger Service message on the Operator Console computer.</li></div>
+<p  class="StepText"><a name="1063100"> </a>
+To configure a job to initiate a different response depending on when the event condition is detected, you can configure more than one action and specify a different action schedule for each action. For information on action schedules, see the <em class="cEmphasis">User Guide</em>.</p><a name="wp1063101"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <b class="cBold">OK</b>.</li></div>
+<a name="wp1063102"> </a><div style="text-decoration: none" class="SmartList1"><li>Click another tab to change more properties, or click <b class="cBold">OK</b> to start the job.</li></div>
+</ol></div>
+<a name="wp1063878"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1063882"> </a>
+<a  href="AMe_Testdrive.html">Taking a Test Drive</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

@@ -1,0 +1,46 @@
+function  WWHBookData_AddTOCEntries(P)
+{
+var A=P.fN(" Introducing the NetIQ AppManager Suite","0#");
+var B=A.fN("What is AppManager?","1#");
+var C=B.fN("What is unique about AppManager?","2#");
+B=A.fN("How does AppManager work?","3#");
+C=B.fN("Console","4#");
+C=B.fN("Repository","5#");
+C=B.fN("Management server","6#");
+C=B.fN("Agent","7#");
+C=B.fN("Web management server","8#");
+B=A.fN("Does AppManager provide reporting capabilities?","9#");
+B=A.fN("What are the major new features in AppManager 6.0?","10#");
+B=A.fN("How can I evaluate features in AppManager?","11#");
+B=A.fN("Whom do I contact for technical support and sales information?","12#");
+A=P.fN(" Installing AppManager","13#");
+B=A.fN("Pre-installation suggestions","14#");
+B=A.fN("System requirements for evaluating AppManager","15#");
+B=A.fN("Supported products","16#");
+B=A.fN("AppManager installation","17#");
+B=A.fN("Post-installation steps","18#");
+A=P.fN(" Working with AppManager","19#");
+B=A.fN("Starting the Operator Console","20#");
+B=A.fN("Getting started with the Operator Console","21#");
+C=B.fN("TreeView pane","22#");
+C=B.fN("Knowledge Script pane","23#");
+C=B.fN("List pane","24#");
+A=P.fN(" Taking a Test Drive","25#");
+B=A.fN("Starting a monitoring job","26#");
+B=A.fN("Setting schedule parameters","27#");
+B=A.fN("Setting the values to monitor","28#");
+B=A.fN("Specifying one or more corrective actions","29#");
+B=A.fN("Selecting objects on which to run the job","30#");
+B=A.fN("Setting advanced job properties","31#");
+B=A.fN("Viewing job status","32#");
+B=A.fN("Viewing events","33#");
+B=A.fN("Expanding and collapsing events","34#");
+B=A.fN("Viewing details about an event","35#");
+B=A.fN("Responding to events","36#");
+B=A.fN("Viewing data in a 3-D chart","37#");
+B=A.fN("Creating a report","38#");
+B=A.fN("Viewing a report","39#");
+A=P.fN(" Deploying StartPoint","40#");
+B=A.fN("What is AppManager StartPoint?","41#");
+B=A.fN("Deploying StartPoint","42#");
+}

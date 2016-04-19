@@ -1,0 +1,363 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<HTML><HEAD><TITLE>NetIQ AppManager for UNIX Servers ReadMe</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.5346.5" name=GENERATOR>
+<STYLE>BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	VERTICAL-ALIGN: middle; BACKGROUND-COLOR: #69a4e2; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; VERTICAL-ALIGN: middle; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; horizontal-align: left
+}
+TD.FooterText {
+	VERTICAL-ALIGN: middle; BACKGROUND-COLOR: #333333; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	VERTICAL-ALIGN: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	VERTICAL-ALIGN: top; BACKGROUND-COLOR: #333333; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY>
+
+<TABLE class=Header cellSpacing=0>
+	<TBODY>
+	<TR>
+		<TD class=HeaderTitle height=10></TD>
+		<TD class=HeaderTitle height=10></TD>
+	</TR>
+	<TR>
+		<TD class=HeaderText>
+			<P class=HeaderText>AppManager for UNIX Servers</P>
+		</TD>
+		<TD class=HeaderText align=right>&nbsp;</TD>
+	</TR>
+	</TBODY>
+</TABLE>
+
+<TABLE class=Details cellSpacing=0>
+	<TBODY>
+	<TR>
+		<TD class=Details vAlign=top>
+			<H2 class=Details>Table of Contents</H2>
+			<UL>
+				<LI><A href="#why">What's New?</A></LI>
+				<LI><A href="#before">System Requirements</A></LI>
+				<LI><A href="#knownlimit">Known Issues</A></LI>
+				<LI><A href="#install">Installing AppManager for UNIX Servers</A></LI>
+				<LI><A href="#contact">Contacting NetIQ Solutions Support</A></LI>
+			</UL>
+		</TD>
+		<TD class=Details width=40>&nbsp;</TD>
+		<TD class=Details vAlign=top>
+			<H2 class=Details>Date&nbsp;Published </H2>
+			<UL>
+				<LI>March 2007</LI>
+			</UL>
+			<H2 class=Details>Version </H2>
+			<UL>
+				<LI>AppManager for UNIX version 7.0</LI>
+			</UL>
+		</TD>
+	</TR>
+	</TBODY>
+</TABLE>
+<A name=why></A>
+<H2>What's New?</H2>
+<P>This release of AppManager provides new UNIX Knowledge Scripts and supports the latest release of 
+AppManager for UNIX, version 7.0. This version of AppManager for UNIX Servers adds the following new feature:
+<UL>
+	<LI>The AMAdminUNIX_AgentHealthProxy Knowledge Script enables self-monitoring of UNIX agents that involves checking the 
+	health of the UNIX agent using time stamps.</LI>
+</UL>
+</P>
+<P>This release includes the following new Knowledge Scripts:
+<UL>
+	<LI>CPUUtil: Monitors CPU utilization and queue length.</LI>
+	<LI>AMAdminUNIX_SetSecurityLevel: Sets the security level for communication between the UNIX agent and management server.</LI>
+</UL>
+</P>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+<HR>
+
+<A name=before></A>
+<H2>System Requirements</H2>
+<P>AppManager for UNIX/Linux Servers requires:
+<UL>
+	<LI>AppManager 7.0 core components (repository and console applications)</LI>
+	<LI>AppManager 7.0 Windows agent (as a proxy computer for UNIX agent)</LI>
+	<LI>AppManager version 7.0</LI>
+</UL>
+<P>Other versions were not tested at the time of release, but may be supported
+later. The AppManager Supported Products Web site contains a complete and
+up-to-date list of application versions: <A href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications"
+target=_new>www.netiq.com/support/am/supportedproducts.asp#WinApplications</A>.</P>
+
+<P>UNIX agent version 7.0 provides monitoring support for the following platforms and operating systems:
+
+<UL>
+	<LI>IBM AIX on IBM Power (32-bit kernel): 5.1, 5.2, or 5.3
+		- IBM AIX on IBM Power (64-bit kernel, 32-bit agent): 5.2 or 5.3</LI>
+	<LI>HP-UX on PA-RISC (64-bit kernel): 11.0, 11.1x, or 11iv2 (11.23)</LI>
+	<LI>HP-UX on Itanium (64-bit kernel, 64-bit agent): 11iv2 (11.23)</LI>
+	<LI>Red Hat on x86, EMT64T, or Opteron (32-bit agent): ES/AS 3.0, or 4.0</LI>
+	<LI>Red Hat on EMT64T or Opteron (64-bit kernel, 32-bit agent): ES/AS 3.0, or 4.0</LI>
+	<LI>Red Hat on Itanium (64-bit kernel, 64-bit agent): ES/AS 3.0, or 4.0</LI>
+	<LI>SuSe on x86, EMT64T, or Opteron (32-bit agent): 8, 9, or 10 Enterprise</LI>
+	<LI>SuSe on EMT64T or Opteron (64-bit kernel, 32-bit agent): 9 or 10 Enterprise</LI>
+	<LI>Sun Solaris on SPARC (64-bit kernel): 7, 8, 9, or 10</LI>
+	<LI>Sun Solaris on x86 (32-bit kernel): 10</LI>
+	<LI>Sun Solaris on EM64T or Opteron (64-bit kernel, 32-bit agent): 10</LI>
+</UL>
+</P>
+
+<P>UNIX agent version 7.0 does not currently provide monitoring support for any UNIX platforms and operating systems other than 
+those listed above.</P>
+
+<P>For more information, see the <I>AppManager for UNIX Servers Management Guide</I>.</P>
+
+<P class=top><A href="#top">Return to Top</A></P>
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ Solutions from Attachmate provides quality solutions for your enterprise software needs. The following issues were 
+reported at the time of releasing AppManager for UNIX Servers version 7.0:
+<UL>
+	<LI>On the Linux operating system, bogus numbers are generated in several disk counters, and disk-related Knowledge Scripts 
+	such as LogicalDiskIO and PhysicalDiskIO. This issue occurs because of a bug in the Linux operating system where bogus 
+	extended disk statistic numbers are generated from the <code>/proc/partitions</code> directory. For more information about 
+	this issue, see the Linux web site at: <a href="https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=88695">
+	https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=88695</a> and 
+	<a href="https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=81393">
+	https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=81393</a>.</LI>
+	<LI>Debug severity levels for the UNIX agent startup parameters, <code>-o</code>, and <code>-s</code> are not automatically 
+	set in the <code>NqmAgt.log</code> file.</LI>
+	<LI>The UX Processor <code>| %Idle Time| _Total</code> counter value is returned by the <code>procps</code> utility. Versions 
+	of <code>procps</code> earlier than 2.0.11 return invalid data. Of the supported platforms, only SuSe 8.x ships with a 
+	version of <code>procps </code>earlier than 2.0.11. You can find out the procps version with either of these commands:
+	<UL class=level2>
+		<LI><code>* vmstat -V</code></LI>
+		<LI><code>* rpm -qa >/tmp/foo.foo</code> (browse <code>/tmp/foo.foo</code> for <code>procps</code>)</LI>
+	</UL>
+	If the <code>procps</code> version is earlier than 2.0.1.1, replace <code>procps</code>.</LI>
+
+	<LI>On HP-UX operating system versions 11.00 and 11.23, the FailedLogon Knowledge Script does not raise an event and 
+	collect data. 
+	<p><b>Note</b>: To successfully generate events on HP-UX: 
+	<ol><li>Make sure syslog daemon is running.</li>
+	<li>In the syslog configuration (<code>/etc/syslog.conf</code>), make sure you specify the full path for 
+	<code>*.debug/.*.info/*.notice</code> to properly log failed login and <code>su</code> attempts.<br>Sample entry: <code>*.debug                 /var/adm/syslog/syslog.log</code></li> 
+	<li>Restart syslog daemon. </li>
+</ol>
+	</LI>
+	
+	<LI>On SuSe and Red Hat Linux operating systems, uninstalling the UNIX agent using <code>.rpm</code>, does not clean up the UNIX agent directory.</LI>
+</UL>
+</P>
+
+<P>For assistance with any issue, see the NetIQ Solutions Support Web site: <A href="http://www.netiq.com/support" target=new>
+www.netiq.com/support</A>.</P>
+
+<P class=top><A href="#top">Return to Top</A></P>
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager for UNIX Servers</H2>
+
+<P>You must install some components on the Microsoft Windows computers where you have installed your repositories and console 
+programs. You must install other components on the UNIX computers you plan to monitor with AppManager. The setup program updates 
+all relevant AppManager components on a computer. You need to run the setup program only once on any computer. </P>
+
+<P>For information about installing and upgrading the UNIX agent, see the <i>AppManager for UNIX Servers Management Guide</i> 
+available with the AppManager installation kit.</P>
+
+<P><b>Note:</b> Before you deploy the Version 7.0 UNIX agent, you must first apply this update to your AppManager 7.0 repository 
+and console computers.</P>
+
+<P class=top><A href="#top">Return to Top</A></P>
+<HR>
+
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support </H2>
+<P>Please contact us with your questions and comments. We look forward to hearing from you.
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+	<TBODY>
+	<TR>
+		<TD vAlign=top><B>Sales Email:</B></TD>
+		<TD vAlign=top><P><A href="mailto:info@netiq.com">info@netiq.com</A> </P>
+		</TD>
+	</TR>
+	<TR>
+    	<TD vAlign=top><B>Telephone:</B></TD>
+	    <TD vAlign=top><P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>
+		For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>
+		www.netiq.com/support</A></P>
+		</TD>
+	</TR>
+	<TR>
+		<TD vAlign=top><B>Support Web Site:</B></TD>
+		<TD vAlign=top><P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A></P></TD>
+	</TR>
+	</TBODY>
+</TABLE>
+
+<P class=top><A href="#top">Return to Top</A></P>
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+	<TBODY>
+	<TR>
+		<TD class=FooterText><P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved.</P></TD>
+		<TD class=FooterLogo width=105></TD>
+	</TR>
+	</TBODY>
+</TABLE>
+</BODY>
+</HTML>
