@@ -10,7 +10,7 @@ setlocal
 @rem ---------------------------------------------------------------------------------
 @rem Please Make sure you have Web Deploy install in your machine. 
 @rem Alternatively, you can explicit set the MsDeployPath to the location it is on your machine
-@rem set MSDeployPath="C:\Program Files\IIS\Microsoft Web Deploy\"
+@rem set MSDeployPath="C:\Program Files\IIS\Microsoft Web Deploy V2\"
 @rem ---------------------------------------------------------------------------------
                       
 @rem ---------------------------------------------------------------------------------
@@ -33,7 +33,7 @@ goto :usage
 
 set RootPath=%~dp0
 if /I "%_DeploySetParametersFile%" == "" (
-set _DeploySetParametersFile=%RootPath%NetIQWebAPP.SetParameters.xml
+set _DeploySetParametersFile=%RootPath%FSMS.SetParameters.xml
 )
 
 set _ArgTestDeploy=
@@ -131,8 +131,8 @@ set _MsDeployAdditionalFlags=%_MsDeployAdditionalFlags% %_ArgMsDeployAdditionalF
 @rem ---------------------------------------------------------------------------------
 @rem check the existence of the package file
 @rem ---------------------------------------------------------------------------------
-if not exist "%RootPath%NetIQWebAPP.zip" (
-echo "%RootPath%NetIQWebAPP.zip" does not exist. 
+if not exist "%RootPath%FSMS.zip" (
+echo "%RootPath%FSMS.zip" does not exist. 
 echo This batch file relies on this deploy source file^(s^) in the same folder.
 goto :usage
 )
@@ -144,11 +144,11 @@ call :CheckParameterFile
 echo. Start executing msdeploy.exe
 echo -------------------------------------------------------
 if  not exist "%_DeploySetParametersFile%" (
-echo. "%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%NetIQWebAPP.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension %_MsDeployAdditionalFlags%
-"%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%NetIQWebAPP.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension %_MsDeployAdditionalFlags%
+echo. "%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%FSMS.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension %_MsDeployAdditionalFlags%
+"%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%FSMS.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension %_MsDeployAdditionalFlags%
 ) else (
-echo. "%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%NetIQWebAPP.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension -setParamFile:"%RootPath%NetIQWebAPP.SetParameters.xml" %_MsDeployAdditionalFlags%
-"%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%NetIQWebAPP.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension -setParamFile:"%RootPath%NetIQWebAPP.SetParameters.xml" %_MsDeployAdditionalFlags%
+echo. "%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%FSMS.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension -setParamFile:"%RootPath%FSMS.SetParameters.xml" %_MsDeployAdditionalFlags%
+"%MSDeployPath%\msdeploy.exe" -source:package='%RootPath%FSMS.zip' -dest:%_Destination% -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension -setParamFile:"%RootPath%FSMS.SetParameters.xml" %_MsDeployAdditionalFlags%
 )
 goto :eof
 
@@ -222,7 +222,7 @@ goto :eof
 @rem ---------------------------------------------------------------------------------
 :usage
 echo =========================================================
-if not exist "%RootPath%NetIQWebAPP.deploy-readme.txt" (
+if not exist "%RootPath%FSMS.deploy-readme.txt" (
 echo Usage:%~nx0 [/T^|/Y] [/M:ComputerName] [/U:userName] [/P:password] [/G:tempAgent] [additional msdeploy flags ...]
 echo Required flags:
 echo /T  Calls msdeploy.exe with the "-whatif" flag, which simulates deployment. 
@@ -250,7 +250,7 @@ echo "%_DeploySetParametersFile%"
 echo.
 echo For more information about this batch file, visit http://go.microsoft.com/fwlink/?LinkID=183544 
 ) else (
-start notepad "%RootPath%NetIQWebAPP.deploy-readme.txt"
+start notepad "%RootPath%FSMS.deploy-readme.txt"
 )
 echo =========================================================
 goto :eof
