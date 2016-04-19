@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="NetIQReport">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="10.0.0.129:sa">
+          <Created>2011-10-03T16:57:55.8439688+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.0.0.129</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - 查詢</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.58.58.165:sa">
+          <Created>2011-09-20T15:29:28.625+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.58.58.165</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>TWMQDB1118</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - 查詢</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="DebugData.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>DebugData.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceSummary.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceSummary.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceSummary_Exec.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceSummary_Exec.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceSummary_Exec_format.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceSummary_Exec_format.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Machine.Performance.Query.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>Machine.Performance.Query.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Machine.Performance.Summary.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>Machine.Performance.Summary.sql</FullPath>
+        </FileNode>
+        <FileNode Name="NetIQDateTime.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>NetIQDateTime.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceSummaryChart.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceSummaryChart.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceHourly.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceHourly.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceDaily.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceDaily.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceDaily.exec.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceDaily.exec.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ArchieveStatus.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.0.0.129:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.0.0.129</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>ArchieveStatus.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceGroupHourly.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceGroupHourly.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceGHourlyRAW.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceGHourlyRAW.sql</FullPath>
+        </FileNode>
+        <FileNode Name="fn_ParseText2Table.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>fn_ParseText2Table.sql</FullPath>
+        </FileNode>
+        <FileNode Name="fn_DelimitedSplit8K.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>fn_DelimitedSplit8K.sql</FullPath>
+        </FileNode>
+        <FileNode Name="TableSpace.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>TableSpace.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FSPerformanceGroupHourly.exec.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FSPerformanceGroupHourly.exec.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "ReportingServices", "ReportingServices\ReportingServices.rptproj", "{AC1E4833-B97F-4085-8E49-E2709254B3D4}"
+	ProjectSection(WebsiteProperties) = preProject
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.Debug = "False"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Reports.Install", "Foreshow.Reports.Install\Foreshow.Reports.Install.csproj", "{171A1743-860B-43F9-A8CC-A6496062631B}"
+	ProjectSection(WebsiteProperties) = preProject
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.Debug = "False"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		DebugLocal|Any CPU = DebugLocal|Any CPU
+		Production|Any CPU = Production|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Debug|Any CPU.ActiveCfg = DebugLocal
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Debug|Any CPU.Build.0 = DebugLocal
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Debug|Any CPU.Deploy.0 = DebugLocal
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.DebugLocal|Any CPU.ActiveCfg = DebugLocal
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.DebugLocal|Any CPU.Build.0 = DebugLocal
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.DebugLocal|Any CPU.Deploy.0 = DebugLocal
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Production|Any CPU.ActiveCfg = Production
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Production|Any CPU.Build.0 = Production
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Production|Any CPU.Deploy.0 = Production
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Release|Any CPU.ActiveCfg = Production
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Release|Any CPU.Build.0 = Production
+		{AC1E4833-B97F-4085-8E49-E2709254B3D4}.Release|Any CPU.Deploy.0 = Production
+		{171A1743-860B-43F9-A8CC-A6496062631B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{171A1743-860B-43F9-A8CC-A6496062631B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{171A1743-860B-43F9-A8CC-A6496062631B}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{171A1743-860B-43F9-A8CC-A6496062631B}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{171A1743-860B-43F9-A8CC-A6496062631B}.Production|Any CPU.ActiveCfg = Release|Any CPU
+		{171A1743-860B-43F9-A8CC-A6496062631B}.Production|Any CPU.Build.0 = Release|Any CPU
+		{171A1743-860B-43F9-A8CC-A6496062631B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{171A1743-860B-43F9-A8CC-A6496062631B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
