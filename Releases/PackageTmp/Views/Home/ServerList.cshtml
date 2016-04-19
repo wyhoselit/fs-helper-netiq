@@ -1,0 +1,89 @@
+﻿@model NetIQWebAPP.ViewModels.ViewServerList
+
+@{
+    ViewBag.Title = "ServerList";
+}
+<fieldset class="Title">
+<h2> @Html.ActionLink("NetIQ Poral","Index","Home") >> @ViewBag.groupName ( @Model.getEventMachine()/@Model.Servers.Count() ) 
+    @((String.IsNullOrEmpty(Request["severity"])) ? "" :  " : " + Request["severity"] )  
+    @((Request["eventonly"] == "1")?": 事件電腦":"")
+    </h2>
+@Request["startDate"] ~ @Request["endDate"]  
+
+</fieldset>
+
+
+<table border="0" width="100%">
+    <tr>
+        <th>
+            電腦名稱
+        </th>
+        <th>
+            工作數目
+        </th>
+        <th>
+            事件數目
+        </th>
+        <th>
+            未處理
+        </th>
+        <th>
+            處理中
+        </th>
+        <th>
+            已結案
+        </th>
+    </tr>
+
+@foreach (var item in Model.Servers) {
+@*    @Html.Partial("_MachineState", item);
+*@
+    var thisEventNum = Model.getEventCount(item.MachObjID);
+
+    if (    ( Request["eventonly"] == "1" && thisEventNum > 0)  
+            || ( Request["eventonly"] == "0" || Request["eventonly"] == null) 
+        )
+    {
+        <tr>
+            <td><a href="#" id="show_@(item.MachObjID)" onclick="getServerDetail(@item.MachObjID)" )>+</a> @item.Name</td>
+            <td align="right">@Model.getJobsCount(item.MachObjID)</td>
+            <td align="right">@thisEventNum</td>
+            
+            <td align="right">@Model.getEventOpen(item.MachObjID)</td>
+            <td align="right">@Model.getEventACK(item.MachObjID)</td>
+            <td align="right">@Model.getEventClosed(item.MachObjID)</td>
+        </tr>   
+        <tr id = "machine_@(item.MachObjID)" style="display: none;">
+            <td colspan="6">
+                <div id="@item.MachObjID" > 
+                    <span class="loading" align="center">
+                    @Html.Image("~/Content/images/loading.gif","Loading..",Url) Getting @item.Name Jobs List
+                    </span>
+         </div>
+            </td>
+        </tr>
+    }
+
+   
+    }
+
+</table>
+
+@section scripts{
+
+<script type="text/javascript">
+    function getServerDetail(id) {
+        
+        $("#machine_" + id).slideToggle("slow");
+    }
+$(function(){
+
+    
+
+
+})
+
+</script>
+
+}
+
