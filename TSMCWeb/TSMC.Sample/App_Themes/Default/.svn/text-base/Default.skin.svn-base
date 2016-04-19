@@ -1,0 +1,39 @@
+﻿<%--
+Default skin template. The following skins are provided as examples only.
+
+1. Named control skin. The SkinId should be uniquely defined because
+   duplicate SkinId's per control type are not allowed in the same theme.
+
+<asp:GridView runat="server" SkinId="gridviewSkin" BackColor="White" >
+   <AlternatingRowStyle BackColor="Blue" />
+</asp:GridView>
+
+2. Default skin. The SkinId is not defined. Only one default 
+   control skin per control type is allowed in the same theme.
+
+<asp:Image runat="server" ImageUrl="~/images/image1.jpg" />
+--%>
+<asp:Menu runat="server"
+    DynamicHorizontalOffset="2" Font-Names="arial, sans-serif" 
+    ForeColor="#284E98" Orientation="Horizontal" StaticSubMenuIndent="10px" 
+    Font-Size="14px">
+    <StaticMenuStyle HorizontalPadding="15px" />
+    <StaticMenuItemStyle ForeColor="#C0C4AB" />
+    <StaticHoverStyle ForeColor="White" />
+    <DynamicHoverStyle BackColor="#284E98" ForeColor="White" />
+    <DynamicMenuStyle BackColor="#f6f6d7" />
+    <DynamicSelectedStyle BackColor="#507CD1" />
+    <DynamicMenuItemStyle HorizontalPadding="5px" VerticalPadding="2px" />
+</asp:Menu>
+<%--
+<asp:GridView runat="server" AutoGenerateColumns="false" BackColor="White"
+    BorderColor="#ff0000" BorderStyle="None" BorderWidth="0px" CellPadding="1"
+     GridLines="Vertical" Width="100%" HorizontalAlign="Center">
+    <RowStyle BackColor="#F7F7F7" height="30" />
+    <FooterStyle BackColor="#CCCC99" />
+    <PagerStyle BackColor="#F7F7F7"  HorizontalAlign="Right" />
+    <SelectedRowStyle Font-Bold="True" />
+    <HeaderStyle  />
+    <AlternatingRowStyle BackColor="White" />
+</asp:GridView>
+--%>

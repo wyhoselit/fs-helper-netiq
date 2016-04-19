@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+     <link href="Toolbar.css" type="text/css" rel="stylesheet" />
+    <style type="text/css">
+        body
+        {
+            margin-left: 0px;
+            margin-top: 0px;
+            margin-right: 0px;
+            margin-bottom: 0px;
+        }
+         .mainbox
+        {
+            background-image: url(images/bottombg.gif);
+            background-repeat: repeat-x;
+            padding: 5px 7px;
+        }
+        .subnav
+        {
+            position: absolute;
+            z-index: 99;
+            top: 109px;
+            display: none;
+            width: 250px;
+            background-color: #fff;
+            filter: alpha(opacity=95);
+            opacity: 0.8;
+        }
+        .subnav table
+        {
+            border-left: 1px solid #C2C2C2;
+            border-right: 1px solid #C2C2C2;
+            border-bottom: 1px solid #C2C2C2;
+        }
+        .subnav table td a
+        {
+            height: 30px;
+            color: #AC0003;
+            text-decoration: none;
+            padding-left: 10px;
+            display: block;
+        }
+        .subnav table td a:hover
+        {
+            background-color: #c93737;
+            color: #FFFFFF;
+        }
+        .subnavhover
+        {
+            background-color: #c93737;
+            color: #FFFFFF;
+        }
+        #bottom
+        {
+            background-color: #5D5D5D;
+            color: #fff;
+            font-weight: bold;
+            height:30px;
+            font-size:14px;
+            line-height:30px;
+            text-align:center;
+        }
+        .ifhideselect{
+            z-index:-1;
+            width:250px;
+            height:255px;
+            position:absolute;
+            border:0;
+            left:0;
+            top:0;
+            } 
+    </style>
+    <script src="jquery-latest.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("ul.toolbar li").mouseover(function () {
+                $(".liv").removeClass("liv");
+                $(this).addClass("liv");
+                $(".subnav").hide();
+                var vObj = $(this).children(".subnav");
+                vObj.show();
+            }).mouseout(function () {
+                $(".liv").removeClass("liv");
+                $(".subnav").hide();
+            })
+             $("ul.toolbar li").click(function(){
+             	$(".subnav").hide();
+             })
+            var paras = window.dialogArguments;
+            if (paras != undefined) {
+                var url = "Micro_TagData.aspx?fromsys=&ChartNO=" + paras.cn + "&ChartType=" + paras.ds + "&Date=" + paras.sd + "&tool=" + paras.td + "&DataNo=" + paras.dn + "&fromsys=1";
+                document.getElementById("frameredirect").src = url;
+                return;
+            }
+            $.ajax({
+                type: "POST",
+                contentType: "application/json",
+                url: "ControlChartWS.asmx/GetMicroSessionData",
+                data: null,
+                dataType: "json",
+                success: function (data) {
+                    //return Session["S_CN"].ToString() + "~" + Session["S_DS"].ToString() + "~" + Session["S_SD"].ToString() + "~" + Session["S_TD"].ToString() + "~" + Session["S_DN"].ToString();
+                    if (data.d.length < 1) {
+                        alert("無效的參數,系統將轉向首頁!");
+                        window.location.href = "Default.aspx";
+                        return;
+                    }
+                    var arr = data.d.split('~');
+                    var par = new Object();
+                    par.cn = arr[0];
+                    par.ds = arr[1];
+                    par.sd = arr[2];
+                    par.td = arr[3];
+                    par.dn = arr[4];
+                    par.tp = arr[5];
+                    par.qx = arr[6];
+                    
+                    
+                    //http://localhost:4379/Web/Micro_TagData.aspx?ChartNO=12388&ChartType=T&Date=201111&tool=GDHCS1&DataNo=232230
+                    var url = "Micro_TagData.aspx?ChartNO=" + par.cn + "&ChartType=" + par.ds + "&Date=" + par.sd + "&tool=" + par.td + "&DataNo=" + par.dn + "&fromsys=1";
+                    
+                    if(par.qx == "0")
+                    {
+                        //alert("無權限!");
+                        url = "NoPermission.htm";
+                    }
+                    else if(par.cn == "AMC.aspx")
+                    {
+                        url = "AMC.aspx?Date=" + par.sd+ "&fromsys=1";
+                    }
+                    else if(par.cn == "AMC_Detail.aspx")
+                    {
+                        url = "AMC_Detail.aspx?Dept="+par.ds+"&Date="+par.sd+"&Type="+par.tp+"&Site="+par.dn+"&Rule=" + par.td+ "&fromsys=1";
+                    }
+                    else if(par.cn == "Micro_Summary_Data.aspx")
+                    {
+                        url = "Micro_Summary_Data.aspx?Dept="+par.ds+"&Date="+par.sd+"&Type="+par.tp+"&Site="+par.dn+"&Rule=" + par.td+ "&fromsys=1";
+                    }
+                    document.getElementById("frameredirect").src = url;
+                }
+            });
+
+        });
+  
+        function NoPermission()
+        {
+            $("#vista_toolbar").css("display","none");
+            document.getElementById("frameredirect").src ="NoPermission.htm";
+        };
+        
+        function RedirectSys()
+        {
+           window.location.href='Default.aspx';
+        };
+    </script>
+
+</head>
+<body style="margin: 0px">
+    <div>
+      <table width="100%" border="0" cellpadding="0" cellspacing="0" background="images/topbg.jpg">
+        <tr>
+            <td>
+                <img src="images/logo.jpg" width="564" height="75" style="cursor:pointer" onclick="RedirectSys()"/>
+            </td>
+            <td>
+                <div align="right">
+                    <img src="images/topr.jpg" width="316" height="75" /></div>
+            </td>
+        </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td height="34" background="images/menubg.jpg">
+                <div id="vista_toolbar">
+                    <ul class="toolbar">
+                        
+                        <li class="m"><span>
+                            <img src="Images/m2.png" align="left">報表查詢</span>
+                            <div class="subnav">
+                              <iframe class="ifhideselect" frameborder="0"></iframe> 
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td>
+                                            <a href="SummaryMonthlyReport.aspx" target="frameredirectcontent">SCAD Offline Summary Report</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="SummaryMonthlyReport.aspx?tab=1" target="frameredirectcontent">AMC Summary Report</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="SummaryMonthlyReport.aspx?tab=2" target="frameredirectcontent">MQR Offline Summary Report</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="AMC.aspx?fromsys=1" target="frameredirectcontent">AMC Tool FI Daily Report</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="AMC.aspx?SummaryTabIndex=1&fromsys=1" target="frameredirectcontent">AMC Tool FI Weekly Report</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="DetailReport.aspx" target="frameredirectcontent">明細資料查詢</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </li>
+                        <li class="m"><span>
+                            <img src="Images/m3.png" align="left">OWAP異常處理</span>
+                            <div class="subnav">
+                              <iframe class="ifhideselect" frameborder="0"></iframe> 
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td>
+                                            <a target="frameredirectcontent">待填寫異常記錄</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a target="frameredirectcontent">待審核異常記錄</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </li>
+                        <li><span>
+                            <img src="Images/m1.png" align="left">Chart設定</span>
+                            <div class="subnav">
+                            <iframe class="ifhideselect" frameborder="0"></iframe> 
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:0px">
+                                    <tr>
+                                        <td>
+                                            <a href="SCADSetting.aspx" target="frameredirectcontent">SCAD Chart匯入與設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="FACSetting.aspx" target="frameredirectcontent">FAC Chart匯入與設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="MQRSetting.aspx" target="frameredirectcontent">MQR Chart匯入與設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="ControlRuleSetting.aspx"target="frameredirectcontent">Chart警報規則設定</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </li>
+                        <li class="m"><span>
+                            <img src="Images/m4.png" align="left">系統設定</span>
+                            <div class="subnav">
+                              <iframe class="ifhideselect" frameborder="0"></iframe> 
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td>
+                                            <a target="frameredirectcontent">資料來源設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a target="frameredirectcontent">廠區設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="DepartmentSetting.aspx" target="frameredirectcontent">使用部門與課別設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="ToolSetting.aspx" target="frameredirectcontent">Tool機台資料設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a>管制規則設定</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </li>
+                        <li class="m"><span>
+                            <img src="Images/m5.png" align="left">系統管理</span>
+                            <div class="subnav">
+                              <iframe class="ifhideselect" frameborder="0"></iframe> 
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td>
+                                            <a href="DepartementPermissionSetting.aspx" target="frameredirectcontent">權限設定</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a target="frameredirectcontent">通報名單設定</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+        </tr>
+    </table>
+    </div>
+    <iframe id="frameredirect" name="frameredirectcontent" marginwidth="0" marginheight="0"
+        frameborder="0" width="100%" scrolling="no" height="600" src=""></iframe>
+    <div id="bottom" style="background-color: #5D5D5D; color: #fff; font-weight: bold;
+        height: 30px; font-size: 14px; line-height: 30px; text-align: center;">
+        聯絡人: 謝振友 712-3238 / 蕭文豐 712-3239 Copyright&copy; 2011 台灣積體電路製造股份有限公司 著作權所有</div>
+    </div>
+</body>
+</html>
