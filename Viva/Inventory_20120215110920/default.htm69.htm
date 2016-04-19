@@ -1,0 +1,1522 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<META name="keywords" lang="en-us" content="">
+<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<link MEDIA="print,screen" rel=Stylesheet href="">
+<title>MAIN</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>  
+  <o:Subject></o:Subject>
+  <o:Author>AppManager</o:Author>  
+  <o:Keywords></o:Keywords>
+  <o:Description>Displays the inventory of an application or system.</o:Description>
+  <o:LastAuthor></o:LastAuthor>
+  <o:Created>02/15/2012 11:09:46</o:Created>
+  <o:LastSaved></o:LastSaved>
+  <o:Category></o:Category>
+  <o:Company>NetIQ</o:Company>
+  <o:Version>9.2720</o:Version>
+ </o:DocumentProperties>
+ <o:CustomDocumentProperties>
+  <o:custom1 dt:dt="string"></o:custom1>
+  <o:custom2 dt:dt="string"></o:custom2>
+ </o:CustomDocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:DownloadComponents/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]-->
+<!--[if gte mso 9]><xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet1</x:Name>
+    <x:WorksheetOptions>
+     <x:Print>
+      <x:ValidPrinterInfo/>
+      <x:HorizontalResolution>600</x:HorizontalResolution>
+      <x:VerticalResolution>0</x:VerticalResolution>
+     </x:Print>
+     <x:Selected/>
+     <x:Panes>
+      <x:Pane>
+       <x:Number>3</x:Number>
+       <x:ActiveRow>9</x:ActiveRow>
+       <x:ActiveCol>5</x:ActiveCol>
+      </x:Pane>
+     </x:Panes>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet2</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet3</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+  <x:Stylesheet HRef=""/>
+  <x:WindowHeight>1950</x:WindowHeight>
+  <x:WindowWidth>10380</x:WindowWidth>
+  <x:WindowTopX>360</x:WindowTopX>
+  <x:WindowTopY>75</x:WindowTopY>
+  <x:ProtectStructure>False</x:ProtectStructure>
+  <x:ProtectWindows>False</x:ProtectWindows>
+ </x:ExcelWorkbook>
+</xml><![endif]-->
+<style>
+TABLE
+{
+    mso-displayed-decimal-separator: "\.";
+    mso-displayed-thousand-separator: "\,"
+}
+COL
+{
+    mso-width-source: auto
+}
+BR
+{
+    mso-data-placement: same-cell
+}
+.TableHeader
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.TableHeader2
+{
+    BACKGROUND-COLOR: darkgray;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BackFillStyle
+{
+    BACKGROUND-COLOR: #0073aa;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BoldText
+{
+    BACKGROUND-COLOR: black;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    TEXT-DECORATION: underline
+}
+.Header1
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 16pt;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: 8pt
+}
+.Header2
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 14pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: -4pt;
+    TEXT-DECORATION: underline
+}
+.TableBodyEven
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.TableBodyOdd
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    MARGIN-LEFT: 0px;
+    MARGIN-RIGHT: 0px;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.olapDimensionCol
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.olapFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: palevioletred;
+    BORDER-LEFT: palevioletred;
+    BORDER-RIGHT: palevioletred;
+    BORDER-TOP: palevioletred
+}
+.olapDimensionRow
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2pt;
+    PADDING-RIGHT: 2pt;
+    PADDING-TOP: 1pt
+}
+.olapRowFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: medium none;
+    BORDER-LEFT: 1px;
+    BORDER-RIGHT: medium none;
+    BORDER-TOP: medium none;
+    MARGIN: 0px -1px -1px
+}
+.olapTable
+{
+    BORDER-BOTTOM: black 1pt solid;
+    BORDER-LEFT: black 1pt solid;
+    BORDER-RIGHT: black 1pt solid;
+    BORDER-TOP: black 1pt solid;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.olapDataOddRow
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right;
+    TEXT-INDENT: 0pt
+}
+.olapDataEvenRow
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.PortalDataEvenRow
+{
+    BACKGROUND-COLOR: lightyellow;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: center
+}
+.PortalDataOddRow
+{
+    BACKGROUND-COLOR: silver;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    TEXT-INDENT: 0pt
+}
+.PortalHorzAxes
+{
+    BACKGROUND-COLOR: #0073aa;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: smaller;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.PortalTable
+{
+    BORDER-BOTTOM: dimgray outset;
+    BORDER-LEFT: dimgray outset;
+    BORDER-RIGHT: dimgray outset;
+    BORDER-TOP: dimgray outset;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.Chart
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black;
+    BORDER-LEFT: thin solid;
+    BORDER-RIGHT: thin double;
+    BORDER-TOP: thin solid;
+    FLOAT: none;
+    POSITION: relative;
+    TEXT-ALIGN: center
+}
+.SummaryStyle
+{
+    BACKGROUND-COLOR: oldlace;
+    BORDER-BOTTOM: gray 1pt ridge;
+    BORDER-LEFT: gray 1pt ridge;
+    BORDER-RIGHT: gray 1pt ridge;
+    BORDER-TOP: gray 1pt ridge;
+    FONT-FAMILY: Arial;
+    PADDING-TOP: 5px
+}
+H1
+{
+    FONT-FAMILY: Verdana;
+    FONT-SIZE: larger
+}
+.Table
+{
+    BACKGROUND-COLOR: transparent;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    FONT-FAMILY: Arial, sans-serif;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    MARGIN: 0px;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px;
+    mso-style-parent: style0;
+    mso-font-charset: 0
+}
+.ChartTitle
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.Header3
+{
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 13pt;
+    FONT-WEIGHT: bold
+}
+pre.code   {
+	font-size:        8pt;
+	color:            #000000;
+	background-color: #EDEDED;
+	font-family:      courier, "courier new"	
+        }
+pre.code2   {
+	font-size:        8pt;
+	color:            #333366;	
+	font-family:      courier, "courier new"	
+        }
+</style>
+
+</head>
+
+<body  >
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:31px'>
+<td >
+<img width='640px' height='31px'  src="{15C31D00-F83F-44A0-8D72-8080C0836B01}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header1">CPU</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Manufacturer</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >CPU Type</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Model</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Stepping</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >MHz</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >0</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>GenuineIntel</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>x86 Family 15</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>4</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>1</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>3000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >1</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>GenuineIntel</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>x86 Family 15</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>4</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>1</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>3000</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header1">Memory</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Size (KB)</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Physical Memory</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>1047872</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Virtual Memory</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>3580640</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Paging Files</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Initial size (MB)</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Max size (MB)</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >\??\C:\pagefile.sys</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>1536</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>3072</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header1">File System</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Physical Disk</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Total Size (MB)</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Cylinders</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Tracks/Cylinder</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Sectors/Track</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Bytes/Sector</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >0 C: D:</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>70001</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>8924</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>255</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>63</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>512</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Logical Disk</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >File System</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Size (MB)</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >C:</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>NTFS</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>20002</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >D:</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>NTFS</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>49999</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Misc Device</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >num-hard</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >num-cdrom</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >num-removable</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >num-ramdisk</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >num-remote</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >num-unknown</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Misc Device</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>2</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>1</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">File Replication</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >NtFrs</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>File Replication Service</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\system32\ntfrs.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>EventLog,RpcSs,EventSystem</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Distributed File System</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >DFS</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Distributed File System</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\system32\Dfssvc.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>LanmanWorkstation,LanmanServer,DfsDriver,Mup,SamSS</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header1">Network</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Interface</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Description</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Manufacturer</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >ProductName</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >IPAddress</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >SubnetMask</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >MAC address</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Broadcom NetXtreme Gigabit Ethernet _2</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Broadcom NetXtreme Gigabit Ethernet</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Broadcom</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(not available)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>172.18.1.250</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>255.255.255.0</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>00-0D-60-9A-8C-A3</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >MS TCP Loopback interface</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Windows NT Loop Back Driver</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Microsoft</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Loopback</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>127.0.0.1</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>255.0.0.0</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'></td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Protocol</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Protocol#</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Message Size</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >TCPIP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>TCP/IP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x6</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>no limit (stream-oriented)</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >UDPIP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>UDP/IP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x11</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>65467</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-0</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{98D93AC4-44A9-4B84-997F-1C376C3E9C7C}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x80000000</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-1</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{98D93AC4-44A9-4B84-997F-1C376C3E9C7C}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x80000000</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-2</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{F290DA28-C275-486F-BC72-AAFFAC189048}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0xffffffff</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-3</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{F290DA28-C275-486F-BC72-AAFFAC189048}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0xffffffff</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-4</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{6DCE0BF8-2E4F-456F-A665-B86914A9DF09}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0xfffffffe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-5</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{6DCE0BF8-2E4F-456F-A665-B86914A9DF09}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0xfffffffe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-6</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{4C98E8FB-C42B-4670-B152-69AAEB262AA8}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0xfffffffd</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-7</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\Device\NetBT_Tcpip_{4C98E8FB-C42B-4670-B152-69AAEB262AA8}</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0xfffffffd</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>64000</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >TCPIP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>TCP/IP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x6</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>no limit (stream-oriented)</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >UDPIP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>UDP/IP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x11</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>65467</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-8</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>WSHRM</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x71</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>2147483647</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >PROT-9</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>MSAFD Pgm (Stream)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>0x71</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>no limit (stream-oriented)</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">NetServices</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Version</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Install Date</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >WINS</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No MajorVersion).(No MinorVersion)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No InstallDate)</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Refresh Interval</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Verify Interval</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Tombstone Interval</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Tombstone Timeout</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Wins</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Windows Internet Name Service (WINS)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\System32\wins.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>RPCSS,NTLMSSP,SAMSS,EventLog,EventSystem</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>518400</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>2073600</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>345600</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>518400</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Version</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Install Date</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >DHCP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No MajorVersion).(No MinorVersion)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No InstallDate)</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Backup Interval</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Cleanup Interval</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Database</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Backup Database</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >DHCPServer</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>DHCP Server</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\system32\tcpsvcs.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>RpcSs,Tcpip,SamSs,EventLog,EventSystem</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>60</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>60</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\System32\dhcp\dhcp.mdb</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\System32\dhcp\backup</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Version</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Install Date</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >DNS</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No MajorVersion).(No MinorVersion)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No InstallDate)</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >DNS</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>DNS Server</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\System32\dns.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Tcpip,Afd,RpcSs</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Version</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Install Date</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >SNMP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No MajorVersion).(No MinorVersion)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No InstallDate)</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Contact</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Location</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >SNMP</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>SNMP Service</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\System32\snmp.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>EventLog</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No sysContact)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(No sysLocation)</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header3">SMTP</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >SMTPSVC</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Simple Mail Transfer Protocol (SMTP)</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\system32\inetsrv\inetinfo.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>IISADMIN,Eventlog</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header3">BITS</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >BITS</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Background Intelligent Transfer Service</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\system32\svchost.exe -k netsvcs</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Rpcss,EventSystem</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header3">BITS Jobs</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869762618px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >GUID</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Number of Files</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Job Type</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >WU Client Download:FBF9C065-97EC-46BC-ABF9-D70DA5215268</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>WU Client Download</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>FBF9C065-97EC-46BC-ABF9-D70DA5215268</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>1</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Down Load</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header1">Group Policies</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Local Group Policies</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Option</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >DSPath</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >FileSysPath</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Link</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >本機群組原則</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Not set</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>LocalGPO</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\System32\GroupPolicy\Machine</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Local</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Domain Group Policies</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Option</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >DSPath</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >FileSysPath</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Link</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Default Domain Policy</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Not set</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>LDAP://CN=Machine,CN={31B2F340-016D-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=vivatv,DC=com,DC=tw</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\\vivatv.com.tw\sysvol\vivatv.com.tw\Policies\{31B2F340-016D-11D2-945F-00C04FB984F9}\Machine</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>LDAP://DC=vivatv,DC=com,DC=tw</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Extension DLL</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Security</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>scecli.dll</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >EFS recovery</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>scecli.dll</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">OU Group Policies</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Option</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >DSPath</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >FileSysPath</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Link</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Default Domain Controllers Policy</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Not set</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>LDAP://CN=Machine,CN={6AC1786C-016F-11D2-945F-00C04fB984F9},CN=Policies,CN=System,DC=vivatv,DC=com,DC=tw</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>\\vivatv.com.tw\sysvol\vivatv.com.tw\Policies\{6AC1786C-016F-11D2-945F-00C04fB984F9}\Machine</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>LDAP://OU=Domain Controllers,DC=vivatv,DC=com,DC=tw</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Extension DLL</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Security</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>scecli.dll</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header1">Automatic Updates</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Display Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Depend On Services</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >wuauserv</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>Automatic Updates</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\system32\svchost.exe -k netsvcs</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>(None)</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header1">Common Language Runtime</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='27px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Install Root</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >.NET Framework</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >Common Language Runtime</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\WINDOWS\Microsoft.NET\Framework\</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>v1.1.4322</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">Managed Applications</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Size (bytes)</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Version</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >ABServer</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\Program Files\Microsoft LC 2005\Address Book Service\ABServer.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>101064</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>2.0.5470.0</td>
+</tr>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<div class="Header2">SQL Client Managed Applications</div>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:5pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='1869636978px' class='Table' style='border-collapse:
+collapse;table-layout:auto'>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Name</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Path</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Image Size (bytes)</td>
+<td style='TEXT-ALIGN: left' class='TableHeader' scope=col >Version</td>
+</tr>
+<tr >
+<td style='TEXT-ALIGN: left' class='TableBodyEven' scope=row >abserver</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>C:\Program Files\Microsoft LC 2005\Address Book Service\ABServer.exe</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>101064</td>
+<td style='TEXT-ALIGN: left' class='TableBodyEven'>2.0.5470.0</td>
+</tr>
+</table><script type="text/javascript">
+<!--
+//ENG222120 - Reports not displayed by Web Console on one machine installations
+var path = document.location.href;
+var matchPos1 = path.search("http://");
+if(matchPos1 == -1)
+{
+	document.write ("<div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='../../Shared_Files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+else
+{
+	var frame_path = window.parent.frames(0).location.href;
+	var array_path = frame_path.split("/");
+	document.write ("<base href='");
+	document.write(array_path[0]+"//"+array_path[1]+array_path[2]+"/"+array_path[3]+"/");
+	document.write("' /><div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='./shared_files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+//-->
+</script>
+
+</body>
+</html>

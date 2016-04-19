@@ -1,0 +1,278 @@
+.
+..
+4350MSUpgrade.exe	7.0.10160.0
+43x60AgentUpgrade.exe	7.0.25142.0
+45piocConverter.exe	7.0.10160.0
+5060MSUpgrade.exe	7.0.10160.0
+6065MSUpgrade.exe	7.0.10160.0
+60to65AgentUpgrade.exe	7.0.25142.0
+ADODB.dll	7.10.6070
+adpt.xml
+agtcfgutil.exe	7.0.25142.0
+agtutil4.dll	7.0.25142.0
+AMChart2HTML.exe	7.0.25142.0
+AMChartCon.exe	7.0.41039.0
+AMChartHost.ocx	7.0.41039.0
+AMChartWiz.dll	7.0.41039.0
+AMDevCon.exe	7.0.41018.0
+AMKPPExtensions.dll	7.0.41018.0
+AMOLAPBrowse.dll	7.0.41018.0
+AMperl.exe
+amqdbinstall.exe	7.0.10160.0
+amreports.reg
+AMUninstall.exe	6.7                                                         
+AppendFile.vbs
+appmgr.mib
+atl70.dll	7.00.9466.0
+atl71.dll	7.10.3077.0
+Az.cnt
+Az.hlp
+Cache
+CFX2032.DLL	3.0.33.0
+ChartCache
+check
+ckExch2K.exe	7.0.164.0
+ckOracle.exe	7.0.132.0
+ckSiems.exe	6.5.0.0
+ckSQL.exe	7.1.30.0
+ckWin-RT.exe	7.0.142.0
+CmpInstall.exe
+component.dat
+ConfigWizardMC.xml
+conv.pl
+CopyFile64.exe
+CreateAMReports.vbs
+createwebapp.vbs
+crVirtualFolderReport.vbs
+dbBrowser.exe	7.0.10160.0
+DD.cnt
+DD.hlp
+ddao35.dll	3.50.3710.0
+ddao35u.dll	3.50.3710.0
+deletewebapp.vbs
+DG.cnt
+DG.hlp
+ebt.exe	7.0.41018.0
+EventProperties.dat
+exclude.txt
+glu32.dll	5.00.2134.1
+help
+IconEdit.exe	7.0.10160.0
+INETWH32.DLL
+Interop.NQUTILCOMMONLib.dll	7.6.276.0
+JobProperties.dat
+kscheckin.exe	7.0.41018.0
+kscheckout.exe	7.0.41018.0
+KSGenerator.exe	7.0.148.0
+libeay32.dll
+LicenseManager.exe	7.0.10160.0
+Ltwvc12n.dll	12.1.0.009
+LWWCONFIG.exe	7.1.216.0
+mccnt.dll	7.0.25142.0
+mccnt.ini
+mccnt.reg
+mcCore.dll	7.0.25142.0
+mcCtrnm.h
+mfc42.dll	6.00.8665.0
+MFC42U.DLL	6.00.8665.0
+MFC71.dll	7.10.3077.0
+MFC71u.dll	7.10.3077.0
+Mouninstall.exe	8.0.1184.0
+msadpt.dll	7.0.10160.0
+mscnt.dll	7.0.10160.0
+mscnt.ini
+mscnt.reg
+MSScriptEngine.EXE	4.72.2106.1
+msvcirt.dll	5.00.7022
+MSVCP60.DLL	6.00.8972.0
+msvcp70.dll	7.00.9466.0
+msvcp71.dll	7.10.3077.0
+msvcr70.dll	7.00.9466.0
+msvcr71.dll	7.10.3052.4
+name.h
+NETiQ.exe	7.0.41018.0
+netiq.tip
+NetIQccm.exe	7.0.25142.0
+netiqcmd.exe	7.0.41018.0
+NetIQctrl.exe	7.0.41018.0
+NetIQdiag.exe	7.0.41039.0
+NetIQEventProvider.exe	7.0.25142.0
+NetIQEventProvider.mof
+netiqexec.exe	7.0.41018.0
+NetIQLic.dll	7.0.41039.0
+NetIQMapiMail.exe	7.0.25142.0
+NetIQmc.exe	7.0.25142.0
+netiqms.exe	7.0.41018.0
+NetIQNTLog.exe	7.0.25142.0
+netiqole.dll	7.0.41039.0
+netiqole65.dll	7.0.41039.0
+netiqpage.exe	7.0.25142.0
+netiqpage.ini
+NETIQPROPS.DLL	7.1.216.0
+NetIQSMTPMail.exe	7.0.41018.0
+NetIQSNMPTrap.exe	7.0.25142.0
+NetIQTrapReceiver_Install.iss
+NetIQTrapReceiver_Setup.exe	11.50.42618
+NETIQXML.DLL	7.1.216.0
+NetIQ_ENU.dll	7.0.41039.0
+niqncm22.dll	2.25.746
+NIQNCX22.DLL	2.25.476
+NIQNDC22.dll	2.25.476
+NIQNDD22.dll	2.25.476
+NIQNDG22.dll	2.25.476
+NIQNEDIT.exe	7.0.10160.0
+NIQNOL22.dll	2.25.476
+NIQNPB22.dll	2.25.476
+NIQNRN22.dll	2.25.746
+NIQNTL22.dll	2.25.476
+NIQNUASM.DLL
+NortelCSfiles
+NqACUtil.DLL	1.0.63248.0
+nqAMInstMC.dll	7.0.25142.0
+nqcluster.dll	7.0.10160.0
+nqcmctrl.dll	7.0.41039.0
+NQCommon.dll	7.0.25142.0
+NQCommonSQL.dll	7.6.276.0
+NQConfigWizard.exe	7.0.25142.0
+nqcrypt.dll	7.0.25142.0
+nqCtrlCom.dll	7.0.10160.0
+nqDBado.dll	7.0.25142.0
+nqDBdao.dll	7.0.25142.0
+nqDbgHlp.dll
+nqDBodbc.dll	7.0.25142.0
+nqdiscover.exe	7.0.25142.0
+NQGenericMSG.dll
+NQJobProperties.ocx	7.0.41018.0
+NQKeyGenUnix.exe	7.0.10160.0
+NQKeyGenWindows.exe	7.0.25142.0
+NQPerfProvider4.exe	7.6.276.0
+NqSecCom.dll	7.0.10160.0
+nqservice.exe	7.0.10160.0
+NQShell.dll	7.1.216.0
+nqsms_a.exe	7.0.25142.0
+nqsms_m.exe	7.0.25142.0
+NQSnmp.exe	7.0.25142.0
+nqsqlpwd.exe	7.0.25142.0
+nqsqls.dll	7.0.10160.0
+NQUtilCommon.dll	7.6.276.0
+nqWin32Ext.dll	7.0.41039.0
+NQWMIBrowser.exe	7.0.41018.0
+NqXltDef_DE.txt
+NqXltDef_FR.txt
+nqxml.dll	7.0.25142.0
+objtype.txt
+perflib.exe	7.0.41018.0
+perl56.dll
+Pg.cnt
+Pg.hlp
+plugins
+PowerShell
+PreInstAPI.dll	7.0.25142.0
+PrependFile.ebs
+PrependFile.pl
+PrependFile.vbs
+Prof.exe	7.0.25142.0
+Qasynca4.dll	7.6.276.0
+qAXScpEng.dll	7.0.25142.0
+qAXScpEngVBC.dll	7.0.41018.0
+qdbchkspace50.exe	7.0.10160.0
+qdbupgrade.exe
+qDiaga.dll	2.1.64001.5036
+qDiagADa.dll	2.1.64001.5036
+qDiagExcha.dll	2.1.64001.5036
+qDiagWina.dll	2.1.64001.5036
+qdotneta4.dll	7.6.276.0
+qdotnetcsa4.dll	7.6.276.0
+Qdotnetcsa_bits.dll	1.0.0.0
+QSERVMONA4.DLL	7.1.216.0
+qsnmpa4.dll	7.6.276.0
+qSumnScpEng.dll	7.0.25142.0
+qSumnScpEngBSC.dll	7.0.41018.0
+qTRAPClientMOa.dll	1.3.8.0
+QWEBA4.DLL	7.1.216.0
+QWEBAEx4.EXE	7.1.216.0
+rchr.msg
+RegDBQueries.exe	7.0.41018.0
+regsvr32.exe	5.00.2134.1
+Schemes.AMChart.xml
+SecMgr.exe	7.0.41018.0
+settingsengine.dll	7.0.25142.0
+SetupMultiMSUtil.exe
+snmputil.dll	7.6.276.0
+ssleay32.dll
+strict.pm
+syntax.pl
+Template_RunNetworkTest.qml
+TShooter.dat
+TShooter.exe	7.0.41018.0
+typeutil.exe	7.0.10160.0
+Uninstall_AMBase.exe	7.0.0.0
+Uninstall_AMBase.inf
+Uninstall_CallDataAnalysis.exe	7.0.0.0
+Uninstall_CallDataAnalysis.inf
+Uninstall_CIM.exe	7.0.0.0
+Uninstall_CIM.inf
+Uninstall_CiscoCallMgr.exe	7.0.0.0
+Uninstall_CiscoCallMgr.inf
+Uninstall_CiscoCM.exe	7.0.0.0
+Uninstall_CiscoCM.inf
+Uninstall_CiscoCME.exe	7.0.0.0
+Uninstall_CiscoCME.inf
+Uninstall_CiscoICD.exe	7.0.0.0
+Uninstall_CiscoICD.inf
+Uninstall_CiscoICM.exe	7.0.0.0
+Uninstall_CiscoICM.inf
+Uninstall_CiscoIPTSecurity.exe	7.0.0.0
+Uninstall_CiscoIPTSecurity.inf
+Uninstall_CiscoIVR.exe	7.0.0.0
+Uninstall_CiscoIVR.inf
+Uninstall_CiscoPersonalAsst.exe	7.0.0.0
+Uninstall_CiscoPersonalAsst.inf
+Uninstall_CiscoUE.exe	7.0.0.0
+Uninstall_CiscoUE.inf
+Uninstall_CiscoUnity.exe	7.0.0.0
+Uninstall_CiscoUnity.inf
+Uninstall_CiscoUnityBridge.exe	7.0.0.0
+Uninstall_CiscoUnityBridge.inf
+Uninstall_Dell.exe	7.0.0.0
+Uninstall_Dell.inf
+Uninstall_NetfinityDir.exe	7.0.0.0
+Uninstall_NetfinityDir.inf
+Uninstall_NetworkDevice.exe	7.0.0.0
+Uninstall_NetworkDevice.inf
+Uninstall_NortelBCMx.exe	7.0.0.0
+Uninstall_NortelBCMx.inf
+Uninstall_NortelCC.exe	7.0.0.0
+Uninstall_NortelCC.inf
+Uninstall_NortelCS.exe	7.0.0.0
+Uninstall_NortelCS.inf
+Uninstall_PhoneQuality.exe	7.0.0.0
+Uninstall_PhoneQuality.inf
+Uninstall_PowerShellHost.exe	7.5.12.0
+Uninstall_PowerShellHost.inf
+Uninstall_Siemens.exe	6.1.1.0
+Uninstall_Siemens.inf
+Uninstall_VoIPQuality.exe	7.0.0.0
+Uninstall_VoIPQuality.inf
+Uninstall_Web-RT.exe	7.1.216.0
+Uninstall_Web-RT.inf
+Uninstall_WinOS.exe	7.6.276.0
+Uninstall_WinOS.inf
+Uninstall_WMI.exe	7.0.0.0
+Uninstall_WMI.inf
+UnixAgentHealthProxy.exe	6.0.2.1
+UnixAgentInstallProxy.exe	6.0.2.1
+UnixRemoteProcessDown.exe	6.0.2.1
+upgradejobs70.exe	7.0.41018.0
+vbt.exe
+Web-RT_EngineSetup.exe	7.1.216.0
+Web-RT_EngineSetup.inf
+WebMgr.ico
+WebRecorder.exe	7.1.216.0
+WebRecorder.htm
+WebRecorderLogo.JPG
+xerces-c_2_7.dll	2, 7, 0
+xmlparse.dll	7.0.25142.0
+XMLSERVMONA.DLL	7.1.216.0
+xmltok.dll	7.0.25142.0
+_xmldetail.htm

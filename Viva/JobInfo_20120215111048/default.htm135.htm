@@ -1,0 +1,928 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<META name="keywords" lang="en-us" content="">
+<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<link MEDIA="print,screen" rel=Stylesheet href="">
+<title></title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>  
+  <o:Subject></o:Subject>
+  <o:Author></o:Author>  
+  <o:Keywords></o:Keywords>
+  <o:Description></o:Description>
+  <o:LastAuthor></o:LastAuthor>
+  <o:Created>02/15/2012 11:15:33</o:Created>
+  <o:LastSaved></o:LastSaved>
+  <o:Category></o:Category>
+  <o:Company></o:Company>
+  <o:Version>9.2720</o:Version>
+ </o:DocumentProperties>
+ <o:CustomDocumentProperties>
+  <o:custom1 dt:dt="string"></o:custom1>
+  <o:custom2 dt:dt="string"></o:custom2>
+ </o:CustomDocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:DownloadComponents/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]-->
+<!--[if gte mso 9]><xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet1</x:Name>
+    <x:WorksheetOptions>
+     <x:Print>
+      <x:ValidPrinterInfo/>
+      <x:HorizontalResolution>600</x:HorizontalResolution>
+      <x:VerticalResolution>0</x:VerticalResolution>
+     </x:Print>
+     <x:Selected/>
+     <x:Panes>
+      <x:Pane>
+       <x:Number>3</x:Number>
+       <x:ActiveRow>9</x:ActiveRow>
+       <x:ActiveCol>5</x:ActiveCol>
+      </x:Pane>
+     </x:Panes>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet2</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet3</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+  <x:Stylesheet HRef=""/>
+  <x:WindowHeight>1950</x:WindowHeight>
+  <x:WindowWidth>10380</x:WindowWidth>
+  <x:WindowTopX>360</x:WindowTopX>
+  <x:WindowTopY>75</x:WindowTopY>
+  <x:ProtectStructure>False</x:ProtectStructure>
+  <x:ProtectWindows>False</x:ProtectWindows>
+ </x:ExcelWorkbook>
+</xml><![endif]-->
+<style>
+TABLE
+{
+    mso-displayed-decimal-separator: "\.";
+    mso-displayed-thousand-separator: "\,"
+}
+COL
+{
+    mso-width-source: auto
+}
+BR
+{
+    mso-data-placement: same-cell
+}
+.TableHeader
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.TableHeader2
+{
+    BACKGROUND-COLOR: darkgray;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BackFillStyle
+{
+    BACKGROUND-COLOR: #0073aa;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BoldText
+{
+    BACKGROUND-COLOR: black;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    TEXT-DECORATION: underline
+}
+.Header1
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 16pt;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: 8pt
+}
+.Header2
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 14pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: -4pt;
+    TEXT-DECORATION: underline
+}
+.TableBodyEven
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.TableBodyOdd
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    MARGIN-LEFT: 0px;
+    MARGIN-RIGHT: 0px;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.olapDimensionCol
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.olapFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: palevioletred;
+    BORDER-LEFT: palevioletred;
+    BORDER-RIGHT: palevioletred;
+    BORDER-TOP: palevioletred
+}
+.olapDimensionRow
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2pt;
+    PADDING-RIGHT: 2pt;
+    PADDING-TOP: 1pt
+}
+.olapRowFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: medium none;
+    BORDER-LEFT: 1px;
+    BORDER-RIGHT: medium none;
+    BORDER-TOP: medium none;
+    MARGIN: 0px -1px -1px
+}
+.olapTable
+{
+    BORDER-BOTTOM: black 1pt solid;
+    BORDER-LEFT: black 1pt solid;
+    BORDER-RIGHT: black 1pt solid;
+    BORDER-TOP: black 1pt solid;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.olapDataOddRow
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right;
+    TEXT-INDENT: 0pt
+}
+.olapDataEvenRow
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.PortalDataEvenRow
+{
+    BACKGROUND-COLOR: lightyellow;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: center
+}
+.PortalDataOddRow
+{
+    BACKGROUND-COLOR: silver;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    TEXT-INDENT: 0pt
+}
+.PortalHorzAxes
+{
+    BACKGROUND-COLOR: #0073aa;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: smaller;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.PortalTable
+{
+    BORDER-BOTTOM: dimgray outset;
+    BORDER-LEFT: dimgray outset;
+    BORDER-RIGHT: dimgray outset;
+    BORDER-TOP: dimgray outset;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.Chart
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black;
+    BORDER-LEFT: thin solid;
+    BORDER-RIGHT: thin double;
+    BORDER-TOP: thin solid;
+    FLOAT: none;
+    POSITION: relative;
+    TEXT-ALIGN: center
+}
+.SummaryStyle
+{
+    BACKGROUND-COLOR: oldlace;
+    BORDER-BOTTOM: gray 1pt ridge;
+    BORDER-LEFT: gray 1pt ridge;
+    BORDER-RIGHT: gray 1pt ridge;
+    BORDER-TOP: gray 1pt ridge;
+    FONT-FAMILY: Arial;
+    PADDING-TOP: 5px
+}
+H1
+{
+    FONT-FAMILY: Verdana;
+    FONT-SIZE: larger
+}
+.Table
+{
+    BACKGROUND-COLOR: transparent;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    FONT-FAMILY: Arial, sans-serif;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    MARGIN: 0px;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px;
+    mso-style-parent: style0;
+    mso-font-charset: 0
+}
+.ChartTitle
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.Header3
+{
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 13pt;
+    FONT-WEIGHT: bold
+}
+pre.code   {
+	font-size:        8pt;
+	color:            #000000;
+	background-color: #EDEDED;
+	font-family:      courier, "courier new"	
+        }
+pre.code2   {
+	font-size:        8pt;
+	color:            #333366;	
+	font-family:      courier, "courier new"	
+        }
+</style>
+
+</head>
+
+<body  >
+<A name=#Top></A><table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:31px'>
+<td >
+<img width='640px' height='31px'  src="{65A4655B-7D85-4868-8C37-11962E10B2EC}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:23px'>
+<td >
+<img width='640px' height='23px'  src="{EC4B466F-9982-4F9A-B328-B021DEFEF3A9}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:23px'>
+<td >
+<img width='640px' height='23px'  src="{E7EDD178-0A05-4629-AC2E-91500871C5E1}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<a href = "default.htm">RETURN TO MASTER</a><table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:23px'>
+<td >
+<img width='640px' height='23px'  src="{0BF4D9F8-5C51-44B1-A69E-86890E7D26CE}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Item</td>
+<td class=TableHeader scope=col >Value</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Schedule type</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Regular intervals</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Interval</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Every 5 Minute(s)</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Start time</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Now</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >End time</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>No end date</td>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:23px'>
+<td >
+<img width='640px' height='23px'  src="{B5055FBB-9D06-4435-A3AE-FE73052A09F2}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Description</td>
+<td class=TableHeader scope=col >Value</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Collect Data Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Collect availability data?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Collect response time data?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Create Event Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Create availability event?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Create response time event level-1? (very slow)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Create response time event level-2? (slow)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>n</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Event Severity Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Availability severity?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Severe (5)</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Response time level-1 severity? (Severe)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Warning (15)</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Response time level-2 severity? (Warning)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Diagnostic (35)</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Hostname Resolve Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Enable hostname resolve?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Hostname to IP address resolve file location? (Ex:c:\hosts.txt)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>c:\WINDOWS\system32\drivers\etc\hosts</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Machine List Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Machine list? (Hostname or IP address, separate with ',' no space)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Filename and path for machine list? (Ex:C:\Pinghosts.txt)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>D:\NetIQSource\SUN(172.18.2.x).txt</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Ping Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Number of millisecond for ping timeout? (msec)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>3000</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Number of echo requests to send? (echo)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>4</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >How ICMP packet size to send? (bytes)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>32</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Response time threshold value level-1 configure? (very slow)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>2500</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Response time threshold value level-2 configure? (slow)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>1500</td>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:23px'>
+<td >
+<img width='640px' height='23px'  src="{99C6B1E9-4469-43E9-94F8-9FEA7491B35E}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Action</td>
+<td class=TableHeader scope=col >Item</td>
+<td class=TableHeader scope=col >Value</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >ACTION_SMTPMail-SE</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Location</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>MS Action</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>ActionSchedule</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Always</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>ActionType</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>New Event</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Message</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Action Taken</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Event Notification</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Raise event if SMTP server is not accessible?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Event severity -- SMTP server not accessible</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>35</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Event severity -- Action failure</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>5</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Severity Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Minimum event severity for Action</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>1</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Maximum event severity for Action</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>40</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Action</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>List of recipients (semicolon-separated, no spaces)</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>se@vivatv.com.tw</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Sender name</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>netiqadmin@vivatv.com.tw</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>SMTP server name</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>172.18.1.35</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>SMTP port</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>25</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Message format</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Standard</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Standard Message Options</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include date/timestamp?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include JobID?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>n</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include agent computer name?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include event severity?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include Knowledge Script name?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>n</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include AppManager object name?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>n</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include AppManager event ID (only on MS action)?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>n</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Include event detail message?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>y</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Custom Message Options</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Custom message subject</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Custom message body</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>-t0</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Action_SMS-Tommy</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Location</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>MS Action</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>ActionSchedule</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Always</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>ActionType</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>New Event</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Message</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Action Taken</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Event Notification</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Event severity -- Action failure</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>5</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Severity Configuration</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Minimum event severity for Action</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>1</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Maximum event severity for Action</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>40</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Action</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Non-interactive DOS command</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>sqlcmd -UNetIQ -PNetIQ -SSMS-DB\SMSDB -Q ""EXEC SP_SendSMS_SYS 'NetIQ','0925466116',' $MachineName$ $ShortMsg$'""</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Normal/Expected exit code</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>0</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Test command-line syntax?</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>n</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row ></td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Event severity -- Test command</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>35</td>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:23px'>
+<td >
+<img width='640px' height='23px'  src="{83F49CC5-799D-4700-9C90-B04E1F876DB8}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Object</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >NETIQ-DB</td>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:23px'>
+<td >
+<img width='640px' height='23px'  src="{62240501-EC4E-4A4D-BD51-D5C4A6EA9F34}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Event Options</td>
+<td class=TableHeader scope=col >Value</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Collapse duplicate events into a single event</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Yes</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Time interval for event collapsing</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>20 minute(s)</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Time interval measured from</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Initial occurrence</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Raise event if event condition occurs</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>2 time(s) within 3 job iteration(s)</td>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Data Options</td>
+<td class=TableHeader scope=col >Value</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Collect data details with data point</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Yes</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Collect data every</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>1 job iteration(s)</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Start collecting data when an event is generated</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>No</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Stop collecting data when event condition no longer exists</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>No</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Upload collected data to Analysis Center repository</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>No</td>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<a href="#top">TOP</a><table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<a href = "default.htm">RETURN TO MASTER</a><script type="text/javascript">
+<!--
+//ENG222120 - Reports not displayed by Web Console on one machine installations
+var path = document.location.href;
+var matchPos1 = path.search("http://");
+if(matchPos1 == -1)
+{
+	document.write ("<div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='../../Shared_Files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+else
+{
+	var frame_path = window.parent.frames(0).location.href;
+	var array_path = frame_path.split("/");
+	document.write ("<base href='");
+	document.write(array_path[0]+"//"+array_path[1]+array_path[2]+"/"+array_path[3]+"/");
+	document.write("' /><div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='./shared_files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+//-->
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+++++++  3840  Mon Dec 26 16:09:35 2011
+
+1324886975 [6348] : RegOpenKeyEx() failed. rc = 2
+1324886975 [6348] : GetRegValue() failed to get the ClusterName. Error message: 系統找不到指定的檔案。
+
+1324886975 [6348] : RegOpenKeyEx() failed. rc = 2
+1324886975 [6348] : GetRegValue() failed to get the ClusterName. Error message: 系統找不到指定的檔案。
+
+1324886975 [6348] : Default SQL Server name=FEP-AP02

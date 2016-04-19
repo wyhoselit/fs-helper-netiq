@@ -1,0 +1,66 @@
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_AD.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_AD__7-0-141-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_AD__7-0-141-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_CIM.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_CIM__7-1-24-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_CIM__7-1-24-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_dell.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Dell__7-1-6-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Dell__7-1-6-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_Exchange2000.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Exchange2000__7-0-164-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Exchange2000__7-0-164-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_Exchange2007.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Exchange2007__7-0-192-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Exchange2007__7-0-192-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_IIS.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_IIS__7-0-90-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_IIS__7-0-90-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_MFXP.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_MFXP__7-1-20-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_MFXP__7-1-20-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_NetFinityDir.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_NetfinityDir__7-0-141-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_NetfinityDir__7-0-141-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_Oracle.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Oracle__7-0-132-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_Oracle__7-0-132-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_SQL.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_SQL__7-1-30-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_SQL__7-1-30-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_WindowsAgent.xml', enabled=False
+
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_WindowsAgent__7-0-10160-0
+ERROR: dplCreateUpdateRule: Package not found- NetIQ_AppManager_WindowsAgent__7-0-10160-0
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_AD.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_CIM.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_dell.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_Exchange2000.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_Exchange2007.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_IIS.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_MFXP.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_NetFinityDir.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_Oracle.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_SQL.xml', enabled=False
+
+Importing Rule 'D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\ADDefaultRules\DefaultRule_WindowsAgent.xml', enabled=False
+

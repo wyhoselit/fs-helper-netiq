@@ -1,0 +1,507 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<META name="keywords" lang="en-us" content="">
+<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<link MEDIA="print,screen" rel=Stylesheet href="">
+<title>DVR1</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>  
+  <o:Subject></o:Subject>
+  <o:Author>AppManager</o:Author>  
+  <o:Keywords></o:Keywords>
+  <o:Description>Displays the inventory of an application or system.</o:Description>
+  <o:LastAuthor></o:LastAuthor>
+  <o:Created>02/15/2012 11:09:28</o:Created>
+  <o:LastSaved></o:LastSaved>
+  <o:Category></o:Category>
+  <o:Company>NetIQ</o:Company>
+  <o:Version>9.2720</o:Version>
+ </o:DocumentProperties>
+ <o:CustomDocumentProperties>
+  <o:custom1 dt:dt="string"></o:custom1>
+  <o:custom2 dt:dt="string"></o:custom2>
+ </o:CustomDocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:DownloadComponents/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]-->
+<!--[if gte mso 9]><xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet1</x:Name>
+    <x:WorksheetOptions>
+     <x:Print>
+      <x:ValidPrinterInfo/>
+      <x:HorizontalResolution>600</x:HorizontalResolution>
+      <x:VerticalResolution>0</x:VerticalResolution>
+     </x:Print>
+     <x:Selected/>
+     <x:Panes>
+      <x:Pane>
+       <x:Number>3</x:Number>
+       <x:ActiveRow>9</x:ActiveRow>
+       <x:ActiveCol>5</x:ActiveCol>
+      </x:Pane>
+     </x:Panes>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet2</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet3</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+  <x:Stylesheet HRef=""/>
+  <x:WindowHeight>1950</x:WindowHeight>
+  <x:WindowWidth>10380</x:WindowWidth>
+  <x:WindowTopX>360</x:WindowTopX>
+  <x:WindowTopY>75</x:WindowTopY>
+  <x:ProtectStructure>False</x:ProtectStructure>
+  <x:ProtectWindows>False</x:ProtectWindows>
+ </x:ExcelWorkbook>
+</xml><![endif]-->
+<style>
+TABLE
+{
+    mso-displayed-decimal-separator: "\.";
+    mso-displayed-thousand-separator: "\,"
+}
+COL
+{
+    mso-width-source: auto
+}
+BR
+{
+    mso-data-placement: same-cell
+}
+.TableHeader
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.TableHeader2
+{
+    BACKGROUND-COLOR: darkgray;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BackFillStyle
+{
+    BACKGROUND-COLOR: #0073aa;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BoldText
+{
+    BACKGROUND-COLOR: black;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    TEXT-DECORATION: underline
+}
+.Header1
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 16pt;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: 8pt
+}
+.Header2
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 14pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: -4pt;
+    TEXT-DECORATION: underline
+}
+.TableBodyEven
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.TableBodyOdd
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    MARGIN-LEFT: 0px;
+    MARGIN-RIGHT: 0px;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.olapDimensionCol
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.olapFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: palevioletred;
+    BORDER-LEFT: palevioletred;
+    BORDER-RIGHT: palevioletred;
+    BORDER-TOP: palevioletred
+}
+.olapDimensionRow
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2pt;
+    PADDING-RIGHT: 2pt;
+    PADDING-TOP: 1pt
+}
+.olapRowFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: medium none;
+    BORDER-LEFT: 1px;
+    BORDER-RIGHT: medium none;
+    BORDER-TOP: medium none;
+    MARGIN: 0px -1px -1px
+}
+.olapTable
+{
+    BORDER-BOTTOM: black 1pt solid;
+    BORDER-LEFT: black 1pt solid;
+    BORDER-RIGHT: black 1pt solid;
+    BORDER-TOP: black 1pt solid;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.olapDataOddRow
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right;
+    TEXT-INDENT: 0pt
+}
+.olapDataEvenRow
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.PortalDataEvenRow
+{
+    BACKGROUND-COLOR: lightyellow;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: center
+}
+.PortalDataOddRow
+{
+    BACKGROUND-COLOR: silver;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    TEXT-INDENT: 0pt
+}
+.PortalHorzAxes
+{
+    BACKGROUND-COLOR: #0073aa;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: smaller;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.PortalTable
+{
+    BORDER-BOTTOM: dimgray outset;
+    BORDER-LEFT: dimgray outset;
+    BORDER-RIGHT: dimgray outset;
+    BORDER-TOP: dimgray outset;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.Chart
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black;
+    BORDER-LEFT: thin solid;
+    BORDER-RIGHT: thin double;
+    BORDER-TOP: thin solid;
+    FLOAT: none;
+    POSITION: relative;
+    TEXT-ALIGN: center
+}
+.SummaryStyle
+{
+    BACKGROUND-COLOR: oldlace;
+    BORDER-BOTTOM: gray 1pt ridge;
+    BORDER-LEFT: gray 1pt ridge;
+    BORDER-RIGHT: gray 1pt ridge;
+    BORDER-TOP: gray 1pt ridge;
+    FONT-FAMILY: Arial;
+    PADDING-TOP: 5px
+}
+H1
+{
+    FONT-FAMILY: Verdana;
+    FONT-SIZE: larger
+}
+.Table
+{
+    BACKGROUND-COLOR: transparent;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    FONT-FAMILY: Arial, sans-serif;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    MARGIN: 0px;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px;
+    mso-style-parent: style0;
+    mso-font-charset: 0
+}
+.ChartTitle
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.Header3
+{
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 13pt;
+    FONT-WEIGHT: bold
+}
+pre.code   {
+	font-size:        8pt;
+	color:            #000000;
+	background-color: #EDEDED;
+	font-family:      courier, "courier new"	
+        }
+pre.code2   {
+	font-size:        8pt;
+	color:            #333366;	
+	font-family:      courier, "courier new"	
+        }
+</style>
+
+</head>
+
+<body  >
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:31px'>
+<td >
+<img width='640px' height='31px'  src="{D7DB189E-6F16-4EF2-B5B2-10CBE324E479}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+</table><script type="text/javascript">
+<!--
+//ENG222120 - Reports not displayed by Web Console on one machine installations
+var path = document.location.href;
+var matchPos1 = path.search("http://");
+if(matchPos1 == -1)
+{
+	document.write ("<div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='../../Shared_Files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+else
+{
+	var frame_path = window.parent.frames(0).location.href;
+	var array_path = frame_path.split("/");
+	document.write ("<base href='");
+	document.write(array_path[0]+"//"+array_path[1]+array_path[2]+"/"+array_path[3]+"/");
+	document.write("' /><div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='./shared_files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+//-->
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1053 @@
+
+version           7.0.41018.0
+start_mode        Service
+start_time        Thu Feb 23 16:21:18 2012
+trace_level       0
+rpc version       4.0
+rpc port #        9999
+
+	Failed to connect to mc. RPC_STATUS=1753
+
+
+
+site name     FEP-AP021324269740
+site time     1324269740
+
+
+
+
+---------------------------
+ Data Header
+---------------------------
+
+current data header rpc threads:	0
+data header rpc requests:		0
+header requests:			0
+header requests failed:			0
+
+current data header rate:		0
+overall data header rate:		0
+
+---------------------------
+ Data
+---------------------------
+
+current data rpc threads:	0
+data rpc requests:		4
+data requests:			5
+data requests failed:		0
+
+current data rate:		0
+overall data rate:		0
+
+---------------------------
+ Event
+---------------------------
+
+current event rpc threads:	0
+event rpc requests:		0
+event requests:			0
+event requests failed:		0
+
+current event rate:		0
+overall event rate:		0
+
+---------------------------
+ Exception
+---------------------------
+
+current exception rpc threads:	0
+exception rpc requests:		0
+exception requests:		0
+exception requests failed:	0
+
+exception rate:			0
+overall exception rate:		0
+
+---------------------------
+ Data IOC
+---------------------------
+
+data ioc thread total:		2
+data ioc thread busy:		0
+
+data ioc total:			4
+data ioc complete:		0
+data ioc wait:			0
+
+data client total:		4
+data client bind:		0
+data client wait:		0
+
+data callback count:		4
+data callback time:		1548
+average data callback:		387.00 (ms)
+
+---------------------------
+ Event IOC
+---------------------------
+
+event ioc thread total:		1
+event ioc thread busy:		1
+
+event ioc total:		156
+event ioc complete:		117
+event ioc wait:			117
+
+event client total:		156
+event client bind:		0
+event client wait:		0
+
+event callback count:		40
+event callback time:		54187
+average event callback:		1354.68 (ms)
+
+---------------------------
+ Job Status Change IOC
+---------------------------
+
+jobstat ioc thread total:	1
+jobstat ioc thread busy:	1
+
+jobstat ioc total:		28
+jobstat ioc complete:		2
+jobstat ioc wait:		2
+
+jobstat client total:		28
+jobstat client bind:		0
+jobstat client wait:		0
+
+jobstat callback count:		27
+jobstat callback time:		40454
+average jobstat callback:	1498.30 (ms)
+
+---------------------------
+ MS Actions
+---------------------------
+
+ms action events:		0
+attempts to create action jobs:	0
+action jobs created:		0
+action jobs submitted:		0
+events from action jobs:	0
+akp_complete events from action jobs:	0
+exceptions from action jobs:		0
+
+---------------------------
+ Persistent IOC
+---------------------------
+
+Persistent IOC:        ON
+Data MapFile Size:     5242880
+             Used:     20
+          Records:     0
+    % of Capacity:     0.000
+Event MapFile Size:    5242880
+              Used:    32691
+           Records:    117
+     % of Capacity:    0.624
+JobStat MapFile Size:  5242880
+                Used:  132
+             Records:  1
+       % of Capacity:  0.003
+
+----------------------------
+ Last Poll Pending from QDB
+----------------------------
+
+Current Time      : 1329985334
+Last Poll Time    : 1329985331
+Run Pending num   : 0
+Run pending Jobs  : None
+Pause Pending num : 0
+Pause Pending Jobs: None
+
+
+---------------------------
+ Last Machine Population
+---------------------------
+
+Time (NT)              : 1329985292
+Run Pending num (NT)   : 0
+Run pending Jobs (NT)  : None
+Pause Pending num (NT) : 0
+Pause Pending Jobs (NT): None
+
+Time (UNIX)              : 0
+Run Pending num (UNIX)   : 0
+Run pending Jobs (UNIX)  : 
+Pause Pending num (UNIX) : 0
+Pause Pending Jobs (UNIX): None
+
+
+
+----------------------------------------------------
+  Job Poll Thread Info
+----------------------------------------------------
+
+** thread
+	state            :	sleeping
+	last completed   :	Thu Feb 23 16:22:11 2012
+	last start time  :	Thu Feb 23 16:22:11 2012
+	current machine  :	none
+	sleep interval   :      5
+
+** job polling
+	last mod time    :	none
+	run pending jobs :	0
+	stop pending jobs:	0
+
+** run pending job submission
+	jobs cached      :	0
+	jobs skipped     :	0
+	jobs submitted   :	0
+
+** stop pending job submission
+	jobs cached      :	0
+	jobs skipped     :	0
+	jobs submitted   :	0
+
+
+----------------------------------------------------
+  Job Status Check Thread Info
+----------------------------------------------------
+
+	state           :	sleeping
+	last completed  :	Thu Feb 23 16:21:44 2012
+	last start time :	none
+	current machine :	none
+	sleep interval  :	300
+
+
+----------------------------------------------------
+  Machine Poll Thread Info
+----------------------------------------------------
+
+	state           :	running
+	last completed  :	Thu Feb 23 16:21:32 2012
+	last start time :	Thu Feb 23 16:22:10 2012
+	current machine :	none
+	sleep interval  :	900
+
+
+----------------------------------------------------
+  Ping Machine Thread Info
+----------------------------------------------------
+
+	state           :	sleeping
+	last completed  :	Thu Feb 23 16:22:13 2012
+	last start time :	Thu Feb 23 16:22:13 2012
+	current machine :	none
+	sleep interval  :	5
+
+
+---------------------------------------------------
+  Ping All Machines Thread Info
+---------------------------------------------------
+
+	state           :	sleeping
+	last completed  :	none
+	last start time :	none
+	current machine :	none
+	sleep interval  :	0
+
+
+
+----------------------------------------------------
+  MS Cached Machine Info
+----------------------------------------------------
+
+F12P4-CDS02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:33 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+FAC12-PROJ:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_GMS01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_BGS02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:53 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_UPW02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_SLY03:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4-DCS-ROP01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	Taipei Standard Time
+	daylight savings name    :	Taipei Standard Time
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P5_SLY01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_AUTOCHART:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_SI_SQL02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_BARCODE01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:33 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_SLY01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_WEB_DB:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+FAC12P4_FDC:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+FEP-AP01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P5_GIS01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_CDS03:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:33 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P5_CDS01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4-BGS01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:33 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:31 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+FEP-AP02:
+
+** connectivity
+	rpc comm version         :	unknown rpc version
+	last ping success        :	none
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	none
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	
+	daylight savings name    :	
+	bias                     :	0
+	active bias              :	0
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_WIS02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:37 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:37 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_WEB:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:43 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:43 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+FEP-AP03:
+
+** connectivity
+	rpc comm version         :	unknown rpc version
+	last ping success        :	none
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	none
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	
+	daylight savings name    :	
+	bias                     :	0
+	active bias              :	0
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_CDS01:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	Taipei Standard Time
+	daylight savings name    :	Taipei Standard Time
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+FAC12-RSP4:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北日光節約時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_TRAINING:
+
+** connectivity
+	rpc comm version         :	unknown rpc version
+	last ping success        :	none
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	none
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	
+	daylight savings name    :	
+	bias                     :	0
+	active bias              :	0
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_BARCODE02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:33 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_SLY02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P4_SI02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:35 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:34 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+----------------------
+
+F12P5_CDS02:
+
+** connectivity
+	rpc comm version         :	2.4.0
+	last ping success        :	Thu Feb 23 16:21:36 2012
+	last ping fail           :	none
+
+** jobs
+	last job status success  :	Thu Feb 23 16:21:35 2012
+	last job status fail     :	none
+	start requests submitted :	0
+	stop requests submitted  :	0
+
+	current job request      :	0
+	time job submitted       :	none
+	jobs skipped             :	0
+
+** time zone
+	name                     :	台北標準時間
+	daylight savings name    :	台北標準時間
+	bias                     :	-28800
+	active bias              :	-28800
+	daylight savings         :	not applicable
+
+invalid command.
+
+	Failed to connect to mc. RPC_STATUS=1753
+
+
+	Failed to connect to mc. RPC_STATUS=1753
+
+
+	Failed to connect to mc. RPC_STATUS=1753
+
+
+	Failed to connect to mc. RPC_STATUS=1753
+
+
+invalid command.
+

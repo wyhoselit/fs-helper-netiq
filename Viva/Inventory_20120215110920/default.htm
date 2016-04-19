@@ -1,0 +1,4496 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<META name="keywords" lang="en-us" content="">
+<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<link MEDIA="print,screen" rel=Stylesheet href="">
+<title>All Components Inventory Information</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>  
+  <o:Subject></o:Subject>
+  <o:Author>AppManager</o:Author>  
+  <o:Keywords></o:Keywords>
+  <o:Description>Displays the inventory of an application or system.</o:Description>
+  <o:LastAuthor></o:LastAuthor>
+  <o:Created>02/15/2012 11:09:20</o:Created>
+  <o:LastSaved></o:LastSaved>
+  <o:Category></o:Category>
+  <o:Company>NetIQ</o:Company>
+  <o:Version>9.2720</o:Version>
+ </o:DocumentProperties>
+ <o:CustomDocumentProperties>
+  <o:custom1 dt:dt="string"></o:custom1>
+  <o:custom2 dt:dt="string"></o:custom2>
+ </o:CustomDocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:DownloadComponents/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]-->
+<!--[if gte mso 9]><xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet1</x:Name>
+    <x:WorksheetOptions>
+     <x:Print>
+      <x:ValidPrinterInfo/>
+      <x:HorizontalResolution>600</x:HorizontalResolution>
+      <x:VerticalResolution>0</x:VerticalResolution>
+     </x:Print>
+     <x:Selected/>
+     <x:Panes>
+      <x:Pane>
+       <x:Number>3</x:Number>
+       <x:ActiveRow>9</x:ActiveRow>
+       <x:ActiveCol>5</x:ActiveCol>
+      </x:Pane>
+     </x:Panes>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet2</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+   <x:ExcelWorksheet>
+    <x:Name>Sheet3</x:Name>
+    <x:WorksheetOptions>
+     <x:ProtectContents>False</x:ProtectContents>
+     <x:ProtectObjects>False</x:ProtectObjects>
+     <x:ProtectScenarios>False</x:ProtectScenarios>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+  <x:Stylesheet HRef=""/>
+  <x:WindowHeight>1950</x:WindowHeight>
+  <x:WindowWidth>10380</x:WindowWidth>
+  <x:WindowTopX>360</x:WindowTopX>
+  <x:WindowTopY>75</x:WindowTopY>
+  <x:ProtectStructure>False</x:ProtectStructure>
+  <x:ProtectWindows>False</x:ProtectWindows>
+ </x:ExcelWorkbook>
+</xml><![endif]-->
+<style>
+TABLE
+{
+    mso-displayed-decimal-separator: "\.";
+    mso-displayed-thousand-separator: "\,"
+}
+COL
+{
+    mso-width-source: auto
+}
+BR
+{
+    mso-data-placement: same-cell
+}
+.TableHeader
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.TableHeader2
+{
+    BACKGROUND-COLOR: darkgray;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BackFillStyle
+{
+    BACKGROUND-COLOR: #0073aa;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BoldText
+{
+    BACKGROUND-COLOR: black;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    TEXT-DECORATION: underline
+}
+.Header1
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 16pt;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: 8pt
+}
+.Header2
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 14pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: -4pt;
+    TEXT-DECORATION: underline
+}
+.TableBodyEven
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.TableBodyOdd
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    MARGIN-LEFT: 0px;
+    MARGIN-RIGHT: 0px;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.olapDimensionCol
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.olapFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: palevioletred;
+    BORDER-LEFT: palevioletred;
+    BORDER-RIGHT: palevioletred;
+    BORDER-TOP: palevioletred
+}
+.olapDimensionRow
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: 500;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2pt;
+    PADDING-RIGHT: 2pt;
+    PADDING-TOP: 1pt
+}
+.olapRowFiller
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: medium none;
+    BORDER-LEFT: 1px;
+    BORDER-RIGHT: medium none;
+    BORDER-TOP: medium none;
+    MARGIN: 0px -1px -1px
+}
+.olapTable
+{
+    BORDER-BOTTOM: black 1pt solid;
+    BORDER-LEFT: black 1pt solid;
+    BORDER-RIGHT: black 1pt solid;
+    BORDER-TOP: black 1pt solid;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.olapDataOddRow
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right;
+    TEXT-INDENT: 0pt
+}
+.olapDataEvenRow
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1px solid;
+    BORDER-LEFT: #7f7f7f 1px solid;
+    BORDER-RIGHT: #7f7f7f 1px solid;
+    BORDER-TOP: #7f7f7f 1px solid;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.PortalDataEvenRow
+{
+    BACKGROUND-COLOR: lightyellow;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: center
+}
+.PortalDataOddRow
+{
+    BACKGROUND-COLOR: silver;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 9pt;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    TEXT-INDENT: 0pt
+}
+.PortalHorzAxes
+{
+    BACKGROUND-COLOR: #0073aa;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: smaller;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: 500;
+    MARGIN-TOP: 0px;
+    PADDING-BOTTOM: 1px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center
+}
+.PortalTable
+{
+    BORDER-BOTTOM: dimgray outset;
+    BORDER-LEFT: dimgray outset;
+    BORDER-RIGHT: dimgray outset;
+    BORDER-TOP: dimgray outset;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px
+}
+.Chart
+{
+    BACKGROUND-COLOR: #6666cc;
+    BORDER-BOTTOM: black;
+    BORDER-LEFT: thin solid;
+    BORDER-RIGHT: thin double;
+    BORDER-TOP: thin solid;
+    FLOAT: none;
+    POSITION: relative;
+    TEXT-ALIGN: center
+}
+.SummaryStyle
+{
+    BACKGROUND-COLOR: oldlace;
+    BORDER-BOTTOM: gray 1pt ridge;
+    BORDER-LEFT: gray 1pt ridge;
+    BORDER-RIGHT: gray 1pt ridge;
+    BORDER-TOP: gray 1pt ridge;
+    FONT-FAMILY: Arial;
+    PADDING-TOP: 5px
+}
+H1
+{
+    FONT-FAMILY: Verdana;
+    FONT-SIZE: larger
+}
+.Table
+{
+    BACKGROUND-COLOR: transparent;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    FONT-FAMILY: Arial, sans-serif;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    MARGIN: 0px;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px;
+    mso-style-parent: style0;
+    mso-font-charset: 0
+}
+.ChartTitle
+{
+    BACKGROUND-COLOR: #6666cc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    COLOR: white;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: center;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.Header3
+{
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: 13pt;
+    FONT-WEIGHT: bold
+}
+pre.code   {
+	font-size:        8pt;
+	color:            #000000;
+	background-color: #EDEDED;
+	font-family:      courier, "courier new"	
+        }
+pre.code2   {
+	font-size:        8pt;
+	color:            #333366;	
+	font-family:      courier, "courier new"	
+        }
+</style>
+
+</head>
+
+<body  >
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr style='height:31px'>
+<td >
+<img width='640px' height='31px'  src="{F6C600A6-099A-4A33-8D34-AD80C4CC56D2}.png">
+</td>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Computer</td>
+<td class=TableHeader scope=col >Product Type</td>
+<td class=TableHeader scope=col >OS Version</td>
+<td class=TableHeader scope=col >CSD</td>
+<td class=TableHeader scope=col >Build Number</td>
+<td class=TableHeader scope=col >Install Time</td>
+<td class=TableHeader scope=col >Current Type</td>
+<td class=TableHeader scope=col >System Directory</td>
+<td class=TableHeader scope=col >NT Domain (role)</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm0.htm">
+#WEB-D
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm1.htm">
+10.1.1.253
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm2.htm">
+172.18.1.62
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm3.htm">
+172.18.100.1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm4.htm">
+172.18.100.10
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm5.htm">
+172.18.100.11
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm6.htm">
+172.18.100.21
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm7.htm">
+172.18.100.234
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm8.htm">
+172.18.100.235
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm9.htm">
+172.18.100.236
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm10.htm">
+172.18.100.237
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm11.htm">
+172.18.100.240
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm12.htm">
+172.18.100.241
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm13.htm">
+172.18.100.242
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm14.htm">
+172.18.100.243
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm15.htm">
+172.18.100.244
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm16.htm">
+172.18.100.245
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm17.htm">
+172.18.100.246
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm18.htm">
+172.18.100.247
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm19.htm">
+172.18.100.248
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm20.htm">
+172.18.100.249
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm21.htm">
+172.18.100.250
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm22.htm">
+1CORE-SW-7
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm23.htm">
+AE_SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm24.htm">
+ALARM
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm25.htm">
+APSOURCE
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm26.htm">
+ASCENLINK
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm27.htm">
+CDR-ALARM
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm28.htm">
+CIDS
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm29.htm">
+CIOD
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm30.htm">
+CMS SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm31.htm">
+CMS_SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm32.htm">
+CORE-SW-6
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm33.htm">
+CTI AP
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm34.htm">
+CTI APDB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm35.htm">
+CTI DB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm36.htm">
+CTI SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm37.htm">
+CTI_AP
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm38.htm">
+CTI_APDB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm39.htm">
+CTI_DB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm40.htm">
+CTI_SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm41.htm">
+CTI-APDB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Sat Jan 21 10:09:39 2006
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm42.htm">
+CTI-CTS
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm43.htm">
+CTI-DB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm44.htm">
+CTI-SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 1
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Mon Aug 21 16:46:47 2006
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm45.htm">
+CTS-3F-01
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm46.htm">
+CVI_SVR
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm47.htm">
+DATABASE1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm48.htm">
+DTSC-BACKUP
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm49.htm">
+DVR1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm50.htm">
+DVR2
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm51.htm">
+DVR3
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm52.htm">
+EXCH
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Enterprise Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Tue Aug 01 15:58:52 2006
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (BDC)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm53.htm">
+EXCH1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Tue Nov 01 11:03:44 2005
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (BDC)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm54.htm">
+EXCH3
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Enterprise Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Sat Jan 19 15:50:04 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm55.htm">
+FORTIGATE-300A
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm56.htm">
+FULLSHOP-MGMT-R
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm57.htm">
+ITFILE
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm58.htm">
+IVR 1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm59.htm">
+IVR 2
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm60.htm">
+IVR_1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm61.htm">
+IVR_2
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm62.htm">
+IVR1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Enterprise Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Fri Mar 02 14:47:57 2007
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm63.htm">
+IVR2
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Enterprise Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Wed Jul 11 17:37:52 2007
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm64.htm">
+IVR-ALARM
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Tue Nov 21 16:12:01 2006
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm65.htm">
+JIRA
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm66.htm">
+JIRA-P
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm67.htm">
+JIRA-T
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm68.htm">
+LILY
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Sat Jan 19 15:50:04 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm69.htm">
+MAIN
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Jun 16 21:06:45 2005
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (PDC)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm70.htm">
+MAIN2
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm71.htm">
+MEDIACENTER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm72.htm">
+NETIQ-AC
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm73.htm">
+NETIQ-AF
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm74.htm">
+NET-IQ-AN
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm75.htm">
+NETIQ-AN
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm76.htm">
+NETIQ-DB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm77.htm">
+NETIQ-SM
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm78.htm">
+NETIQ-SM-AGENT
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 14:09:41 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm79.htm">
+NIELSEN
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm80.htm">
+NOD32
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm81.htm">
+NTP SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm82.htm">
+NTP_SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm83.htm">
+PBX SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm84.htm">
+PBX_SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm85.htm">
+PRTS
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm86.htm">
+RECODE
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm87.htm">
+RSI
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Sat Jan 19 15:50:04 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm88.htm">
+SCM
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm89.htm">
+SCMDEV
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm90.htm">
+SM-REPORT
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm91.htm">
+SMS SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm92.htm">
+SMS_SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm93.htm">
+SMS-DB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm94.htm">
+SPAM
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm95.htm">
+SPARQNET
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm96.htm">
+SPOTLIGHT
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm97.htm">
+SRVMSEXFE1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm98.htm">
+SRVMSVOD
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm99.htm">
+SRVUXWEB1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm100.htm">
+SSLVPN
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm101.htm">
+SUN445
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm102.htm">
+SUNBAK
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm103.htm">
+SUN-BI
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm104.htm">
+SUNDEV
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm105.htm">
+SUNLIKE1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm106.htm">
+SUNTEST
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm107.htm">
+UNIFY SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm108.htm">
+UNIFY_SERVER
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm109.htm">
+VIVAFILE
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Standard Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Fri Sep 11 16:34:50 2009
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm110.htm">
+VIVASHOP
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm111.htm">
+VMSRV01
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Windows Server 2003 Enterprise Edition
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Service Pack 2
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+3790
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Fri Jan 11 10:29:40 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Multiprocessor Free
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+C:\WINDOWS\system32
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm112.htm">
+VOD
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm113.htm">
+WEB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm114.htm">
+WEB MONITOR
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm115.htm">
+WEB_MONITOR
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm116.htm">
+WEB-AP
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm117.htm">
+WEB-APACHE
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm118.htm">
+WEB-C
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm119.htm">
+WEB-D
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm120.htm">
+WEBDB
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm121.htm">
+WEB-MAIL
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm122.htm">
+WEB-T
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm123.htm">
+WITNESS
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Thu Apr 03 08:37:46 2008
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+VIVATV (NT server)
+</td>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Computer</td>
+<td class=TableHeader scope=col >OS</td>
+<td class=TableHeader scope=col >Release</td>
+<td class=TableHeader scope=col >Architecture</td>
+<td class=TableHeader scope=col >Kernel ID</td>
+<td class=TableHeader scope=col >Domain</td>
+<td class=TableHeader scope=col >Vendor</td>
+<td class=TableHeader scope=col >Header7</td>
+<td class=TableHeader scope=col >Header8</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm124.htm">
+10.1.1.24
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+N/A
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm125.htm">
+HA1
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Linux (2 CPUs)
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Red Hat Enterprise Linux Server release 5 (Tikanga) 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+32-bit i686
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+2.6.18-8.el5
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+vivashop.com.tw
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+N/A
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm126.htm">
+HA2
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Linux (2 CPUs)
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Red Hat Enterprise Linux Server release 5 (Tikanga) 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+32-bit i686
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+2.6.18-8.el5
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+vivashop.com.tw
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+N/A
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm127.htm">
+VIVADB01
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm128.htm">
+VIVADB02
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm129.htm">
+WEBAP
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+SunOS (1 CPU)
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.10
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+64-bit
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Generic_127111-06
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+vivatv.com.tw
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+N/A
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+<a  style='TEXT-ALIGN: left' href="default.htm130.htm">
+WEB-T
+</a>
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+SunOS (2 CPUs)
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+5.10
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+64-bit
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+Generic_138889-07
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+N/A
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+N/A
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>
+ 
+</td>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 width='48' style='border-collapse:
+collapse;table-layout:fixed'>
+<col width=48px style='width:48px'>
+<tr style='height:10pt'>
+</tr>
+</table>
+<table x:str border=0 cellpadding=0 cellspacing=0 style='border-collapse:
+collapse;table-layout:auto'>
+<tr Style = 'height:auto'>
+<td class=TableHeader scope=col >Parameter</td>
+<td class=TableHeader scope=col >Value</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >View</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Master</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Server Group</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Computer</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'></td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Report Description</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>Displays the inventory of an application or system.</td>
+<tr Style = 'height:auto'>
+<td class=TableBodyEven style='TEXT-ALIGN: left' scope=row >Report Creation Date Time</td>
+<td class=TableBodyEven style='TEXT-ALIGN: left'>2012/2/15 ¤W¤È 11:09:20</td>
+</table>
+<script type="text/javascript">
+<!--
+//ENG222120 - Reports not displayed by Web Console on one machine installations
+var path = document.location.href;
+var matchPos1 = path.search("http://");
+if(matchPos1 == -1)
+{
+	document.write ("<div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='../../Shared_Files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+else
+{
+	var frame_path = window.parent.frames(0).location.href;
+	var array_path = frame_path.split("/");
+	document.write ("<base href='");
+	document.write(array_path[0]+"//"+array_path[1]+array_path[2]+"/"+array_path[3]+"/");
+	document.write("' /><div align='left'><p align='left'>&nbsp;</p><HR><div style='line-height: 100%'><img border='0' src='./shared_files/netiqlogo.gif' width='136' height='39'><div style='line-height: 100%'><i>This report was generated by <a href='http://www.netiq.com'>NetIQ AppManager</a></i></p></div>");
+}
+//-->
+</script>
+
+</body>
+</html>

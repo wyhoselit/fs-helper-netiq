@@ -1,0 +1,288 @@
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-AD-7.0.141.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-AD-RT-7.0.154.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-ARCserve-7.2.132.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BackupExec-7.1.22.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BES-7.0.134.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BlackBerry-7.0.129.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CallDataAnalysis-7.1.6.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CIM-7.1.24.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCallMgr-7.1.9.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCM-7.1.10.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCME-7.1.6.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoICD-7.0.32.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoICM-7.0.32.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoIPTSecurity-7.0.29.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoIVR-7.0.18.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoPersonalAsst-7.0.28.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUE-7.1.6.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUnity-7.0.37.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUnityBridge-7.0.25.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-DELL-7.1.6.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Domino-7.1.21.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange-RT-7.0.154.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange2000-7.0.164.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange2007-7.0.192.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-IIS-7.0.90.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-MFXP-7.1.20.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-MSCS-7.1.10.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetBackup-7.3.130.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetfinityDir-7.0.141.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetworkDevice-7.0.43.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Networks-RT-7.0.148.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelBCMx-7.0.19.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelCC-7.0.27.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelCS-7.0.45.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Oracle-7.0.132.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Oracle-RT-7.0.154.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-PhoneQuality-7.0.21.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SharePoint-7.0.4.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Siemens-7.1.5.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SNMP-7.0.41.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SQL-7.1.30.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SQL-RT-7.0.154.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-VoIPQuality-7.0.30.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Web-RT-7.0.154.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Win-RT-7.0.142.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WindowsAgent-7.0.10160.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WMI-7.0.137.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WTS-7.0.132.0.xml
+ERROR: The Web Depot server name is unknown. Please check the Deployment Web Service installation logs. You can manually set the server name under the Tools  Options menu.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-AD-7.0.141.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-AD-7.0.141.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-AD-RT-7.0.154.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-AD-RT-7.0.154.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-ARCserve-7.2.132.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-ARCserve-7.2.132.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BackupExec-7.1.22.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BackupExec-7.1.22.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BES-7.0.134.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BES-7.0.134.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BlackBerry-7.0.129.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-BlackBerry-7.0.129.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CallDataAnalysis-7.1.6.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CallDataAnalysis-7.1.6.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CIM-7.1.24.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CIM-7.1.24.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCallMgr-7.1.9.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCallMgr-7.1.9.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCM-7.1.10.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCM-7.1.10.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCME-7.1.6.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoCME-7.1.6.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoICD-7.0.32.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoICD-7.0.32.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoICM-7.0.32.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoICM-7.0.32.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoIPTSecurity-7.0.29.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoIPTSecurity-7.0.29.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoIVR-7.0.18.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoIVR-7.0.18.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoPersonalAsst-7.0.28.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoPersonalAsst-7.0.28.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUE-7.1.6.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUE-7.1.6.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUnity-7.0.37.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUnity-7.0.37.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUnityBridge-7.0.25.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-CiscoUnityBridge-7.0.25.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-DELL-7.1.6.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Dell-7.1.6.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Domino-7.1.21.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Domino-7.1.21.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange-RT-7.0.154.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange-RT-7.0.154.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange2000-7.0.164.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange2000-7.0.164.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange2007-7.0.192.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Exchange2007-7.0.192.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-IIS-7.0.90.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-IIS-7.0.90.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-MFXP-7.1.20.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-MFXP-7.1.20.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-MSCS-7.1.10.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-MSCS-7.1.10.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetBackup-7.3.130.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetBackup-7.3.130.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetfinityDir-7.0.141.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetfinityDir-7.0.141.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetworkDevice-7.0.43.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NetworkDevice-7.0.43.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Networks-RT-7.0.148.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Networks-RT-7.0.148.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelBCMx-7.0.19.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelBCMx-7.0.19.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelCC-7.0.27.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelCC-7.0.27.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelCS-7.0.45.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-NortelCS-7.0.45.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Oracle-7.0.132.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Oracle-7.0.132.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Oracle-RT-7.0.154.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Oracle-RT-7.0.154.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-PhoneQuality-7.0.21.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-PhoneQuality-7.0.21.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SharePoint-7.0.4.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SharePoint-7.0.4.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Siemens-7.1.5.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Siemens-7.1.5.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SNMP-7.0.41.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SNMP-7.0.41.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SQL-7.1.30.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SQL-7.1.30.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SQL-RT-7.0.154.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-SQL-RT-7.0.154.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-VoIPQuality-7.0.30.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-VoIPQuality-7.0.30.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Web-RT-7.0.154.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Web-RT-7.0.154.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Win-RT-7.0.142.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-Win-RT-7.0.142.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WindowsAgent-7.0.10160.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\NetIQ AppManager agent.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WMI-7.0.137.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WMI-7.0.137.0.msi  is successfully uploaded.
+
+Checking in Package manifest: D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WTS-7.0.132.0.xml
+D:\NetIQ AM\source\AM701_CoreWindowsGA-CD\windows_installation\Setup\Setup Files\AM70-WTS-7.0.132.0.msi  is successfully uploaded.

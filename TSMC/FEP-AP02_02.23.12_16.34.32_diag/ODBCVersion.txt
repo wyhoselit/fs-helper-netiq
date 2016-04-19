@@ -1,0 +1,48 @@
+The following is a list of all the files and their versions
+
+
+--------------------------------------------------------------------------------
+
+                            ODBC Drivers
+
+File                 Base Version         Current Version      
+----------------     ----------------     ----------------     ----------------     
+ DS16GT.DLL            3.0.2822            3.510.3711.0           
+ DS32GT.DLL            3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\DS32GT.DLL
+ MSCPXL32.DLL          2.65.0201           3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\MSCPXL32.DLL
+ ODBCINT.DLL           3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBCINT.DLL
+ ODBC16GT.DLL          3.0.2822            3.510.3711.0           
+ ODBC32.DLL            3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBC32.DLL
+ ODBC32GT.DLL          3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBC32GT.DLL
+ ODBCAD32.EXE          3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBCAD32.EXE
+ ODBCCP32.CPL          3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBCCP32.CPL
+ ODBCCP32.DLL          3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBCCP32.DLL
+ ODBCCR32.DLL          3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBCCR32.DLL
+ ODBCTRAC.DLL          3.0.2822            3.526.3959.0 (srv03_sp2_rtm.0702C:\WINDOWS\system32\\ODBCTRAC.DLL
+
+
+--------------------------------------------------------------------------------
+
+                             Jet Drivers
+
+File                 Base Version         Current Version      
+----------------     ----------------     ----------------     ----------------     
+ MSJET35.DLL           3.50.3602.4         3.51.3328.0            
+ MSJINT35.DLL          3.50.3602.5         3.51.0623.0            
+ MSJTER35.DLL          3.50.3602.0         3.51.0623.0            
+ MSRD2X35.DLL          3.50.3602.0         3.51.0623.0            
+ VBAJET32.DLL          5.0.7122            6.1.9431               
+ VBAR332.DLL           3.0.6908            3.0.6908               
+ odbcjt32.dll          3.50.3602.00        4.0.6305.0             
+ odbcji32.dll          3.50.3602.00        4.0.6305.0             
+ odbctl32.dll          3.50.3602.00        Missing                
+
+
+--------------------------------------------------------------------------------
+
+                             SQL Drivers
+
+File                 Base Version         Current Version      
+----------------     ----------------     ----------------     ----------------     
+ DBNMPNTW.DLL          1997.04.02          2000.086.3959 (srv03_sp2_rtm.070C:\WINDOWS\system32\\DBNMPNTW.DLL
+ SQLSRV32.DLL          2.65.0240           2000.086.3959.00 (srv03_sp2_rtm.C:\WINDOWS\system32\\SQLSRV32.DLL
