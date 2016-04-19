@@ -13,24 +13,12 @@ namespace NetIQWebAPP.Models.Membership
             ApplicationName = "TSMC";
         }
 
-        public override string[] GetRolesForUser(string username)
-        {
-            //get all of the roles for a particular user
-            return _tsmcRepo.GetRoleForUser(username);
-        }
-
-        public override bool IsUserInRole(string username, string roleName)
-        {
-            //return true or false based on matching role
-            return _tsmcRepo.IsUserInRole(username, roleName);
-        }
+        public override sealed string ApplicationName { get; set; }
 
         public override void AddUsersToRoles(string[] usernames, string[] roleNames)
         {
             throw new NotImplementedException();
         }
-
-        public override sealed string ApplicationName { get; set; }
 
         public override void CreateRole(string roleName)
         {
@@ -54,11 +42,22 @@ namespace NetIQWebAPP.Models.Membership
             throw new NotImplementedException();
         }
 
+        public override string[] GetRolesForUser(string username)
+        {
+            //get all of the roles for a particular user
+            return _tsmcRepo.GetRoleForUser(username);
+        }
+
         public override string[] GetUsersInRole(string roleName)
         {
             throw new NotImplementedException();
         }
 
+        public override bool IsUserInRole(string username, string roleName)
+        {
+            //return true or false based on matching role
+            return _tsmcRepo.IsUserInRole(username, roleName);
+        }
         public override void RemoveUsersFromRoles(string[] usernames, string[] roleNames)
         {
             throw new NotImplementedException();

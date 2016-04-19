@@ -1,60 +1,65 @@
 ﻿@model IEnumerable<TSMC.ViewModels.ViewMembers>
-
-<div> @ViewBag.RoleName
+<div>
+    @ViewBag.RoleName
 </div>
 <table border="0" class="display" cellpadding="3" cellspacing="3" width="100%" id="TSMCDeptTable">
-	<thead>
-	<tr>
-
-		<th width="80%">
-			部門
-		</th>
-		<th width="100">
-			加入
-		</th>
-	</tr>
-	</thead>
-	<tbody>
-	@foreach (var item in Model)
-	{
-		<tr   rel="@(item.department.DEPTID)">
-
-            <td  rel="@(item.department.DEPTID)">
-				@Html.DisplayFor(modelItem => item.department.TW_CHINESE_DESCR) <button onClick="getMember('@(item.department.DEPTID)','@(ViewBag.RoleId)')">成員</button>
-                <div id="@(item.department.DEPTID)_member"> 
-                </div>
-			</td>
-			<td>
-            <input type="checkbox" id="RoleMember_@(item.department.DEPTID)" roleid="@(ViewBag.RoleId)" deptid="@item.department.DEPTID"  empid="ALL"  @( item.roleMember.ID > 0 ? (item.roleMember.active ? "checked" : ""): "")   />
-
-			</td>
-
-		</tr>
-	}
-	</tbody>
+    <thead>
+        <tr>
+            <th width="80%">
+                部門
+            </th>
+            <th width="100">
+                加入
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr   rel="@(item.department.DEPTID)">
+                <td  rel="@(item.department.DEPTID)">
+                    @Html.DisplayFor(modelItem => item.department.TW_CHINESE_DESCR)
+                    <button class="onClick" deptid='@(item.department.DEPTID)' roleid='@(ViewBag.RoleId)'>
+                        成員</button>
+                    <div id="@(item.department.DEPTID)_member" style="display: none">
+                    </div>
+                </td>
+                <td>
+                    <input type="checkbox" id="RoleMember_@(item.department.DEPTID)" roleid="@(ViewBag.RoleId)" deptid="@item.department.DEPTID"  empid="ALL"  @( item.roleMember.ID > 0 ? (item.roleMember.active ? "checked" : "") : "") />
+                </td>
+            </tr>
+        }
+    </tbody>
 </table>
+<script language="javascript">
+    $(".onClick")
+      .click(function (event) {
+          event.preventDefault();
+          var deptid = $(this).attr('deptid');
+          var roleid = $(this).attr('roleid');
 
-<script language=javascript>
-    function getMember(deptid, roleid) {
-        
-        $.ajax({
-            url: '@Url.Action("TSMCEMP")',
-            data: {
-                deptid: deptid,
-                roleid: roleid
-            },
-            success: function (data) {
-                // successful request; do something with the data
+          if ($('#' + deptid + '_member').is(":hidden")) {
+              $.ajax({
+                  url: '@Url.Action("TSMCEMP")',
+                  data: {
+                      deptid: deptid,
+                      roleid: roleid
+                  },
+                  success: function (data) {
+                      // successful request; do something with the data
+                      $('#' + deptid + '_member').html(data);
+                      console.log("get emp data.")
+                  },
+                  error: function () {
+                      // failed request; give feedback to user
+                  }
+              });
+          }
+          $('#' + deptid + '_member').toggle();
+      });
 
-                $('#'+deptid+'_member').html(data);
-                
-
-            },
-            error: function () {
-                // failed request; give feedback to user
-
-            }
-        });
-        //alert("dept: " + deptid + "\n roleid: " + roleid);
+    function getMember(deptid, roleid, obj) {
+        var status = obj.ref;
+        console.log(status);
     }
 </script>

@@ -11,12 +11,11 @@ namespace NetIQWebAPP.Controllers
 {
     public class MaillistController : Controller
     {
-        private TSMCRepository _tsmcRepo = new TSMCRepository();
+        private ITSMCRepository _tsmcRepo;
 
-        public ActionResult TSMCUser()
+        public MaillistController(ITSMCRepository tsmcRepo)
         {
-            ViewBag.UserName = _tsmcRepo.getNameByLoginID(User.Identity.Name);
-            return PartialView("TSMCUser");
+            _tsmcRepo = tsmcRepo;
         }
 
         //
@@ -25,6 +24,30 @@ namespace NetIQWebAPP.Controllers
         {
             ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
             return View();
+        }
+
+        [Authorize(Roles = "MaillistAdm")]
+        public ActionResult Maillist()
+        {
+            var mlist = new List<ViewMaillist>();
+            if (_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
+            {
+                mlist.AddRange(_tsmcRepo.GetAllMaillist());
+            }
+            return PartialView(mlist);
+        }
+
+        [Authorize(Roles = "MaillistAdm")]
+        public ActionResult MaillistRecord()
+        {
+            var mlist = new List<ViewMaillist>();
+
+            if (_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
+            {
+                mlist.AddRange(_tsmcRepo.GetAllMaillist());
+            }
+
+            return View(mlist);
         }
 
         [Authorize(Roles = "MaillistAdm")]
@@ -104,30 +127,6 @@ namespace NetIQWebAPP.Controllers
         }
 
         [Authorize(Roles = "MaillistAdm")]
-        public ActionResult MaillistRecord()
-        {
-            var mlist = new List<ViewMaillist>();
-
-            if (_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
-            {
-                mlist.AddRange(_tsmcRepo.GetAllMaillist());
-            }
-
-            return View(mlist);
-        }
-
-        [Authorize(Roles = "MaillistAdm")]
-        public ActionResult Maillist()
-        {
-            var mlist = new List<ViewMaillist>();
-            if (_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
-            {
-                mlist.AddRange(_tsmcRepo.GetAllMaillist());
-            }
-            return PartialView(mlist);
-        }
-
-        [Authorize(Roles = "MaillistAdm")]
         public ActionResult TSMCDEPT()
         {
             var dep = new List<ViewMaillist>();
@@ -150,15 +149,10 @@ namespace NetIQWebAPP.Controllers
             return PartialView(emp);
         }
 
-        [Authorize(Roles = "MaillistAdm")]
-        public ActionResult TSMCALL()
+        public ActionResult TSMCUser()
         {
-            var emp = new List<ViewMaillist>();
-            if (_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
-            {
-                emp = _tsmcRepo.GetTSMCALL();
-            }
-            return PartialView(emp);
+            ViewBag.UserName = _tsmcRepo.getNameByLoginID(User.Identity.Name);
+            return PartialView("TSMCUser");
         }
 
         //

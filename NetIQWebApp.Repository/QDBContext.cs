@@ -17,9 +17,9 @@ namespace NetIQWebAPP.Repository
         {
         }
 
-        public DbSet<Event> Events { get; set; }
-
         public DbSet<EventDetail> EventDetails { get; set; }
+
+        public DbSet<Event> Events { get; set; }
 
         public DbSet<GlobalPref> GlobalPrefs { get; set; }
 

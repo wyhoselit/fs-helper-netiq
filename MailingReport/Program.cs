@@ -18,12 +18,12 @@ namespace MailingReport
             [return: MarshalAs(UnmanagedType.Bool)]
             private static extern bool AllocConsole();
 
+            [DllImport("kernel32", SetLastError = true)]
+            private static extern bool AttachConsole(int dwProcessId);
+
             [DllImport("kernel32.dll", SetLastError = true)]
             [return: MarshalAs(UnmanagedType.Bool)]
             private static extern bool FreeConsole();
-
-            [DllImport("kernel32", SetLastError = true)]
-            private static extern bool AttachConsole(int dwProcessId);
 
             [DllImport("user32.dll")]
             private static extern IntPtr GetForegroundWindow();
@@ -37,14 +37,18 @@ namespace MailingReport
             [STAThread]
             private static void Main(string[] args)
             {
-                //DB Maintenance
-                var _roleClean = new RoleRepository().DBMaintenance();
-                Console.WriteLine(_roleClean.Message);
-                if (!_roleClean.Status) Console.WriteLine("Exception: {0}", _roleClean.ExceptionMessage);
+                #region Maintenance
 
-                var _maillistClean = new TSMCRepository().DBMaintenance();
-                Console.WriteLine(_maillistClean.Message);
-                if (!_maillistClean.Status) Console.WriteLine("Exception: {0}", _maillistClean.ExceptionMessage);
+                //DB Maintenance
+                var _roleMaintenance = new RoleRepository().DBMaintenance();
+                Console.WriteLine(_roleMaintenance.Message);
+                if (!_roleMaintenance.Status) Console.WriteLine("Exception: {0}", _roleMaintenance.ExceptionMessage);
+
+                var _maillistMaintenance = new TSMCRepository().DBMaintenance();
+                Console.WriteLine(_maillistMaintenance.Message);
+                if (!_maillistMaintenance.Status) Console.WriteLine("Exception: {0}", _maillistMaintenance.ExceptionMessage);
+
+                #endregion Maintenance
 
                 string mode = args.Length > 0 ? "console" : "gui"; //default to gui
                 Debug.Write(mode);

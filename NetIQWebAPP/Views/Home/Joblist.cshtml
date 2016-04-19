@@ -78,6 +78,7 @@
     @Content.Script("Libs/FixedHeader.min.js", Url)
     @Content.Script("webapp.js", Url)
 }
+
 @section onReady{
 	function callIframe(id ,url, callback) {
 		$($('#loadjob_'+id )).append('<iframe id="job_' + id +'" frameborder="0" width="100%" height="210"></iframe>');

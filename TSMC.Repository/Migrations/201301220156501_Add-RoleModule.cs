@@ -1,9 +1,15 @@
 namespace TSMC.Repository.Migrations
 {
     using System.Data.Entity.Migrations;
-    
+
     public partial class AddRoleModule : DbMigration
     {
+        public override void Down()
+        {
+            DropTable("RoleMember");
+            DropTable("Role");
+        }
+
         public override void Up()
         {
             CreateTable(
@@ -17,7 +23,7 @@ namespace TSMC.Repository.Migrations
                         active = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.RoleId);
-            
+
             CreateTable(
                 "RoleMember",
                 c => new
@@ -30,13 +36,6 @@ namespace TSMC.Repository.Migrations
                         active = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.ID);
-            
-        }
-        
-        public override void Down()
-        {
-            DropTable("RoleMember");
-            DropTable("Role");
         }
     }
 }

@@ -1,44 +1,44 @@
 ﻿@model IEnumerable<TSMC.ViewModels.ViewMaillist>
 <table border="0" class="display" cellpadding="3" cellspacing="3" width="100%" id="TSMCDeptTable">
-	<thead>
-	<tr>
-		<th width="80%">
-			部門
-		</th>
-		<th width="600">
-			啟用
-		</th>
-		<th width="600">
-			訂閱
-		</th>
-	</tr>
-	</thead>
-	<tbody>
-	@foreach (var item in Model)
-	{
-		<tr>
-			<td  ref="@(item.department.DEPTID)" class="clickable">
-				@Html.DisplayFor(modelItem => item.department.TW_CHINESE_DESCR)
-			</td>
-			<td>
-				<label for="Active_@(item.department.DEPTID)">
-					啟用</label>
-				<input type="checkbox" id="DEPTActive_@(item.department.DEPTID)" ref="@item.department.DEPTID"  @( item.maillist != null ? (item.maillist.active ? "checked" : "") : "")  />
-			</td>
-			<td>
-				<div id="checkMail">
-					<label for="DailyReport_@item.department.DEPTID)">
-						日報</label>
-					<input type="checkbox" id="DEPTDailyReport_@(item.department.DEPTID)" ref="@item.department.DEPTID"   @( item.maillist != null ? (item.maillist.DailyReport ? "checked" : "") : "")   /><br />
-					<label for="WeeklyReport_@(item.department.DEPTID)">
-						週報</label>
-					<input type="checkbox" id="DEPTWeeklyReport_@(item.department.DEPTID)" ref="@item.department.DEPTID"   @( item.maillist != null ? (item.maillist.WeeklyReport ? "checked" : "") : "")  /><br />
-					<label for="MonthlyReport_@(item.department.DEPTID)">
-						月報</label>
-					<input type="checkbox" id="DEPTMonthlyReport_@(item.department.DEPTID)" ref="@item.department.DEPTID"   @( item.maillist != null ? (item.maillist.MonthlyReport ? "checked" : "") : "") />
-				</div>
-			</td>
-		</tr>
-	}
-	</tbody>
+    <thead>
+        <tr>
+            <th width="80%">
+                部門
+            </th>
+            <th width="600">
+                啟用
+            </th>
+            <th width="600">
+                訂閱
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td  ref="@(item.department.DEPTID)" class="clickable">
+                    @Html.DisplayFor(modelItem => item.department.TW_CHINESE_DESCR)
+                </td>
+                <td>
+                    <label for="Active_@(item.department.DEPTID)">
+                        啟用</label>
+                    <input type="checkbox" id="DEPTActive_@(item.department.DEPTID)" ref="@item.department.DEPTID"  @( item.maillist != null ? (item.maillist.active ? "checked" : "") : "") />
+                </td>
+                <td>
+                    <div id="checkMail">
+                        <label for="DailyReport_@item.department.DEPTID)">
+                            日報</label>
+                        <input type="checkbox" id="DEPTDailyReport_@(item.department.DEPTID)" ref="@item.department.DEPTID"   @( item.maillist != null ? (item.maillist.DailyReport ? "checked" : "") : "")   /><br />
+                        <label for="WeeklyReport_@(item.department.DEPTID)">
+                            週報</label>
+                        <input type="checkbox" id="DEPTWeeklyReport_@(item.department.DEPTID)" ref="@item.department.DEPTID"   @( item.maillist != null ? (item.maillist.WeeklyReport ? "checked" : "") : "")  /><br />
+                        <label for="MonthlyReport_@(item.department.DEPTID)">
+                            月報</label>
+                        <input type="checkbox" id="DEPTMonthlyReport_@(item.department.DEPTID)" ref="@item.department.DEPTID"   @( item.maillist != null ? (item.maillist.MonthlyReport ? "checked" : "") : "") />
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
 </table>

@@ -10,11 +10,11 @@
                     );
 
 $(document).ready(function () {
-    // put all your jQuery goodness in here.
-    $('input[name=startDate]').val($('input[name=startDate]').val().replace(/-/g, '/'));
-    $('input[name=endDate]').val($('input[name=endDate]').val().replace(/-/g, '/'));
-    loadEventState();
-}
+        // put all your jQuery goodness in here.
+        $('input[name=startDate]').val($('input[name=startDate]').val().replace(/-/g, '/'));
+        $('input[name=endDate]').val($('input[name=endDate]').val().replace(/-/g, '/'));
+        loadEventState();
+    }
     );
 
 $(function () {

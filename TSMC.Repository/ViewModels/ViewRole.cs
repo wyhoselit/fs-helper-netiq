@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using NetIQWebAPP.Models;
 using TSMC.Models;
-using NetIQWebAPP.Models;
 
 namespace TSMC.ViewModels
 {
@@ -11,19 +7,17 @@ namespace TSMC.ViewModels
     {
         private Role _role;
 
+        private QDBObject _rootObj;
+
         public Role Role
         {
             get { return _role; }
             set { _role = value; }
         }
-        private QDBObject _rootObj;
-
         public QDBObject Root
         {
             get { return _rootObj; }
             set { _rootObj = value; }
         }
-
-        
     }
 }

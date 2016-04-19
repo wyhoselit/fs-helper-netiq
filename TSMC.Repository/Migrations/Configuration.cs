@@ -44,13 +44,13 @@ namespace TSMC.Repository.Migrations
             var employees = new List<Employee>
                                 {
                                     new Employee{
-                                         EMPLID = "E0526692",
-                                         NAME = "李仙元92K02",
+                                         EMPLID = "E0526690",
+                                         NAME = "李仙元",
                                          TW_ENGLISH_NAME = "Shainyuan",
                                          TW_EMAIL_ADDRESS = "Y_SHAIN@tsmc.com",
                                          DEPTID = "00F01K02",
                                          TW_SHIFT_CODE = "72DN",
-                                         TW_USERNAME = "Y_SHAIN_92",
+                                         TW_USERNAME = "Y_SHAIN",
                                          PHONE = "763-4980",
                                          TW_EE_CATEGORY = "IDL",
                                          TW_SITE_CODE = "021319",

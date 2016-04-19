@@ -13,9 +13,8 @@ namespace MailingReport
 {
     internal class Mailing : IMailing
     {
-        private TSMCRepository _tsmcRepo = new TSMCRepository();
         private RoleRepository _roleRepo = new RoleRepository();
-
+        private TSMCRepository _tsmcRepo = new TSMCRepository();
         public bool IsValidEmail(string email)
         {
             try
@@ -52,6 +51,70 @@ namespace MailingReport
             }
 
             return Maillist;
+        }
+
+        public OperationStatus sendingMail(Maillist m)
+        {
+            var opStatus = new OperationStatus { Status = true };
+            var roles = _roleRepo.GetActiveRole();
+
+            foreach (var role in roles)
+            {
+                var _roleEmp = _roleRepo.GetRoleEmp(role.RoleId);
+
+                var message = new MailMessage();
+
+                message.Subject = m.Subject.Replace("[ROLE]", role.RoleName);
+                if (m.Mailto != null)
+                {
+                    message.To.Add(m.Mailto);
+                }
+
+                foreach (var me in m.Employees)
+                {
+                    //if user exists in role.
+                    if (_roleEmp.Exists(r => r.EMPLID == me.EMPLID))
+                    {
+                        message.To.Add(new MailAddress(me.TW_EMAIL_ADDRESS, me.NAME, System.Text.Encoding.UTF8));
+                    }
+                }
+
+                if (message.To.Count > 0)
+                {
+                    //add roleid & md5 datehour
+                    string tk = RoleUtilities.CalculateMD5Hash(DateTime.Today.ToString("MMddhh"));
+
+                    string reportUrl = m.ReportUrl + "&roleid=" + role.RoleId + "&tk=" + tk;
+
+                    var getReport = getWebReport(reportUrl, m.ReportCredentical);
+                    if (!getReport.Status)
+                    {
+                        getReport.OperationID = message;
+                        return getReport;
+                    }
+                    m.ReportData = (string)getReport.OperationID;
+
+                    // return sending(m, message, reportData);
+                    var sendStatus = sending(m, message);
+                    if (!sendStatus.Status)
+                    {
+                        opStatus.Status = sendStatus.Status;
+                        opStatus.ExceptionMessage += sendStatus.ExceptionMessage;
+                        opStatus.ExceptionInnerMessage += sendStatus.ExceptionInnerMessage;
+                    }
+                    opStatus.Message += sendStatus.Message;
+                }
+                else
+                {
+                    // add log only?
+                    var errStatus = OperationStatus.CreateFromException("No receipties  define for Role", null);
+                    errStatus.OperationID = message;
+                    _tsmcRepo.MaillingLog(errStatus);
+                }
+
+                //logit.
+            }
+            return opStatus;
         }
 
         public OperationStatus SendReport(List<string> consoleInputs)
@@ -297,70 +360,6 @@ namespace MailingReport
                     return errStatus;
                 }
             }
-        }
-
-        public OperationStatus sendingMail(Maillist m)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            var roles = _roleRepo.GetActiveRole();
-
-            foreach (var role in roles)
-            {
-                var _roleEmp = _roleRepo.GetRoleEmp(role.RoleId);
-
-                var message = new MailMessage();
-
-                message.Subject = m.Subject.Replace("[ROLE]", role.RoleName);
-                if (m.Mailto != null)
-                {
-                    message.To.Add(m.Mailto);
-                }
-
-                foreach (var me in m.Employees)
-                {
-                    //if user exists in role.
-                    if (_roleEmp.Exists(r => r.EMPLID == me.EMPLID))
-                    {
-                        message.To.Add(new MailAddress(me.TW_EMAIL_ADDRESS, me.NAME, System.Text.Encoding.UTF8));
-                    }
-                }
-
-                if (message.To.Count > 0)
-                {
-                    //add roleid & md5 datehour
-                    string tk = RoleUtilities.CalculateMD5Hash(DateTime.Today.ToString("MMddhh"));
-
-                    string reportUrl = m.ReportUrl + "&roleid=" + role.RoleId + "&tk=" + tk;
-
-                    var getReport = getWebReport(reportUrl, m.ReportCredentical);
-                    if (!getReport.Status)
-                    {
-                        getReport.OperationID = message;
-                        return getReport;
-                    }
-                    m.ReportData = (string)getReport.OperationID;
-
-                    // return sending(m, message, reportData);
-                    var sendStatus = sending(m, message);
-                    if (!sendStatus.Status)
-                    {
-                        opStatus.Status = sendStatus.Status;
-                        opStatus.ExceptionMessage += sendStatus.ExceptionMessage;
-                        opStatus.ExceptionInnerMessage += sendStatus.ExceptionInnerMessage;
-                    }
-                    opStatus.Message += sendStatus.Message;
-                }
-                else
-                {
-                    // add log only?
-                    var errStatus = OperationStatus.CreateFromException("No receipties  define for Role", null);
-                    errStatus.OperationID = message;
-                    _tsmcRepo.MaillingLog(errStatus);
-                }
-
-                //logit.
-            }
-            return opStatus;
         }
     }
 }

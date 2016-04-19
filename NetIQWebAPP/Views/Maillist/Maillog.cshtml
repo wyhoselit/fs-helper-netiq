@@ -3,34 +3,63 @@
     ViewBag.Title = "Maillog";
     Layout = "~/Views/Shared/_EmptyLayout.cshtml";
 }
-<div id = "MaillogPanel">
+<div id="MaillogPanel">
     <table border="0" width="100%" class="display" id="maillog">
         <thead>
             <tr>
-                <th class="header">Mail Time</th>
-                <th class="header">Mailto</th>
-                <th  class="header">Subject</th>
-                <th  class="header">Mailling Message</th>
-                <th class="header">Exception Message</th>
+                <th class="header">
+                    Mail Time
+                </th>
+                <th class="header">
+                    Mailto
+                </th>
+                <th class="header">
+                    Subject
+                </th>
+                <th class="header">
+                    Mailling Message
+                </th>
+                <th class="header">
+                    Exception Message
+                </th>
             </tr>
         </thead>
         <tbody>
         </tbody>
         <tfoot>
             <tr>
-                <th class="header">Mail Time</th>
-                <th class="header">Mailto</th>
-                <th  class="header">Subject</th>
-                <th  class="header">Mailling Message</th>
-                <th class="header">Exception Message</th>
+                <th class="header">
+                    Mail Time
+                </th>
+                <th class="header">
+                    Mailto
+                </th>
+                <th class="header">
+                    Subject
+                </th>
+                <th class="header">
+                    Mailling Message
+                </th>
+                <th class="header">
+                    Exception Message
+                </th>
             </tr>
         </tfoot>
     </table>
 </div>
-
-
+@section CSS{
+    @*@Content.CSS("DataTable/demo_table.css", Url)*@
+    @Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+    @Content.CSS("DataTable/demo_table_jui.css", Url)
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+}
+@section scripts{
+    @Content.Script("webapp.js", Url)
+    @Content.Script("Libs/jquery.dataTables.min.js", Url)
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.validate.js", Url)
+}
 @section onReady{
-
     var maillogTable = $('#maillog').dataTable({
                 "bServerSide": true,
                 "sAjaxSource": '@Url.Action("MaillogList")',
@@ -47,21 +76,5 @@
                       } 
                     }
                 ]
-
     });
-
-}
-@section CSS{
-    @*@Content.CSS("DataTable/demo_table.css", Url)*@
-    @Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
-    @Content.CSS("DataTable/demo_table_jui.css", Url)
-    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
-}
-
-@section scripts{
-    @Content.Script("webapp.js", Url)
-    @Content.Script("Libs/jquery.dataTables.min.js", Url)
-    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
-    @Content.Script("Libs/jquery.validate.js", Url)
-   
 }

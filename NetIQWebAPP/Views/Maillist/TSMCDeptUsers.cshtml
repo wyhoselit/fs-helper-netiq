@@ -1,5 +1,4 @@
 ﻿@model IEnumerable<TSMC.ViewModels.ViewMaillist>
-
 <div class="">
     <table width="100%" id="tsmcusers" class="display">
         <thead>
@@ -31,7 +30,7 @@
                     <td>
                         <label for="Active_@(item.employee.EMPLID)">
                             啟用</label>
-                        <input type="checkbox" id="Active_@(item.employee.EMPLID)" ref="@item.employee.EMPLID" @( item.maillist != null ? (item.maillist.active ? "checked" : "") : "")  />
+                        <input type="checkbox" id="Active_@(item.employee.EMPLID)" ref="@item.employee.EMPLID" @( item.maillist != null ? (item.maillist.active ? "checked" : "") : "") />
                     </td>
                     <td>
                         <div id="checkMail">
@@ -49,7 +48,7 @@
                     <td>
                         <label for="isAdmin_@(item.employee.EMPLID)">
                             Adm</label>
-                        <input type="checkbox" id="isAdmin_@(item.employee.EMPLID)" ref="@item.employee.EMPLID"  @( item.maillist != null ? (item.maillist.IsManager ? "checked" : "") : "")  />
+                        <input type="checkbox" id="isAdmin_@(item.employee.EMPLID)" ref="@item.employee.EMPLID"  @( item.maillist != null ? (item.maillist.IsManager ? "checked" : "") : "") />
                     </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.employee.TW_EMAIL_ADDRESS)

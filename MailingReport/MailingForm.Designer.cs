@@ -2,10 +2,72 @@
 {
     partial class MailReport
     {
+        private System.Windows.Forms.TextBox _mailFrom;
+
+        private System.Windows.Forms.TextBox _mailFromName;
+
+        private System.Windows.Forms.TextBox _mailingUrl;
+
+        private System.Windows.Forms.TextBox _mailSubject;
+
+        private System.Windows.Forms.TextBox _mailTo;
+
+        private System.Windows.Forms.TextBox _reportPassword;
+
+        private System.Windows.Forms.TextBox _reportUser;
+
+        private System.Windows.Forms.Button _saveSetting;
+
+        private System.Windows.Forms.Button _sendReport;
+
+        private System.Windows.Forms.TextBox _smtpPassword;
+
+        private System.Windows.Forms.TextBox _smtpPort;
+
+        private System.Windows.Forms.TextBox _smtpserver;
+
+        private System.Windows.Forms.TextBox _smtpUser;
+
         /// <summary>
         /// Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
+
+        private System.Windows.Forms.GroupBox groupBox1;
+
+        private System.Windows.Forms.GroupBox groupBox2;
+
+        private System.Windows.Forms.GroupBox groupBox3;
+
+        private System.Windows.Forms.Label label1;
+
+        private System.Windows.Forms.Label label10;
+
+        private System.Windows.Forms.Label label2;
+
+        private System.Windows.Forms.Label label3;
+
+        private System.Windows.Forms.Label label4;
+
+        private System.Windows.Forms.Label label5;
+
+        private System.Windows.Forms.Label label6;
+
+        private System.Windows.Forms.Label label7;
+
+        private System.Windows.Forms.Label label8;
+
+        private System.Windows.Forms.Label label9;
+
+        private System.Windows.Forms.WebBrowser ReportBrowser;
+
+        private System.Windows.Forms.RichTextBox resultText;
+
+        private System.Windows.Forms.TabControl tabControl1;
+
+        private System.Windows.Forms.TabPage tabPage1;
+
+        private System.Windows.Forms.TabPage tabPage2;
 
         /// <summary>
         /// Clean up any resources being used.
@@ -392,38 +454,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.TabControl tabControl1;
-        private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.TabPage tabPage2;
-        private System.Windows.Forms.RichTextBox resultText;
-        private System.Windows.Forms.Button _sendReport;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.TextBox _mailFrom;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox _mailTo;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.TextBox _reportPassword;
-        private System.Windows.Forms.TextBox _mailingUrl;
-        private System.Windows.Forms.TextBox _reportUser;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.TextBox _smtpPassword;
-        private System.Windows.Forms.TextBox _smtpUser;
-        private System.Windows.Forms.TextBox _smtpPort;
-        private System.Windows.Forms.TextBox _smtpserver;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox _mailFromName;
-        private System.Windows.Forms.TextBox _mailSubject;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Button _saveSetting;
-        private System.Windows.Forms.WebBrowser ReportBrowser;
     }
 }
 

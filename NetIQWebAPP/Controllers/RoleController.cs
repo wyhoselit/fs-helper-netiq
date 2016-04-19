@@ -6,22 +6,39 @@ using NetIQWebAPP.ViewModels;
 using TSMC.Models;
 using TSMC.Repository;
 using TSMC.ViewModels;
+using Microsoft.Practices.Unity;
 
 namespace NetIQWebAPP.Controllers
 {
     [Authorize(Roles = "MaillistAdm")]
     public class RoleController : Controller
     {
+        IRoleRepository _roleRepo;
+        ITSMCRepository _tsmcRepo;
+
+        public RoleController(IRoleRepository roleRepo, ITSMCRepository tsmcRepo)
+        {
+            _roleRepo = roleRepo;
+            _tsmcRepo = tsmcRepo;
+        }
         //
         // GET: /Role/
-        private TSMCRepository _tsmcRepo = new TSMCRepository();
-
-        private RoleRepository _roleRepo = new RoleRepository();
-
         public ActionResult Index()
         {
             ViewBag.isAdmin = _tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm");
             return View();
+        }
+
+        [HttpPost]
+        public ActionResult MemberUpdate(int roleid, string deptid, string empid, Boolean ischeck)
+        {
+            if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
+            {
+                //Denied.
+                return new RedirectResult("~/Home/Denied");
+            }
+            var _optStatus = _roleRepo.MemberUpdate(roleid, deptid, empid, ischeck);
+            return Json(_optStatus, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult Rolelist(JQueryDataTableParamModel param)
@@ -81,39 +98,6 @@ namespace NetIQWebAPP.Controllers
             },
                     JsonRequestBehavior.AllowGet);
         }
-
-        [HttpPost]
-        public ActionResult MemberUpdate(int roleid, string deptid, string empid, Boolean ischeck)
-        {
-            if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
-            {
-                //Denied.
-                return new RedirectResult("~/Home/Denied");
-            }
-            var _optStatus = _roleRepo.MemberUpdate(roleid, deptid, empid, ischeck);
-            return Json(_optStatus, JsonRequestBehavior.AllowGet);
-        }
-
-        public ActionResult TSMCEMP(int roleid, string deptid)
-        {
-            if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
-            {
-                //Denied.
-                return new RedirectResult("~/Home/Denied");
-            }
-            var role = _roleRepo.GetRole(roleid);
-            var member = new List<ViewMembers>();
-            if (role != null)
-            {
-                ViewBag.RoleName = role.RoleName;
-                ViewBag.RoleId = roleid;
-                ViewBag.DeptID = deptid;
-
-                member = _roleRepo.GetTSMCEmp(roleid, deptid);
-            }
-            return PartialView(member);
-        }
-
         public ActionResult TSMCDEPT(int roleid)
         {
             if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
@@ -135,7 +119,41 @@ namespace NetIQWebAPP.Controllers
             return PartialView(dep);
         }
 
+        public ActionResult TSMCEMP(int roleid, string deptid)
+        {
+            if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
+            {
+                //Denied.
+                return new RedirectResult("~/Home/Denied");
+            }
+            var role = _roleRepo.GetRole(roleid);
+            var member = new List<ViewMembers>();
+            if (role != null)
+            {
+                ViewBag.RoleName = role.RoleName;
+                ViewBag.RoleId = roleid;
+                ViewBag.DeptID = deptid;
+
+                member = _roleRepo.GetTSMCEmp(roleid, deptid);
+            }
+            return PartialView(member);
+        }
         #region Role actions
+
+        [HttpPost]
+        public JsonResult GetRootIdOptions()
+        {
+            try
+            {
+                var rootids = _roleRepo.GetGroupList().Groups.Select(
+                    r => new { DisplayText = r.Name, Value = r.ObjID });
+                return Json(new { Result = "OK", Options = rootids });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { Result = "ERROR", Message = ex.Message });
+            }
+        }
 
         [HttpPost]
         public JsonResult GetRootList()
@@ -154,22 +172,6 @@ namespace NetIQWebAPP.Controllers
                 return Json(new { Result = "ERROR", Message = ex.Message });
             }
         }
-
-        [HttpPost]
-        public JsonResult GetRootIdOptions()
-        {
-            try
-            {
-                var rootids = _roleRepo.GetGroupList().Groups.Select(
-                    r => new { DisplayText = r.Name, Value = r.ObjID });
-                return Json(new { Result = "OK", Options = rootids });
-            }
-            catch (Exception ex)
-            {
-                return Json(new { Result = "ERROR", Message = ex.Message });
-            }
-        }
-
         [HttpPost]
         public JsonResult UpdateRole(Role role)
         {
@@ -192,6 +194,28 @@ namespace NetIQWebAPP.Controllers
         #endregion Role actions
 
         #region "CRUD operations"
+
+        public int AddData(Role _role)
+        {
+            if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
+            {
+                //Denied.
+                Response.Write("No Permission");
+                Response.StatusCode = 404;
+                Response.End();
+                return -1;
+            }
+            OperationStatus optStatus = _roleRepo.AddRole(_role);
+            if (!optStatus.Status)
+            {
+                Response.Write("Error with Message : " + optStatus.Message);
+                Response.StatusCode = 404;
+                Response.End();
+                return -1;
+            }
+            Role addRole = (Role)optStatus.OperationID;
+            return addRole.RoleId;
+        }
 
         /// <summary>
         /// Method called but plugin when a row is deleted
@@ -274,29 +298,6 @@ namespace NetIQWebAPP.Controllers
             }
             return returnVar;
         }
-
-        public int AddData(Role _role)
-        {
-            if (!_tsmcRepo.IsUserInRole(User.Identity.Name, "MaillistAdm"))
-            {
-                //Denied.
-                Response.Write("No Permission");
-                Response.StatusCode = 404;
-                Response.End();
-                return -1;
-            }
-            OperationStatus optStatus = _roleRepo.AddRole(_role);
-            if (!optStatus.Status)
-            {
-                Response.Write("Error with Message : " + optStatus.Message);
-                Response.StatusCode = 404;
-                Response.End();
-                return -1;
-            }
-            Role addRole = (Role)optStatus.OperationID;
-            return addRole.RoleId;
-        }
-
         #endregion "CRUD operations"
     }
 }

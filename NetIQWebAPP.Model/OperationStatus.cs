@@ -6,22 +6,21 @@ namespace NetIQWebAPP.Models
     [DebuggerDisplay("Status: {Status}")]
     public class OperationStatus
     {
-        public bool Status { get; set; }
+        public string ExceptionInnerMessage { get; set; }
 
-        public int RecordsAffected { get; set; }
-
-        public string Message { get; set; }
-
-        public Object OperationID { get; set; }
+        public string ExceptionInnerStackTrace { get; set; }
 
         public string ExceptionMessage { get; set; }
 
         public string ExceptionStackTrace { get; set; }
 
-        public string ExceptionInnerMessage { get; set; }
+        public string Message { get; set; }
 
-        public string ExceptionInnerStackTrace { get; set; }
+        public Object OperationID { get; set; }
 
+        public int RecordsAffected { get; set; }
+
+        public bool Status { get; set; }
         public static OperationStatus CreateFromException(string message, Exception ex)
         {
             OperationStatus opStatus = new OperationStatus

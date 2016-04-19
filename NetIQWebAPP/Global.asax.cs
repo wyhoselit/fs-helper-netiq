@@ -1,5 +1,6 @@
 ﻿using System.Web.Mvc;
 using System.Web.Routing;
+using Unity.Mvc3;
 
 namespace NetIQWebAPP
 {
@@ -30,6 +31,13 @@ namespace NetIQWebAPP
 
             RegisterGlobalFilters(GlobalFilters.Filters);
             RegisterRoutes(RouteTable.Routes);
+
+            var tsmcContainer = TSMC.Models.ModelContainer.Instance;
+            //var netiqWebappContainer = NetIQWebAPP.Models.ModelContainer.Instance;
+
+            DependencyResolver.SetResolver(new UnityDependencyResolver(tsmcContainer));
+
+            //DependencyResolver.SetResolver(new UnityDependencyResolver(netiqWebappContainer));
         }
     }
 }

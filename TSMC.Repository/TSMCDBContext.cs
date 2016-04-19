@@ -13,9 +13,9 @@ namespace TSMC.Repository
 
         public DbSet<Maillog> Maillogs { get; set; }
 
-        public DbSet<Role> Roles { get; set; }
         public DbSet<RoleMember> RoleMembers { get; set; }
 
+        public DbSet<Role> Roles { get; set; }
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Employee>()
@@ -31,7 +31,6 @@ namespace TSMC.Repository
                                     .ToTable("Role");
             modelBuilder.Entity<RoleMember>()
                                     .ToTable("RoleMember");
-
         }
     }
 }

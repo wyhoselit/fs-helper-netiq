@@ -5,12 +5,12 @@ namespace MailingReport
 {
     internal interface IMailing
     {
-        OperationStatus SendReport(List<string> consoleInput);
-
-        OperationStatus sendingMail(Maillist m);
+        bool IsValidEmail(string email);
 
         Maillist Maillist();
 
-        bool IsValidEmail(string email);
+        OperationStatus sendingMail(Maillist m);
+
+        OperationStatus SendReport(List<string> consoleInput);
     }
 }

@@ -43,7 +43,7 @@
                 <td>
                     <label for="DEPTActive_@(id)">
                         啟用</label>
-                    <input type="checkbox" id="DEPTActive_@(id)" ref="@id" @( item.maillist.active ? "checked" : "")  />
+                    <input type="checkbox" id="DEPTActive_@(id)" ref="@id" @( item.maillist.active ? "checked" : "") />
                 </td>
                 <td>
                     <div id="checkMail">
@@ -55,7 +55,7 @@
                         <input type="checkbox" id="DEPTWeeklyReport_@(id)" ref="@id" @( item.maillist.WeeklyReport ? "checked" : "")  /><br />
                         <label for="DEPTMonthlyReport_@(id)">
                             月報</label>
-                        <input type="checkbox" id="DEPTMonthlyReport_@(id)" ref="@id" @( item.maillist.MonthlyReport ? "checked" : "")  />
+                        <input type="checkbox" id="DEPTMonthlyReport_@(id)" ref="@id" @( item.maillist.MonthlyReport ? "checked" : "") />
                     </div>
                 </td>
                 <td>
@@ -78,7 +78,7 @@
                 <td>
                     <label for="Active_@(id)">
                         啟用</label>
-                    <input type="checkbox" id="Active_@(id)" ref="@id" @( item.maillist.active ? "checked" : "")  />
+                    <input type="checkbox" id="Active_@(id)" ref="@id" @( item.maillist.active ? "checked" : "") />
                 </td>
                 <td>
                     <div id="checkMail">
@@ -90,7 +90,7 @@
                         <input type="checkbox" id="WeeklyReport_@(id)" ref="@id" @( item.maillist.WeeklyReport ? "checked" : "")  /><br />
                         <label for="MonthlyReport_@(id)">
                             月報</label>
-                        <input type="checkbox" id="MonthlyReport_@(id)" ref="@id" @( item.maillist.MonthlyReport ? "checked" : "")  />
+                        <input type="checkbox" id="MonthlyReport_@(id)" ref="@id" @( item.maillist.MonthlyReport ? "checked" : "") />
                     </div>
                 </td>
                 <td>
@@ -122,11 +122,11 @@
 }
 @section onReady{
     var oTable;
-			 oTable =  $('#Maillist').dataTable({
-		        "bJQueryUI": true,
-                "bInfo": false,
-			   "bSort": true,
-                "aoColumns": [
+    oTable = $('#Maillist').dataTable({
+        "bJQueryUI": true,
+        "bInfo": false,
+        "bSort": true,
+        "aoColumns": [
                                     null,
                                     null,
                                     { "sSortDataType": "dom-checkbox" },
@@ -134,7 +134,6 @@
                                    null,
                                     null
                                 ]
-
-              });  
+    });
 
 }

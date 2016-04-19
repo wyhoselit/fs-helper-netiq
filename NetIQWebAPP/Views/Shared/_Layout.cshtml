@@ -1,4 +1,4 @@
-﻿<html class=main>
+﻿<html class="main">
 <head>
     <meta charset="utf-8" />
     <title>@ViewBag.Title</title>
@@ -13,46 +13,51 @@
     <div class="page">
         <!-- Prompt IE 6 users to install Chrome Frame. Remove this if you support IE 6.
        chromium.org/developers/how-tos/chrome-frame-getting-started -->
-        <div class="headerbanner header">&nbsp;
+        <div class="headerbanner header">
+            &nbsp;
         </div>
-        
         <div class="mainmenu">
             <div id="logindisplay">
-            @Html.Action("TSMCUser","Maillist")
+                @Html.Action("TSMCUser", "Maillist")
             </div>
-            
             <div class="menunav">
                 <ul id="menu">
-                    <li class="@((rd.GetRequiredString("controller") == "Home") ? "Menuselected" : "")">  @Html.ActionLink("Home", "Index", "Home")</li>
+                    <li class="@((rd.GetRequiredString("controller") == "Home") ? "Menuselected" : "")">
+                        @Html.ActionLink("Home", "Index", "Home")</li>
                     <li class="@((rd.GetRequiredString("action") == "Index" && rd.GetRequiredString("controller") == "Maillist") ? "Menuselected" : "")">@Html.ActionLink("Maillist", "Index", "Maillist")</li>
-		            @if ( ViewBag.isAdmin)
+                    @if (ViewBag.isAdmin)
                     {
-                    <li class="@((rd.GetRequiredString("action") == "Index" && rd.GetRequiredString("controller") == "Role") ? "Menuselected" : "")">@Html.ActionLink("Setting", "Index", "Role")</li>
+                        <li class="@((rd.GetRequiredString("action") == "Index" && rd.GetRequiredString("controller") == "Role") ? "Menuselected" : "")">@Html.ActionLink("Setting", "Index", "Role")</li>
                     }
-             <li><a href="@Href("~/Docs/FSMS說明.pdf")">Help</a></li>
+                    <li><a href="@Href("~/Docs/FSMS_Help.pdf")" target="_blank">Help</a></li>
                 </ul>
             </div>
         </div>
-
         <div id="main">
             @RenderBody()
         </div>
         <div id="footer">
-        @Html.Partial("_contact")
-         </div>
+            @Html.Partial("_contact")
+        </div>
         <div class="copyright">
             Copyright&copy; @DateTime.Now.Year 台灣積體電路製造股份有限公司 著作權所有
         </div>
     </div>
     <div id="error" class="error" style="display: none;">
     </div>
-    <div id="loading" style="display: none;" class="loading">&nbsp;
+    <div id="loading" style="display: none;" class="loading">
+        &nbsp;
     </div>
     <div id="ajax-panel" style="display: none;">
     </div>
     <div id="log" class="Log" style="display: none">
     </div>
     @Content.Script("Libs/jquery-1.7.2.min.js", Url)
+    <script type="text/javascript">
+        (function () {
+            $("#loading").show();
+        })();
+    </script>
     @RenderSection("Scripts", false)
     @Content.Script("Libs/jquery.log.js", Url)
     @Content.Script("Libs/modernizr-2.5.3.min.js", Url)
@@ -68,16 +73,15 @@
     <!-- end scripts -->
     <script language="javascript" type="text/javascript" charset="utf-8">
         $(document).ready(function () {
+            $("#loading").hide();
             if($(window).width() < 1000 )
             {
                 window.resizeTo( window.screen.availWidth,window.screen.availHeight);
                 window.moveTo(0,0);
             }
             @RenderSection("onReady", false)
-            });
-            
-            @RenderSection("onLineScripts", false)
+        });
+        @RenderSection("onLineScripts", false)
     </script>
-
 </body>
 </html>

@@ -10,11 +10,7 @@ namespace NetIQWebAPP.Models
             this.Objects = new List<QDBObject>();
         }
 
-        public int TypeID { get; set; }
-
-        public string Name { get; set; }
-
-        public int IconID { get; set; }
+        public Nullable<int> ComponentID { get; set; }
 
         public string Header1 { get; set; }
 
@@ -32,10 +28,13 @@ namespace NetIQWebAPP.Models
 
         public string Header8 { get; set; }
 
-        public Nullable<int> ComponentID { get; set; }
+        public int IconID { get; set; }
 
-        public Nullable<int> VTypeID { get; set; }
+        public string Name { get; set; }
 
         public virtual ICollection<QDBObject> Objects { get; set; }
+
+        public int TypeID { get; set; }
+        public Nullable<int> VTypeID { get; set; }
     }
 }

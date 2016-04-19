@@ -1,52 +1,139 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 
 namespace NetIQWebAPP.Models
 {
-    public class TopGroups
+    public partial class Event
     {
-        public TopGroups()
+        public virtual DateTime? DAckTime
         {
-            this.Groups = new List<TopGroup>();
-            this.Severities = new SeverityList().severity;
+            get
+            {
+                if (this.EventDetail.AckTime.HasValue)
+                {
+                    return Libs.UnixTimeStampToDateTime((double)this.EventDetail.AckTime);
+                }
+                else
+                    return null;
+            }
         }
 
-        public List<TopGroup> Groups { get; set; }
+        public virtual DateTime DFirstOccurTime
+        {
+            get
+            {
+                return Libs.UnixTimeStampToDateTime(this.EventDetail.FirstOccurTime);
+            }
+        }
 
-        public List<Severity> Severities { get; set; }
+        public virtual DateTime DLastOccurTime
+        {
+            get
+            {
+                return Libs.UnixTimeStampToDateTime(this.LastOccurTime);
+            }
+        }
+
+        public virtual DateTime? DModificationTime
+        {
+            get
+            {
+                return Libs.UnixTimeStampToDateTime(this.ModificationTime);
+            }
+        }
+
+        public virtual Severity MySev
+        {
+            get
+            {
+                return new SeverityList().severity.Single(
+                        s => s.Min <= Severity && s.Max >= Severity
+                    );
+            }
+        }
+
+        public virtual string StatusName
+        {
+            get
+            {
+                var thisstateName = String.Empty;
+
+                switch (this.Status)
+                {
+                    case 0:
+                        thisstateName = "未處理";
+                        break;
+
+                    case 1:
+                        thisstateName = "處理中";
+                        break;
+
+                    case 2:
+                        thisstateName = "已結案";
+                        break;
+                }
+                return thisstateName;
+            }
+        }
+    }
+
+    public class JobsStatus
+    {
+        public int? AckedEvents { get; set; }
+
+        public Severity AckedEventsStatus { get; set; }
+
+        public int? ClosedEvents { get; set; }
+
+        public Severity CloseEventsStatus { get; set; }
+
+        public string KSName { get; set; }
+
+        public string MachineName { get; set; }
+
+        public int MachineObjId { get; set; }
+
+        public int? OpenEvents { get; set; }
+
+        public Severity OpenEventsStatus { get; set; }
+
+        public int? Status { get; set; }
+
+        public int? TotalEvents { get; set; }
+
+        public Severity TotalEventsStatus { get; set; }
+    }
+
+    public class Machine
+    {
+        public Machine()
+        {
+            this.Events = new List<Event>();
+            this.Jobs = new List<Job>();
+        }
+
+        public int EventCount { get; set; }
+
+        [ForeignKey("MachineName")]
+        public virtual List<Event> Events { get; set; }
+
+        public int JobCount { get; set; }
+
+        [ForeignKey("MachObjID")]
+        public virtual List<Job> Jobs { get; set; }
+
+        public int MachObjID { get; set; }
+
+        public string Name { get; set; }
     }
 
     public class searchEvent
     {
+        private DateTime _endDate = DateTime.Now;
         private int _rootid;
         private DateTime _startDate = DateTime.Today;
-        private DateTime _endDate = DateTime.Now;
-
-        public int rootid
-        {
-            get
-            {
-                return _rootid;
-            }
-            set
-            {
-                _rootid = (value > 0) ? value : 1;
-            }
-        }
-
-        public DateTime StartDate
-        {
-            get
-            {
-                return _startDate;
-            }
-            set
-            {
-                _startDate = (value == DateTime.MinValue) ? _startDate.Date : value;
-            }
-        }
 
         public DateTime EndDate
         {
@@ -60,71 +147,65 @@ namespace NetIQWebAPP.Models
             }
         }
 
+        public int? MachObj { get; set; }
+
+        public int rootid
+        {
+            get
+            {
+                return _rootid;
+            }
+            set
+            {
+                _rootid = (value > 0) ? value : 1;
+            }
+        }
+
         public string SeverityName { get; set; }
 
-        public int? MachObj { get; set; }
+        public DateTime StartDate
+        {
+            get
+            {
+                return _startDate;
+            }
+            set
+            {
+                _startDate = (value == DateTime.MinValue) ? _startDate.Date : value;
+            }
+        }
+    }
+
+    public class serverJob
+    {
+        public int JobID { get; set; }
+
+        public string KSName { get; set; }
+
+        public int LastRunTime { get; set; }
+
+        public int MachineObjID { get; set; }
+
+        public int Status { get; set; }
     }
 
     public class Severity
     {
-        public string SeverityName { get; set; }
-
-        public string SeverityDisplay { get; set; }
-
-        public int Min { get; set; }
-
-        public int Max { get; set; }
+        public string BgColor { get; set; }
 
         public string Color { get; set; }
 
-        public string BgColor { get; set; }
-    }
+        public int Max { get; set; }
 
-    public class ViewJobsStatus
-    {
-        public ViewJobsStatus()
-        {
-            this.JobsStatus = new List<JobsStatus>();
-        }
+        public int Min { get; set; }
 
-        public int MachineObjId { get; set; }
+        public string SeverityDisplay { get; set; }
 
-        public string MachineName { get; set; }
-
-        public List<JobsStatus> JobsStatus { get; set; }
-    }
-
-    public class JobsStatus
-    {
-        public int MachineObjId { get; set; }
-
-        public string MachineName { get; set; }
-
-        public string KSName { get; set; }
-
-        public int? Status { get; set; }
-
-        public int? TotalEvents { get; set; }
-
-        public Severity TotalEventsStatus { get; set; }
-
-        public int? ClosedEvents { get; set; }
-
-        public Severity CloseEventsStatus { get; set; }
-
-        public int? AckedEvents { get; set; }
-
-        public Severity AckedEventsStatus { get; set; }
-
-        public int? OpenEvents { get; set; }
-
-        public Severity OpenEventsStatus { get; set; }
+        public string SeverityName { get; set; }
     }
 
     public class SeverityList
     {
-        public List<Severity> severity { get; set; }
-
         public SeverityList()
         {
             this.severity = new List<Severity>{
@@ -134,6 +215,8 @@ namespace NetIQWebAPP.Models
 				new Severity { SeverityName = "Diagnostic", SeverityDisplay = "診斷", Color = "#CC00CC" ,BgColor = "#FFC4FF",  Min =31, Max = 40}
 			};
         }
+
+        public List<Severity> severity { get; set; }
     }
 
     public class TopGroup
@@ -144,13 +227,13 @@ namespace NetIQWebAPP.Models
             this.Events = new List<Event>();
         }
 
-        public int ObjID { get; set; }
+        public List<Event> Events { get; set; }
 
         public string Name { get; set; }
 
-        public List<Machine> Servers { get; set; }
+        public int ObjID { get; set; }
 
-        public List<Event> Events { get; set; }
+        public List<Machine> Servers { get; set; }
 
         public int EventServer(string severity)
         {
@@ -163,36 +246,53 @@ namespace NetIQWebAPP.Models
         }
     }
 
+    public class TopGroups
+    {
+        public TopGroups()
+        {
+            this.Groups = new List<TopGroup>();
+            this.Severities = new SeverityList().severity;
+        }
+
+        public List<TopGroup> Groups { get; set; }
+
+        public List<Severity> Severities { get; set; }
+    }
+
     public class ViewEventList
     {
-        public int MachineObjectId { get; set; }
+        public ViewEventList()
+        {
+            this.Events = new List<Event>();
+        }
 
-        public string MachineName { get; set; }
+        public virtual List<Event> Events { get; set; }
 
         public int JobId { get; set; }
 
         public string KSName { get; set; }
 
-        public virtual List<Event> Events { get; set; }
+        public string MachineName { get; set; }
 
-        public ViewEventList()
+        public int MachineObjectId { get; set; }
+    }
+
+    public class ViewJobsStatus
+    {
+        public ViewJobsStatus()
         {
-            this.Events = new List<Event>();
+            this.JobsStatus = new List<JobsStatus>();
         }
+
+        public List<JobsStatus> JobsStatus { get; set; }
+
+        public string MachineName { get; set; }
+
+        public int MachineObjId { get; set; }
     }
 
     public class ViewServerList
     {
-        public int GroupID { get; set; }
-
-        public string GroupName { get; set; }
-
-        public virtual List<Machine> Servers { get; set; }
-
-        public virtual List<Event> Events { get; set; }
-
-        public virtual List<Job> Jobs { get; set; }
-
         public ViewServerList()
         {
             this.Servers = new List<Machine>();
@@ -219,21 +319,24 @@ namespace NetIQWebAPP.Models
             }
         }
 
-        public Severity getTopStatus(string mName, int? eventState)
+        public virtual List<Event> Events { get; set; }
+
+        public int GroupID { get; set; }
+
+        public string GroupName { get; set; }
+
+        public virtual List<Job> Jobs { get; set; }
+
+        public virtual List<Machine> Servers { get; set; }
+
+        public List<Event> getEvent(string kpname, string mName)
         {
             mName = (!string.IsNullOrEmpty(mName)) ? mName.ToUpper() : mName;
-            var te = this.Events
-                            .Where(e => e.MachineName.ToUpper() == mName && (e.Status == eventState || eventState == null))
-                            .OrderBy(e => e.Severity)
-                            .FirstOrDefault();
-
-            Severity sl = new Severity();
-            if (te != null)
-            {
-                sl = new SeverityList().severity.Single(s => s.SeverityName == te.MySev.SeverityName);
-            }
-
-            return sl;
+            var events = from e in this.Events
+                         where (e.KPName == kpname || kpname == null)
+                         && (e.MachineName.ToUpper() == mName || mName == null)
+                         select e;
+            return events.ToList();
         }
 
         public int getEventCount(string kpname, string mName, int? status)
@@ -248,35 +351,6 @@ namespace NetIQWebAPP.Models
             return events.ToList().Count;
         }
 
-        public List<Event> getEvent(string kpname, string mName)
-        {
-            mName = (!string.IsNullOrEmpty(mName)) ? mName.ToUpper() : mName;
-            var events = from e in this.Events
-                         where (e.KPName == kpname || kpname == null)
-                         && (e.MachineName.ToUpper() == mName || mName == null)
-                         select e;
-            return events.ToList();
-        }
-
-        public Severity getKSTopStatus(string kpname, string mName, int? status)
-        {
-            mName = (!string.IsNullOrEmpty(mName)) ? mName.ToUpper() : mName;
-            var te = this.Events
-                            .Where(e => (e.KPName == kpname || kpname == null))
-                            .Where(e => (e.MachineName.ToUpper() == mName || mName == null))
-                            .Where(e => (e.Status == status || status == null))
-                            .OrderBy(e => e.Severity)
-                            .FirstOrDefault();
-
-            Severity sl = new Severity();
-            if (te != null)
-            {
-                sl = new SeverityList().severity.Single(s => s.SeverityName == te.MySev.SeverityName);
-            }
-
-            return sl;
-        }
-
         public int getEventCount(string mName, int? status)
         {
             mName = (!string.IsNullOrEmpty(mName)) ? mName.ToUpper() : mName;
@@ -284,6 +358,15 @@ namespace NetIQWebAPP.Models
                          where (e.MachineName.ToUpper() == mName || mName == null)
                           && (e.Status == status || status == null)
                          select e;
+            return events.ToList().Count;
+        }
+
+        public int getEventMachine()
+        {
+            var events = from e in this.Events
+                         group e by new { MachineName = e.MachineName.ToUpper() }
+                             into g
+                             select new { g.Key.MachineName };
             return events.ToList().Count;
         }
 
@@ -347,123 +430,40 @@ namespace NetIQWebAPP.Models
             return mJobsStatus;
         }
 
-        public int getEventMachine()
+        public Severity getKSTopStatus(string kpname, string mName, int? status)
         {
-            var events = from e in this.Events
-                         group e by new { MachineName = e.MachineName.ToUpper() }
-                             into g
-                             select new { g.Key.MachineName };
-            return events.ToList().Count;
-        }
-    }
+            mName = (!string.IsNullOrEmpty(mName)) ? mName.ToUpper() : mName;
+            var te = this.Events
+                            .Where(e => (e.KPName == kpname || kpname == null))
+                            .Where(e => (e.MachineName.ToUpper() == mName || mName == null))
+                            .Where(e => (e.Status == status || status == null))
+                            .OrderBy(e => e.Severity)
+                            .FirstOrDefault();
 
-    public class Machine
-    {
-        public Machine()
-        {
-            this.Events = new List<Event>();
-            this.Jobs = new List<Job>();
-        }
-
-        public int MachObjID { get; set; }
-
-        public string Name { get; set; }
-
-        public int EventCount { get; set; }
-
-        public int JobCount { get; set; }
-
-        [ForeignKey("MachineName")]
-        public virtual List<Event> Events { get; set; }
-
-        [ForeignKey("MachObjID")]
-        public virtual List<Job> Jobs { get; set; }
-    }
-
-    public class serverJob
-    {
-        public int JobID { get; set; }
-
-        public string KSName { get; set; }
-
-        public int MachineObjID { get; set; }
-
-        public int Status { get; set; }
-
-        public int LastRunTime { get; set; }
-    }
-
-    public partial class Event
-    {
-        public virtual string StatusName
-        {
-            get
+            Severity sl = new Severity();
+            if (te != null)
             {
-                var thisstateName = String.Empty;
-
-                switch (this.Status)
-                {
-                    case 0:
-                        thisstateName = "未處理";
-                        break;
-
-                    case 1:
-                        thisstateName = "處理中";
-                        break;
-
-                    case 2:
-                        thisstateName = "已結案";
-                        break;
-                }
-                return thisstateName;
+                sl = new SeverityList().severity.Single(s => s.SeverityName == te.MySev.SeverityName);
             }
+
+            return sl;
         }
 
-        public virtual DateTime DFirstOccurTime
+        public Severity getTopStatus(string mName, int? eventState)
         {
-            get
-            {
-                return Libs.UnixTimeStampToDateTime(this.EventDetail.FirstOccurTime);
-            }
-        }
+            mName = (!string.IsNullOrEmpty(mName)) ? mName.ToUpper() : mName;
+            var te = this.Events
+                            .Where(e => e.MachineName.ToUpper() == mName && (e.Status == eventState || eventState == null))
+                            .OrderBy(e => e.Severity)
+                            .FirstOrDefault();
 
-        public virtual DateTime? DAckTime
-        {
-            get
+            Severity sl = new Severity();
+            if (te != null)
             {
-                if (this.EventDetail.AckTime.HasValue)
-                {
-                    return Libs.UnixTimeStampToDateTime((double)this.EventDetail.AckTime);
-                }
-                else
-                    return null;
+                sl = new SeverityList().severity.Single(s => s.SeverityName == te.MySev.SeverityName);
             }
-        }
 
-        public virtual DateTime DLastOccurTime
-        {
-            get
-            {
-                return Libs.UnixTimeStampToDateTime(this.LastOccurTime);
-            }
-        }
-
-        public virtual DateTime? DModificationTime
-        {
-            get
-            {
-                return Libs.UnixTimeStampToDateTime(this.ModificationTime);
-            }
-        }
-
-        public virtual Severity MySev
-        {
-            get
-            {
-                return new SeverityList().severity.Single(
-                        s => s.Min <= Severity && s.Max >= Severity
-                    );
-            }
+            return sl;
         }
     }
 }

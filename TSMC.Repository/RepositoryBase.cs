@@ -11,6 +11,18 @@ namespace TSMC.Repository
     {
         private C _DataContext;
 
+        public virtual bool AllowSerialization
+        {
+            get
+            {
+                return _DataContext.Configuration.ProxyCreationEnabled;
+            }
+            set
+            {
+                _DataContext.Configuration.ProxyCreationEnabled = !value;
+            }
+        }
+
         public virtual C DataContext
         {
             get
@@ -24,16 +36,26 @@ namespace TSMC.Repository
             }
         }
 
-        public virtual bool AllowSerialization
+        public void Dispose()
         {
-            get
+            if (DataContext != null) DataContext.Dispose();
+        }
+
+        public OperationStatus ExecuteStoreCommand(string cmdText, params object[] parameters)
+        {
+            var opStatus = new OperationStatus { Status = true };
+
+            try
             {
-                return _DataContext.Configuration.ProxyCreationEnabled;
+                //opStatus.RecordsAffected = DataContext.ExecuteStoreCommand(cmdText, parameters);
+                //TODO: [Papa] = Have not tested this yet.
+                opStatus.RecordsAffected = DataContext.Database.ExecuteSqlCommand(cmdText, parameters);
             }
-            set
+            catch (Exception exp)
             {
-                _DataContext.Configuration.ProxyCreationEnabled = !value;
+                OperationStatus.CreateFromException("Error executing store command: ", exp);
             }
+            return opStatus;
         }
 
         public virtual T Get<T>(Expression<Func<T, bool>> predicate) where T : class
@@ -135,28 +157,6 @@ namespace TSMC.Repository
             }
 
             return opStatus;
-        }
-
-        public OperationStatus ExecuteStoreCommand(string cmdText, params object[] parameters)
-        {
-            var opStatus = new OperationStatus { Status = true };
-
-            try
-            {
-                //opStatus.RecordsAffected = DataContext.ExecuteStoreCommand(cmdText, parameters);
-                //TODO: [Papa] = Have not tested this yet.
-                opStatus.RecordsAffected = DataContext.Database.ExecuteSqlCommand(cmdText, parameters);
-            }
-            catch (Exception exp)
-            {
-                OperationStatus.CreateFromException("Error executing store command: ", exp);
-            }
-            return opStatus;
-        }
-
-        public void Dispose()
-        {
-            if (DataContext != null) DataContext.Dispose();
         }
     }
 }

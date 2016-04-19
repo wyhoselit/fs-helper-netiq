@@ -1,32 +1,48 @@
 ﻿@{
-	ViewBag.Title = "FSMS - Maillist Setting";
+    ViewBag.Title = "FSMS - Maillist Setting";
 }
-
-	<div id = "tabs">
-	<ul>
-		<li><a class="tabref" href="#myMaillist" ref="@Url.Action("MyMaillist", "Maillist", new { })">我的訂閱</a></li>
-		@if (ViewBag.isAdmin)
-		{
-			<li><a class="tabref" href="#Maillist" ref="@Url.Action("Maillist", "Maillist", new { })">訂閱清單</a></li>
-			<li><a class="tabref" href="#DeptList" ref="@Url.Action("TSMCDEPT", "Maillist", new { })" >新增訂閱</a></li>
-			<li><a class="tabref" href="#Maillog" ref="@Url.Action("Maillog", "Maillist", new { })" >Mailling Log</a></li>
+<div id="tabs">
+    <ul>
+        <li><a class="tabref" href="#myMaillist" ref="@Url.Action("MyMaillist", "Maillist", new { })">
+            我的訂閱</a></li>
+        @if (ViewBag.isAdmin)
+        {
+            <li><a class="tabref" href="#Maillist" ref="@Url.Action("Maillist", "Maillist", new { })">
+                訂閱清單</a></li>
+            <li><a class="tabref" href="#DeptList" ref="@Url.Action("TSMCDEPT", "Maillist", new { })">
+                新增訂閱</a></li>
+            <li><a class="tabref" href="#Maillog" ref="@Url.Action("Maillog", "Maillist", new { })">
+                Mailling Log</a></li>
         }
-	</ul>
-		<div id="myMaillist" class="tabMain"></div>
-		<div id="Maillist"></div>
-		<div id="DeptList">
-			<div id = "deptable"></div>
-		</div>
-        <div id="Maillog"></div>
-	</div>
-
+    </ul>
+    <div id="myMaillist" class="tabMain">
+    </div>
+    <div id="Maillist">
+    </div>
+    <div id="DeptList">
+        <div id="deptable">
+        </div>
+    </div>
+    <div id="Maillog">
+    </div>
+</div>
 <div id="deptuser">
 </div>
-
-
+@section CSS{
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+    @Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+    @Content.CSS("DataTable/demo_table_jui.css", Url)
+}
+@section scripts{
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url)
+    @Content.Script("Libs/jquery.dataTables.min.js", Url)
+    <script type="text/javascript">
+        var updateMaillistUrl = '@Url.Action("UpdateMaillist")'
+    </script>
+    @Content.Script("script.mailling.js", Url)
+}
 @section onReady{
- 
-	
 	var $tabs = $('#tabs').tabs();
 	//get selected tab
 		function getSelectedTabIndex() {
@@ -47,9 +63,9 @@
 				});
 		//tab switching function
 				function loadTabFrame(tab, url) {
-			
+
 				if(url ){
-			   
+
 					if ($(tab).find("iframe").length == 0) {
 						var html = [];
 						html.push('<div id="tab_'+ tab.replace("#","") +'"  class="tabIframeWrapper insideLoading">');
@@ -58,20 +74,20 @@
 					}
 					callIframe(tab.replace("#","") , url, function(){
 								$('#tab_'+tab.replace("#","") ).removeClass('insideLoading');
-								
+
 						} );
 
 					return false;
 					}
 				}
 				//call Frame
-			 function callIframe(id ,url, callback) { 
+			 function callIframe(id ,url, callback) {
 					var height = 350;
 
 				$($('#tab_'+id )).html('<iframe id="m_' + id +'" frameborder="0" width="100%" height="'+ height + '"></iframe>');
 
 				$('iframe#m_'+id).attr('src', url);
-				$('iframe#m_'+id).load(function() 
+				$('iframe#m_'+id).load(function()
 				{
 					callback(this);
 				});
@@ -83,7 +99,7 @@
 			  url: url,
 			 success:function(data){
 					// successful request; do something with the data
-					 
+
 						$('#deptable').html(data);
 						 var oTableDept;
 
@@ -94,7 +110,7 @@
 						"bProcessing": true,
 						"bPaginate": false,
 						"bInfo": false,
-							"aoColumnDefs": [ 
+							"aoColumnDefs": [
 									{ "sWidth": "180px", "aTargets": [2] }
 								],
                         "aoColumns": [
@@ -107,29 +123,28 @@
 			  },
 			  error:function(){
 				// failed request; give feedback to user
-			
+
 				}
 			});
 
-			
 			}
 					  /* Add events */
 	$('#TSMCDeptTable tbody td.clickable').live('click', function () {
-		var deptid = $(this).attr("ref"); 
-		
-		//call deptusers  
+		var deptid = $(this).attr("ref");
+
+		//call deptusers
 		 var nTds = $(this);
 		var deptname = $(nTds[0]).text();
-		
+
 		$.ajax({
 			  type: 'POST',
 			  url: '@Url.Action("TSMCDeptUsers")',
-			  data: { 
+			  data: {
 						deptid: deptid
 						 },
 				success:function(data){
 					// successful request; do something with the data
-					   
+
 						$('#deptuser').html(data);
 						var oTableEMP;
 
@@ -138,7 +153,7 @@
 							"bJQueryUI": true,
 							"bProcessing": true,
 							"bInfo": false,
-							"aoColumnDefs": [ 
+							"aoColumnDefs": [
 								  { "sWidth": "70px", "aTargets": [ 2 ] }
 								],
                             "aoColumns": [
@@ -149,10 +164,9 @@
                                     null
                                 ]
 							}
-						  );  
-						  
+						  );
 
-						$('#deptuser').dialog({ 
+						$('#deptuser').dialog({
 														height: 530 ,
 														width: 900
 														});
@@ -161,25 +175,8 @@
 			  },
 			  error:function(){
 				// failed request; give feedback to user
-			
+
 				}
 			});
 	} );
-}
-@section CSS{
-	@Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)	
-	@Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
-    @Content.CSS("DataTable/demo_table_jui.css", Url)
-}
-@section scripts{
-	@Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
-	@Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url) 
-	@Content.Script("Libs/jquery.dataTables.min.js", Url)
-
-	<script type="text/javascript">
-		var updateMaillistUrl = '@Url.Action("UpdateMaillist")'
-	</script>
-	@Content.Script("script.mailling.js", Url)
-
-
 }

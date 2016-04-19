@@ -9,27 +9,26 @@ namespace TSMC.Repository
 {
     public interface IRoleRepository
     {
-        Role GetRole(int roleid);
-
-        List<Role> GetUserRoles(Employee e);
-
-        List<ViewRole> GetAllRole();
+        TSMC.Models.OperationStatus DBMaintenance();
 
         List<Role> GetActiveRole();
+
+        List<ViewRole> GetAllRole();
 
         TopGroups GetGroupList();
 
         QDBObject GetQDBObject(int objID);
 
+        Role GetRole(int roleid);
+
+        List<Employee> GetRoleEmp(int roleid);
+
         List<ViewMembers> GetTSMCDept(int roleid);
 
         List<ViewMembers> GetTSMCEmp(int roleid, string deptid);
 
-        List<Employee> GetRoleEmp(int roleid);
-
+        List<Role> GetUserRoles(Employee e);
         TSMC.Models.OperationStatus MemberUpdate(int roleid, string deptid, string empid, Boolean ischecked);
-        
-        TSMC.Models.OperationStatus DBMaintenance();
-
+        TSMC.Models.OperationStatus AddRole(Role role);
     }
 }

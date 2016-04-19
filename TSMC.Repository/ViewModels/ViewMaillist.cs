@@ -4,20 +4,14 @@ namespace TSMC.ViewModels
 {
     public class ViewMaillist
     {
-        private Maillist _maillist = new Maillist();
-        private Employee _employee = new Employee();
         private Department _dept = new Department();
+        private Employee _employee = new Employee();
+        private Maillist _maillist = new Maillist();
 
-        public virtual Maillist maillist
+        public virtual Department department
         {
-            get
-            {
-                return _maillist ?? new Maillist();
-            }
-            set
-            {
-                _maillist = value;
-            }
+            get { return _dept; }
+            set { _dept = value; }
         }
 
         public virtual Employee employee
@@ -32,10 +26,16 @@ namespace TSMC.ViewModels
             }
         }
 
-        public virtual Department department
+        public virtual Maillist maillist
         {
-            get { return _dept; }
-            set { _dept = value; }
+            get
+            {
+                return _maillist ?? new Maillist();
+            }
+            set
+            {
+                _maillist = value;
+            }
         }
     }
 }

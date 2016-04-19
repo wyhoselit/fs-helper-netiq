@@ -104,6 +104,12 @@
     </table>
 </div>
 @Html.Partial("_serverListPath")
+@section scripts{
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.dataTables.min.js", Url)
+    @Content.Script("Libs/FixedHeader.min.js", Url)
+    @Content.Script("webapp.js", Url)
+}
 @section onReady{
     function callIframe(id ,url, callback) { //, callback
             var height = 400;// $(window).height() - 500;
@@ -187,10 +193,4 @@
 	);
 	new FixedHeader( oTable );
 
-}
-@section scripts{
-    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
-    @Content.Script("Libs/jquery.dataTables.min.js", Url)
-    @Content.Script("Libs/FixedHeader.min.js", Url)
-    @Content.Script("webapp.js", Url)
 }

@@ -4,20 +4,25 @@ namespace TSMC.ViewModels
 {
     public class ViewMembers
     {
-        private RoleMember _roleMember = new RoleMember();
-        private Role _role = new Role();
-        private Employee _employee = new Employee();
         private Department _dept = new Department();
+        private Employee _employee = new Employee();
+        private Role _role = new Role();
+        private RoleMember _roleMember = new RoleMember();
+        public virtual Department department
+        {
+            get { return _dept; }
+            set { _dept = value; }
+        }
 
-        public virtual RoleMember roleMember
+        public virtual Employee employee
         {
             get
             {
-                return _roleMember ?? new RoleMember();
+                return _employee;
             }
             set
             {
-                _roleMember = value;
+                _employee = value;
             }
         }
 
@@ -33,22 +38,16 @@ namespace TSMC.ViewModels
             }
         }
 
-        public virtual Employee employee
+        public virtual RoleMember roleMember
         {
             get
             {
-                return _employee;
+                return _roleMember ?? new RoleMember();
             }
             set
             {
-                _employee = value;
+                _roleMember = value;
             }
-        }
-
-        public virtual Department department
-        {
-            get { return _dept; }
-            set { _dept = value; }
         }
     }
 }
