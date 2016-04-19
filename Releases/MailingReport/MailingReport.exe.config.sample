@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <configSections>
+    <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+  </configSections>
+  <appSettings>
+    <add key="SMTPServer" value="mailrelay.tsmc.com.tw" />
+    <add key="SMTPPort" value="25" />
+    <add key="SMTPUser" value="" />
+    <add key="SMTPPassword" value="" />
+    <add key="ReportUrl" value="http://fep-ap02/FSMS/home/RoleEvent" />
+    <add key="ReportUser" value="" />
+    <add key="ReportPassword" value="" />
+    <!--
+      [TYPE] for Report Type
+      [DATE] for Filter Date
+      [ROLE] for Role Name
+      -->
+    <add key="Subject" value="([ROLE]) FSMS [TYPE] Report - [DATE]" />
+    <add key="MailFrom" value="netiq@tsmc.com.tw" />
+    <add key="MailFromName" value="FSMS Report" />
+    <add key="MailTo" value="" />
+    <add key="MailToName" value="" />
+    <add key="errReportcmd" value="C:\sms.exe" />
+    <add key="errReportArgs" value="1 netiq [MESSAGE]" />
+  </appSettings>
+  <connectionStrings>
+    <add name="TSMCDBContext" connectionString="Data Source=localhost;                             Initial Catalog=FSMSDB;                             user id=netiq;password=netiq;" providerName="System.Data.SqlClient" />
+  </connectionStrings>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework">
+      <parameters>
+        <parameter value="Data Source=.\SQLEXPRESS; Integrated Security=True; MultipleActiveResultSets=True" />
+      </parameters>
+    </defaultConnectionFactory>
+  </entityFramework>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="EntityFramework" publicKeyToken="B77A5C561934E089" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.4.0.0" newVersion="4.4.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>

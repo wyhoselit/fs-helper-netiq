@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <setParameter name="IIS Web Application Name" value="預設的網站/FSMS" />
+  <setParameter name="TSMCDBContext-Web.config Connection String" value="Data Source=localhost;                             Initial Catalog=FSMSDB;MultipleActiveResultSets=True;user id=netiq;password=netiq;" />
+  <setParameter name="QDBContext-Web.config Connection String" value="Data Source=localhost;                             Initial Catalog=QDB;MultipleActiveResultSets=True;user id=netiq;password=netiq;" />
+</parameters>
