@@ -1,0 +1,117 @@
+** 2009/01/12
+*bug fix for target year with y var
+*bug fix for weeknum from 0 in some year
+/includes/util.get.asp
+
+
+** 2008/12/02
+** query change for performance
+/includes/util.get.asp
+/includes/util.print.asp
+
+
+** 2008/11/19
+includes/page_header.asp
+ - line 4 charset=utf8 -> chartset=big5
+include/util.print.asp
+ - line 585 khii < 5
+ - line 982 khii < 5
+
+** 2008/10/28
+includes\page_header.asp
+ -  line 60 Remove scriptTimeout=0
+includes\util.print.asp
+ + jobstatus print filter information
+
+**2008/04/16
+** new column to group_setting
+alter table [group_setting] add [group_unit] [varchar](50) NOT NULL DEFAULT ('%')
+** new trigger or year data
+install/update.080416.sql
+install/install.080416.sql
+l.asp
+includes/util.asp
+includes/util.get.asp
+
+**2008/04/15
+setting.asp
+gsetting.asp
+kpi.asp
+jobstatus.asp
+includes/util.print.asp
+includes/page_header.asp
+
+**2008/04/11
+getg.asp
+js/get_ks.js
+
+
+** 2008/04/10
+getkpi.asp
+khi.asp
+
+
+**2008/04/08
+** new column to kpi_setting
+alter table [kpi_setting] add [kpi_unit] [varchar](10) NOT NULL DEFAULT ('%')
+** new procedure
+checktables
+
+**2008/04/07
+includes/list.asp
+
+
+**2008/04/02
+setting.asp
+gsetting.asp
+l.asp
+install/02.table.kpi_setting.sql
+includes/util.get.asp
+includes/util.print.asp
+includes/page_header.asp
+includes/list.asp
+
+
+**2008/04/01
+includes/list.asp
+khi.asp
+kpi.asp
+includes/page_header.asp
+style/subSilver.css
+includes/SQL_Server_connection.asp
+
+
+**2008/03/31
+includes/util.get.asp
+includes/util.asp
+includes/util.asp
+js/get_ks.js
+
+
+**2008/03/27
+includes/util.asp
+includes/list.asp
+includes/util.get.asp **new
+includes/util.print.asp ** new
+inluces/global_util.asp
+style/formIE.css ** new
+style/subSilver.css
+includes/page_header.asp
+kpi.asp
+khi.asp
+gsetting.asp
+getkpi.asp
+setting.asp
+js/get_ks.js
+getkpi.asp
+
+
+** new column to kpi_setting
+alter table [kpi_setting] add [kpi_formula] [varchar](255) NOT NULL DEFAULT ('V')
+
+
+**2008/03/26
+s/login.asp
+config.xml
+includes/page_header.asp
+includes/util.asp

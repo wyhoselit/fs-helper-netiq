@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <db>
+    <qdb>QDB</qdb>
+    <fskpi>FSKPI</fskpi>
+    <server>localhost</server>
+    <port>1433</port>
+    <username>sa</username>
+    <password>mis!@#99</password>
+  </db>
+  <permit>
+    <authgroup>
+      <!--set <auth></auth> for kpi author, if no <auth /> define all user can edit kpi-->
+      <auth>netiqms/FSKPIAudit</auth>
+
+    </authgroup>
+    <viewgroup>
+      <!--set <view></view> for kpi viewer , if no <view /> define all user can view kpi
+	<view>CyberTan/83100 網路運作部</view>
+	<view>CyberTan/83000 資訊管理部</view>-->
+    </viewgroup>
+  </permit>
+</config>

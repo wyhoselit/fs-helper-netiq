@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="big5"?>
+<g>
+	<title>ERP MAC-EOU-CA Availability</title>
+	<search></search>
+	<replace></replace>
+	<top>10</top>
+	<warn>99</warn>
+	<viewAvailability>y</viewAvailability>
+	<viewTotal>n</viewTotal>
+	<viewServer>y</viewServer>
+	<viewUptimes>n</viewUptimes>
+	<dfrom></dfrom>
+	<dto></dto>
+	
+	<ks>
+		<kpname>Cybertan_PingMachine-ERP</kpname>
+	</ks>
+	<kslike>
+	</kslike>
+	<ds>
+	</ds>
+	<dslike>
+	</dslike>
+	
+</g>

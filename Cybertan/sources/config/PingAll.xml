@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="big5"?>
+<g>
+	<title>Ping Availability for All</title>
+	<search>PingMachine</search>
+	<replace></replace>
+	<top></top>
+	<warn>99</warn>
+	<viewAvailability>y</viewAvailability>
+	<viewTotal>y</viewTotal>
+	<viewServer>n</viewServer>
+	<viewUptimes>y</viewUptimes>
+	<dfrom>2007/04/01</dfrom>
+	<dto></dto>
+	
+	<ks>
+	</ks>
+	<kslike>
+	</kslike>
+	<ds>
+	</ds>
+	<dslike>
+		<legend>PingMachine%</legend>
+	</dslike>
+	
+</g>

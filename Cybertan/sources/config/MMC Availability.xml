@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="big5"?>
+<g>
+	<title>MMC Availability</title>
+	<search>Availability</search>
+	<replace>MMC Availability</replace>
+	<top>10</top>
+	<warn>99</warn>
+	<viewAvailability>y</viewAvailability>
+	<viewTotal>n</viewTotal>
+	<viewServer>n</viewServer>
+	<viewUptimes>n</viewUptimes>
+	<dfrom></dfrom>
+	<dto></dto>
+	
+	<ks>
+		<kpname>Web-RT_MMC</kpname>
+	</ks>
+	<kslike>
+	</kslike>
+	<ds>
+		<legend>Availability</legend>
+	</ds>
+	<dslike>
+	</dslike>
+	
+</g>

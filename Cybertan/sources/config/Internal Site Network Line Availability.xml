@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="big5"?>
+<g>
+	<title>Internal Site Network Line Availability</title>
+	<search>PingMachine</search>
+	<replace></replace>
+	<top>10</top>
+	<warn>99</warn>
+	<viewAvailability>y</viewAvailability>
+	<viewTotal>n</viewTotal>
+	<viewServer>n</viewServer>
+	<viewUptimes>n</viewUptimes>
+	<dfrom></dfrom>
+	<dto></dto>
+	
+	<ks>
+		<kpname>Cybertan_PingMachine-Router</kpname>
+	</ks>
+	<kslike>
+	</kslike>
+	<ds>
+	</ds>
+	<dslike>
+	</dslike>
+	
+</g>

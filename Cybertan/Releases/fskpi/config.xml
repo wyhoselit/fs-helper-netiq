@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <db>
+    <qdb>QDB</qdb>
+    <fskpi>FSKPI</fskpi>
+    <server>localhost</server>
+    <port>1433</port>
+    <username>sa</username>
+    <password>1qaz@WSX</password>
+  </db>
+  <permit>
+    <authgroup>
+      <!--set <auth></auth> for kpi author, if no <auth /> define all user can edit kpi-->
+    </authgroup>
+    <viewgroup>
+      <!--set <view></view> for kpi viewer , if no <view /> define all user can view kpi-->
+    </viewgroup>
+  </permit>
+  <installation>
+    <database>
+      <datafolder>C:\</datafolder>
+    </database>
+    <web>
+      <installfolder>D:\DB\fskpi</installfolder>
+      <virtualweb>kpi</virtualweb>
+    </web>
+  </installation>
+</config>
