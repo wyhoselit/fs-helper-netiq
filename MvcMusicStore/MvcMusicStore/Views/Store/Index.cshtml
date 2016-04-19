@@ -1,0 +1,28 @@
+﻿@model IEnumerable<MvcMusicStore.Models.Genre>
+
+@{
+    ViewBag.Title = "Store";
+}
+
+<h3>Browse Genres</h3>
+<p>
+    Select from @Model.Count()
+    genres:
+</p>
+<ul>
+    @foreach (var genre in Model)
+    {
+        
+//        Our links to the Browse page will need to pass a parameter, though, so we’ll use another overload of the Html.ActionLink method that takes three parameters:
+
+//1. Link text, which will display the Genre name
+//2. Controller action name (Browse)
+//3. Route parameter values, specifying both the name (Genre) and the value (Genre name)
+@*
+        <li> <a href="/Store/Browse?genre=@genre.Name">@genre.Name</a> </li>
+*@
+         
+        <li>@Html.ActionLink(genre.Name, "Browse", new{genre=genre.Name})</li>
+        
+        }
+</ul>

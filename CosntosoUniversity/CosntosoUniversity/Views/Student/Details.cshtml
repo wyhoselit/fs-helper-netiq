@@ -1,0 +1,65 @@
+﻿@model CosntosoUniversity.Models.Student
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Student</legend>
+
+    <div class="display-label">LastName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.LastName)
+    </div>
+
+    <div class="display-label">FirstMidName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FirstMidName)
+    </div>
+
+    <div class="display-label">EnrollmentDate</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.EnrollmentDate)
+    </div>
+</fieldset>
+
+@*
+This code loops through the entities in the Enrollments navigation property. 
+For each Enrollment entity in the property, 
+it displays the course title and the grade. 
+The course title is retrieved from the Course entity 
+that's stored in the Course navigation property 
+of the Enrollments entity. 
+*@
+
+<div class="display-label">
+    @Html.LabelFor(model => model.Enrollments)
+</div>
+<div class="display-field">
+    <table>
+        <tr>
+            <th>Course Tiltle</th>
+            <th>Grade</th>
+        </tr>
+        @foreach (var item in Model.Enrollments)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelitem => item.Course.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelitem => item.Grade)
+                </td>
+
+            </tr>
+        }
+
+    </table>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.PersonID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

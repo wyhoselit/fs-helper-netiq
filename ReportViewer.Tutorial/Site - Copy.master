@@ -1,0 +1,52 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <title></title>
+    <link href="~/Styles/Site.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        .style1
+        {
+            width: 112px;
+            height: 87px;
+        }
+    </style>
+</head>
+<body background="Styles/_img/backgr.gif">
+    <form runat="server">
+    <div>
+        <div class="header">
+        <div id="headerLogo">
+          <img alt="TSMC" class="style1" src="/ReportViewer.Tutorial/Styles/_img/tsmcLogoH.gif" />
+        </div>
+            <div class="headerLeft" >
+                <h1 style="color: #F50000">
+                   NetIQ Portal
+                </h1>
+                
+            <div id="headerLeftMenu">
+                <asp:LoginView ID="LoginView1"  runat="server" EnableViewState="false">
+                    <AnonymousTemplate>
+                        [ <a href="~/Account/Login.aspx" ID="HeadLoginStatus" runat="server">Log In</a> ]
+                    </AnonymousTemplate>
+                    <LoggedInTemplate>
+                        Welcome <span class="bold"><asp:LoginName ID="HeadLoginName" runat="server" /></span>!
+                        [ <asp:LoginStatus ID="HeadLoginStatus" runat="server" LogoutAction="Redirect" LogoutText="Log Out" LogoutPageUrl="~/"/> ]
+                    </LoggedInTemplate>
+                </asp:LoginView>
+            </div>
+            </div>
+        </div>
+        <div class="main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"/>
+        </div>
+    </div>
+    <div class="footer" style="background-image: url('http://localhost:49488/ReportViewer.Tutorial/Styles/_img/backgrFooter.gif'); background-repeat: repeat-x">
+        
+    </div>
+    </form>
+</body>
+</html>

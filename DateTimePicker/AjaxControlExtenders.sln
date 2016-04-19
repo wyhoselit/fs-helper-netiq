@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AjaxControlExtenders", "AjaxControlExtenders\AjaxControlExtenders.csproj", "{2A888A57-E9F1-4A37-9909-3A77B3E9F796}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SampleWebSite", "SampleWebSite\SampleWebSite.csproj", "{B63DE2E2-CFCA-4141-A41B-AD835E2C75AD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2A888A57-E9F1-4A37-9909-3A77B3E9F796}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A888A57-E9F1-4A37-9909-3A77B3E9F796}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A888A57-E9F1-4A37-9909-3A77B3E9F796}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A888A57-E9F1-4A37-9909-3A77B3E9F796}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B63DE2E2-CFCA-4141-A41B-AD835E2C75AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B63DE2E2-CFCA-4141-A41B-AD835E2C75AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B63DE2E2-CFCA-4141-A41B-AD835E2C75AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B63DE2E2-CFCA-4141-A41B-AD835E2C75AD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
