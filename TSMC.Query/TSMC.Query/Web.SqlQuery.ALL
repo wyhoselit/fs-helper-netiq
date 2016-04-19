@@ -1,0 +1,1176 @@
+<%
+' This contains functions that return sql queries and ado recordsets
+
+' not used
+Function EventQuery(viewID, sortby, filter_open, filter_acknowledged, filter_closed, parentEventID, machineObjID)
+	statusFilter = "AND (1 = 0 "
+	if filter_open Then
+		statusFilter = statusFilter & "OR (e.Status & 0xff = 0) "
+	End if
+	if filter_acknowledged Then
+		statusFilter = statusFilter & "OR (e.Status & 0xff = 1) "
+	End if
+	if filter_closed Then
+		statusFilter = statusFilter & "OR (e.Status & 0xff = 2) "
+	End if
+	statusFilter = statusFilter & ")"
+
+	if parentEventID = "" or IsNull(parentEventID) or parentEventID < 0 Then
+	   		parentFilter = "AND ParentEventID is Null"
+	else
+		parentFilter = "AND ParentEventID =" & parentEventID
+	End if
+	if machineObjID = -1 or machineObjID = "" then
+		machineFilter = ""
+	else
+		machineFilter = "AND MachineObjID="&machineObjID
+	End if
+	if (Len(sortby) > 0) Then
+		orderBy = " ORDER BY " & sortby
+	End if
+	szSql = "SELECT distinct e.Status as RealStatus, JobID, EventID, MachineObjID, EventMsg, KPName, LastOccurTime, MachineName, Status = CASE e.Status&3 WHEN 0 THEN 'Open' WHEN 1 THEN 'Ack' WHEN 2 THEN 'Closed' END, Severity, ParentEventID, Occurrence, ChildComment FROM dbo.Event e,dbo.ViewServerObject V WHERE V.ViewID=" & viewid & " AND V.SrvObjID = e.RootSrvObjID " & parentFilter & " AND e.Status&0x80000000=0 " & statusFilter & machineFilter & orderBy
+	EventQuery = szSql
+End Function
+
+' not used
+Function CachedEventQuery(viewid)
+' english needs to be removed for internationalization
+	Dim szSql
+	szSql = "SELECT distinct e.Status as RealStatus, JobID, EventID, MachineObjID, EventMsg, KPName, LastOccurTime, MachineName, Status = CASE e.Status&3 WHEN 0 THEN 'Open' WHEN 1 THEN 'Ack' WHEN 2 THEN 'Closed' END, Severity, ParentEventID, Occurrence, ChildComment FROM dbo.Event E,dbo.ViewServerObject V WHERE V.ViewID=" & viewid & " AND V.SrvObjID = E.RootSrvObjID and E.Status & 0x80000000<>0x80000000"
+'Response.write szSql
+	CachedEventQuery = szSql
+End Function
+
+' not used
+Function CachedObjectQuery(viewid, rootid)
+	Dim szSql
+	szSql = "SELECT O.ObjID, O.RootSrvObjID, O.Name, O.TypeID, O.RootMachineObjID, O.Status, O.C1EventCount, O.C2EventCount, O.C3EventCount, O.C4EventCount, O.JobCount, O.ModificationTime, O.RootMachineObjID, O.String1 FROM Object O, ViewHierarchy v where O.ObjID=v.ObjID and O.Status & 0x08000000<>0x08000000 and v.ViewID="&viewID&" and v.ParentObjID="&rootID
+	CachedObjectQuery = szSql
+End Function
+
+' returns everything under a server
+' currently used, but to be replaced by ChildrenServerDetailQuery
+' sam seems to have written a more efficient sp.. need to look at that
+'ENG193555 [Diwakar]: Return SQL query only when srvObjID and srvObjID is valid number
+Function CachedServerDetailQuery(viewid, srvObjID)
+	if IsNumeric (nViewID) and (Len(srvObjID) > 0 and IsNumeric (srvObjID)) then
+		Dim szSql
+		szSql = "SELECT o.ObjID, o.Name, o.TypeID, o.Status, o.String1, o.String2, o.String3, o.String4, o.String5, o.String6, o.String7, o.String8, o.RootMachineObjID, o.RootSrvObjID, v.ParentObjID from Object o, ViewHierarchy v where o.ObjID = v.ObjID and v.ViewID=" & viewid & " AND o.RootMachineObjID in (SELECT RootMachineObjID from Object o where o.ObjID=" & srvObjID & ")" 
+	'Response.write szSql
+		CachedServerDetailQuery = szSql
+	End IF
+End Function
+
+' returns the details of all the items under an object
+'ENG193555 [Diwakar]: Return SQL query only when nViewID and nParentObjID is valid number
+Function ChildrenServerDetailQuery(ByVal nViewID, ByVal nParentObjID)
+	if IsNumeric (nViewID) and (Len(nParentObjID) > 0 and IsNumeric (nParentObjID)) then
+		Dim szSql
+		szSql = "SELECT o.ObjID, o.Name, o.TypeID, o.Status, o.String1, o.String2, o.String3, o.String4, o.String5, o.String6, o.String7, o.String8, o.RootMachineObjID, o.RootSrvObjID, v.ParentObjID from Object o, ViewHierarchy v where o.ObjID = v.ObjID and v.ViewID=" & nViewID & " AND v.ParentObjID=" & nParentObjID
+		ChildrenServerDetailQuery = szSql
+	End IF
+End Function
+
+Function CachedObjectTypeQuery(nTypeID)
+	Dim szSql
+	szSql = "SELECT t.TypeID, t.Name, t.Header1, t.Header2, t.Header3, t.Header4, t.Header5, t.Header6, t.Header7, t.Header8 FROM ObjectType t WHERE t.TypeID=" & nTypeID
+	CachedObjectTypeQuery = szSql
+End Function
+
+' ### used intensively
+Function CachedParentEventQuery(viewid)
+	Dim szSql
+	szSql = "SELECT distinct E.Status, E.Status & 0x40000000 as EventCommentExists, JobID, EventID, MachineObjID, EventMsg, KPName, LastOccurTime, MachineName, Severity, ParentEventID, Occurrence, ChildComment FROM dbo.Event E,dbo.ViewServerObject V WHERE V.SrvObjID = E.RootSrvObjID and E.Status & 0x80000000<>0x80000000 and ParentEventID IS NULL and V.ViewID=" & viewid
+	CachedParentEventQuery = szSql
+End Function
+
+' ### used intensively
+Function CachedChildrenEventQuery(viewid, parentEventID)
+	Dim szSql
+' Since where querying for children, we don't know to join vs the view table
+' don't erase this query, since we may need it if we revert to custom subviews which
+' only display children events
+'	szSql = "SELECT distinct E.Status, E.Status & 0x40000000 as EventCommentExists, JobID, EventID, MachineObjID, EventMsg, KPName, LastOccurTime, MachineName, Severity, ParentEventID, Occurrence, ChildComment FROM dbo.Event E,dbo.ViewServerObject V WHERE V.SrvObjID = E.RootSrvObjID and E.Status & 0x80000000<>0x80000000 and ParentEventID=" & ParentEventID & " and V.ViewID=" & viewid
+	szSql = "SELECT distinct E.Status, E.Status & 0x40000000 as EventCommentExists, JobID, EventID, MachineObjID, EventMsg, KPName, LastOccurTime, MachineName, Severity, ParentEventID, Occurrence, ChildComment FROM dbo.Event E WHERE E.Status & 0x80000000<>0x80000000 and ParentEventID=" & ParentEventID
+	CachedChildrenEventQuery = szSql
+End Function
+
+'ENG193540 [Diwakar]: Return SQL query only when nEventID is valid number
+Function CachedEventDetailQuery(nEventID)
+	if IsNumeric (nEventID) then
+		Dim szSql
+		'szSql = "select e.EventID, e.ParentEventID, e.JobID, e.MachineName, e.Status, e.Severity, e.LastOccurTime, e.KPName, e.EventMsg, e.Occurrence, d.FirstOccurTime, d.TypeObjName, d.Comment, AgentMsg = Case WHEN AgentMsgshort IS NULL Then AgentMsglong ELSE AgentMsgshort end from Event e, EventDetail d where e.EventID=d.EventID and e.EventID=" & nEventID
+		szSql = "select e.EventID, e.ParentEventID, e.JobID, e.MachineName, e.Status, e.Severity, e.LastOccurTime, e.KPName, e.EventMsg, e.Occurrence, e.DepJobID, d.FirstOccurTime, d.TypeObjName, d.Comment, AgentMsg = Case WHEN AgentMsgshort IS NULL Then AgentMsglong ELSE AgentMsgshort end from Event e, EventDetail d where e.EventID=d.EventID and e.EventID=" & nEventID
+		CachedEventDetailQuery = szSql
+	End IF
+End Function
+
+' used to sort by job status
+Function GetJobStatusSort()
+	szSortStatus = "SortStatus = case (j.Status&0xff) when 0 Then 0  when 1 Then 4 when 2 then 5 when 4 then 2 when 8 then 7 when 16 then 8 when 32 then 7 when 64 then 3 when 128 then 1 else 10 END"
+	GetJobStatusSort = szSortStatus
+End Function
+
+' ### used intensively
+Function CachedParentJobQuery(nViewID)
+	Dim szSql, szSortStatus
+' j is parentJob, jj is childjob
+	szSortStatus = GetJobStatusSort
+	szSql = "select distinct " & szSortStatus & ", j.JobID, j.KSName, j.Status, SUSER_SNAME(j.SubmitUserID) as UserName, j.SubmitTime, j.PauseTime, j.ChildCount from Job j, Job jj, JobObject o, ViewServerObject v where jj.JobID=o.JobID and o.RootSrvObjID=v.SrvObjID and jj.ParentJobID=j.JobID and j.Status&0x08000000=0 and v.ViewID=" & nViewID
+	CachedParentJobQuery = szSql & GetJobStatusFilterString()
+End Function
+
+' ### used intensively
+Function CachedChildrenJobQuery(nViewID, nParentJobID)
+	Dim szSql, szSortStatus
+	szSortStatus = GetJobStatusSort
+	szSql = "select distinct " & szSortStatus & ", j.JobID, j.KSName, j.Status, UserName=SUSER_SNAME(j.SubmitUserID), j.SubmitTime, j.PauseTime, e.EventID, o.Name from dbo.Job j left outer join dbo.Event e on j.JobID=e.JobID, Object o, ViewServerObject v WHERE j.MachineObjID=v.MachObjID and o.ObjID=j.MachineObjID and e.ParentEventID IS NULL and j.Status&0x08000000=0 and v.ViewID=" & nViewID & " and j.ParentJobID=" & nParentJobID 
+	CachedChildrenJobQuery = szSql & GetJobStatusFilterString()
+End Function
+
+Function CachedParentObjIDQuery(nViewID, nObjID)
+	Dim szSql
+	szSql = "select v.ParentObjID from ViewHierarchy v where v.ViewID=" & nViewID & " and v.ObjID=" & nObjID
+	CachedParentObjIDQuery = szSql
+End Function
+
+Function CachedParentObjIDAndNameQuery(nViewID, nObjID)
+	Dim szSql
+	szSql = "select v.ParentObjID, o.Name from ViewHierarchy v, Object o where v.ObjID=o.ObjID and v.ViewID=" & nViewID & " and v.ObjID=" & nObjID
+	CachedParentObjIDAndNameQuery = szSql
+End Function
+
+' nJobID must be a child job
+Function CachedEventIDFromJobIDQuery(nJobID)
+	Dim szSql
+	szSql = "select DISTINCT e.ParentEventID as EventID, e.JobID,  CASE J.NodeID When NULL THEN NULL ELSE dbo.fnGetObjNameFromID(J.NodeID) END as NodeName from Event e, Job J where ISNULL(e.DepJobID,e.JobID) = J.JobID And e.ParentEventID IS NOT NULL  AND e.Status & 0x80000000 <> 0x80000000 AND e.JobID=" & nJobID
+	'szSql = "select e.EventID, e.JobID,  dbo.fnGetObjNameFromID(J.NodeID) as NodeName from Event e, Job J where e.DepJobID = J.JobID or e.JobID = "& nJobID
+	'szSql = "select e.EventID from Event e where e.JobID=" & nJobID
+	CachedEventIDFromJobIDQuery = szSql
+End Function
+
+' not used, replaced by srvobjidfromnamequery
+' joe: modified to handle Unix machines
+Function ObjIDFromNameQuery(szName)
+	Dim szSql
+	szSql = "select o.ObjID from Object o, fnListAllMachineType(0) f where (o.TypeID=f.TypeID) and o.Name='" & szName & "'"
+	ObjIDFromNameQuery = szSql
+End Function
+
+Function ParentJobIDFromChildJobIDQuery(nChildJobID)
+	Dim szSql
+	szSql = "select j.ParentJobID from Job j where j.JobID=" & nChildJobID
+	ParentJobIDFromChildJobIDQuery = szSql
+End Function
+
+Function GetHostPrefBySectionQuery(szUser, szSectionName)
+	Dim szSql
+	szSql = "GetPrefBySection NULL, '" & Replace(szUser, "'", "''") & "', '" & szSectionName & "'"
+'	szSql = "GetPrefBySection NULL, '" & szUser & "', '" & szSectionName & "'"
+	GetHostPrefBySectionQuery = szSql
+End Function
+
+Function ViewIDFromViewNameQuery(szName)
+	Dim szSql
+	szName = Replace(szName, "'", "''")
+	szSql = "select v.ViewID from Views v where v.Name='" & szName & "'"
+'Response.write szSql
+	ViewIDFromViewNameQuery = szSql
+End Function
+
+Function ViewNameFromViewIDQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select v.Name from Views v where v.ViewID=" & nViewID
+	ViewNameFromViewIDQuery = szSql
+End Function
+
+Function RootIDQuery(nViewID)
+	Dim szSql
+	szSql = "select v.ObjID from ViewHierarchy v where v.ParentObjID IS NULL and v.ViewID=" & nViewID
+	RootIDQuery = szSql
+End Function
+
+' nObjID is the rootid
+Function ExistingGroupsQuery(nViewID, nObjID)
+	Dim szSql
+	szSql = "SELECT o.ObjID, o.Name from Object o, ViewHierarchy v where o.ObjID=v.ObjID and o.TypeID=1 and o.Status & 0x08000000<>0x08000000 and v.ViewID=" & nViewID & " and v.ParentObjID=" & nObjID
+	ExistingGroupsQuery = szSql
+End Function
+
+Function ChildrenCountQuery(nObjID)
+	Dim szSql
+	szSql = "select COUNT(*) as ChildrenCount from ViewHierarchy v where v.ParentObjID = " & nObjID
+	ChildrenCountQuery = szSql
+End Function
+
+' nObjID is the Parent Object, which may be empty
+Function ObjectTreeQuery(ByVal nViewID, ByVal nObjID)
+	Dim szSql
+	if nObjID > 0 Then
+' select only items that have a group as a parent		
+		szSql = "select o.ObjID, o.Name, o.TypeID, v.IconID, o.RootMachineObjID from Object o, Object p, ViewHierarchy v where o.ObjID=v.ObjID and v.ParentObjID=p.ObjID and p.TypeID=1 and o.Status & 0x08000000<>0x08000000 and v.ViewID=" & nViewID & " and v.ParentObjID=" & nObjID & " ORDER BY o.Name" 
+	else
+' select the top level object in the view
+		szSql = "select o.ObjID, o.Name, o.TypeID, v.IconID, o.RootMachineObjID from Object o, ViewHierarchy v where o.ObjID=v.ObjID and v.ParentObjID IS NULL and v.ViewID=" & nViewID
+	End if
+	ObjectTreeQuery = szSql
+End Function
+
+' todo: use FetchServerCntByViewIDQuery instead
+Function GetServerCntByViewIDQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select COUNT(distinct v.SrvObjID) as ServerCount from dbo.ViewServerObject v where v.ViewID=" & nViewID
+	GetServerCntByViewIDQuery = szSql
+End Function
+
+Function GetSevereEventCountByViewIDQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "GetSevereEventCountByViewID " & nViewID
+	GetSevereEventCountByViewIDQuery = szSql
+End Function
+
+Function GetComputersWithSevereEventsCountQuery(ByVal nViewID)
+	Dim szSql
+'	szSql = "select COUNT(distinct(pse.RootSrvObjID)) as ComputersWithServerEvents from PortalSeverityEventSummary pse, GlobalPref g, ViewServerObject v where v.SrvObjID=pse.RootSrvObjID and pse.SeverityLevel<g.val and g.name='GPREF_C1SEVERITY_MAX' and pse.SeverityCount>0 and v.ViewID=" & nViewID
+	szSql = "GetComputersWithSevereEvtCnt " & nViewID
+	GetComputersWithSevereEventsCountQuery = szSql
+End Function
+
+' used in computerlist.asp
+Function FetchSevEvtSummaryByViewIDQuery(ByVal nViewID, ByVal nObjID)
+	Dim szSql
+	szSql = "FetchSevEvtSummaryByViewID " & nViewID & ", " & nObjID
+	FetchSevEvtSummaryByViewIDQuery = szSql
+End Function
+
+Function FetchJobSummaryByViewIDQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "FetchJobSummaryByViewID " & nViewID & ", NULL"
+	FetchJobSummaryByViewIDQuery = szSql
+End Function
+
+Function FetchMasterEvtSummaryByViewIDQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "FetchMasterEvtSummaryByViewID " & nViewID & ", NULL"
+	FetchMasterEvtSummaryByViewIDQuery = szSql
+End Function
+
+Function FetchSeverityEvtSummaryByViewIDQuery(ByVal nViewID, ByVal nRootSrvObjID)
+	Dim szSql
+	if Len(nRootSrvObjID) = 0 Then
+		nRootSrvObjID = "NULL"
+	End if
+	szSql = "FetchSevEvtSummaryByViewID " & nViewID & ", " & nRootSrvObjID
+	FetchSeverityEvtSummaryByViewIDQuery = szSql
+End Function
+
+Function FetchServerCntByViewIDQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "FetchServerCntByViewID " & nViewID
+	FetchServerCntByViewIDQuery = szSql
+End Function
+
+Function ViewsQuery()
+	Dim szSql
+	szSql = "select v.ViewID, v.Name from Views v order by v.ViewID"
+	ViewsQuery = szSql
+End Function
+
+Function ParentEventCountQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select COUNT(*) as EventCount from Event e, ViewServerObject v where e.RootSrvObjID = v.SrvObjID and e.Status&0x80000000=0 and e.ParentEventID IS NULL and v.ViewID=" & nViewID 
+	ParentEventCountQuery = szSql & GetEventStatusFilterString("")
+End Function
+
+Function ChildrenEventCountQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select COUNT(*) as EventCount from Event e, ViewServerObject v where e.RootSrvObjID = v.SrvObjID and e.Status&0x80000000=0 and e.ParentEventID IS NOT NULL and v.ViewID=" & nViewID
+	ChildrenEventCountQuery = szSql & GetEventStatusFilterString("")
+End Function
+
+Function ParentJobCountQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select COUNT(distinct j.JobID) as JobCount from Job j, Job jj, JobObject jo, ViewServerObject v where jj.ParentJobID = j.JobID and jj.JobID = jo.JobID and jo.RootSrvObjID = v.SrvObjID and j.Status&0x08000000=0 and v.ViewID=" & nViewID
+	ParentJobCountQuery = szSql & GetJobStatusFilterString()
+End Function
+
+' This is deadlocking problems
+Function ChildJobCountQueryOld(ByVal nViewID)
+	Dim szSql
+	szSql = "select COUNT(distinct j.JobID) as JobCount from Job j, JobObject jo, ViewServerObject v where j.JobID = jo.JobID and jo.RootSrvObjID = v.SrvObjID and j.Status&0x08000000=0 and v.ViewID=" & nViewID
+	ChildJobCountQuery = szSql & GetJobStatusFilterString()
+End Function
+
+Function ChildJobCountQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select COUNT(distinct j.JobID) as JobCount from Job j(NOLOCK), JobObject jo(NOLOCK), ViewServerObject v(NOLOCK) where j.JobID = jo.JobID and jo.RootSrvObjID = v.SrvObjID and j.Status&0x08000000=0 and v.ViewID=" & nViewID
+	ChildJobCountQuery = szSql & GetJobStatusFilterString()
+End Function
+
+
+' Used in ComputerList.asp to get breadcrumb
+Function ParentObjectQuery(ByVal nViewID, ByVal nObjID)
+	Dim szSql
+	szSql = "select o.Name, o.ObjID from Object o, ViewHierarchy v where o.ObjID=v.ParentObjID and v.ViewID=" & nViewID & " and v.ObjID=" & nObjID
+	ParentObjectQuery = szSql
+End Function
+
+Function ObjectNameQuery(ByVal nObjID)
+	Dim szSql
+	szSql = "select o.Name from Object o where o.ObjID=" & nObjID
+	ObjectNameQuery = szSql
+End Function
+
+Function CreateServerGroupQuery(ByVal nViewID, ByVal szGrpName, ByVal nParentObjID)
+	Dim szSql
+	szGrpName = Replace(szGrpName, "'", "''")
+	szSql = "SET NOCOUNT ON DECLARE @grpobjid int, @rc int exec @rc = CreateServerGroup " & nViewID & ", @grpobjid out, '" & szGrpName & "', " & nParentObjID & ", '', '', '', '', '', '', '', '' select @grpobjid as 'GrpObjID', @rc as 'rc'"
+'	Response.write szSql
+	CreateServerGroupQuery = szSql
+End Function
+
+Function GroupExistsQuery(ByVal nViewID, ByVal szGrpName, ByVal nParentObjID)
+	Dim szSql
+	szGrpName = Replace(szGrpName, "'", "''")
+	szSql = "select o.ObjID from Object o, ViewHierarchy v where o.TypeID=1 and o.ObjID=v.ObjID and o.Status & 0x8000000=0 and v.ParentObjID=" & nParentObjID & " and o.Name='" & szGrpName & "'"
+	GroupExistsQuery = szSql
+End Function
+
+' This crashes the web server going against SQL 7 sp3.  Probably the query is too long resulting in buffer overflow
+Function AncestorGroupsRecordsetOld(ByVal nViewID, ByVal szObjIDs)
+	objIDArray = Split(szObjIDs, ",")
+	szInsert = ""
+	for i = LBound(objIDArray) to UBound(objIDArray)
+		szObjID = Trim(objIDArray(i))
+		szInsert = szInsert & " INSERT INTO #objectstoprocess(ObjID) VALUES(" & szObjID & ")" 
+	next
+	szQuery = "SET NOCOUNT ON DECLARE @viewid int SELECT @viewid = " & nViewID
+	szQuery = szQuery & " DECLARE @objectstoprocesscnt int CREATE TABLE #objectstoprocess(ObjID int) CREATE TABLE #parentgroups(ObjID int) CREATE TABLE #ancestorgroups(ObjID int)"
+	szQuery = szQuery & szInsert
+
+
+	szQuery = szQuery & " INSERT into #parentgroups  select SrvObjID from ViewServerObject v where v.ViewID = @viewid AND ((v.MachObjID IS NULL AND v.SrvObjID in (select ObjID from #objectstoprocess)) OR (v.MachObjID in (select ObjID from #objectstoprocess))) TRUNCATE TABLE #objectstoprocess INSERT into #objectstoprocess   select ObjID FROM #parentgroups TRUNCATE TABLE #parentgroups  INSERT INTO #parentgroups  select o.ObjID from #objectstoprocess o, Object b where b.ObjID = o.ObjID and b.TypeID = 1	"
+
+
+	szQuery = szQuery & " SELECT @objectstoprocesscnt = COUNT(*) FROM #objectstoprocess WHILE (@objectstoprocesscnt > 0) BEGIN  INSERT INTO #parentgroups(ObjID)    SELECT DISTINCT(v.ParentObjID)       FROM ViewHierarchy v, #objectstoprocess o, Object b      WHERE v.ViewID = @viewid        AND o.ObjID = v.ObjID	AND v.ParentObjID IS NOT NULL		AND v.ParentObjID = b.ObjID 	AND b.TypeID = 1 AND v.ParentObjID not in	  (SELECT ObjID FROM #ancestorgroups)  INSERT INTO #ancestorgroups(ObjID)    SELECT ObjID FROM #parentgroups  TRUNCATE TABLE #objectstoprocess  INSERT INTO #objectstoprocess    SELECT ObjID FROM #parentgroups  TRUNCATE TABLE #parentgroups  SELECT @objectstoprocesscnt = COUNT(*) FROM #objectstoprocess END DELETE FROM #ancestorgroups  WHERE ObjID in    (SELECT v.ObjID FROM ViewHierarchy v WHERE v.ViewID = @viewid and v.ParentObjID IS NULL) SELECT distinct(ObjID) FROM #ancestorgroups"
+	Set oRecordset = GetUncachedRecordset(szQuery)
+'Response.write szQuery
+'Response.flush
+'Response.write "<p>"
+'Response.end
+	Set AncestorGroupsRecordset = oRecordset
+End Function
+
+' returns a recordset that contains the ancestor groups of the objects
+' szObjIDs looks like "34,35,106"
+Function AncestorGroupsRecordset(ByVal nViewID, ByVal szObjIDs)
+' create a guid
+	szQuery = "SELECT newid = NEWID()"
+	Set oRecordset = GetUncachedRecordset(szQuery)
+	szGuid = oRecordset("newid")
+	oRecordset.Close
+' insert the input objids into a table
+	objIDArray = Split(szObjIDs, ",")
+	szInsert = ""
+	for i = LBound(objIDArray) to UBound(objIDArray)
+		szObjID = Trim(objIDArray(i))
+		szQuery = "WebInsertAncestorGroup " & szObjID & ", '" & szGuid & "'"
+		GetUncachedRecordset(szQuery)
+	next
+' finally, fetch the ancestor groups
+	szQuery = "WebFetchAncestorGroups " & nViewID & ", '" & szGuid & "'"
+	Set oRecordset = GetUncachedRecordset(szQuery)
+'Response.write szQuery
+'Response.flush
+'Response.write "<p>"
+'Response.end
+	Set AncestorGroupsRecordset = oRecordset
+End Function
+
+' ### used intensively
+Function ComputerListQuery(ByVal nViewID, ByVal nRootID, ByVal szSortBy)
+	Dim szSql, szCondition, szOrderBy
+	szCondition = ""
+	szOrderBy = ""
+	if Session("computerlist_severity_severe") = true or Session("computerlist_severity_warning") = true or Session("computerlist_severity_informational") = true or Session("computerlist_severity_diagnostic") = true Then
+		szCondition = szCondition & " AND (1=0"
+		if Session("computerlist_severity_severe") = true Then
+			szCondition = szCondition & " OR TotSevere > 0"
+		End if
+		if Session("computerlist_severity_warning") = true Then
+			szCondition = szCondition & " OR TotWarning > 0"
+		End if
+		if Session("computerlist_severity_informational") = true Then
+			szCondition = szCondition & " OR TotInformation > 0"
+		End if
+		if Session("computerlist_severity_diagnostic") = true Then
+			szCondition = szCondition & " OR TotDiagnostic > 0"
+		End if
+		szCondition = szCondition & ")"
+	End if
+'Response.write Session("computerlist_objids")
+' FlatList: 2 = hide groups
+	if Session("FlatList") = 2 Then
+		nRootID = -1
+	End if
+
+	szComputers = Session("computerlist_computers")
+	szObjIDs = Session("computerlist_objids")
+'	if Len(szComputers) > 0 Then
+	if Len(szObjIDs) > 0 Then
+'		szComputerArray = Split(szComputers, ",")
+' handle group filtering
+		szAncestorGroups = ""
+		Set oRecordset = AncestorGroupsRecordset(nViewID, szObjIDs)
+		While not oRecordset.EOF
+			szAncestorGroup = oRecordset("ObjID")
+			szAncestorGroups = CreateCommaDelimitedString(szAncestorGroups, szAncestorGroup)
+			oRecordset.MoveNext
+		Wend
+		oRecordset.Close
+'		Response.write Err.Number & ": " & Err.Description
+'		Response.flush
+		szCondition = szCondition & " AND (("
+' groups that have children who are included here
+		szCondition = szCondition & " O.TypeID = 1 " 
+		if Len(szAncestorGroups) > 0 Then
+			szCondition = szCondition & " AND O.ObjID IN (" & szAncestorGroups & ") "
+		else
+' get rid of all the groups
+			szCondition = szCondition & " AND O.TypeID != 1 "
+		End if
+		szCondition = szCondition & ")"
+' machine clause here
+		szCondition = szCondition & " OR (O.RootMachineObjID IN (" & szObjIDs & "))"
+' parent group clause here
+		szCondition = szCondition & " OR (V.ParentObjID IN (" & szObjIDs & "))"
+		szCondition = szCondition & ")"
+'		Response.write szAncestorGroups
+'		szCondition = szCondition & " AND (O.TypeID = 1 or O.RootMachineObjID in (select o.ObjID from Object o, fnListAllMachineType(0) f  where o.TypeID = f.TypeID and o.Name in ("
+'		for i = LBound(szComputerArray) to UBound(szComputerArray)
+'			szComputer = Trim(szComputerArray(i))
+'			if i > LBound(szComputerArray) Then
+'				szCondition = szCondition & ", "
+'			End if
+'			szCondition = szCondition & "''" & szComputer & "''"
+'		next
+'		szCondition = szCondition & ")))"
+	End if
+	if Len(szSortBy) > 0 Then
+		if not Instr(szSortBy, "TotSevere") Then
+			szSortBy = "O." & szSortBy
+		End if
+		szSortBy = "ORDER BY " & szSortBy
+	End if
+
+
+	szSqlStoredProc = "FetchGrpSevSummaryByViewID " & nViewID & ", " & nRootID & ", '" & szCondition & "', '" & szSortBy & "'"
+
+	szSql = "SET NOCOUNT ON DECLARE @viewid int, @rootsrvobjid int DECLARE @orderby varchar(100) DECLARE @sqlclause varchar(5000) DECLARE @nError int SELECT @viewid = " & nViewID & " SELECT @rootsrvobjid = " & nRootID & " SELECT @orderby = '" & szSortBy & "' SELECT @sqlclause = '" & szCondition & "' "
+	szSql = szSql & " SELECT @nError = 0 DECLARE @rc int, @parentcnt int DECLARE @c1min int, @c1max int, @c2min int, @c2max int, @c3min int, @c3max int, @c4min int, @c4max int DECLARE @fromflatlistclause varchar(100) DECLARE @flatlistclause varchar(1000) DECLARE @srvMatchMachCount int DECLARE @srvNotMatchMachCount int DECLARE @stime int, @pidx int exec master..nqp_sp_try 'FetchGrpSevSummaryByViewID', @pidx output, @stime output IF (@rootsrvobjid <= 0) BEGIN SELECT @fromflatlistclause = ' , Object P ' SELECT @flatlistclause = ' and O.ObjID = O.RootSrvObjID and V.ParentObjID = P.ObjID and P.TypeID = 1 and O.TypeID != 1' END ELSE BEGIN SELECT @fromflatlistclause = '' SELECT @flatlistclause = ' and V.ParentObjID=' + CONVERT(varchar(10), @rootsrvobjid) END EXEC @rc = dbo.GetGlobalSeverity @c1min out,@c1max out, @c2min out, @c2max out, @c3min out,@c3max out, @c4min out, @c4max out IF (@rc <> 0) BEGIN  exec master..nqp_sp_error @pidx  RAISERROR('GetGlobalSeverity: failed to get all severity level preferences, viewid: %s',18,-1, @viewid) SELECT @nError = 1  /*RETURN -1*/ END IF @nError <= 0 BEGIN CREATE TABLE #p2c(parent int, child int) CREATE TABLE #plist(parent int) CREATE TABLE #tmpcomp(parent int, child int) /* initially inserted all objid*/ IF @rootsrvobjid >= 0 BEGIN /* group hierachy*/ INSERT INTO #p2c(parent, child) SELECT DISTINCT O.ObjID, O.ObjID FROM Object AS O      full outer join dbo.ViewHierarchy AS V on (O.ObjID=V.ObjID)     where V.ViewID=@viewid and V.ParentObjID=@rootsrvobjid and O.Status & 0x08000000<>0x08000000 END ELSE BEGIN /* flat list*/ INSERT INTO #p2c(parent, child)  select v.ObjID, v.ObjID  from ViewHierarchy v, Object p, Object o  where v.ParentObjID = p.ObjID    and v.ObjID = o.ObjID    and o.TypeID <> 1    and v.ViewID = @viewid    and p.TypeID = 1   and v.Status & 0x8000000 = 0 END /* build up group, parent list for all NT_GenericFolder (TypeID = 1)*/ INSERT INTO #plist(parent) SELECT DISTINCT ObjID FROM Object O, #p2c T WHERE O.ObjID = T.child AND O.TypeID = 1 SELECT @parentcnt = COUNT(parent)   FROM #plist /* Fully expand parent-child entries until parentcnt equal to 0*/ /* take care of group may have sub-group member*/ WHILE (@parentcnt > 0) BEGIN  TRUNCATE TABLE #tmpcomp  INSERT INTO #tmpcomp(parent, child)  SELECT T1.parent, V.ObjID    FROM Object O, #p2c T1, #plist T2, ViewHierarchy V    WHERE O.ObjID = V.ObjID AND O.Status & 0x08000000 = 0 AND         V.ParentObjID = T2.parent AND T1.child = T2.parent AND         V.ViewID = @viewid /* delete entries if contains group object*/  DELETE #p2c    FROM #p2c T, Object O    WHERE T.child = O.ObjID AND O.TypeID = 1 /* replaced group object by physical machine object*/  INSERT INTO #p2c(parent, child)  SELECT *    FROM #tmpcomp  TRUNCATE TABLE #plist  INSERT INTO #plist(parent)  SELECT DISTINCT ObjID    FROM Object O, #p2c T    WHERE O.ObjID = T.child AND O.TypeID = 1  SELECT @parentcnt = COUNT(parent)     FROM #plist END DELETE #p2c  FROM #p2c T, Object O  WHERE T.child = O.ObjID AND O.TypeID = 1 select @srvMatchMachCount = COUNT(*) FROM ViewServerObject v    WHERE v.ViewID = @viewid    AND v.SrvObjID = v.MachObjID select @srvNotMatchMachCount = COUNT(*) FROM ViewServerObject v    WHERE v.ViewID = @viewid    AND v.SrvObjID != v.MachObjID CREATE TABLE #tmp1 (RootSrvObjID int, TotSevere int, TotWarning int, TotInformation int, TotDiagnostic int) IF @srvMatchMachCount > 0 and @srvNotMatchMachCount > 0 BEGIN	INSERT INTO #tmp1 (RootSrvObjID, TotSevere, TotWarning, TotInformation, TotDiagnostic)	  (SELECT O.RootMachineObjID,	       SUM(CASE WHEN SeverityLevel BETWEEN @c1min AND @c1max THEN SeverityCount ELSE 0 END),	       SUM(CASE WHEN SeverityLevel BETWEEN @c2min AND @c2max THEN SeverityCount ELSE 0 END),	       SUM(CASE WHEN SeverityLevel BETWEEN @c3min AND @c3max THEN SeverityCount ELSE 0 END),	       SUM(CASE WHEN SeverityLevel BETWEEN @c4min AND @c4max THEN SeverityCount ELSE 0 END)	       FROM dbo.PortalSeverityEventSummary P (NOLOCK), dbo.Object O		WHERE P.RootSrvObjID = O.ObjID	GROUP BY O.RootMachineObjID 		) END ELSE BEGIN	INSERT INTO #tmp1 (RootSrvObjID, TotSevere, TotWarning, TotInformation, TotDiagnostic)	  (SELECT P.RootSrvObjID,	       SUM(CASE WHEN SeverityLevel BETWEEN @c1min AND @c1max THEN SeverityCount ELSE 0 END),	       SUM(CASE WHEN SeverityLevel BETWEEN @c2min AND @c2max THEN SeverityCount ELSE 0 END),	       SUM(CASE WHEN SeverityLevel BETWEEN @c3min AND @c3max THEN SeverityCount ELSE 0 END),	       SUM(CASE WHEN SeverityLevel BETWEEN @c4min AND @c4max THEN SeverityCount ELSE 0 END)	       FROM dbo.PortalSeverityEventSummary P (NOLOCK), dbo.Object O		WHERE P.RootSrvObjID = O.ObjID	GROUP BY P.RootSrvObjID 		) END CREATE TABLE #tmp2 (RootSrvObjID int, TotSevere int, TotWarning int, TotInformation int, TotDiagnostic int) INSERT INTO #tmp2 (RootSrvObjID, TotSevere, TotWarning, TotInformation, TotDiagnostic) SELECT X.parent, SUM(Y.TotSevere), SUM(Y.TotWarning), SUM(TotInformation), SUM(TotDiagnostic)  FROM #p2c X, #tmp1 Y WHERE X.child = Y.RootSrvObjID GROUP BY X.parent SELECT @sqlclause = 'SELECT DISTINCT O.ObjID, ""Discovered""=CASE WHEN W.ParentObjID IS NULL THEN 0 ELSE 1 END, O.RootSrvObjID, O.Name, O.TypeID, O.RootMachineObjID, O.Status, O.C1EventCount, O.C2EventCount, O.C3EventCount, O.C4EventCount, O.JobCount, O.ModificationTime, O.RootMachineObjID, O.String1, ""TotSevere"" = ISNULL(TotSevere, 0), ""TotWarning"" = ISNULL(TotWarning, 0), ""TotInformation"" = ISNULL(TotInformation, 0), ""TotDiagnostic"" = ISNULL(TotDiagnostic, 0), ""TotOpenEvt"" = ISNULL(TotSevere + TotWarning + TotInformation + TotDiagnostic, 0), ""VersID"" = ISNULL(M.VersID, 0) FROM Object O	LEFT JOIN dbo.ViewHierarchy AS W	ON O.ObjID = W.ParentObjID	LEFT JOIN #tmp2 T	ON O.ObjID = T.RootSrvObjID	FULL OUTER JOIN dbo.ViewHierarchy AS V 	ON (O.ObjID=V.ObjID)	FULL OUTER JOIN dbo.MCVersLang AS M	ON (O.ObjID=M.MCMachineObjID)' + @fromflatlistclause + 'WHERE V.ViewID=' + CONVERT(varchar(10), @viewid) + '' + @flatlistclause + '   and O.Status & 0x08000000=0 and V.Status & 0x08000000<>0x08000000' + @sqlclause + '' + @orderby EXEC (@sqlclause) IF (@@ERROR<>0) BEGIN  exec master..nqp_sp_error @pidx  RAISERROR('FetchSevEvtSummaryByViewID: invalid viewid [%d]',18,-1,@viewid) END exec master..nqp_sp_done @pidx, @stime drop TABLE #p2c drop TABLE #plist drop TABLE #tmpcomp drop TABLE #tmp1 drop TABLE #tmp2 END"
+
+
+'Response.write szSqlStoredProc
+'Response.flush
+	ComputerListQuery = szSql
+'	ComputerListQuery = szSqlStoredProc
+End Function
+
+Function UpdateViewHierarchyQuery(ByVal nViewID, ByVal nObjID, ByVal nParentObjID)
+	Dim szSql
+	szSql = "UpdateViewHierarchy " & nViewID & ", " & nObjID & ", " & nParentObjID
+	UpdateViewHierarchyQuery = szSql
+End Function
+
+' Deletes a machine or a group
+Function DeleteObjectQuery(ByVal nViewID, ByVal nObjID)
+	Dim szSql
+'	szSql = "declare @typeid int, @msremain int, @mslist varchar(255)	select @typeid = o.TypeID from Object o where o.ObjID=" & nObjID & " if (@typeid = 1)	exec DeleteServerGroup " & nViewID & ", " & nObjID & ", 1		else if (@typeid in (Select TypeID From fnListAllMachineType(3)  ))	exec DeleteObject " & nObjID & ", " & nViewID & ", 1, @msremain output, @mslist output"
+	szSql = "declare @typeid int, @msremain int, @mslist varchar(255)	select @typeid = o.TypeID from Object o where o.ObjID=" & nObjID & " if (@typeid = 1)	exec DeleteServerGroup " & nViewID & ", " & nObjID & ", 1		else /*if (@typeid = 2 or @typeid = 16)*/	exec DeleteObject " & nObjID & ", " & nViewID & ", 1, @msremain output, @mslist output"
+	DeleteObjectQuery = szSql
+End Function
+
+'ENG193538 [Diwakar]: Return SQL query only when nJobID is valid number
+Function JobExistsQuery(ByVal nJobID)
+	if IsNumeric (nJobID) then
+		Dim szSql
+		szSql = "select COUNT(*) as JobCount from Job j(NOLOCK) where j.Status&0x08000000=0 and j.JobID=" & nJobID
+		JobExistsQuery = szSql
+	End If
+End Function
+
+' This is never used because all jobs and events are deleted when a computer is deleted
+Function ComputerExistsQuery(ByVal nJobID)
+	Dim szSql
+	szSql = "select COUNT(*) as JobCount from Job j where j.Status&0x08000000=0 and j.JobID=" & nJobID
+	JobExistsQuery = szSql
+End Function
+
+'ENG193539 [Diwakar]: Return SQL query only when nEventID is valid number
+Function EventExistsQuery(ByVal nEventID)
+	if IsNumeric (nEventID) then
+		Dim szSql
+		szSql = "select COUNT(*) as EventCount from Event e(NOLOCK) where e.Status & 0x80000000<>0x80000000 and e.EventID=" & nEventID
+		EventExistsQuery = szSql
+	End IF
+End Function
+
+Function ChildEventCommentQuery(ByVal nEventID)
+	Dim szSql
+	szSql = "select E.EventID, E.EventMsg, D.Comment From Event E, EventDetail D where E.EventID=D.EventID and D.Comment is not null and E.ParentEventID=" & nEventID
+	ChildEventCommentQuery = szSql
+End Function
+
+'ENG193555 [Diwakar]: Return SQL query only when nViewID is valid number
+Function SrvObjIDFromMachObjIDQuery(ByVal nViewID, ByVal nMachObjID)
+	if IsNumeric (nViewID) and  IsNumeric (nMachObjID) then
+		Dim szSql
+		szSql = "select v.SrvObjID from ViewServerObject v where v.ViewID=" & nViewID & " and v.MachObjID=" & nMachObjID
+		SrvObjIDFromMachObjIDQuery = szSql
+	End If
+End Function
+
+Function GetJobStatusFilterString()
+'handle status filter
+	Dim szStatusFilter
+	szStatusFilter = " AND (1 = 0 "
+	if (Session("joblist_running")) Then		
+		szStatusFilter = szStatusFilter & "OR (j.Status & 0x1 > 0) "
+	End if 
+	if (Session("joblist_pending")) Then		
+		szStatusFilter = szStatusFilter & "OR (j.Status & 0x2 > 0 OR j.Status & 0x8 > 0 OR j.Status & 0x20 > 0 OR j.Status & 0x100 > 0) "
+	End if
+	if (Session("joblist_stopped")) Then	
+		szStatusFilter = szStatusFilter & "OR (j.Status & 0x4 > 0 OR j.Status & 0x40 > 0) "
+	End if
+	if (Session("joblist_closed")) Then		
+		szStatusFilter = szStatusFilter & "OR (j.Status & 0x10 > 0) "
+	End if	
+	if (Session("joblist_error")) Then		
+		szStatusFilter = szStatusFilter & "OR (j.Status & 0x80 > 0) "
+	End if
+	szStatusFilter = szStatusFilter & ")"
+	GetJobStatusFilterString = szStatusFilter
+End Function
+
+Function GetEventStatusFilterString(ByVal machineObjID)
+	Dim szAndClause, szFilter
+	szAndClause = ""
+	if machineObjID = -1 OR machineObjID = "" Then
+	else
+		szAndClause = szAndCluse & " AND MachineObjID="&machineObjID
+	End if
+' EVENT_COMMENT_EXIST = 0x80000000 = 1073741824 = -2147483648
+
+	if Session("eventlist_open") Then
+		szFilter = szFilter & " OR (e.Status=0" & szAndClause & ")"
+		szFilter = szFilter & " OR (e.Status=1073741824" & szAndClause & ")"
+	End if
+	if Session("eventlist_acknowledged") Then
+		szFilter = szFilter & " OR (e.Status=1" & szAndClause & ")"
+		szFilter = szFilter & " OR (e.Status=1073741825" & szAndClause & ")"
+	End if
+	if Session("eventlist_closed") Then
+		szFilter = szFilter & " OR (e.Status=2" & szAndClause & ")"
+		szFilter = szFilter & " OR (e.Status=1073741826" & szAndClause & ")"
+	End if
+	If Len(szFilter) > 0 Then
+		nSpacePos = InStr(2, szFilter, " ")
+		szFilter = Right(szFilter, Len(szFilter) - nSpacePos)
+	End if
+	szFilter = " AND (" & szFilter & ")"
+	
+	GetEventStatusFilterString = szFilter
+End Function
+
+'ENG193540 [Diwakar]: Return SQL query only when nEventID is valid number
+Function ParentEventIDQuery(ByVal nEventID)
+	if IsNumeric (nEventID) then
+		Dim szSql
+		szSql = "select e.ParentEventID from Event e where e.EventID=" & nEventID
+		ParentEventIDQuery = szSql
+	End if
+End Function
+
+Function SetPrefQuery(ByVal szMachine, ByVal szUser, ByVal szSectionName, ByVal szKeyName, ByVal szValue)
+	Dim szSql
+	szSql = "SetPref '" & szMachine & "', '" & Replace(szUser, "'", "''") & "', '" & szSectionName & "', '" & szKeyName & "', '" & szValue & "'"
+'	szSql = "SetPref '" & szMachine & "', '" & szUser & "', '" & szSectionName & "', '" & szKeyName & "', '" & szValue & "'"
+	SetPrefQuery = szSql
+End Function
+
+Function GetPrefBySectionQuery(ByVal szMachine, ByVal szUser, ByVal szSectionName)
+	Dim szSql
+	szSql = "GetPrefBySection '" & szMachine & "', '" & Replace(szUser, "'", "''") & "', '" & szSectionName & "'"
+'	szSql = "GetPrefBySection '" & szMachine & "', '" & szUser & "', '" & szSectionName & "'"
+	GetPrefBySectionQuery = szSql
+End Function
+
+Function RoleIDQuery()
+	Dim szSql
+'	szSql = "SELECT RoleID from SUser where UserName=USER_NAME()"
+	szSql = "GetUserInfo ''"
+	RoleIDQuery = szSql
+End Function
+
+Function GlobalRightQuery(ByVal roleid, ByVal rightid)
+	Dim szSql
+	szSql = "select Value from SRoleRight where ViewID=-1 and RightID=" & rightid & " and RoleID=" & roleid
+	GlobalRightQuery = szSql
+End Function
+
+Function DescendantGroupsQuery(ByVal nObjID)
+	Dim szSql
+	szSql = "FetchDescendantObjGrp " & nObjID
+	DescendantGroupsQuery = szSql
+End Function
+
+Function ifadminQuery()
+	Dim szSql
+	szSql = "DECLARE @rc int exec @rc = ifadmin select rc = @rc"
+	ifadminQuery = szSql
+End Function
+
+Function GroupIDsInViewQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select o.ObjID from Object o, ViewServerObject v where o.ObjID=v.SrvObjID and o.TypeID=1 and v.ViewID=" & nViewID
+	GroupIDsInViewQuery = szSql
+End Function
+
+Function ComputerIDsInViewQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select o.ObjID from Object o, ViewServerObject v, fnListAllMachineType(3) f  where o.ObjID=v.SrvObjID and o.TypeID=f.TypeID and v.ViewID=" & nViewID
+	ComputerIDsInViewQuery = szSql
+End Function
+
+Function FetchDescendantMachGrpQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "FetchDescendantMachGrp " & nViewID
+	FetchDescendantMachGrpQuery = szSql
+End Function
+
+' used internally by caching system, and is cached in page context only
+Function GetModTimeQuery(ByVal nTabID)
+	Dim szSql
+	szSql = "DECLARE @ins_upt int, @del int, @rc int exec @rc = GetModTime " & nTabID & ", @ins_upt OUT, @del OUT select @rc as rc, @ins_upt as ins_upt, @del as del"
+	GetModTimeQuery = szSql
+End Function
+
+Function SrvObjIDFromNameQuery(ByVal szName, ByVal nViewID)
+	Dim szSql
+	szSql = "select o.ObjID from Object o, Object p, ViewServerObject v where o.ObjID=v.SrvObjID and p.ObjID=v.MachObjID and o.Status & 0x08000000 <> 0x08000000 and v.ViewID=" & nViewID & " and p.Name='" & szName & "'"
+	SrvObjIDFromNameQuery = szSql
+End Function
+
+' This will be implemented by backend after beta2
+' nMode is:
+'0 - get everything except the types
+'1 - get everything with the types
+'2 - get everything with the types only for the currently selected object or it children depending on who owns the typ
+'ENG193555 [Diwakar]: Return SQL query only when nObjID is valid number
+Function WebFetchObjectDetailQuery(ByVal nObjID, ByVal nViewID, ByVal nMode)
+	if IsNumeric (nObjID) then
+		Dim szSql
+		szSql = "WebFetchObjectDetail " & nObjID & ", " & nViewID & ", " & nMode
+		WebFetchObjectDetailQuery = szSql
+	End if
+End Function
+
+'ENG193555 [Diwakar]: Return SQL query only when nObjID is valid number
+Function RootSrvObjIDQuery(ByVal nObjID)
+	if IsNumeric (nObjID) then
+		Dim szSql
+		szSql = "select o.RootSrvObjID from Object o where o.ObjID=" & nObjID
+		RootSrvObjIDQuery = szSql
+	End IF
+End Function
+
+Function GetUTCTimeQuery()
+	Dim szSql
+	szSql = "DECLARE @time int exec master..nq_now @time out select @time as Time"
+	GetUTCTimeQuery = szSql
+End Function
+
+Function GetEventCondition()
+	Dim szCondition
+' Event State
+	GetEventCondition = ""
+	szCurrentFilter = Session("CurrentEventFilter")
+	if Len(szCurrentFilter) = 0 Then
+		Exit Function
+	End if
+	if Session("eventlist_open") = false or Session("eventlist_acknowledged") = false or Session("eventlist_closed") = false Then
+		szCondition = szCondition & " AND (1=0"
+		if Session("eventlist_open") Then
+			szCondition = szCondition & " or e.Status&0xFF=0"
+		End if
+		if Session("eventlist_acknowledged") Then
+			szCondition = szCondition & " or e.Status&0xFF=1"
+		End if
+		if Session("eventlist_closed") Then
+			szCondition = szCondition & " or e.Status&0xFF=2"
+		End if
+		szCondition = szCondition & ")"
+	End if
+
+' Event Severity
+	if Session("eventlist_severity_severe") = false or Session("eventlist_severity_warning") = false or Session("eventlist_severity_informational") = false or Session("eventlist_severity_diagnostic") = false Then
+		szCondition = szCondition & " AND (1=0"
+		if Session("eventlist_severity_severe") Then
+			szCondition = szCondition & " or (e.Severity>=" & Session("GPREF_C1SEVERITY_MIN") & " AND e.Severity <=" & Session("GPREF_C1SEVERITY_MAX") & ")"
+		End if
+		if Session("eventlist_severity_warning") Then
+			szCondition = szCondition & " or (e.Severity>=" & Session("GPREF_C2SEVERITY_MIN") & " AND e.Severity <=" & Session("GPREF_C2SEVERITY_MAX") & ")"
+		End if
+		if Session("eventlist_severity_informational") Then
+			szCondition = szCondition & " or (e.Severity>=" & Session("GPREF_C3SEVERITY_MIN") & " AND e.Severity <=" & Session("GPREF_C3SEVERITY_MAX") & ")"
+		End if
+		if Session("eventlist_severity_diagnostic") Then
+			szCondition = szCondition & " or (e.Severity>=" & Session("GPREF_C4SEVERITY_MIN") & " AND e.Severity <=" & Session("GPREF_C4SEVERITY_MAX") & ")"
+		End if
+		szCondition = szCondition & ")"
+	End if
+
+' Computers
+	szComputers = Session("eventlist_computers")
+	if Len(szComputers) > 0 Then
+		szComputerCondition = ""
+		szComputerArray = Split(szComputers, ",")
+		for i = LBound(szComputerArray) to UBound(szComputerArray)
+			szComputer = Trim(szComputerArray(i))
+			if i = UBound(szComputerArray) then
+				szComputerCondition = szComputerCondition & "''" & szComputer & "''"
+			else
+				szComputerCondition = szComputerCondition & "''" & szComputer & "'',"
+			end if
+		next
+		If Len(szComputerCondition) > 0 then
+			szCondition = szCondition & " AND e.MachineName IN (" & szComputerCondition & ")"
+		Else
+			szCondition = szCondition & " AND (1=0)"
+		End if		
+	End if
+
+' Groups - we need to execute a stored procedure 
+' to get the MachineName if this applies
+	szGroups = Session("eventlist_groups")
+	if Len(szGroups) > 0 Then
+' Get a comma delimited list of group ObjIDs
+		Set oRegExp = new RegExp
+		oRegExp.pattern = ";[^,]*"
+		oRegExp.IgnoreCase = True
+		oRegExp.Global = True
+		szGroupIDs = oRegExp.Replace(szGroups, "")
+		szGroupCondition = ""
+		szGroupArray = Split(szGroupIDs, ",")
+'szCondition = szCondition & " AND (1=0"
+		For i = LBound(szGroupArray) to UBound(szGroupArray)
+			nGroupID = Trim(szGroupArray(i))
+			szQuery = "WebFetchMachinesInGroup " & nGroupID
+			Set oRecordset = GetUncachedRecordset(szQuery)
+			While not oRecordset.EOF
+'szCondition = szCondition & " OR e.MachineName=''" & oRecordset("Name") & "''"
+				szGroupCondition = szGroupCondition & "''" & oRecordset("Name") & "'',"
+				oRecordset.MoveNext
+			Wend
+			oRecordset.Close
+		Next
+'szCondition = szCondition & ")"
+		If Len(szGroupCondition) > 0 then
+			'ignore the last comma in szGroupCondition
+			szGroupCondition = Left(szGroupCondition, Len(szGroupCondition)-1)
+			szCondition = szCondition & " AND e.MachineName IN (" & szGroupCondition & ")"
+		Else
+			szCondition = szCondition & " AND (1=0)"
+		End if		
+'		Response.write szCondition
+	End if
+
+' Knowledge Scripts
+	szKSs = Session("eventlist_kss")
+	if Len(szKSs) > 0 Then
+		szKSArray = Split(szKSs, ",")
+		szCondition = szCondition & " AND (1=0"
+		for i = LBound(szKSArray) to UBound(szKSArray)
+			szKS = Trim(szKSArray(i))
+'			szCondition = szCondition & " OR e.KPName=""" & szKS & """"
+			szCondition = szCondition & " OR e.KPName like''%" & szKS & "''"
+		next
+		szCondition = szCondition & ")"
+	End if
+
+' Period
+	nPeriodQuantity = Session("eventlist_period_quantity")
+	nPeriodUnit = Session("eventlist_period_unit")
+	if Len(nPeriodQuantity) > 0 and Len(nPeriodUnit) > 0 Then
+		szTimeQuery = GetUTCTimeQuery()
+		Set recordset = GetUncachedRecordset(szTimeQuery)
+		nNow = recordset(0)
+		select case nPeriodUnit
+			case 0:	' days
+				nMultiplier = 60 * 60 * 24
+			case 1: ' hours
+				nMultiplier = 60 * 60
+			case 2: ' minutes
+				nMultiplier = 60
+			case 3:	' seconds
+				nMultiplier = 1
+		end select
+		nSeconds = nPeriodQuantity * nMultiplier
+		nLastOccurTime = nNow - nSeconds
+		if nLastOccurTime < 0 Then
+			nLastOccurTime = 0
+		End if
+		szCondition = szCondition & " AND e.LastOccurTime > " & nLastOccurTime
+	End if
+	GetEventCondition = szCondition
+End Function
+
+Function GetJobCondition(ByVal nParentJobQuery)
+	Dim szCondition, szChildJob
+	GetJobCondition = ""
+	szCurrentFilter = Session("CurrentJobFilter")
+'Response.write szCurrentFilter
+	if Len(szCurrentFilter) = 0 Then
+		Exit Function
+	End if
+	if nParentJobQuery = 0 Then
+		szChildJob = "j"
+	else
+		szChildJob = "jj"
+	End if
+	if Session("joblist_running") = false or Session("joblist_paused") = false or Session("joblist_stopped") = false or Session("joblist_closed") = false or Session("joblist_error") = false Then
+		szCondition = szCondition & " AND (1=0"
+		if Session("joblist_running") Then
+			szCondition = szCondition & " or j.Status & 0x1>0"
+		End if
+		if Session("joblist_pending") Then
+			szCondition = szCondition & " or (j.Status & 0x2 > 0 OR j.Status & 0x8 > 0 OR j.Status & 0x20 > 0 OR j.Status & 0x100 > 0)"
+		End if
+		if Session("joblist_stopped") Then
+			szCondition = szCondition & " OR (j.Status & 0x4 > 0 OR j.Status & 0x40 > 0)"
+		End if
+		if Session("joblist_closed") Then
+			szCondition = szCondition & " OR (j.Status & 0x10 > 0)"
+		End if
+
+		if Session("joblist_error") Then
+			szCondition = szCondition & " OR (j.Status & 0x80 > 0)"
+		End if
+
+		szCondition = szCondition & ")"
+	End if
+
+' Computers
+	szComputers = Session("joblist_computers")
+	if Len(szComputers) > 0 Then
+		szComputerArray = Split(szComputers, ",")
+		szCondition = szCondition & " AND " & szChildJob & ".MachineObjID in (select o.ObjID from Object o where (o.TypeID in (Select TypeID From fnListAllMachineType(0) )) and o.Name in ("
+		for i = LBound(szComputerArray) to UBound(szComputerArray)
+			szComputer = Trim(szComputerArray(i))
+			if i > LBound(szComputerArray) Then
+				szCondition = szCondition & ", "
+			End if
+'			szCondition = szCondition & """" & szComputer & """"
+			szCondition = szCondition & "''" & szComputer & "''"
+		next
+		szCondition = szCondition & "))"
+	End if
+
+' Knowledge Scripts
+	szKSs = Session("joblist_kss")
+	if Len(szKSs) > 0 Then
+		szKSArray = Split(szKSs, ",")
+		szCondition = szCondition & " AND (1=0"
+		for i = LBound(szKSArray) to UBound(szKSArray)
+			szKS = Trim(szKSArray(i))
+'			szCondition = szCondition & " OR j.KSName=""" & szKS & """"
+			szCondition = szCondition & " OR j.KSName like ''%" & szKS & "''"
+		next
+		szCondition = szCondition & ")"
+	End if
+
+	GetJobCondition = szCondition
+End Function
+
+' nPage is at least 1
+Function WebFetchParentEventQuery(ByVal nViewID, ByVal nPageSize, ByVal nPage, ByVal szSortBy)
+	Dim szSql, szCondition, recordset
+	szCondition = GetEventCondition
+' as a shortcut, we're going to access the sesion variables directly
+' this needs to change if we implement iis server side caching
+	if Len(szSortBy) > 0 Then
+		szSortBy = "ORDER BY e." & szSortBy
+		if Instr(szSortBy, "Status") and Instr(szSortBy, "&") <= 0 Then
+			szSortBy = Replace(szSortBy, "Status", "Status&0x3")
+		End if
+	End if
+	szSql = "WebFetchParentEvent " & nPageSize & ", " & nPage & ", " & nViewID & ", '" & szCondition & "', '" & szSortBy & "'"
+'Response.write szSql
+'Response.flush
+	WebFetchParentEventQuery = szSql
+End Function
+
+' This needs to be modified to take view information, probably need to move nParentEventID to clause
+Function WebFetchChildrenEventQuery(ByVal nViewID, ByVal nParentEventID, ByVal nPageSize, ByVal nPage, ByVal szSortBy)
+	Dim szSql, szCondition
+	szCondition = GetEventCondition
+	szCondition = szCondition & " AND e.ParentEventID = " & nParentEventID
+	if Len(szSortBy) > 0 Then
+		szSortBy = "ORDER BY e." & szSortBy
+		if Instr(szSortBy, "Status") and Instr(szSortBy, "&") <= 0 Then
+			szSortBy = Replace(szSortBy, "Status", "Status&0x3")
+		End if
+	End if
+	szSql = "WebFetchChildrenEvent " & nPageSize & ", " & nPage & ", " & nViewID & ", '" & szCondition & "', '" & szSortBy & "'"
+'Response.write szSql
+'Response.flush
+	WebFetchChildrenEventQuery = szSql
+End Function
+
+Function WebFetchParentJobQuery(ByVal nViewID, ByVal nPageSize, ByVal nPage, ByVal szSortBy)
+	Dim szSql, szCondition
+	szCondition = ""
+'	szCondition = szCondition & GetJobStatusFilterString()
+	szCondition = szCondition & GetJobCondition(1)
+	if Len(szSortBy) > 0 Then
+'		szSortBy = "ORDER BY j." & szSortBy
+		szSortBy = "ORDER BY " & szSortBy
+	End if
+	szSql = "WebFetchParentJob " & nPageSize & ", " & nPage & ", " & nViewID & ", '" & szCondition & "', '" & szSortBy & "'"
+'Response.write szSql
+'Response.flush
+'Response.end
+	WebFetchParentJobQuery = szSql
+End Function
+
+Function WebFetchChildrenJobQuery(ByVal nViewID, ByVal nParentJobID, ByVal nPageSize, ByVal nPage, ByVal szSortBy)
+	Dim szSql, szCondition
+	szCondition = ""
+	szCondition = szCondition & GetJobCondition(0)
+	szCondition = szCondition & " AND j.ParentJobID = " & nParentJobID
+	if Len (szSortBy) > 0 Then
+		if Instr(szSortBy, "CASE") Then
+			szSortBy = "ORDER BY " & szSortBy
+		Else
+			szSortBy = "ORDER BY j." & szSortBy
+		End if
+	End if
+	szSql = "WebFetchChildrenJob " & nPageSize & ", " & nPage & ", " & nViewID & ", '" & szCondition & "', '" & szSortBy & "'"
+'Response.write szSql
+'Response.flush
+	WebFetchChildrenJobQuery = szSql
+End Function
+
+' bleh, select all jobs, not only jobs with events
+Function KSEventFilterTreeQuery(ByVal nViewID)
+	Dim szSql
+'	szSql = "select distinct j.KSName from Job j where j.Status&0x08000000=0 ORDER BY j.KSName"
+	szSql = "DECLARE @viewid int select @viewid = " & nViewID & " select distinct j.KSName from Job j, JobObject o, ViewServerObject v where j.Status&0x08000000=0 and j.JobID = o.JobID and o.RootSrvObjID = v.SrvObjID and v.ViewID = @viewid ORDER BY j.KSName"
+	KSEventFilterTreeQuery = szSql
+End Function
+
+Function GroupQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select o.ObjID from Object o, ViewHierarchy v where o.TypeID = 1 and o.ObjID = v.ObjID and v.ViewID= " & nViewID
+	GroupQuery = szSql
+End Function
+
+Function NonGroupQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "DECLARE @viewid int select @viewid = " & nViewID & " SET NOCOUNT ON CREATE TABLE #nongroups (ObjID int) /* insert top level group */ INSERT INTO #nongroups (ObjID)  select v.ObjID from ViewHierarchy v where v.ParentObjID IS NULL and v.ViewID = @viewid /* insert top level objects */ INSERT INTO #nongroups (ObjID)  select v.ObjID   from ViewHierarchy v, Object p, Object o  where v.ParentObjID = p.ObjID    and v.ObjID = o.ObjID    and o.TypeID <> 1    and v.ViewID = @viewid    and p.TypeID = 1   and v.Status & 0x8000000 = 0 select ObjID from #nongroups DROP TABLE #nongroups"
+ 	NonGroupQuery = szSql
+End Function
+
+Function CreateTextPtQuery(ByVal szXML)
+	Dim szSql
+	szXML = Replace(szXML, "'", "''")
+	szSql = "DECLARE @textpointerid int SET NOCOUNT ON exec dbo.CreateTextPt '" & szXML & "', @textpointerid OUT SET NOCOUNT OFF select @textpointerid as TextPointerID"
+	CreateTextPtQuery = szSql
+'Response.write szSql
+End Function
+
+Function FetchTextPtTextQuery(ByVal nTextPointerID)
+	Dim szSql
+	szSql = "FetchTextPtText " & nTextPointerID
+	FetchTextPtTextQuery = szSql
+End Function
+
+Function UpdateTextPtQuery(ByVal szXML, ByVal nTextPointerID)
+	Dim szSql
+	szXML = Replace(szXML, "'", "''")
+	szSql = "UpdateTextPt '" & szXML & "', " & nTextPointerID
+	UpdateTextPtQuery = szSql
+'Response.write szSql
+End Function
+
+Function WebFetchRunningJobForAllViewsQuery()
+	Dim szSql
+	szSql = "WebFetchRunningJobForAllViews"
+	WebFetchRunningJobForAllViewsQuery = szSql
+End Function
+
+' This is used if WebFetchRunningJobForAllViewsQuery times out
+Function WebFetchRunningJobForAllViewsBackupQuery()
+	Dim szSql
+	szSql = "SELECT ViewID, RunningJobCount FROM dbo.WebRunningJobForView (NOLOCK)"
+	WebFetchRunningJobForAllViewsBackupQuery = szSql
+End Function
+
+' this raises an error when there are no records, so it's probably useless
+Function FetchTextPtQuery(ByVal nTextPointerID)
+	Dim szSql
+	szSql = "DECLARE @rc int, @textlength int exec @rc = FetchTextPt " & nTextPointerID & ", @textlength select rc = @rc, textlength = @textlength"
+'Response.write szSql
+	FetchTextPtQuery = szSql
+End Function
+
+Function TextPtCountQuery(ByVal nTextPointerID)
+	Dim szSql
+	szSql = "select TextPtCount = COUNT(*) from TextPt where TextPointerID=" & nTextPointerID
+	TextPtCountQuery = szSql
+End Function
+
+Function MapIDQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select MapID from Views where ViewID=" & nViewID
+	MapIDQuery = szSql
+End Function
+
+Function ComputerExistsInViewQuery(ByVal szName, ByVal nViewID)
+	Dim szSql
+	szSql = "select ComputerExists=COUNT(*) from ViewHierarchy v, Object o, fnListAllMachineType(0) f where v.ObjID=o.ObjID and (o.TypeID=f.TypeID) and o.Status&0x08000000=0 and v.Status&0x08000000=0 and v.ViewID=" & nViewID & " and o.Name='" & szName & "'"
+	ComputerExistsInViewQuery = szSql
+End Function
+
+' szCondition is something like "or o.Name='quoc' or o.Name='q'"
+Function ComputerExistInViewMultiQuery(ByVal szCondition, ByVal nViewID)
+	Dim szSql
+	szSql = "select o.Name from Object o, ViewHierarchy v, fnListAllMachineType(0) f where o.ObjID=v.ObjID and (o.TypeID=f.TypeID) and v.Status&0x08000000=0 and v.ViewID=" & nViewID 'and o.Status & 0x80000000=0 
+	szSql = szSql & " and (1=0"
+	szSql = szSql & szCondition
+	szSql = szSql & ")"
+'response.write szSql
+'response.end
+	ComputerExistInViewMultiQuery = szSql
+End Function
+
+Function ChildJobMatchingQuery(ByVal nJobID)
+	Dim szSql
+	szSql = "select o.ObjID, o.Name, m.Name as MachineName from Object o, JobObject jo, Object m where jo.TargetObjID=o.ObjID and o.RootMachineObjID=m.ObjID and jo.JobID=" & nJobID
+	ChildJobMatchingQuery = szSql
+End Function
+
+Function ParentJobMatchingQuery(ByVal nJobID, ByVal nViewID)
+	Dim szSql
+'	szSql = "select o.ObjID, o.Name, m.Name as MachineName from Job j, JobObject jo, Object o, Object m where j.JobID=jo.JobID and jo.TargetObjID=o.ObjID and o.RootMachineObjID=m.ObjID and j.ParentJobID=" & nJobID
+	szSql = "select o.ObjID, o.Name, m.Name as MachineName  from Job j (NOLOCK), JobObject jo (NOLOCK), Object o (NOLOCK), ViewHierarchy v (NOLOCK), Object m  where j.JobID=jo.JobID  and jo.TargetObjID=o.ObjID  and o.RootMachineObjID=m.ObjID  and j.ParentJobID=" & nJobID & " and v.ViewID=" & nViewID & " and v.Status & 0x08000000 = 0 and jo.Status & 0x08000000 = 0 AND v.ObjID=jo.TargetObjID"
+	ParentJobMatchingQuery = szSql
+End Function
+
+' Returns the name of the machine given an ObjID of one of the rootservers
+'ENG193555 [Diwakar]: Return SQL query only when nObjID is valid number
+Function MachineNameQuery(ByVal nObjID)
+	if IsNumeric (nObjID) then
+		Dim szSql
+		szSql = "select p.Name from Object o, Object p where o.RootMachineObjID=p.ObjID and o.ObjID=" & nObjID
+		MachineNameQuery = szSql
+	End IF
+End Function		
+
+' used to determine whether a view has been deleted
+Function ViewQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "select v.ViewID from Views v where v.ViewID=" & nViewID
+	ViewQuery = szSql
+End Function
+
+Function ObjectExistsQuery(ByVal nObjID)
+	Dim szSql
+	szSql = "select o.ObjID from Object o where o.ObjID=" & nObjID & " and o.Status&0x8000000=0"
+	ObjectExistsQuery = szSql
+End Function
+
+Function CustomActionScheduleQuery()
+	Dim szSql
+	szSql = "select c.name from CustomActionSchedule c order by id"
+	CustomActionScheduleQuery = szSql
+End Function
+
+'ENG193555 [Diwakar]: Return SQL query only when nObjID is valid number
+Function CustomPropertiesCountQuery(ByVal nObjID)
+	if IsNumeric (nObjID) then
+		Dim szSql
+		szSql = "select COUNT(*) as CustomPropertiesCount from ObjectProp p where p.Status&0x00000002=0x00000002 and p.ObjID=" + nObjID
+		CustomPropertiesCountQuery = szSql
+	End IF
+End Function
+
+Function MonitorQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "SET NOCOUNT ON DECLARE @viewid int SELECT @viewid = " & nViewID & " DECLARE @rc int, @c1min int, @c1max int, @c2min int, @c2max int, @c3min int, @c3max int, @c4min int, @c4max int CREATE TABLE #Monitor (RootMachineObjID int, Name varchar (128), C1EventCount int, C2EventCount int, C3EventCount int, C4EventCount int) EXEC @rc = dbo.GetGlobalSeverity @c1min out,@c1max out, @c2min out, @c2max out, @c3min out,@c3max out, @c4min out, @c4max out INSERT INTO #Monitor (RootMachineObjID, C1EventCount, C2EventCount, C3EventCount, C4EventCount)  SELECT O.RootMachineObjID,	C1EventCount = SUM(CASE WHEN SeverityLevel BETWEEN @c1min AND @c1max THEN SeverityCount ELSE 0 END),	C2EventCount = SUM(CASE WHEN SeverityLevel BETWEEN @c2min AND @c2max THEN SeverityCount ELSE 0 END),	C3EventCount = SUM(CASE WHEN SeverityLevel BETWEEN @c3min AND @c3max THEN SeverityCount ELSE 0 END),	C4EventCount = SUM(CASE WHEN SeverityLevel BETWEEN @c4min AND @c4max THEN SeverityCount ELSE 0 END)	FROM dbo.PortalSeverityEventSummary P (NOLOCK), dbo.Object O (NOLOCK), ViewServerObject v (NOLOCK)	WHERE P.RootSrvObjID = O.ObjID		  AND P.RootSrvObjID = v.SrvObjID	  AND v.ViewID = @viewid AND v.Status & 0x8000000 <> 0x8000000       GROUP BY O.RootMachineObjID  Update #Monitor Set Name = o.Name  FROM Object o    WHERE o.ObjID = #Monitor.RootMachineObjID select Name, C1EventCount, C2EventCount, C3EventCount, C4EventCount from #Monitor DROP TABLE #Monitor"
+	MonitorQuery = szSql
+End Function
+
+' used in jobprop/machine.asp
+' used on 5.01 webconsole accessing 5.01 QDB's
+Function WebFetchComputersMatchingKSQuery(ByVal nViewID, ByVal nVirtualKSID)
+	Dim szSql
+	szSql = "WebFetchComputersMatchingKS " & nViewID & ", " & nVirtualKSID
+	WebFetchComputersMatchingKSQuery = szSql
+End Function
+
+' used on 5.01 webconsole accessing 5.0 QDB's
+Function WebFetchComputersMatchingKSManualQuery(ByVal nViewID, ByVal nVirtualKSID)
+	Dim szSql
+	szSql = " SET NOCOUNT ON declare @viewid int, @vksid int select @viewid = " & nViewID & " select @vksid = " & nVirtualKSID & " declare @status int SELECT @status = Status  FROM dbo.VirtualKS  WHERE VirtualKSID = @vksid IF (@status & 0x00000200 = 0x00000200) BEGIN /* this is a ks group */  SELECT distinct O.Name, O.ObjID, m.VersID    FROM dbo.Object O, dbo.Object B, ViewServerObject v, VirtualKS vks, MCVersLang m    WHERE B.TypeID IN      (SELECT TypeID      FROM dbo.VirtualKS_ObjectType vkso      WHERE vkso.VirtualKSID=@vksid        AND B.RootMachineObjID=O.ObjID        AND O.Status&0x10000=0        AND O.Status&0x08000000=0   AND O.Status&0x04000000=0     AND O.ObjID = v.MachObjID        AND v.ViewID = @viewid	AND vks.VirtualKSID=@vksid	AND O.ObjID = m.MCMachineObjID	AND m.VersID & vks.VersID > 0        AND ((vks.Platform = -1)	  OR (B.Platform & vks.Platform > 0))	)	ORDER BY O.Name END ELSE BEGIN /* not a ks group */    IF (@status & 0x00800000 = 0x00800000)  BEGIN /* this is an install related KS, so no need to match on MCVersion*/    CREATE TABLE #tmp_results (      ObjID int NOT NULL,      Name varchar (128) NOT NULL,      VersID int    )     INSERT into #tmp_results (ObjID, Name, VersID)      SELECT distinct E.ObjID, E.Name, 0      FROM dbo.Object A, dbo.KS B, dbo.KS_ObjectType C, dbo.Object E, ViewServerObject v      WHERE B.VirtualKSID = @vksid        AND B.KSID = C.KSID        AND C.TypeID = A.TypeID        AND A.Status & 0x08000000 = 0    AND A.Status & 0x04000000 = 0    AND A.RootMachineObjID = E.ObjID        AND E.ObjID = v.MachObjID        AND v.ViewID = @viewid     UPDATE #tmp_results       SET #tmp_results.VersID = m.VersID         FROM dbo.MCVersLang m         WHERE m.MCMachineObjID = #tmp_results.ObjID     SELECT Name, ObjID, VersID FROM #tmp_results ORDER BY Name     DROP TABLE #tmp_results  END"
+	szSql = szSql & "  ELSE  BEGIN /* this is not an install related KS*/    SELECT DISTINCT E.Name, E.ObjID, D.VersID    FROM dbo.Object A, dbo.KS B, dbo.KS_ObjectType C, dbo.MCVersLang D, dbo.Object E, ViewServerObject v    WHERE B.VirtualKSID = @vksid      AND B.KSID = C.KSID      AND C.TypeID = A.TypeID      AND A.Status & 0x08000000 = 0   AND A.Status & 0x04000000 = 0   AND B.VersID & D.VersID > 0      AND D.MCMachineObjID = A.RootMachineObjID      AND A.RootMachineObjID = E.ObjID      AND E.ObjID = v.MachObjID      AND v.ViewID = @viewid      AND ((B.Platform = -1)	OR (A.Platform & B.Platform > 0))    ORDER BY E.Name   END END"
+	WebFetchComputersMatchingKSManualQuery = szSql
+End Function
+
+' returns objids of groups with monitoring policies,
+' to make sure that we don't delete them
+Function GroupsWithMonitorPolicyQuery(ByVal nViewID)
+	Dim szSql
+	szSql = "DECLARE @viewid int SELECT @viewid = " & nViewID & " SELECT o.ObjID FROM ViewHierarchy v, Object o, MonitoringPolicy m WHERE m.ObjID = o.ObjID AND o.TypeID = 1 AND o.ObjID = v.ObjID AND v.Status & 0x8000000 <> 0x8000000 AND v.ViewID = @viewid"
+	GroupsWithMonitorPolicyQuery = szSql
+End Function
+
+Function CreateClientSqlScripts(ByVal nViewID)
+%>
+//ENG193539 [Diwakar]: Return SQL query only when nEventID is valid number
+function EventExistsQuery(nEventID)
+{
+	if (! isNaN(nEventID))
+	{
+		var szSql;
+		szSql = "select COUNT(*) as EventCount from Event e, ViewHierarchy v  WHERE e.ObjID = v.ObjID    AND e.Status & 0x80000000 <> 0x80000000    AND v.Status & 0x08000000 <> 0x08000000    AND v.ViewID = <%=nViewID%>  AND e.EventID = " + nEventID;
+		return szSql;
+	}
+}
+
+//ENG193538 [Diwakar]: Return SQL query only when nJobID is valid number
+function JobExistsQuery(nJobID)
+{
+	if (! isNaN(nJobID))
+	{
+		var szSql;
+		szSql = "SET NOCOUNT ON DECLARE @viewid int, @jobid int select @viewid = <%=nViewID%> select @jobid = " + nJobID + " CREATE TABLE #tmp_jobs (	JobID int NOT NULL ) /* insert child jobs */ INSERT INTO #tmp_jobs(JobID) SELECT distinct j.JobID  FROM dbo.Job j(NOLOCK), dbo.JobObject jo(NOLOCK), dbo.ViewHierarchy v(NOLOCK)   where j.JobID = jo.JobID   AND jo.TargetObjID = v.ObjID   AND j.Status & 0x08000000 <> 0x08000000   AND v.Status & 0x08000000 <> 0x08000000   AND v.ViewID = @viewid   AND j.JobID = @jobid /* insert parent jobs */ INSERT INTO #tmp_jobs(JobID) SELECT distinct (j.JobID)  FROM dbo.Job j(NOLOCK), dbo.Job jj(NOLOCK), JobObject jo(NOLOCK), dbo.ViewHierarchy v(NOLOCK)   WHERE jj.JobID = jo.JobID   AND jo.TargetObjID=v.ObjID   AND jj.ParentJobID=j.JobID   AND j.Status & 0x08000000 <> 0x08000000   AND v.Status & 0x08000000 <> 0x08000000   AND v.ViewID = @viewid   AND j.JobID = @jobid select COUNT(*) as JobCount from #tmp_jobs";
+		return szSql;
+	}
+}
+
+function ComputerExistsQuery(szComputer)
+{
+	var szSql;
+	szSql = "select COUNT(*) as ComputerCount from Object o, ViewServerObject v WHERE o.ObjID = v.MachObjID AND v.Status & 0x08000000 <> 0x08000000 AND o.Status & 0x08000000 <> 0x08000000 AND v.ViewID = <%=nViewID%> AND o.Name='" + szComputer + "'";
+	return szSql
+}
+<%
+End Function
+
+
+%>
+
+
+

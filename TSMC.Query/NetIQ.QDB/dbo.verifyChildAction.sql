@@ -1,0 +1,603 @@
+IF OBJECT_ID ( 'dbo.verifyChildAction', 'P' ) IS NOT NULL
+DROP PROCEDURE [dbo].[verifyChildAction]
+GO
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE PROCEDURE [dbo].[verifyChildAction]
+	@actionid int,
+	@caller varchar(255)
+WITH ENCRYPTION
+AS
+SET NOCOUNT ON
+DECLARE @mt int
+DECLARE @stime int, @pidx int
+DECLARE @myerror int
+DECLARE @myrowcount int
+DECLARE @parentactionid int
+DECLARE @actionname varchar(256)
+DECLARE @childactionname varchar(256)
+DECLARE @ownerjobid int
+DECLARE @childownerjobid int
+DECLARE @actionidx int
+DECLARE @propid int
+DECLARE @childjobswithaction int
+DECLARE @bParentAction int
+DECLARE @parentjobid int
+DECLARE @jobversid int
+DECLARE @jobstatus int
+DECLARE @childjobversid int
+DECLARE @childjobswithactions int
+DECLARE @childactions int
+DECLARE @childactionid int
+DECLARE @childactionidx int
+DECLARE @childactionversid int
+DECLARE @childactionlocation int
+DECLARE @expectedchildactions int
+DECLARE @dummy int
+
+exec master..nq_time @mt out
+exec master..nqp_sp_try 'verifyChildAction', @pidx output, @stime output
+
+SELECT  @parentactionid = ParentActionID,
+	@actionname = ActionName,
+	@ownerjobid = OwnerJobID,
+	@actionidx  = ActionIdx,
+	@propid     = PropID
+	FROM dbo.ActionTmpl
+	WHERE ActionID = @actionid
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT FROM ActionTmpl for @actionid %d',18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount <> 1)
+BEGIN
+	RAISERROR('verifyChildAction/%s: @actionid %d not found. @@ROWCOUNT %d',10,-1,@caller, @actionid, @myrowcount) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN 0 
+END
+
+
+
+IF (@ownerjobid IS NULL)
+BEGIN
+	RAISERROR('verifyChildAction/%s: OwnerJobID for parent actionid %d should not be NULL.',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+IF (@actionidx IS NULL)
+BEGIN
+	RAISERROR('verifyChildAction/%s: ActionIdx %d for parent actionid %d should not be NULL.',
+		18,-1,@caller, @actionidx, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+IF (@propid IS NULL)
+BEGIN
+	RAISERROR('verifyChildAction/%s: PropID for child actionid %d should not be NULL.',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+IF (@parentactionid IS NOT NULL) 
+BEGIN
+	RAISERROR('verifyChildAction/%s: the ParentActionID %d for parent @actionid %d should be NULL.',
+		10,-1,@caller, @parentactionid, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN 0
+END
+
+IF (@actionname IS NULL)
+BEGIN
+	RAISERROR('verifyChildAction/%s: ActionName for @actionid %d should not be NULL.',18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+
+
+
+IF (@ownerjobid IS NULL)
+BEGIN
+	RAISERROR('verifyChildAction/%s: OwnerJobID for @actionid %d should not be NULL.',18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+SELECT  @parentjobid = ParentJobID,
+	@jobversid = VersID,
+	@jobstatus = Status
+	FROM dbo.Job
+	WHERE JobID = @ownerjobid
+	AND Status & 0x08000000 = 0
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT FROM Job for @ownerjobid %d',18,-1,@caller, @ownerjobid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount <> 1)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Owner Job %d for @actionid %d should exists! @@ROWCOUNT = %d',
+		18,-1,@caller, @ownerjobid, @actionid, @myrowcount) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+IF (@parentjobid IS NULL) 
+BEGIN
+	RAISERROR('verifyChildAction/%s: job %d for Child @actionid %d should be a child job!',
+		18,-1,@caller, @ownerjobid, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+CREATE TABLE #childactions (
+	ActionID int,
+	ActionName varchar(256),
+	OwnerJobID int,
+	ActionIdx int,
+	PropID int,
+	ActionLocation int,
+	JobVersID int,
+	ActionVersID int)
+
+IF (@@ERROR <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Fail to create #childactions table!',18,-1,@caller) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+CREATE TABLE #childjobswithaction (JobID int, JobVersID int, Status int)
+IF (@@ERROR <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Fail to create #childjobswithaction table!',18,-1,@caller) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+
+
+DECLARE @strict_scheme int
+DECLARE @rc int
+EXEC @rc = GetActionScheme @strict_scheme OUT, @ownerjobid, @jobversid
+IF (@rc <> 0 OR @@ERROR <> 0)
+BEGIN
+	exec master..nqp_sp_error @pidx
+	RETURN -1
+END
+
+DECLARE @jobversidinprops int
+SET @jobversidinprops = 0
+IF (@strict_scheme = 1)
+BEGIN
+	
+	
+
+	
+	SELECT @jobversidinprops = ReservedInteger2 FROM dbo.Props WHERE PropID = @propid 
+	IF (@@ERROR <> 0 OR @@ROWCOUNT <> 1)
+	BEGIN
+		RAISERROR('verifyChildAction/%s: Job %d disappears for action %d!',
+			10,-1,@caller, @ownerjobid, @actionid) WITH LOG
+		EXEC master..nqp_sp_error @pidx
+		RETURN -1
+	END
+	IF (@jobversidinprops <> @jobversid)
+	BEGIN
+		RAISERROR('verifyChildAction/%s: Job %d versid %d is different from what %d recorded for action %d!',
+			10,-1,@caller, @ownerjobid, @jobversid, @jobversidinprops, @actionid) WITH LOG
+		EXEC master..nqp_sp_error @pidx
+		RETURN -1
+	END
+END
+
+
+
+INSERT INTO #childactions
+	SELECT  A.ActionID, A.ActionName, A.OwnerJobID, A.ActionIdx, A.PropID,
+		P.ReservedInteger1, 
+			
+		P.ReservedInteger2, 
+			
+		S.VersID 
+	FROM dbo.Props P, dbo.ActionTmpl A LEFT OUTER JOIN dbo.ActionBaseScript S 
+		ON A.ActionID = S.ActionID
+	WHERE A.ActionID = @actionid
+	AND A.PropID = P.PropID
+SELECT @myerror = @@ERROR, @childactions = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT child actions to #childactions for parent @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+
+
+SELECT @dummy = 1 FROM #childactions AC, dbo.ActionTmpl AT
+	WHERE AC.ActionID = AT.ActionID 
+	AND   AT.ParentActionID = @actionid
+	AND   NOT EXISTS
+		(SELECT 1 FROM dbo.Job J
+			WHERE J.JobID = AC.OwnerJobID
+			AND J.Status & 0x08000000 = 0)
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT FROM #childactions and Job for parent @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount > 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Some child actions for parent @actionid %d do not have corresponding job!',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+SELECT @dummy = 1 FROM #childactions A
+	WHERE NOT EXISTS
+		(SELECT 1 FROM dbo.Job J
+			WHERE J.JobID = A.OwnerJobID
+			AND J.Status & 0x01000000 <> 0
+			AND J.Status & 0x08000000 = 0)
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: (2) Failed to SELECT FROM #childactions and Job for parent @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount > 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Some child jobs for parent @actionid %d do not have JOB_HASACTION bit set!',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+SELECT @dummy = 1 FROM dbo.Job
+	WHERE JobID = @ownerjobid
+	AND Status & 0x08000000 = 0
+	AND Status & 0x01000000 <> 0
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT FROM Job for parent @ownerjobid %d',
+		18,-1,@caller, @ownerjobid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount <> 1)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Job %d for @actionid %d do not have JOB_HASACTION bit set!',
+		18,-1,@caller, @ownerjobid, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+
+
+INSERT INTO #childjobswithaction
+	SELECT DISTINCT J.JobID, J.VersID, J.Status
+	FROM dbo.Job J, dbo.ActionTmpl A
+	WHERE J.JobID = @ownerjobid
+	AND J.Status & 0x08000000 = 0
+	AND J.JobID = A.OwnerJobID
+	AND A.ActionID = @actionid
+SELECT @myerror = @@ERROR, @childjobswithaction = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT child jobs to #childjobswithaction for parent @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+
+
+
+IF (@childjobswithactions <> @childactions)
+BEGIN
+	RAISERROR('verifyChildAction/%s: there is child jobs without corresponding action for parent @actionid %d !',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+
+SELECT @expectedchildactions = COUNT(*)
+FROM dbo.Job J, dbo.ActionTmpl A
+WHERE J.JobID = @ownerjobid
+AND J.Status & 0x08000000 = 0
+AND J.JobID = A.OwnerJobID
+AND A.ActionID = @actionid
+IF (@@ERROR <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT @expectedchildactions for parent @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+ IF (@expectedchildactions <> @childactions)
+BEGIN
+	RAISERROR('verifyChildAction/%s: @expectedchildactions %d is differnt from actual child actions count %d for parent @actionid %d !',
+		18,-1,@caller, @expectedchildactions, @childactions, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+SELECT @dummy = 1 FROM #childjobswithaction WHERE Status & 0x01000000 = 0
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Failed to SELECT 1 FROM #childjobswithaction WHERE Status & 0x01000000 = 0 for @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Some child job does not have JOB_HASACTIION bit set for parent @actionid %d!',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+DECLARE @childjobversid_fromProps int
+DECLARE childactions_cursor CURSOR For
+SELECT ActionID FROM #childactions
+OPEN childactions_cursor
+FETCH NEXT FROM childactions_cursor INTO @childactionid
+WHILE (@@FETCH_STATUS = 0)
+BEGIN
+	SELECT  @childactionversid = A.ActionVersID,
+		@childactionname = A.ActionName,
+		@childownerjobid = A.OwnerJobID,
+		@childactionidx = A.ActionIdx,
+		@childjobversid_fromProps = A.JobVersID,
+		@childjobversid = J.VersID,
+		@childactionlocation = A.ActionLocation
+		FROM #childactions A, dbo.Job J
+		WHERE A.OwnerJobID = J.JobID
+		AND A.ActionID = @childactionid
+	SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+	IF (@myerror <> 0)
+	BEGIN
+		CLOSE childactions_cursor
+		DEALLOCATE childactions_cursor
+		RAISERROR('verifyChildAction/%s: Failed to SELECT @childactionversid = A.VersID... for @actionid %d',
+			18,-1,@caller, @actionid) WITH LOG
+		EXEC master..nqp_sp_error @pidx
+		RETURN -1 
+	END
+	IF (@myrowcount <> 1)
+	BEGIN
+		
+		CLOSE childactions_cursor
+		DEALLOCATE childactions_cursor
+		RAISERROR('verifyChildAction/%s: Some child action is not in #childjobswithaction for child @actionid %d!',
+			18,-1,@caller, @actionid) WITH LOG
+		EXEC master..nqp_sp_error @pidx
+		RETURN -1 
+	END
+
+	IF (@childownerjobid IS NULL)
+	BEGIN
+		CLOSE childactions_cursor
+		DEALLOCATE childactions_cursor
+		RAISERROR('verifyChildAction/%s: @childownerjobid is NULL for child actionid %d parent @actionid %d!',
+			18,-1,@caller, @childactionid, @actionid) WITH LOG
+		EXEC master..nqp_sp_error @pidx
+		RETURN -1 
+	END
+
+	IF (@childjobversid_fromProps IS NOT NULL) 
+	BEGIN
+		IF (@childactionname <> @actionname)
+		BEGIN
+			CLOSE childactions_cursor
+			DEALLOCATE childactions_cursor
+			RAISERROR('verifyChildAction/%s: Actionname %s of child action %d is <> ActionName %d for @actionid %d!',
+				18,-1,@caller, @childactionname, @childactionid, @actionname, @actionid) WITH LOG
+			EXEC master..nqp_sp_error @pidx
+			RETURN -1 
+		END
+
+		
+		IF (@childactionidx <> @actionidx)
+		BEGIN
+			CLOSE childactions_cursor
+			DEALLOCATE childactions_cursor
+			RAISERROR('verifyChildAction/%s: ActionIdx %d of child action %d is <> ActionIdx %d for @actionid %d!',
+				18,-1,@caller, @childactionidx, @childactionid, @actionidx, @actionid) WITH LOG
+			EXEC master..nqp_sp_error @pidx
+			RETURN -1 
+		END
+
+	END
+
+	IF (@childjobversid_fromProps IS NOT NULL AND @childjobversid_fromProps <> @childjobversid)
+	BEGIN
+		CLOSE childactions_cursor
+		DEALLOCATE childactions_cursor
+		RAISERROR('verifyChildAction/%s: child versid from Props table is different from job table for child actionid %d child @actionid %d!',
+			18,-1,@caller, @childactionid, @actionid) WITH LOG
+		EXEC master..nqp_sp_error @pidx
+		RETURN -1 
+	END
+
+	IF (@childactionversid IS NULL)
+	BEGIN
+		CLOSE childactions_cursor
+		DEALLOCATE childactions_cursor
+		RAISERROR('verifyChildAction/%s: Some child action does not have basescript for child @actionid %d!',
+			18,-1,@caller, @actionid) WITH LOG
+		EXEC master..nqp_sp_error @pidx
+		RETURN -1 
+	END
+
+	IF (@childjobversid <> 0x4)
+	BEGIN
+		IF (@childjobversid <> @childactionversid)
+		BEGIN
+			CLOSE childactions_cursor
+			DEALLOCATE childactions_cursor
+			RAISERROR('verifyChildAction/%s: @childactionversid %d should = @childjobversid %d for child @actionid %d!',
+				18,-1,@caller, @childactionversid, @childjobversid, @actionid) WITH LOG
+			EXEC master..nqp_sp_error @pidx
+			RETURN -1
+		END
+	END
+	ELSE 
+	BEGIN
+		
+		IF (@childactionlocation = 0x1) 
+		BEGIN
+			IF (@childactionversid <> 0x2)
+			BEGIN
+				CLOSE childactions_cursor
+				DEALLOCATE childactions_cursor
+				RAISERROR('verifyChildAction/%s: @childactionversid %d is expected to be 0x2 for child @actionid %d!',
+					18,-1,@caller, @childactionversid, @childactionid) WITH LOG
+				EXEC master..nqp_sp_error @pidx
+				RETURN -1 
+			END
+		END
+		ELSE IF (@childactionlocation = 0x2) 
+		BEGIN
+			IF (@childactionversid <> 0x4)
+			BEGIN
+				CLOSE childactions_cursor
+				DEALLOCATE childactions_cursor
+				RAISERROR('verifyChildAction/%s: @childactionversid %d is expected to be 0x4 for child @actionid %d!',
+					18,-1,@caller, @childactionversid, @childactionid) WITH LOG
+				EXEC master..nqp_sp_error @pidx
+				RETURN -1
+			END
+		END IF (@childactionlocation IS NULL) 
+		BEGIN
+			RAISERROR('verifyChildAction/%s: @childactionlocation is NULL for child @actionid %d!',
+				10,-1,@caller, @childactionversid, @childactionid) WITH LOG
+		END
+	END
+	FETCH NEXT FROM childactions_cursor INTO @childactionid
+END
+CLOSE childactions_cursor
+DEALLOCATE childactions_cursor
+
+
+SELECT @dummy = 1 FROM #childactions CA WHERE NOT EXISTS
+	(SELECT 1 FROM dbo.Props P
+	WHERE CA.PropID = P.PropID)
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: (5) Failed to SELECT 1 FROM #childactions ... for @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Some Property in #childactions table is not in Props table for child @actionid %d!',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+
+SELECT @dummy = 1 FROM #childactions CA WHERE NOT EXISTS
+	(SELECT 1 FROM dbo.ActionBaseScript S
+	WHERE CA.ActionID = S.ActionID AND CA.ActionVersID = S.VersID)
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: (6) Failed to SELECT 1 FROM #childactions ... for @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Some versid in #childactions table is not in ActionBaseScript table for child @actionid %d!',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+SELECT @dummy = 1 FROM dbo.ActionBaseScript S, dbo.ActionTmpl AT 
+	WHERE S.ActionID = AT.ActionID
+	AND AT.ActionID = @actionid
+	AND NOT EXISTS
+	(SELECT 1 FROM #childactions CA
+	WHERE CA.ActionID = S.ActionID AND CA.ActionVersID = S.VersID)
+SELECT @myerror = @@ERROR, @myrowcount = @@ROWCOUNT
+IF (@myerror <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: (6) Failed to SELECT 1 FROM dbo.ActionBaseScript S, dbo.ActionTmpl AT ... for @actionid %d',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+IF (@myrowcount <> 0)
+BEGIN
+	RAISERROR('verifyChildAction/%s: Some versid in ActionBaseScript table is not in #childactions table for child @actionid %d!',
+		18,-1,@caller, @actionid) WITH LOG
+	EXEC master..nqp_sp_error @pidx
+	RETURN -1 
+END
+
+
+exec master..nqp_sp_done @pidx, @stime
+RETURN 0
+
+
+GO
+
+

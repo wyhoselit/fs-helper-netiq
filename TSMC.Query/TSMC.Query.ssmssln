@@ -1,0 +1,19 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "TSMC.Query", "TSMC.Query\TSMC.Query.ssmssqlproj", "{D028460D-743F-49C5-B244-E2FCE8BD8F63}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "NetIQ.QDB", "NetIQ.QDB\NetIQ.QDB.ssmssqlproj", "{2847660B-4DB2-4A49-BD8F-6DD119B7DE18}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D028460D-743F-49C5-B244-E2FCE8BD8F63}.Default|Default.ActiveCfg = Default
+		{00000000-0000-0000-0000-000000000000}.Default|Default.ActiveCfg = Default
+		{2847660B-4DB2-4A49-BD8F-6DD119B7DE18}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,233 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="TSMC.Query">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="10.2.58.165:sa">
+          <Created>2012-05-10T09:54:59.5571797+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.58.165</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+        <ConnectionNode Name="DEVWEBFORM\SQLEXPRESS:DEVWEBFORM\slowhand_huang">
+          <Created>2012-06-27T10:44:39.296414+08:00</Created>
+          <Type>SQL</Type>
+          <Server>DEVWEBFORM\SQLEXPRESS</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB>master</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="EventQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>EventQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedEventQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedEventQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedObjectQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedObjectQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Replace-CachedServerDetailQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Replace-CachedServerDetailQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ChildrenServerDetailQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>ChildrenServerDetailQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedParentEventQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedParentEventQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedChildrenEventQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedChildrenEventQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedEventDetailQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedEventDetailQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="GetJobStatusSort.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>GetJobStatusSort.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedParentJobQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedParentJobQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedChildrenJobQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedChildrenJobQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedParentObjIDQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedParentObjIDQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CachedParentObjIDAndNameQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>CachedParentObjIDAndNameQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="RootIDQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>RootIDQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ExistingGroupsQuery.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:DEVWEBFORM\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>DEVWEBFORM\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>ExistingGroupsQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ChildrenCountQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>ChildrenCountQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ObjectTreeQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>ObjectTreeQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="GetServerCntByViewIDQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>GetServerCntByViewIDQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="GetSevereEventCountByViewIDQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>GetSevereEventCountByViewIDQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="GetComputersWithSevereEventsCountQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>GetComputersWithSevereEventsCountQuery.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery1.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>SQLQuery1.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>SQLQuery2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery3.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>SQLQuery3.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ForeshowMachineTree.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>ForeshowMachineTree.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ForeshowMachineTree .sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>ForeshowMachineTree .sql</FullPath>
+        </FileNode>
+        <FileNode Name="TSMC_MachineTree.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>TSMC_MachineTree.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Sample.Tree.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:DEVWEBFORM\SQLEXPRESS:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>DEVWEBFORM\SQLEXPRESS</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Sample.Tree.sql</FullPath>
+        </FileNode>
+        <FileNode Name="getTopGroup.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>getTopGroup.sql</FullPath>
+        </FileNode>
+        <FileNode Name="TSMC.Event.Detail.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>TSMC.Event.Detail.sql</FullPath>
+        </FileNode>
+        <FileNode Name="TSMC.Server.Event.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>TSMC.Server.Event.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ViewIDFromViewNameQuery.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>ViewIDFromViewNameQuery.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items>
+        <FileNode Name="Web.SqlQuery.ALL">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Web.SqlQuery.ALL</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

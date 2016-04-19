@@ -1,0 +1,27 @@
+IF OBJECT_ID ( 'dbo.VDailyAverageData', 'V' ) IS NOT NULL
+DROP VIEW [dbo].[VDailyAverageData]
+GO
+
+
+CREATE View [dbo].[VDailyAverageData]
+WITH ENCRYPTION
+AS 
+SELECT DataID, AVG(AvgValue) AvgValue, FLOOR(Time / 86400) * 86400 AS Time, 
+	DATEPART(MONTH, DATEADD(SECOND, FLOOR(Time /86400) * 86400, '1/1/70 0:0:0')) AS MonthPart, 
+	DATEPART(YEAR, DATEADD(SECOND, FLOOR(Time /86400) * 86400, '1/1/70 0:0:0')) AS YearPart
+ FROM dbo.VHourlyAverageData
+  GROUP BY DataID, FLOOR(Time / 86400) * 86400, 
+	DATEPART(MONTH, DATEADD(SECOND, FLOOR(Time /86400) * 86400, '1/1/70 0:0:0')),
+	DATEPART(YEAR, DATEADD(SECOND, FLOOR(Time /86400) * 86400, '1/1/70 0:0:0'))
+
+UNION
+
+SELECT DataID, AvgValue, Time, DATEPART(MONTH,SQLTime) AS MonthPart, DATEPART(YEAR,SQLTime) AS YearPart
+ FROM dbo.ArcAvgDailyData
+
+
+
+
+GO
+
+
