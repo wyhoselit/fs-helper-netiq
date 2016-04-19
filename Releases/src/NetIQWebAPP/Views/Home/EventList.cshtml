@@ -1,0 +1,100 @@
+﻿@model NetIQWebAPP.Models.ViewEventList
+@{
+	ViewBag.Title = "EventList";
+	Layout = "~/Views/Shared/_EmptyLayout.cshtml";
+}
+
+@section CSS{
+	@Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+	@Content.CSS("themes/blitzer/jquery-ui-1.8.21.custom.css", Url)
+}
+
+
+@{ var i = 0; }
+<table width="100%" class = "display" id="eventlist">
+	<thead>
+		<tr>
+			<td class="Head">
+				No.
+			</td>
+			<td class="Head">
+				事件ID
+			</td>
+			<td class="Head">
+				事件狀態
+			</td>
+			<td class="Head">
+				Severity
+			</td>
+			<td class="Head">
+				發生時間
+			</td>
+			<td class="Head">
+				處理時間
+			</td>
+			<td class="Head">
+				最後發生時間
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var e in Model.Events)
+		{
+			i++;
+
+			<tr>
+				<td>
+					@i
+				</td>
+				<td>
+					@e.EventID
+				</td>
+				<td>@e.StatusName
+				</td>
+				<td class = "@e.MySev.SeverityName" >
+					@e.MySev.SeverityName
+				</td>
+				<td>
+					@(  e.DFirstOccurTime.ToLocalTime().ToString("yy/MM/dd HH:mm"))
+				</td>
+				<td>
+					@((e.DAckTime.HasValue) ? e.DAckTime.Value.ToLocalTime().ToString("yy/MM/dd HH:mm") : "")
+				</td>
+				<td>
+					@(e.DLastOccurTime.ToLocalTime().ToString("yy/MM/dd HH:mm"))
+				</td>
+			</tr>
+			<tr>
+				<td>
+				</td>
+				<td class="serviceBg">
+					Message:
+				</td>
+				<td colspan="5" class="serviceBg">@e.EventMsg
+				</td>
+			</tr>
+			if (!String.IsNullOrEmpty(e.EventDetail.Comment))
+			{
+
+			<tr>
+				<td>
+				</td>
+				<td class="serviceBg">
+					Comment:
+				</td>
+				<td colspan="5" class="serviceBg">@e.EventDetail.Comment
+				</td>
+			</tr>
+			}
+		}
+	</tbody>
+</table>
+@section scripts{
+	@Content.Script("Libs/jquery-ui-1.8.21.custom.min.js", Url)
+	@Content.Script("Libs/jquery.dataTables.min.js", Url)
+	@Content.Script("Libs/FixedHeader.min.js", Url)
+	@Content.Script("webapp.js", Url)
+}
+@section onReady{
+	new FixedHeader(document.getElementById('eventlist'));
+}

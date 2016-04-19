@@ -1,0 +1,72 @@
+﻿@*@using StackExchange.Profiling*@
+<html class=main>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="description" content="NetIQ Servers Events Reports">
+    <!-- Mobile viewport optimized: h5bp.com/viewport -->
+    <meta name="viewport" content="width=device-width">
+    <title>@ViewBag.Title</title>
+    @Content.CSS("Site.css", Url)
+    @Content.CSS("style.css", Url)
+    @RenderSection("CSS", false)
+</head>
+@{
+    var rd = ViewContext.RouteData;
+}
+<body class="body">
+    <div class="page">
+        <!-- Prompt IE 6 users to install Chrome Frame. Remove this if you support IE 6.
+       chromium.org/developers/how-tos/chrome-frame-getting-started -->
+        <div class="headerbanner header">
+            <div id="logindisplay">
+            @Html.Action("TSMCUser","Setting")
+            </div>
+            <div class="nav">
+                <ul id="menu">
+                    <li class="@((rd.GetRequiredString("action") == "Index" && rd.GetRequiredString("controller") == "Home") ? "Menuselected" : "")">  @Html.ActionLink("Home", "Index", "Home")</li>
+                    <li class="@((rd.GetRequiredString("action") == "Index" && rd.GetRequiredString("controller") == "Setting") ? "Menuselected" : "")">@Html.ActionLink("Setting", "Index", "Setting")</li>
+                    
+                </ul>
+            </div>
+        </div>
+        <div id="main">
+            @RenderBody()
+        </div>
+        <div id="footer">
+            <span class="footer">聯絡人: 謝振友 @Html.Image("~/Content/images/contact16.png","",Url) 712-3238 / 蕭文豐 @Html.Image("~/Content/images/contact16.png","",Url) 712-3239</span>
+        </div>
+        <div class="copyright">
+            Copyright&copy; @DateTime.Now.Year 台灣積體電路製造股份有限公司 著作權所有
+        </div>
+    </div>
+    <div id="error" class="error" style="display: none;">
+    </div>
+    <div id="loading" style="display: none;" class="loading">&nbsp;
+    </div>
+    <div id="ajax-panel" style="display: none;">
+    </div>
+    <div id="log" class="Log" style="display: none">
+    </div>
+    @Content.Script("Libs/jquery-1.7.2.min.js", Url)
+    @Content.Script("Libs/jquery.log.js", Url)
+    @Content.Script("Libs/modernizr-2.5.3.min.js", Url)
+    <script language="javascript" type="text/javascript">
+        var fullPath = '@Url.Action("", null, null, Request.Url.Scheme)';
+       
+    </script>
+    <!--[if lt IE 8]>
+@Content.Script("Libs/json2.js", Url)
+ <![endif]-->
+    <!-- scripts concatenated and minified via build script -->
+    @Content.Script("plugins.js", Url)
+    @Content.Script("script.js", Url)
+    <!-- end scripts -->
+    <script language="javascript" type="text/javascript" charset="utf-8">
+        $(document).ready(function () {
+            @RenderSection("onReady", false)
+            });
+    </script>
+    @RenderSection("Scripts", false)
+</body>
+</html>

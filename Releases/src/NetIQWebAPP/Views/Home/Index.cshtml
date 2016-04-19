@@ -1,0 +1,29 @@
+﻿@{
+    ViewBag.Title = "NetIQ Events Portal";
+}
+
+@Html.Partial("_filterDate")
+
+<div id="EventState" align="center" class="MainEvent">
+    @*    @Html.Partial("_EventState")*@
+    <p align="center">
+        <img src="@Url.Content("~/Content/images/loading.gif")" alt="Loading.."/>
+    </p>
+</div>
+@section CSS{
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+    @Content.CSS("JQRangeSilder/classic.css", Url)
+}
+@section scripts{
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url)
+    
+    
+    @Content.Script("webapp.js", Url)
+    @Content.Script("script.home.index.js", Url)
+
+    
+    <script language="javascript" type="text/javascript">
+        var firstday = "@ViewBag.firstDay"
+    </script>
+}

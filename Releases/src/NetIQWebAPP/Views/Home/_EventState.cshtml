@@ -1,0 +1,146 @@
+﻿@model NetIQWebAPP.Models.TopGroups
+
+<table border="0" cellpadding="2" cellspacing="2" width="100%" id="EventState">
+    <thead>
+        <tr bgcolor="#dadada" height="40">
+            <th width="100">
+                @ViewBag.FilterDate
+            </th>
+            @foreach (var item in Model.Groups)
+            {
+
+                <th>
+                    <a href="@Url.Action("ServerList", "Home", new { group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Name</a>
+                </th>
+
+            }
+            <th>
+                <a href="@Url.Action("ServerList", "Home", new { startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">
+                    Total</a>
+            </th>
+            <th>
+                Fail Rate
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var thistotal = 0;
+            var eventtotal = 0;
+            decimal rate = new decimal();
+            var fontColor = "";
+            var bgColor = "";
+            var rownum = 0;
+        }
+        @foreach (var severity in Model.Severities)
+        {
+            thistotal = 0;
+            eventtotal = 0;
+            var thisbg = (rownum % 2 == 0) ? "" : "#ebebeb";
+
+            <tr bgcolor="@thisbg" height="35">
+                <td align="center">
+                    <font color="@severity.Color">@severity.SeverityDisplay</font>
+                </td>
+                @foreach (var g in Model.Groups)
+                {
+
+                    thistotal += g.Servers.Count;
+                    var thisEvent = g.EventServer(severity.SeverityName);
+                    eventtotal += thisEvent;
+                    fontColor = (thisEvent > 0) ? severity.Color : "";
+                    bgColor = (thisEvent > 0) ? severity.BgColor : "";
+
+                    <td align="center" bgcolor= "@bgColor">
+                        @if (thisEvent > 0)
+                        {
+                            <a href="@Url.Action("ServerList", "Home", new { severity = severity.SeverityName, group = g.ObjID, eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">
+                                <font color="@fontColor">@thisEvent</font> </a>
+                        }
+                        else
+                        {
+                            @thisEvent
+                        }
+                        / <a href="@Url.Action("ServerList", "Home", new { severity = severity.SeverityName, group = g.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">
+                            @g.Servers.Count
+                        </a>
+                    </td>
+                }
+                @{
+
+                rate = (thistotal > 0) ? (Convert.ToDecimal(eventtotal) / Convert.ToDecimal(thistotal)) : Convert.ToDecimal(0);
+                fontColor = (eventtotal > 0) ? severity.Color : "";
+                bgColor = (eventtotal > 0) ? severity.BgColor : "";
+                }
+                <td align="center" bgColor = "@bgColor">
+                    @if (eventtotal > 0)
+                    {
+                        <a href="@Url.Action("ServerList", "Home", new { severity = severity.SeverityName, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, eventonly = 1 }, Request.Url.Scheme)">
+                            <font color="@fontColor">@eventtotal</font></a>
+                    }
+                    else
+                    {
+                        @eventtotal
+                    }
+                    / <a href="@Url.Action("ServerList", "Home", new { startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">
+                        @thistotal.ToString()</a>
+                </td>
+                <td  align="center" bgColor="@bgColor">@rate.ToString("0.00") %
+                </td>
+                @{
+                    //reset;
+                    thistotal = 0;
+                    eventtotal = 0;
+                }
+            </tr>
+
+                    rownum++;
+
+        }
+        @{
+            //reset;
+            thistotal = 0;
+            eventtotal = 0;
+        }
+        <tr height="35" bgcolor="#dadada">
+            <th>
+                事件電腦總數
+            </th>
+            @foreach (var item in Model.Groups)
+            {
+                var thisevent = item.EventServer("");
+                thistotal += item.Servers.Count;
+                eventtotal += thisevent;
+                <th>
+                    @if (thisevent > 0)
+                    {
+                        <a href="@Url.Action("ServerList", "Home", new { group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate, eventonly = 1 }, Request.Url.Scheme)">@thisevent</a>
+                    }
+                    else
+                    {
+                        @thisevent
+                    }
+                    / <a href="@Url.Action("ServerList", "Home", new { group = item.ObjID, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@item.Servers.Count</a>
+                </th>
+            }
+            <th>
+                @if (eventtotal > 0)
+                {
+                    <a href="@Url.Action("ServerList", "Home", new { eventonly = 1, startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@eventtotal</a>
+                }
+                else
+                {
+                    @eventtotal
+                }
+                / <a href="@Url.Action("ServerList", "Home", new { startDate = ViewBag.StartDate, endDate = ViewBag.EndDate }, Request.Url.Scheme)">@thistotal</a>
+            </th>
+            <th>
+                @{ rate = (thistotal > 0) ? Convert.ToDecimal(eventtotal) / Convert.ToDecimal(thistotal) : Convert.ToDecimal(0); }
+                @rate.ToString("0.000") %
+            </th>
+        </tr>
+    </tbody>
+</table>
+<br />
+<p align=center> 如需更詳細的資訊，請連接至 <a href="@Url.Action("Index", "Home", null , Request.Url.Scheme)"><font color="#cb1112">NetIQ 電腦監控系統</font></a>
+</p>

@@ -1,0 +1,121 @@
+﻿@model IEnumerable<TSMC.Models.ViewMaillist>
+@{
+    ViewBag.Title = "All User Lists";
+    Layout = "~/Views/Shared/_EmptyLayout.cshtml";
+}
+		<table width="100%"  id = "tsmcusers" class = "display">
+		<thead>
+		
+			<tr>
+				<th>
+					員工
+				</th>
+				<th>
+					部門
+				</th>
+				<th>
+					信箱
+				</th>
+				<th>
+					啟用
+				</th>
+				<th>
+					訂閱
+				</th>
+				<th>
+					管理者
+				</th>
+			</tr>
+			</thead>
+			<tbody>
+			@foreach (var item in Model)
+   {
+				<tr>
+					<td>
+						@Html.DisplayFor(modelItem => item.employee.NAME)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.department.TW_CHINESE_DESCR)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.employee.TW_EMAIL_ADDRESS)
+					</td>
+					<td>
+						<label for="Active_@(item.employee.EMPLID)">啟用</label> <input type="checkbox" id="Active_@(item.employee.EMPLID)" ref="@item.employee.EMPLID" @( item.maillist != null ? (item.maillist.active ? "checked" : "") : "")  />
+					</td>
+					<td>
+						<div id="checkMail">
+					   <label for="DailyReport_@(item.employee.EMPLID)">日報</label> <input type="checkbox" id="DailyReport_@(item.employee.EMPLID)" ref="@item.employee.EMPLID"  @( item.maillist != null ? (item.maillist.DailyReport ? "checked" : "") : "")   /><BR /> 
+						<label for="WeeklyReport_@(item.employee.EMPLID)">週報</label> <input type="checkbox" id="WeeklyReport_@(item.employee.EMPLID)" ref="@item.employee.EMPLID"  @( item.maillist != null ? (item.maillist.WeeklyReport ? "checked" : "") : "")  /><BR />
+						<label for="MonthlyReport_@(item.employee.EMPLID)">月報</label> <input type="checkbox" id="MonthlyReport_@(item.employee.EMPLID)" ref="@item.employee.EMPLID"  @( item.maillist != null ? (item.maillist.MonthlyReport ? "checked" : "") : "") />
+						</div>
+					</td>
+					<td>
+						<label for="isAdmin_@(item.employee.EMPLID)">Adm</label> <input type="checkbox" id="isAdmin_@(item.employee.EMPLID)" ref="@item.employee.EMPLID"  @( item.maillist != null ? (item.maillist.IsManager ? "checked" : "") : "")  />
+					</td>
+
+				</tr>
+   }
+			</tbody>
+		</table>
+
+
+	
+@section onReady{
+    $(':checkbox').live('click', function () {
+	    var type = $(this).log("Click Object").attr('id');
+	    var id = $(this).attr('ref');
+	    var ischeck = $(this).is(':checked');
+
+        $.ajax({
+              type: 'POST',
+              url: '@Url.Action("UpdateMaillist")',
+              data: { 
+                        empid: id, 
+                        type: type,
+                        ischeck: ischeck
+                         },
+              dataType: "json",
+                success:function(data){
+                    // successful request; do something with the data
+                    if(!data.Status)
+                    {
+                        window.log(data.Message);
+                     }
+              },
+              error:function(){
+                // failed request; give feedback to user
+            
+                }
+            });
+    });
+		var oTable;
+			 oTable =  $('#tsmcusers').dataTable(
+			  {
+				"bJQueryUI": true,
+				"sDom": 'lfrtip',
+				"bPaginate": false,
+				"bProcessing": true,
+				"bInfo": false,
+                "sScrollY": "230px",
+                "aoColumns": [
+                        null,
+                        null,
+                        null,
+                        { "sSortDataType": "dom-checkbox" },
+                        null,
+                        { "sSortDataType": "dom-checkbox" }
+                    ]
+				}
+			  );  
+	}
+@section CSS{
+	@Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+	@Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+}
+@section scripts{
+	@Content.Script("Libs/jquery-ui-1.8.21.custom.min.js", Url)
+	@Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url)
+	
+	@Content.Script("Libs/jquery.dataTables.min.js", Url)
+}
