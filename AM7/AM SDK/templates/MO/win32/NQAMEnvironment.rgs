@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQAMEnvironment.1 = s 'NQAMEnvironment Class'
+	{
+		CLSID = s '{3BB11164-F274-4A4C-8BEC-E0F694B2D307}'
+	}
+	NQMOSDK.NQAMEnvironment = s 'NQAMEnvironment Class'
+	{
+		CLSID = s '{3BB11164-F274-4A4C-8BEC-E0F694B2D307}'
+		CurVer = s 'NQMOSDK.NQAMEnvironment.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {3BB11164-F274-4A4C-8BEC-E0F694B2D307} = s 'NQAMEnvironment Class'
+		{
+			ProgID = s 'NQMOSDK.NQAMEnvironment.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQAMEnvironment'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

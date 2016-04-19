@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Starting a monitoring job</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1062959"> </a><h2 class="Heading1">
+Starting a monitoring job
+</h2>
+<hr />
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1062960"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <b class="cBold">SQL</b> View tab in the Operator Console.</li></div>
+<a name="wp1062962"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <b class="cBold">General</b> tab in the Knowledge Script pane.</li></div>
+<a name="wp1062963"> </a><div style="text-decoration: none" class="SmartList1"><li>Drag the <b class="cBold">ServiceDown </b>icon from the Knowledge Script pane and drop it on the AppManager repository SQL Server in the TreeView pane.</li></div>
+<a name="wp1062967"> </a><div class="BulletText">The icon for the resource object changes to a green dot so you know you can drop the script on the selected target. This feature gives you a preview of the resources that can be monitored and helps you monitor corresponding resources.</div>
+<p  class="StepText"><a name="1064184"> </a>
+<a href="objmatch_t.html"><img src="Images/objmatch_t.gif" height="88" width="195"/></a></p><a name="wp1062983"> </a><div class="BulletText">If you selected at least one valid target, AppManager displays the Properties for General_ServiceDown dialog box.</div>
+<a name="wp1063015"> </a><div style="text-decoration: none" class="SmartList1"><li>Set the properties for the Knowledge Script.<div align="left">
+<table border="1">
+  <caption></caption>
+  <tr align="center">    <th><a name="wp1062987"> </a><div class="CellHeading">
+Click this tab
+</div>
+</th>
+    <th><a name="wp1062989"> </a><div class="CellHeading">
+To
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp1062992"> </a><div class="CellBody">
+Schedule
+</div>
+</td>
+    <td><a name="wp1062994"> </a><div class="CellBody">
+Change the default run schedule for the job.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1062997"> </a><div class="CellBody">
+Values
+</div>
+</td>
+    <td><a name="wp1062999"> </a><div class="CellBody">
+Define and adjust the event notification, data collection, monitoring, thresholds, and other parameters for the job.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063002"> </a><div class="CellBody">
+Actions
+</div>
+</td>
+    <td><a name="wp1063004"> </a><div class="CellBody">
+Specify the action you want to take if the threshold you specified is crossed.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063007"> </a><div class="CellBody">
+Objects
+</div>
+</td>
+    <td><a name="wp1063009"> </a><div class="CellBody">
+Modify the resource objects you want the job to run on. 
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063012"> </a><div class="CellBody">
+Advanced
+</div>
+</td>
+    <td><a name="wp1063014"> </a><div class="CellBody">
+Specify whether to filter temporary event conditions and whether to have duplicate events for this job collapsed into a single event or automatically acknowledged. Additional options are available for configuring the collection and management of data.
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li></div>
+<p  class="StepText"><a name="1063016"> </a>
+In many cases, you can simply use the default schedule and parameter values. Any changes you make affect only the current instance of the Knowledge Script job you are running. The default properties of the Knowledge Script are not affected.</p><a name="wp1063019"> </a><div style="text-decoration: none" class="SmartList1"><li>Click OK in the Properties for General_ServiceDown dialog box to start the job, or see the following sections for more detailed information on changing job properties.</li></div>
+</ol></div>
+<a name="wp1063845"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1063849"> </a>
+<a  href="AMe_Testdrive.html">Taking a Test Drive</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

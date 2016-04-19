@@ -1,0 +1,53 @@
+APPLICATION_MODULE(
+  NAME("Advanced1"),
+  APPLICATION("Advanced examples"),
+  VERSION("1.0.0.0"),
+  PLATFORMS(
+    ALL(1)),
+  STAGE2_PASSWORD(OpenSesame),
+  AM_RELEASES(
+    AM501(1),
+    AM60(1))
+)
+
+MANAGED_OBJECT(
+  SDK_BUILD_DIR_WIN(C:\AM_SDK),
+  SDK_BUILD_DIR_UNIX(/usr/AM_SDK),
+  NETIQ_BUILD_DIR_UNIX(/opt/netiq),
+  MO_PACKAGE(
+    NAME(Advanced1),
+    PERL_PACKAGE_DIR(NetIQ),
+    CLASS(FirstMO),
+    CLASS(SecondMO)),
+  MO_TEMPLATE_DIR(C:\AM_SDK\templates\mo)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(Advanced1_TwoFunctions),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Operation.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Operation.qml),
+  SCRIPT_DESC("One managed object with two classes"),
+  PARAMS_DESC("This Knowledge Script illustrates how to use two different classes in the same managed object."),
+  MO_FUNCTION(
+    NAME(Foo),
+    CLASS(FirstMO),
+    PACKAGE(Advanced1),
+    PERL_PACKAGE_DIR(NetIQ)),
+  MO_FUNCTION(
+    NAME(Bar),
+    CLASS(SecondMO),
+    PACKAGE(Advanced1),
+    PERL_PACKAGE_DIR(NetIQ)),
+  PRINCIPAL_MO(
+    CLASS(FirstMO),
+    PACKAGE(Advanced1),
+    PERL_PACKAGE_DIR(NetIQ)),
+  OBJECT_PREFIX_VB(NT_),
+  OBJECT_PREFIX_PERL(UNIX_),
+  OBJECT(
+    TYPE(MachineFolder)), 
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt),
+)

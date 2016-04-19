@@ -1,0 +1,26 @@
+[QDB\KP]
+SubDir0=QDB\KP\Discovery
+SubDir1=QDB\KP\QML Directory Name Here
+fulldirectory=
+
+[TopDir]
+SubDir0=QDB
+
+[QDB\KP\QML Directory Name Here]
+fulldirectory=
+
+[QDB]
+SubDir0=QDB\KP
+SubDir1=QDB\XML
+fulldirectory=
+
+[QDB\KP\Discovery]
+fulldirectory=
+
+[General]
+Type=FILELIST
+Version=1.10.000
+
+[QDB\XML]
+fulldirectory=
+

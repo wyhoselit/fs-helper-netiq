@@ -1,0 +1,1452 @@
+Dim OutputMode As Long
+Const WINDOW_MODE = 0		' Default output mode is to msgbox, 
+Const FILE_MODE = 1		' 1 to file
+Dim FileName As String		' The file name for print# command
+
+
+' This is the utility function for setting the output mode
+' Not part of the call-back functions
+
+Sub SetOutputMode( mode As Long, file As String)
+	OutputMode = mode
+	FileName = file
+	If OutputMode = FILE_MODE Then
+		Open file For Output As #1
+	End If
+End Sub
+
+
+' MC Call back functions
+
+Sub MCAbort ( ByVal objlist As String, _
+			  ByVal message As String, _
+			  Optional ByVal sev As Variant, _
+			  Optional ByVal retevt As Variant, _
+			  Optional ByVal raise_err As Variant)
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function MCAbort with parameter: " & ebCrLf & _
+			   "objlist: " & objlist & ebCrLf & _
+			   "message: " & message & ebCrLf & _
+			   "sev: " & sev & ebCrLf & _
+			   "retevt: " & retevt & ebCrLf & _
+			   "raise_err: " & raise_err
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function MCAbort with parameters: "
+		Print #1, "    objlist: " & objlist
+		Print #1, "    message: " & message
+		Print #1, "    sev: " & sev
+		Print #1, "    retevt: " & retevt
+		Print #1, "    raise_err: " & raise_err
+	End If
+End Sub
+
+
+Sub MSActions( ByVal sevlevel As Long, _
+			   ByVal shortmsg As String, _
+			   ByVal AKPName As String, _
+			   ByVal objlist As String, _
+			   ByVal agtmsg As String)
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function MSActions with parameters: " & ebCrLf & _
+	  		   "Severity: " & sevlevel & ebCrLf & _
+	 		   "shortmsg: " & shortmsg & ebCrLf & _
+			   "AKPName: " & AKPName & ebCrLf & _
+			   "objlist: " & objlist & ebCrLf & _
+			   "agtmsg: " & agtmsg
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function MSActions with parameters: "
+	  	Print #1, "    Severity: " & sevlevel
+	 	Print #1, "    shortmsg: " & shortmsg
+		Print #1, "    AKPName: " & AKPName
+		Print #1, "    objlist: " & objlist
+		Print #1, "    agtmsg: " & agtmsg
+	End If
+End Sub 
+
+
+Sub MSLongActions( ByVal sevlevel As Long, _
+				   ByVal shortmsg As String, _ 
+				   ByVal AKPName As String, _
+				   ByVal objlist As String, _
+				   ByVal agtmsg As String, _
+				   Optional ByVal deleteFile As Variant, _
+				   Optional ByVal value As Variant)
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function MSLongActions with parameters: " & ebCrLf & _
+	  		   "Severity: " & sevlevel & ebCrLf & _
+	 		   "shortmsg: " & shortmsg & ebCrLf & _
+			   "AKPName: " & AKPName & ebCrLf & _
+			   "objlist: " & objlist & ebCrLf & _
+			   "agtmsg: " & agtmsg & ebCrLf & _
+			   "deleteFile: " & deleteFile & ebCrLf & _
+			   "value: " & value
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function MSLongActions with parameters: "
+	  	Print #1, "    Severity: " & sevlevel
+	 	Print #1, "    shortmsg: " & shortmsg
+		Print #1, "    AKPName: " & AKPName
+		Print #1, "    objlist: " & objlist
+		Print #1, "    agtmsg: " & agtmsg
+		Print #1, "    deleteFile: " & deleteFile
+		Print #1, "    value: " & value
+	End If
+End Sub 
+
+
+Function IterationCount () As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function IterationCount returning " & ReturnValue 
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function IterationCount returning " & ReturnValue
+	End If
+	IterationCount = ReturnValue	
+End Function
+
+
+Sub DataHeader( ByVal legend As String, _
+				ByVal graph_id As Long, _
+				ByVal stream_id As String, _
+				Optional ByVal objlist As Variant)
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function DataHeader with parameters: " & ebCrLf & _
+			   "legend: " & legend & ebCrLf & _
+	  		   "graph_id: " & graph_id & ebCrLf & _
+  			   "stream_id: " & stream_id & ebCrLf & _
+			   "objlist: " & objlist
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function DataHeader with parameters: "
+		Print #1, "    legend: " & legend
+	  	Print #1, "    graph_id: " & graph_id
+  		Print #1, "    stream_id: " & stream_id		   
+		Print #1, "    objlist: " & objlist
+	End If
+End Sub 
+
+
+Sub LongDataHeader( ByVal legend As String, _
+					ByVal graph_id As Long, _
+					ByVal stream_id As String, _
+					ByVal log_limit As Long, _
+					ByVal color As Long, _
+					ByVal style As Long, _
+					ByVal max_value As Double, _
+					ByVal min_value As Double, _
+					ByVal high_watermark As Double, _
+					ByVal low_watermark As Long, _
+					Optional ByVal objlist As Variant)
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function DataHeader with parameters: " & ebCrLf & _
+			   "legend: " & legend & ebCrLf & _
+	  		   "graph_id: " & graph_id & ebCrLf & _
+  			   "stream_id: " & stream_id & ebCrLf & _		   
+  			   "log_limit: " & log_limit & ebCrLf & _
+  			   "color: " & color & ebCrLf & _
+  			   "style: " & style & ebCrLf & _
+  			   "max_value: " & max_value & ebCrLf & _
+  			   "min_value: " & min_value & ebCrLf & _
+  			   "high_watermark: " & high_watermark & ebCrLf & _
+  			   "low_watermark: " & low_watermark & ebCrLf & _
+			   "objlist: " & objlist
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function DataHeader with parameters: "
+		Print #1, "    legend: " & legend
+	  	Print #1, "    graph_id: " & graph_id
+  		Print #1, "    stream_id: " & stream_id		   
+  		Print #1, "    log_limit: " & log_limit
+  		Print #1, "    color: " & color
+  		Print #1, "    style: " & style
+  		Print #1, "    max_value: " & max_value
+  		Print #1, "    min_value: " & min_value
+  		Print #1, "    high_watermark: " & high_watermark
+  		Print #1, "    low_watermark: " & low_watermark
+		Print #1, "    objlist: " & objlist
+	End If
+End Sub 
+
+
+Sub DataLog( ByVal stream_id As String, _
+			 ByVal value As Double, _
+			 ByVal detail As String, _
+			 Optional ByVal logtime As Variant)
+	If OutputMode = WINDOW_MODE Then
+ 		MsgBox "Call back function DataLog with parameters: " & ebCrLf & _
+ 			   "stream_id: " & stream_id & ebCrLf & _		   
+ 			   "value: " & value & ebCrLf & _
+ 			   "detail: " & detail & ebCrLf & _
+			   "logtime: " & logtime
+	ElseIf OutputMode = FILE_MODE Then
+ 		Print #1, "Call back function DataLog with parameters: "
+ 		Print #1, "    stream_id: " & stream_id		   
+ 		Print #1, "    value: " & value
+ 		Print #1, "    detail: " & detail
+		Print #1, "    logtime: " & logtime
+	End If
+End Sub 
+
+
+Function DynaDataLog( ByVal stream_id As String, _
+					  ByVal legend As String, _
+					  ByVal value As Double, _
+					  ByVal detail As String, _
+					  Optional ByVal objlist As Variant, _
+					  Optional ByVal logtime As Variant)
+	If OutputMode = WINDOW_MODE Then
+ 		MsgBox "Call back function DynaDataLog with parameters: " & ebCrLf & _
+ 			   "stream_id: " & stream_id & ebCrLf & _		   
+			   "legend: " & legend & ebCrLf & _
+ 			   "value: " & value & ebCrLf & _
+ 			   "detail: " & detail & ebCrLf & _
+			   "objlist: " & objlist & ebCrLf & _
+			   "logtime: " & logtime
+	ElseIf OutputMode = FILE_MODE Then
+ 		Print #1, "Call back function DataLog with parameters: "
+ 		Print #1, "    stream_id: " & stream_id		   
+ 		Print #1, "    legend: " & legend
+ 		Print #1, "    value: " & value
+ 		Print #1, "    detail: " & detail
+		Print #1, "    objlist: " & objlist
+		Print #1, "    logtime: " & logtime
+	End If
+End Function  
+
+
+Function LongDynaDataLog(ByVal stream_id As String, _
+						ByVal legend As String, _
+						ByVal value As Double, _
+						ByVal msgfile As String, _
+						Optional ByVal deletefile As Variant, _ 
+						Optional ByVal objlist As Variant, _
+						Optional ByVal logtime As Variant)
+	If OutputMode = WINDOW_MODE Then
+ 		MsgBox "Call back function LongDynaDataLog with parameters: " & ebCrLf & _
+ 			   "stream_id: " & stream_id & ebCrLf & _		   
+			   "legend: " & legend & ebCrLf & _
+ 			   "value: " & value & ebCrLf & _
+ 			   "msgfile: " & msgfile & ebCrLf & _
+			   "deletefile: " & deletefile & ebCrLf & _
+			   "objlist: " & objlist & ebCrLf & _
+			   "logtime: " & logtime
+	ElseIf OutputMode = FILE_MODE Then
+ 		Print #1, "Call back function LongDynaDataLog with parameters: "
+ 		Print #1, "    stream_id: " & stream_id		   
+ 		Print #1, "    legend: " & legend
+ 		Print #1, "    value: " & value
+ 		Print #1, "    msgfile: " & msgfile
+		Print #1, "    deletefile: " & deletefile
+		Print #1, "    objlist: " & objlist
+		Print #1, "    logtime: " & logtime
+	End If
+End Function 
+
+Sub DynaCollectData ( ByVal stream_id As String, _
+					  ByVal legend As String, _
+					  ByVal dynaleg As String, _
+					  ByVal objlist As String, _
+					  ByVal value As Double, _
+					  ByVal detail As String, _
+					  ByVal msgtype As Long, _
+					  Optional ByVal schema As Variant, _
+					  Optional ByVal maxlog As Variant, _ 
+					  Optional ByVal lowm As Variant, _
+					  Optional ByVal hiwm As Variant, _
+					  Optional ByVal deletefile As Variant, _
+					  Optional ByVal logOnHeaderCreate As Variant, _
+					  Optional ByVal logtime As Variant)					  
+	If OutputMode = WINDOW_MODE Then
+ 		MsgBox "Call back function DynaDataLog with parameters: " & ebCrLf & _
+ 			   "stream_id: " & stream_id & ebCrLf & _		   
+			   "legend: " & legend & ebCrLf & _
+			   "dynaleg: " & dynaleg & ebCrLf & _
+ 			   "objlist: " & objlist & ebCrLf & _
+ 			   "value: " & value & ebCrLf & _
+ 			   "detail: " & detail & ebCrLf & _
+ 			   "msgtype: " & msgtype & ebCrLf & _
+			   "schema: " & schema & ebCrLf & _
+			   "maxlog: " & maxlog & ebCrLf & _
+			   "lowm: " & lowm & ebCrLf & _
+			   "hiwm: " & hiwm & ebCrLf & _
+			   "deletefile: " & deletefile & ebCrLf & _
+			   "logOnHeaderCreate: " & logOnHeaderCreate & ebCrLf & _
+			   "logtime: " & logtime
+	ElseIf OutputMode = FILE_MODE Then
+ 		Print #1, "Call back function DataLog with parameters: "
+ 		Print #1, "    stream_id: " & stream_id		   
+ 		Print #1, "    legend: " & legend
+ 		Print #1, "    dynaleg: " & dynaleg
+ 		Print #1, "    objlist: " & objlist
+ 		Print #1, "    value: " & value
+ 		Print #1, "    detail: " & detail
+ 		Print #1, "    schema: " & schema
+		Print #1, "    maxlog: " & maxlog
+		Print #1, "    lowm: " & lowm
+		Print #1, "    hiwm: " & hiwm
+		Print #1, "    deletefile: " & deletefile
+		Print #1, "    logOnHeaderCreate: " & logOnHeaderCreate
+		Print #1, "    logtime: " & logtime
+	End If
+End Sub 
+
+
+Function MCGetMOID ( ByVal progid As String, _
+					ByVal appman_id As String)
+	Dim ReturnValue As String
+
+	ReturnValue = progid
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function MCGetMOID with parameters: " & ebCrLf & _
+			   "progid: " & progid & ebCrLf & _
+	  		   "appman_id: " & appman_id & ebCrLf & _
+	  		   "returning: " & ReturnValue
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function MCGetMOID with parameters: "
+		Print #1, "    progid: " & progid
+	  	Print #1, "    appman_id: " & appman_id
+	  	Print #1, "    returning: " & ReturnValue
+	End If
+	MCGetMOID = ReturnValue
+End Function
+
+
+Sub MCVersion ( ByVal component As String, _
+				ByRef version As String)
+	Dim CurrentVersion As String
+	CurrentVersion = "6.0"
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function MCVersion with parameter: " & ebCrLf & _
+			   "component: " & component & ebCrLf & _
+			   "version (out): " & CurrentVersion
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function MCVersion with parameters: "
+		Print #1, "    component: " & component
+		Print #1, "    version (out): " & CurrentVersion
+	End If
+	version = CurrentVersion
+End Sub
+
+
+Sub CreateEvent(ByVal intSev As Integer, _
+				ByVal strShortMessage As String, _
+				ByVal strAction As String, _
+                ByVal strResourceName As String, _
+				ByVal dblData As Double, _
+				ByVal strDetailMessage As String, _
+                ByVal strEventSource As String, _
+				ByVal lngEventID As Long, _
+				ByVal lngMessageType As Long, _
+                Optional ByVal lngDeleteFile As Variant)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function CreateEvent with parameters: " & ebCrLf & _
+               "Severity: " & intSev & ebCrLf & _
+               "Short message: " & strShortMessage & ebCrLf & _
+               "Action KS name: " & strAction & ebCrLf & _
+               "Data: " & dblData & ebCrLf & _
+               "Resource name: " & strResourceName & ebCrLf & _
+               "Detail message: " & strDetailMessage & ebCrLf & _
+               "Event source: " & strEventSource & ebCrLf & _
+               "Event ID: " & lngEventID & ebCrLf & _
+               "Message type: " & lngMessageType & ebCrLf & _
+               "Delete file flag: " & lngDeleteFile
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function CreateEvent with parameters: "
+        Print #1, "    Severity: " & intSev
+        Print #1, "    Short message: " & strShortMessage
+        Print #1, "    Action KS name: " & strAction
+        Print #1, "    Data: " & dblData
+        Print #1, "    Resource name: " & strResourceName
+        Print #1, "    Detail message: " & strDetailMessage
+        Print #1, "    Event source: " & strEventSource
+        Print #1, "    Event ID: " & lngEventID
+        Print #1, "    Message type: " & lngMessageType
+        Print #1, "    Delete file flag: " & lngDeleteFile
+    End If
+
+End Sub 
+
+Sub LongDataLog(ByVal streamid As String, _
+				ByVal value As Double, _
+				ByVal msgfile As String, _
+				Optional ByVal deletefile As Variant, _
+				Optional ByVal logtime As Variant)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function LongDataLog with parameters: " & ebCrLf & _
+               "streamid: " & streamid & ebCrLf & _
+               "value: " & value & ebCrLf & _
+               "msgfile: " & msgfile & ebCrLf & _
+			   "deletefile: " & deletefile & ebCrLf & _
+			   "logtime: " & logtime
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function LongDataLog with parameters: "
+        Print #1, "    streamid: " & streamid
+        Print #1, "    value: " & value
+		Print #1, "    msgfile: " & msgfile
+		Print #1, "    deletefile: " & deletefile
+		Print #1, "    logtime: " & logtime
+    End If
+End Sub
+
+Sub QTrace(ByVal msgs As String)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function QTrace with parameters: " & ebCrLf & _
+               "msgs: " & msgs
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function QTrace with parameters: "
+        Print #1, "    msgs: " & msgs
+    End If
+End Sub
+
+Sub MCEnterCS()
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCEnterCS called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCEnterCS called."
+    End If
+End Sub
+        
+Sub MCExitCS()
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCExitCS called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCExitCS called."
+    End If
+End Sub
+
+Sub MCSleep(ByVal intv As Long)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCSleep with parameters: " & ebCrLf & _
+               "intv: " & intv
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCSleep with parameters: "
+        Print #1, "    intv: " & intv
+    End If
+End Sub          
+
+Function MCWaitForObject(ByVal waitall As Boolean, _
+						 ByVal hobjs As Long) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCWaitForObject with parameters: " & ebCrLf & _
+               "waitall: " & waitall & ebCrLf & _
+               "hobjs: " & hobjs
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCWaitForObject with parameters: "
+        Print #1, "    waitall: " & waitall
+        Print #1, "    hobjs: " & hobjs
+    End If
+
+	MCWaitForObject = ReturnValue
+End Function
+
+Function MCWaitForObjectEx(ByVal waitall As Boolean, _
+						   ByVal waitintv As Long, _
+						   ByVal hobjs As Long) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCWaitForObjectEx with parameters: " & ebCrLf & _
+               "waitall: " & waitall & ebCrLf & _
+               "waitintv: " & waitintv & ebCrLf & _
+               "hobjs: " & hobjs
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCWaitForObjectEx with parameters: "
+        Print #1, "    waitall: " & waitall
+        Print #1, "    waitintv: " & waitintv
+        Print #1, "    hobjs: " & hobjs
+    End If
+
+	MCWaitForObjectEx = ReturnValue
+End Function
+
+Sub MCWaitNoAbortOnStop()
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCWaitNoAbortOnStop called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCWaitNoAbortOnStop called."
+    End If
+End Sub
+
+Function GetKPInterval() As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetKPInterval was called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetKPInterval was called."
+    End If
+
+	GetKPInterval = ReturnValue
+End Function
+
+Function GetContext(ByVal app As String, _
+					Optional ByVal name1 As Variant, _
+					Optional ByVal value1 As Variant, _
+					Optional ByVal name2 As Variant, _
+					Optional ByVal value2 As Variant, _
+					Optional ByVal name3 As Variant, _
+					Optional ByVal value3 As Variant, _
+					Optional ByVal name4 As Variant, _
+					Optional ByVal value4 As Variant, _
+					Optional ByVal name5 As Variant, _
+					Optional ByVal value5 As Variant, _
+					Optional ByVal name6 As Variant, _
+					Optional ByVal value6 As Variant, _
+					Optional ByVal name7 As Variant, _
+					Optional ByVal value7 As Variant, _
+					Optional ByVal name8 As Variant, _
+					Optional ByVal value8 As Variant, _
+					Optional ByVal name9 As Variant, _
+					Optional ByVal value9 As Variant, _
+					Optional ByVal name10 As Variant, _
+					Optional ByVal value10 As Variant) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = True
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetContext with parameters: " & ebCrLf & _
+               "app: " & app & ebCrLf & _
+               "name1: " & name1 & ebCrLf & _
+               "value1: " & value1 & ebCrLf & _
+			   "name2: " & name2 & ebCrLf & _
+               "value2: " & value2 & ebCrLf & _
+			   "name3: " & name3 & ebCrLf & _
+               "value3: " & value3 & ebCrLf & _
+			   "name4: " & name4 & ebCrLf & _
+               "value4: " & value4 & ebCrLf & _
+			   "name5: " & name5 & ebCrLf & _
+               "value5: " & value5 & ebCrLf & _
+			   "name6: " & name6 & ebCrLf & _
+               "value6: " & value6 & ebCrLf & _
+			   "name7: " & name7 & ebCrLf & _
+               "value7: " & value7 & ebCrLf & _
+			   "name8: " & name8 & ebCrLf & _
+               "value8: " & value8 & ebCrLf & _
+			   "name9: " & name9 & ebCrLf & _
+               "value9: " & value9 & ebCrLf & _
+			   "name10: " & name10 & ebCrLf & _
+               "value10: " & value10
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back app GetContext with parameters: "
+        Print #1, "    app: " & app
+        Print #1, "    name1: " & name1
+        Print #1, "    value1: " & value1
+		Print #1, "    name2: " & name2
+        Print #1, "    value2: " & value2
+		Print #1, "    name3: " & name3
+        Print #1, "    value3: " & value3
+		Print #1, "    name4: " & name4
+        Print #1, "    value4: " & value4
+		Print #1, "    name5: " & name5
+        Print #1, "    value5: " & value5
+		Print #1, "    name6: " & name6
+        Print #1, "    value6: " & value6
+		Print #1, "    name7: " & name7
+        Print #1, "    value7: " & value7
+		Print #1, "    name8: " & name8
+        Print #1, "    value8: " & value8
+		Print #1, "    name9: " & name9
+        Print #1, "    value9: " & value9
+		Print #1, "    name10: " & name10
+        Print #1, "    value10: " & value10
+    End If
+	
+	GetContext = True
+End Function
+
+
+Function GetContextEx(ByVal label As String, _
+					  ByVal label_val As String, _
+					  ByVal sublabel As String, _
+					  ByVal sublabel_val As String, _
+					  Optional ByVal name1 As Variant, _
+					  Optional ByVal value1 As Variant, _
+					  Optional ByVal name2 As Variant, _
+					  Optional ByVal value2 As Variant, _
+					  Optional ByVal name3 As Variant, _
+					  Optional ByVal value3 As Variant, _
+					  Optional ByVal name4 As Variant, _
+					  Optional ByVal value4 As Variant, _
+					  Optional ByVal name5 As Variant, _
+					  Optional ByVal value5 As Variant, _
+					  Optional ByVal name6 As Variant, _
+					  Optional ByVal value6 As Variant, _
+					  Optional ByVal name7 As Variant, _
+					  Optional ByVal value7 As Variant, _
+					  Optional ByVal name8 As Variant, _
+					  Optional ByVal value8 As Variant) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetContextEx with parameters: " & ebCrLf & _
+               "label: " & label & ebCrLf & _
+               "label_val: " & label_val & ebCrLf & _
+               "sublabel: " & sublabel & ebCrLf & _
+               "sublabel_val: " & sublabel_val & ebCrLf & _
+               "name1: " & name1 & ebCrLf & _
+               "value1: " & value1 & ebCrLf & _
+			   "name2: " & name2 & ebCrLf & _
+               "value2: " & value2 & ebCrLf & _
+			   "name3: " & name3 & ebCrLf & _
+               "value3: " & value3 & ebCrLf & _
+			   "name4: " & name4 & ebCrLf & _
+               "value4: " & value4 & ebCrLf & _
+			   "name5: " & name5 & ebCrLf & _
+               "value5: " & value5 & ebCrLf & _
+			   "name6: " & name6 & ebCrLf & _
+               "value6: " & value6 & ebCrLf & _
+			   "name7: " & name7 & ebCrLf & _
+               "value7: " & value7 & ebCrLf & _
+			   "name8: " & name8 & ebCrLf & _
+               "value8: " & value8
+	ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetContextEx with parameters: "
+        Print #1, "    label: " & label
+        Print #1, "    label_val: " & label_val
+        Print #1, "    sublabel: " & sublabel
+        Print #1, "    sublabel_val: " & sublabel_val
+        Print #1, "    name1: " & name1
+        Print #1, "    value1: " & value1
+		Print #1, "    name2: " & name2
+        Print #1, "    value2: " & value2
+		Print #1, "    name3: " & name3
+        Print #1, "    value3: " & value3
+		Print #1, "    name4: " & name4
+        Print #1, "    value4: " & value4
+		Print #1, "    name5: " & name5
+        Print #1, "    value5: " & value5
+		Print #1, "    name6: " & name6
+        Print #1, "    value6: " & value6
+		Print #1, "    name7: " & name7
+        Print #1, "    value7: " & value7
+		Print #1, "    name8: " & name8
+        Print #1, "    value8: " & value8
+    End If
+
+	GetContextEx = ReturnValue
+End Function
+
+Function GetSqlPassword(ByVal resv As String, _
+						ByVal login As String) As String
+	Dim ReturnValue As String
+	ReturnValue = "<SQL password>"
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetSqlPassword with parameters: " & ebCrLf & _
+               "resv: " & resv & ebCrLf & _
+               "login: " & login
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetSqlPassword with parameters: "
+        Print #1, "    resv: " & resv
+        Print #1, "    login: " & login
+    End If
+
+	GetSqlPassword = ReturnValue
+End Function
+
+Function IsMCAction () As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function IsMCAction returning: " & ReturnValue
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function IsMCAction returning: " & ReturnValue
+    End If
+
+	IsMCAction = ReturnValue
+End Function
+
+Function IsActionAllow (ByVal actType As Long, _
+						ByVal actTimer As Long, _
+						ByRef errmsg As String) As Long
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function IsActionAllow with parameters: " & ebCrLf & _
+               "actType: " & actType & ebCrLf & _
+               "actTimer: " & actTimer & ebCrLf & _
+               "errmsg: " & errmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function IsActionAllow with parameters: "
+        Print #1, "    actType: " & actType
+        Print #1, "    actTimer: " & actTimer
+        Print #1, "    errmsg: " & errmsg
+    End If
+End Function
+
+Function UpdateAction()
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function UpdateAction called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function UpdateAction called."
+    End If
+End Function
+
+Function MCRebootNT(ByVal message1 As String, _
+					ByVal timeout As Long, _
+					ByVal forceClose As Boolean, _
+					ByVal restart As Boolean, _
+					ByRef errmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCRebootNT with parameters: " & ebCrLf & _
+               "message1: " & message1 & ebCrLf & _
+               "timeout: " & timeout & ebCrLf & _
+               "forceClose: " & forceClose & ebCrLf & _
+               "restart: " & restart & ebCrLf & _
+               "errmsg: " & errmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCRebootNT with parameters: "
+        Print #1, "    message1: " & message1
+        Print #1, "    timeout: " & timeout
+        Print #1, "    forceClose: " & forceClose
+        Print #1, "    restart: " & restart
+        Print #1, "    errmsg: " & errmsg
+    End If
+
+	MCRebootNT = ReturnValue
+End Function
+      
+Function MCEnableComm(Optional ByVal globalSites As Variant) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCEnableComm was called with parameters: " & ebCrLf & _
+			"globalSites: " & globalSites
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCEnableComm was called with parameters: "
+		Print #1, "    globalSites: " & globalSites
+    End If
+
+	MCEnableComm = ReturnValue
+End Function
+
+Function MCDisableComm(Optional ByVal globalSites As Variant) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCDisableComm was called with parameters: " & ebCrLf & _
+			"globalSites: " & globalSites
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCDisableComm was called with parameters: "
+		Print #1, "    globalSites: " & globalSites
+    End If
+
+	MCDisableComm = ReturnValue
+End Function
+
+Function MCEnableUpload(ByRef ult As Long) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCEnableUpload with parameters: " & ebCrLf & _
+               "ult: " & ult
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCEnableUpload with parameters: "
+        Print #1, "    ult: " & ult
+    End If
+
+	MCEnableUpload = ReturnValue
+End Function
+
+Function MCUpload(ByRef ult As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCUpload with parameters: " & ebCrLf & _
+               "ult: " & ult
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCUpload with parameters: "
+        Print #1, "    ult: " & ult
+    End If
+
+	MCUpload = ReturnValue
+End Function
+
+Function MCSetCommType(ByVal ct As Long, _
+					   ByRef errmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCSetCommType with parameters: " & ebCrLf & _
+               "ct: " & ct & ebCrLf & _
+               "errmsg: " & errmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCSetCommType with parameters: "
+        Print #1, "    ct: " & ct
+        Print #1, "    errmsg: " & errmsg
+    End If
+
+	MCSetCommType = ReturnValue
+End Function
+
+Function MCConfigNetFlow (ByVal hiWM As Long, _
+						  ByVal loWM As Long, _
+						  ByVal intv As Long, _
+						  ByVal dynaflow As Boolean, _
+						  ByRef errmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCConfigNetFlow with parameters: " & ebCrLf & _
+               "hiWM: " & hiWM & ebCrLf & _
+               "loWM: " & loWM & ebCrLf & _
+               "intv: " & intv & ebCrLf & _
+               "dynaflow: " & dynaflow & ebCrLf & _
+               "errmsg: " & errmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCConfigNetFlow with parameters: "
+        Print #1, "    hiWM: " & hiWM
+        Print #1, "    loWM: " & loWM
+        Print #1, "    intv: " & intv
+        Print #1, "    dynaflow: " & dynaflow
+        Print #1, "    errmsg: " & errmsg
+    End If
+
+	MCConfigNetFlow = ReturnValue
+End Function
+
+
+Function MCSetBlackOut(ByVal rsc As String, _
+						ByRef errmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCSetBlackOut with parameters: " & ebCrLf & _
+               "rsc: " & rsc & ebCrLf & _
+               "errmsg: " & errmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCSetBlackOut with parameters: "
+        Print #1, "    rsc: " & rsc
+        Print #1, "    errmsg: " & errmsg
+    End If
+
+	MCSetBlackOut = ReturnValue
+End Function
+
+Function MCSetResRequired (ByVal rsc As String, _
+						   ByVal reslist As String, _
+						   ByVal svclist As String, _
+						   ByRef errmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCSetResRequired with parameters: " & ebCrLf & _
+               "rsc: " & rsc & ebCrLf & _
+               "reslist: " & reslist & ebCrLf & _
+               "svclist: " & svclist & ebCrLf & _
+               "errmsg: " & errmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCSetResRequired with parameters: "
+        Print #1, "    rsc: " & rsc
+        Print #1, "    reslist: " & reslist
+        Print #1, "    svclist: " & svclist
+        Print #1, "    errmsg: " & errmsg
+    End If
+
+	MCSetResRequired = ReturnValue
+End Function
+
+Function MCInCluster() As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCInCluster called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCInCluster called."
+    End If
+
+	MCInCluster = ReturnValue
+End Function
+
+Function MCSetMasterMC(ByVal rsc As String, _
+					   ByVal mc As String, _
+					   ByRef errmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCSetMasterMC with parameters: " & ebCrLf & _
+               "rsc: " & rsc & ebCrLf & _
+               "mc: " & mc & ebCrLf & _
+               "errmsg: " & errmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCSetMasterMC with parameters: "
+        Print #1, "    rsc: " & rsc
+        Print #1, "    mc: " & mc
+        Print #1, "    errmsg: " & errmsg
+    End If
+
+	MCSetMasterMC = ReturnValue
+End Function
+
+Function MCCompactDB(Byref errmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCCompactDB with parameters: " & ebCrLf & _
+               "errmsg: " & errmsg 
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCCompactDB with parameters: "
+        Print #1, "    errmsg: " & errmsg
+    End If
+
+	MCCompactDB = ReturnValue
+End Function
+
+Function MCNetMessageBufferSend(ByVal srv As String, _
+								ByVal mach As String, _
+								ByVal from As String, _
+								ByVal message1 As String) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCNetMessageBufferSend with parameters: " & ebCrLf & _
+               "srv: " & srv & ebCrLf & _
+               "mach: " & mach & ebCrLf & _
+               "from: " & from & ebCrLf & _
+               "message1: " & message1
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCNetMessageBufferSend with parameters: "
+        Print #1, "    srv: " & srv
+        Print #1, "    mach: " & mach
+        Print #1, "    from: " & from
+        Print #1, "    message1: " & message1
+    End If
+
+	MCNetMessageBufferSend = ReturnValue
+End Function
+			      
+Function MCGetVirDataItem(ByVal vdname As String, _
+						  ByVal idx As Long) As String
+	Dim ReturnValue As String
+	ReturnValue = ""
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCGetVirDataItem with parameters: " & ebCrLf & _
+               "vdname: " & vdname & ebCrLf & _
+               "idx: " & idx
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCGetVirDataItem with parameters: "
+        Print #1, "    vdname: " & vdname
+        Print #1, "    idx: " & idx
+    End If
+
+	MCGetVirDataItem = ReturnValue
+End Function
+			      
+Function MCGetVirDataItemCnt(ByVal vdname As String) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCGetVirDataItemCnt with parameters: " & ebCrLf & _
+               "vdname: " & vdname
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCGetVirDataItemCnt with parameters: "
+        Print #1, "    vdname: " & vdname
+    End If
+
+	MCGetVirDataItemCnt = ReturnValue
+End Function
+
+Function GetMSName () As String
+	Dim ReturnValue As String
+	ReturnValue = "<machine name>"
+	If OutputMode = WINDOW_MODE Then
+		MsgBox "Call back function GetMSName returning " & ReturnValue 
+	ElseIf OutputMode = FILE_MODE Then
+		Print #1, "Call back function GetMSName returning " & ReturnValue
+	End If
+	GetMSName = ReturnValue	
+End Function
+
+Sub RaiseEvent(ByVal idstr As String, _
+			   ByVal listlen As Long, _
+			   ByRef condL As Boolean, _
+			   ByRef sevL As Long, _
+			   ByRef evtmsgL As String, _
+			   ByRef akpL As String, _
+			   ByVal obj As String, _
+			   ByVal value1 As Double, _
+			   ByVal msgType As Long, _
+			   ByVal agentmsg As String, _
+			   ByVal help As String, _
+			   Optional ByRef deletefile As Variant)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function RaiseEvent with parameters: " & ebCrLf & _
+               "idstr: " & idstr & ebCrLf & _
+               "listlen: " & listlen & ebCrLf & _
+               "condL: " & condL & ebCrLf & _
+               "sevL: " & sevL & ebCrLf & _
+               "evtmsgL: " & evtmsgL & ebCrLf & _
+               "akpL: " & akpL & ebCrLf & _
+               "obj: " & obj & ebCrLf & _
+               "value1: " & value1 & ebCrLf & _
+               "msgType: " & msgType & ebCrLf & _
+               "agentmsg: " & agentmsg & ebCrLf & _
+			   "help: " & help & ebCrLf & _
+			   "deletefile: " & deletefile
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function RaiseEvent with parameters: "
+        Print #1, "    idstr: " & idstr
+        Print #1, "    listlen: " & listlen
+        Print #1, "    condL: " & condL
+        Print #1, "    sevL: " & sevL
+        Print #1, "    evtmsgL: " & evtmsgL
+        Print #1, "    akpL: " & akpL
+        Print #1, "    obj: " & obj
+        Print #1, "    value1: " & value1
+        Print #1, "    msgType: " & msgType
+        Print #1, "    agentmsg: " & agentmsg
+		Print #1, "    help: " & help
+		Print #1, "    deletefile: " & deletefile
+    End If
+End Sub
+  
+'
+' standardized functions supported in .ebs
+'
+  
+Sub CreateData(ByVal streamId As String, _
+			   ByVal legend As String, _
+			   ByVal dynaleg As String, _
+			   ByVal objlist As String, _
+			   ByVal value1 As Double, _
+			   ByVal agentmsg As String, _
+			   ByVal msgtype As Long , _
+			   Optional ByVal schema As Variant, _ 
+			   Optional ByVal loglimit As Variant, _ 
+			   Optional ByVal lowWM As Variant, _
+			   Optional ByVal hiWM As Variant, _ 
+			   Optional ByVal deletefile As Variant)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function CreateData with parameters: " & ebCrLf & _
+               "streamId: " & streamId & ebCrLf & _
+               "legend: " & legend & ebCrLf & _
+               "dynaleg: " & dynaleg & ebCrLf & _
+               "objlist: " & objlist & ebCrLf & _
+               "value1: " & value1 & ebCrLf & _
+               "agentmsg: " & agentmsg & ebCrLf & _
+               "msgtype: " & msgtype & ebCrLf & _
+               "schema: " & schema & ebCrLf & _
+               "loglimit: " & loglimit & ebCrLf & _
+               "lowWM: " & lowWM  & ebCrLf & _
+               "hiWM: " & hiWM & ebCrLf & _
+               "deletefile: " & deletefile
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function CreateData with parameters: "
+        Print #1, "    streamId: " & streamId
+        Print #1, "    legend: " & legend
+        Print #1, "    dynaleg: " & dynaleg
+        Print #1, "    objlist: " & objlist
+        Print #1, "    value1: " & value1
+        Print #1, "    agentmsg: " & agentmsg
+        Print #1, "    msgtype: " & msgtype
+        Print #1, "    schema: " & schema
+        Print #1, "    loglimit: " & loglimit
+        Print #1, "    lowWM: " & lowWM
+		Print #1, "    hiWM: " & hiWM
+        Print #1, "    deletefile: " & deletefile
+    End If
+End Sub
+
+Function GetJobID() As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetJobID was called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetJobID was called."
+    End If
+
+	GetJobID = ReturnValue
+End Function
+
+Function GetMachName() As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetMachName was called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetMachName was called."
+    End If
+
+	GetMachName = ReturnValue
+End Function
+
+Function GetScriptInterval() As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetScriptInterval was called."
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetScriptInterval was called."
+    End If
+
+	GetScriptInterval = ReturnValue
+End Function
+
+Sub AbortScript(Optional ByVal objlist As Variant, _
+				Optional ByVal abortmsg As Variant, _
+				Optional ByVal sev As Variant, _
+				Optional ByVal raise_err As Variant)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function AbortScript with parameters: " & ebCrLf & _
+               "objlist: " & objlist & ebCrLf & _
+               "abortmsg: " & abortmsg & ebCrLf & _
+               "sev: " & sev & ebCrLf & _
+               "raise_err: " & raise_err
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function AbortScript with parameters: "
+        Print #1, "    objlist: " & objlist
+        Print #1, "    abortmsg: " & abortmsg
+        Print #1, "    sev: " & sev
+        Print #1, "    raise_err: " & raise_err
+    End If
+End Sub
+
+Function GetProgID(ByVal progid As String, _
+				   ByVal scriptver As String) As String
+	Dim ReturnValue As String
+	ReturnValue = progid
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetProgID with parameters: " & ebCrLf & _
+               "progid: " & progid & ebCrLf & _
+               "scriptver: " & scriptver
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetProgID with parameters: "
+        Print #1, "    progid: " & progid
+        Print #1, "    scriptver: " & scriptver
+    End If
+
+	GetProgID = ReturnValue
+End Function
+    
+Sub GetVersion(ByVal file As String , _  
+               ByRef verstr As String)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetVersion with parameters: " & ebCrLf & _
+               "file: " & file & ebCrLf & _
+               "verstr: " & verstr
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetVersion with parameters: "
+        Print #1, "    file: " & file
+        Print #1, "    verstr: " & verstr
+    End If
+End Sub
+
+Function GetSecurityContext(ByVal label_val As String, _
+							ByVal sublabel_val As String, _
+							ByVal name1 As String, _
+							ByRef value As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetSecurityContext with parameters: " & ebCrLf & _
+               "label_val: " & label_val & ebCrLf & _
+               "sublabel_val: " & sublabel_val & ebCrLf & _
+			   "name1: " & name1 & ebCrLf & _
+               "value: " & value
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetSecurityContext with parameters: "
+        Print #1, "    label_val: " & label_val
+        Print #1, "    sublabel_val: " & sublabel_val
+        Print #1, "    name1: " & name1
+        Print #1, "    value: " & value
+    End If
+
+	GetSecurityContext = ReturnValue
+End Function
+
+Function NQSleep(ByVal intv As Long, _
+				Optional ByVal noabort As Variant) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function NQSleep with parameters: " & ebCrLf & _
+               "intv: " & intv & ebCrLf & _
+               "noabort: " & noabort
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function NQSleep with parameters: "
+        Print #1, "    intv: " & intv
+        Print #1, "    noabort: " & noabort
+    End If
+
+	NQSleep = ReturnValue
+End Function
+         
+Function WaitForObject(ByVal hobj As Long, _
+						ByVal intv As Long, _
+						Optional ByVal noabort As Variant) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function WaitForObject with parameters: " & ebCrLf & _
+               "hobj: " & hobj & ebCrLf & _
+               "intv: " & intv & ebCrLf & _
+			   "noabort: " & noabort
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function WaitForObject with parameters: "
+        Print #1, "    hobj: " & hobj
+        Print #1, "    intv: " & intv
+        Print #1, "    noabort: " & noabort
+    End If
+
+	WaitForObject = ReturnValue
+End Function
+
+Sub GetAgentInfo(ByRef prodtype As String, _
+				ByRef agtver As String, _
+				ByRef installdir As String)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function GetAgentInfo with parameters: " & ebCrLf & _
+               "prodtype: " & prodtype & ebCrLf & _
+               "agtver: " & agtver & ebCrLf & _
+			   "installdir: " & installdir
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function GetAgentInfo with parameters: "
+        Print #1, "    prodtype: " & prodtype
+        Print #1, "    agtver: " & agtver
+        Print #1, "    installdir: " & installdir
+    End If
+End Sub
+
+Function ExportData(ByVal name1 As String, _
+					ByVal value1 As Variant, _
+					ByVal typex As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function ExportData with parameters: " & ebCrLf & _
+               "name1: " & name1 & ebCrLf & _
+               "value1: " & value1 & ebCrLf & _
+			   "typex: " & typex
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function ExportData with parameters: "
+        Print #1, "    name1: " & name1
+        Print #1, "    value1: " & value1
+		Print #1, "    typex: " & typex
+    End If
+	
+	ExportData = ReturnValue
+End Function 
+
+Function ImportData(ByVal name1 As String, _
+					ByRef value1 As Variant) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function ImportData with parameters: " & ebCrLf & _
+               "name1: " & name1 & ebCrLf & _
+               "value1: " & value1
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function ImportData with parameters: "
+        Print #1, "    name1: " & name1
+        Print #1, "    value1: " & value1
+    End If
+	
+	ImportData = ReturnValue
+End Function 
+    
+Sub CreateProxyEvent(ByVal sev As Boolean, _
+					ByVal shortmsg As String, _
+					ByVal action As String, _
+					ByVal resource As String, _
+					ByVal value As Double, _
+					ByVal agtmsg As String, _
+					ByVal evtsrc As String, _
+					ByVal evtid As Long, _
+					ByVal mtype As Long, _
+					Optional ByVal deleteflag As Variant)
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function CreateProxyEvent with parameters: " & ebCrLf & _
+               "sev: " & sev & ebCrLf & _
+               "shortmsg: " & shortmsg & ebCrLf & _
+               "action: " & action & ebCrLf & _
+               "resource: " & resource & ebCrLf & _
+               "value: " & value & ebCrLf & _
+               "agtmsg: " & agtmsg & ebCrLf & _
+               "evtsrc: " & evtsrc & ebCrLf & _
+               "evtid: " & evtid & ebCrLf & _
+               "mtype: " & mtype & ebCrLf & _
+               "deleteflag: " & deleteflag
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function CreateProxyEvent with parameters: "
+        Print #1, "    sev: " & sev
+        Print #1, "    shortmsg: " & shortmsg
+        Print #1, "    action: " & action
+        Print #1, "    resource: " & resource
+        Print #1, "    value: " & value
+        Print #1, "    agtmsg: " & agtmsg
+        Print #1, "    evtsrc: " & evtsrc
+        Print #1, "    evtid: " & evtid
+        Print #1, "    mtype: " & mtype
+        Print #1, "    deleteflag: " & deleteflag
+    End If
+End Sub 
+
+Function DictionaryInsertValue(ByVal name1 As String, _
+								ByVal value As String) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function DictionaryInsertValue with parameters: " & ebCrLf & _
+               "name1: " & name1 & ebCrLf & _
+               "value: " & value
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function DictionaryInsertValue with parameters: "
+        Print #1, "    name1: " & name1
+        Print #1, "    value: " & value
+    End If
+	
+	DictionaryInsertValue = ReturnValue
+End Function 
+
+Function DictionaryRetrieveValue(ByVal name1 As String, _
+								ByRef value As Long) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function DictionaryRetrieveValue with parameters: " & ebCrLf & _
+               "name1: " & name1 & ebCrLf & _
+               "value: " & value
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function DictionaryRetrieveValue with parameters: "
+        Print #1, "    name1: " & name1
+        Print #1, "    value: " & value
+    End If
+	
+	DictionaryRetrieveValue = ReturnValue
+End Function 
+
+Function DictionaryRetrieveByPattern(ByVal name1 As String, _
+									ByVal value As Long) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function DictionaryRetrieveByPattern with parameters: " & ebCrLf & _
+               "name1: " & name1 & ebCrLf & _
+               "value: " & value
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function DictionaryRetrieveByPattern with parameters: "
+        Print #1, "    name1: " & name1
+        Print #1, "    value: " & value
+    End If
+	
+	DictionaryRetrieveByPattern = ReturnValue
+End Function 
+
+Function DictionaryRemoveValue(ByVal name1 As String) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function DictionaryRemoveValue with parameters: " & ebCrLf & _
+               "name1: " & name1
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function DictionaryRemoveValue with parameters: "
+        Print #1, "    name1: " & name1
+    End If
+	
+	DictionaryRemoveValue = ReturnValue
+End Function 
+
+Function EventXMLToPlainText(ByVal message1 As String, _
+							ByRef newmsg As String) As Long
+	Dim ReturnValue As Long
+	ReturnValue = 1
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function EventXMLToPlainText with parameters: " & ebCrLf & _
+               "message1: " & message1 & ebCrLf & _
+               "newmsg: " & newmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function EventXMLToPlainText with parameters: "
+        Print #1, "    message1: " & message1
+        Print #1, "    newmsg: " & newmsg
+    End If
+	
+	EventXMLToPlainText = ReturnValue
+End Function 
+
+Function MCSetPrimaryMS(ByVal PrimaryMSHost As String, _
+						ByRef errmsg As String, _
+						ByVal BackupMSHost As String, _
+						ByVal UpdateWhichMS As Long, _
+						Optional ByVal mchost As Variant) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCSetPrimaryMS with parameters: " & ebCrLf & _
+               "PrimaryMSHost: " & PrimaryMSHost & ebCrLf & _
+			   "errmsg: " & errmsg & ebCrLf & _
+			   "BackupMSHost: " & BackupMSHost & ebCrLf & _
+			   "UpdateWhichMS: " & UpdateWhichMS & ebCrLf & _
+               "mchost: " & mchost
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCSetPrimaryMS with parameters: "
+        Print #1, "    PrimaryMSHost: " & PrimaryMSHost
+		Print #1, "    errmsg: " & errmsg
+		Print #1, "    BackupMSHost: " & BackupMSHost
+		Print #1, "    UpdateWhichMS: " & UpdateWhichMS
+        Print #1, "    mchost: " & mchost
+    End If
+	
+	MCSetPrimaryMS = ReturnValue
+End Function 
+
+Function MCConfigPrimaryMS(ByVal mshost As String, _
+							ByVal mshost2 As String, _
+							ByVal mchost As String, _
+							ByVal lUpdate As Long, _
+							ByRef hErrmsg As String) As Boolean
+	Dim ReturnValue As Boolean
+	ReturnValue = true
+
+    If OutputMode = WINDOW_MODE Then
+        MsgBox "Call back function MCConfigPrimaryMS with parameters: " & ebCrLf & _
+               "mshost: " & mshost & ebCrLf & _
+			   "mshost2: " & mshost2 & ebCrLf & _
+			   "mchost: " & mchost & ebCrLf & _
+			   "lUpdate: " & lUpdate & ebCrLf & _
+               "hErrmsg: " & hErrmsg
+    ElseIf OutputMode = FILE_MODE Then
+        Print #1, "Call back function MCConfigPrimaryMS with parameters: "
+        Print #1, "    mshost: " & mshost
+		Print #1, "    mshost2: " & mshost2
+		Print #1, "    mchost: " & mchost
+		Print #1, "    lUpdate: " & lUpdate
+        Print #1, "    hErrmsg: " & hErrmsg
+    End If
+	
+	MCConfigPrimaryMS = ReturnValue
+End Function 

@@ -1,0 +1,383 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager for Cisco ICM ReadMe</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2963" name=GENERATOR>
+<STYLE>BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	VERTICAL-ALIGN: middle; BACKGROUND-COLOR: #69a4e2; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; VERTICAL-ALIGN: middle; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; horizontal-align: left
+}
+TD.FooterText {
+	VERTICAL-ALIGN: middle; BACKGROUND-COLOR: #333333; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	VERTICAL-ALIGN: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	VERTICAL-ALIGN: top; BACKGROUND-COLOR: #333333; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+<BODY><!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager for Cisco Intelligent Contact Management</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE><!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A 
+        href="#why">Overview</A> 
+        <LI><A 
+        href="#before">System Requirements</A> 
+        <LI><A 
+        href="#knownlimit">Known Issues</A> 
+        <LI><A 
+        href="#install">Installing AppManager for Cisco ICM</A> 
+<LI><A href="#workgroup">Using Control Center in Workgroup Environments</A> 
+        <LI><A 
+        href="#contact">Contacting NetIQ Solutions Support</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version 
+ 		of AppManager that supports it (most likely AppManager 
+		version 5.0.1 with SP2).                               ******** -->
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager for Cisco ICM version 7.0 
+        <LI>Managed object qCiscoICMa4.dll  
+        </LI></UL></TD></TR></TBODY></TABLE><A name=why></A>
+<H2>Overview</H2>
+<P>Cisco Intelligent Contact Management (ICM) software is an application that
+routes incoming calls across several geographically distributed call
+centers. ICM delivers an integrated suite of capabilities that enable a company to
+interact with its customers via phone, Web, and e-mail across an
+enterprise of automatic call distributor (ACD), private branch exchange
+(PBX), interactive voice response (IVR), database, and desktop
+applications. The ICM solution provides centralized management control
+over customer needs independent of contact channel or resource
+location. In addition, ICM software enables consolidated reporting
+across heterogeneous, geographically dispersed resources. Through an
+open, distributed software architecture, the ICM platform manages voice
+and data distribution across the enterprise and enables a company to
+implement voice over IP solutions while leveraging current technology
+investments.
+<P>AppManager for Cisco ICM includes Knowledge Scripts to create jobs that
+monitor the health, availability, and performance of key services,
+applications, and the operating system. These scripts allow you to
+monitor and manage any or all of these crucial ICM services at a depth
+unparalleled by any other solution. Each Knowledge Script can be
+configured to send an alert, collect data for reporting and perform
+automated problem management when an event occurs. 
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A 
+href="#top">Return to Top</A></P>
+
+<!-- ************************************************** -->
+
+<!--            Platform Support Section             -->
+
+<!-- ************************************************** -->
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+<P>AppManager for Cisco ICM requires: 
+<UL>
+  <LI>Managed computer: <BR>- Cisco Intelligent Contact Management version 4.6 through 7.1<br>- Windows 2000 Server, Advanced Server, and DataCenter Server, or Windows NT 4.0 with Windows Management Instrumentation (WMI)
+
+
+  <LI>AppManager version 7.0 </LI></UL>
+<P>The <A 
+href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications" 
+target=_new>AppManager Supported Products</A> Web site contains a complete and 
+up-to-date list of application versions. 
+</P>
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A 
+href="#top">Return to Top</A></P>
+<HR>
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+<P>NetIQ Solutions from Attachmate provide quality solutions for your enterprise 
+software needs. AppManager for Cisco ICM had no known issues at the 
+time of release. For assistance with any issue, see the <A href="http://www.netiq.com/support" 
+target=new>NetIQ Solutions Support</A> Web site. </P><BR>
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A 
+href="#top">Return to Top</A></P>
+
+<!-- ************************************************** -->
+
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+
+<HR>
+<A name=install></A>
+<H2>Installing AppManager for Cisco ICM</H2>
+<p>You can install AppManager for Cisco ICM in one of the following ways:
+<ul><li>Use Control Center to install the module on a remote computer where an AppManager agent is installed. <b>Note:</b> Control Center is designed to install modules on computers deployed in domains, not in workgroups, which is the Cisco-recommended deployment model for Cisco ICM. To use Control Center with your ICM workgroups, you need to configure pass-through authentication. For more information, see <A href="#workgroup">Using Control Center in Workgroup Environments</A>.
+<li>Run the AppManager setup program, and install the module when installing AppManager.
+<li>Use the command prompt to install the module silently.  </ul>
+<p>For more information about each method, see the AppManager <i>Installation Guide</i>.
+
+<P>You must update your AppManager repositories, each managed computer, and all console computers. The setup program updates all relevant AppManager components on a computer. Regardless of the installation method you choose, the general process is as follows.
+
+<p><b>Important</b> 
+<ul><li>Before running setup, stop the Cisco Security Agent (CSA) service on each agent computer (using <b>Control Panel > Administrative Tools > Services</b>). 
+<li><i>Only</i> the following AppManager managed objects should be installed on a Cisco ICM server:<br>- Cisco ICM (qCiscoICMa4.dll)<br>- CIM (qcima4.dll)<br>- Dell (qdella4.dll)<br>- IBM Netfinity (qnfda4.dll)<br>- NT (qnta4.dll)<br>- WTS (qwtsa4.dll)<br>- SQL (qsqla4.dll)
+
+</ul>
+
+<P><B>To install AppManager for Cisco ICM version 7.0</B>:</P>
+<OL><li>Stop the CSA service on the agent computers.
+  <LI>Run setup on all repository computers to install the 
+  Knowledge Scripts, reports, and object type information. For repositories 
+  running in a clustered environment, run setup on all nodes 
+  in the cluster. 
+  <LI>Run setup on the computer you will monitor. For 
+  applications running in a clustered environment, run setup 
+  on all nodes in the cluster. 
+ 
+<LI>Run setup on all Operator Console and Control Center 
+  Console computers to install the Help. 
+<li>Restart the CSA service on the agent computers.
+  <LI>Run the Discovery_CiscoICM Knowledge Script on each agent
+  computer. </ol>
+
+
+
+
+<!--  **********  Hide the following sentence if the module does not have a Management Guide with installation instructions:  **********  
+<P>For more information about how to install, see the <I>AppManager for 
+[Application Name] Management Guide</I>.</P>--><BR>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A 
+href="#top">Return to Top</A></P>
+
+<HR>
+<A name=workgroup></A>
+<H2>Using Control Center in Workgroup Environments</H2>
+<p>AppManager Control Center is designed to install modules on computers deployed in domains, not in workgroups, which is the Cisco-recommended deployment model for Cisco ICM. To use Control Center in a workgroup environment, you need to configure pass-through authentication. Pass-through authentication allows the ICM computer to recognize and allow access to Control Center functions.
+<p><b>To configure pass-through authentication:</b>
+<ol><li>On the Control Center computer on which you have installed the NetIQ AppManager Deployment Service, create a local account that has administrative privileges. 
+<li>On the ICM computer, create a local account with administrative privileges, using the <i>same</i> username and password that you assigned to the account you created in Step 1.
+<li>Use this username and password combination as your deployment credentials when you create your deployment rule in Control Center.
+
+</ol>
+
+
+<p>For more information about installing modules, see the AppManager <i>Installation Guide</i>.
+
+<BR>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<HR>
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support</H2>
+<P>
+Please contact us with your questions and comments. We look forward to hearing from you. 
+
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Telephone:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> 
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  </TBODY></TABLE>
+<br><!-- *************  Return to Top  **************** -->
+<P class=top><A 
+href="#top">Return to Top</A></P><BR>
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText><!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved. 
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>

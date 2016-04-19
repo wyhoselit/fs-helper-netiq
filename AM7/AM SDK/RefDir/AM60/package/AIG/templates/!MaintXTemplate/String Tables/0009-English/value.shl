@@ -1,0 +1,36 @@
+[Data]
+AM_CONSOLE=console
+AM_MC=managed agent
+AM_MS=managed server
+AM_REPOSITORY=repository
+AM_WEB=operator web console
+COMPANY_NAME=NetIQ
+COMPANY_NAME16=Company
+ERROR_APPMGR_ADMIN_PRIV=You must have Administrator privileges on the computer on which you plan to install any AppManager component.
+ERROR_COMPONENT=Component:
+ERROR_FILE=File:
+ERROR_FILEGROUP=File Group:
+ERROR_MOVEDATA=An error occurred during the move data process: %d
+ERROR_UNINSTSETUP=unInstaller setup failed to initialize.  You may not be able to uninstall this product.
+ERROR_VGARESOLUTION=This program requires VGA or better resolution.
+ERR_AM_EXCEED_MAX_VER=To apply this patch, your AppManager %s installation must be at %s or lower.
+ERR_AM_NOT_BETWEEN_MIN_MAX=To apply this patch, your AppManager %s installation must be between %s and %s.
+ERR_AM_NOT_MEET_MIN_VER=To apply this patch, your AppManager %s installation must be at %s or higher.
+ERR_COMP_INCONSISTENT=Component list is inconsistent
+ERR_MSG_OS_9X=Installation not supported on this platform
+ERR_NOAM=Current system does not have AppManager repository, managed agent, managed server, operator console, nor operator web console installed.
+PRODUCT_KEY=yourapp.Exe
+PRODUCT_NAME=AppManager
+PRODUCT_NAME16=AppManager
+PRODUCT_VERSION=5.0
+TITLE_CAPTIONBAR=AppManager
+TITLE_MAIN=AppManager
+UNINST_DISPLAY_NAME=AppManager
+UNINST_KEY=AppManager
+VER_MAX=
+VER_MIN=
+
+[General]
+Language=0009
+Type=STRINGTABLESPECIFIC
+Version=1.00.000

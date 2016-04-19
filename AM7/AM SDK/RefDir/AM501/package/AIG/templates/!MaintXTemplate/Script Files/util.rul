@@ -1,0 +1,1013 @@
+//
+//  util.rul
+//  interface to nqinst.dll
+//
+//  return 1 if successful
+//
+// 	gsvInstDllPath : Contains the path for nqinst.dll
+// 	gbSilent : 1 if Silent install ie; cmdline has 'silent' in it
+//
+
+//	NQUtilInit : To Load the nqinst.dll
+function NQUtilInit ()
+begin
+	gsvInstDllPath = SUPPORTDIR ^ NQINSTALL_DLL;
+	gsvClusterDLL =  SUPPORTDIR ^ "nqCluster.dll";
+	NQUtilLogInit();	
+	NQUtilLogWrite( "===============================================================================" );
+	NQUtilLogWrite( @PRODUCT_NAME + " Installation Log" );
+	NQUtilLogWrite( "===============================================================================" );
+	NQUtilLogWrite( "" );
+	NQUtilParseCmdLine();	
+	return(TRUE);
+end;
+
+
+//	NQUtilParseCmdLine :	Parse Command line to the setup,
+//	if any params found then look for silent and set Silent Falg up
+function NQUtilParseCmdLine ()
+    STRING szTmp;
+    STRING svResult;
+    STRING svCmdLine;
+    STRING szString ;
+    NUMBER nStrPos, nEndPos;
+    LIST lstCmdLine, lstQDB;
+begin
+	gbInstAllComp = FALSE;
+	lstCmdLine = ListCreate(STRINGLIST);
+	
+    StrSub(szTmp, CMDLINE, StrLength(CMDLINE) - 1, 1);
+    if ( CMDLINE != "" ) then
+      NQUtilLogWrite("Command-line Parameter (CMDLINE): " + CMDLINE);
+    endif;
+    if (StrCompare(szTmp, " ") = 0)  then
+        StrSub(svCmdLine, CMDLINE, 0, StrLength(CMDLINE) - 1);
+    else
+        svCmdLine = CMDLINE;
+    endif;
+
+	// convert to upper case
+	//StrToUpper (svCmdLine, svCmdLine);
+	// transfer all the options into a list
+	if (StrGetTokens (lstCmdLine, svCmdLine, " ")< 0) then 	
+		NQUtilLogWrite("Setup unable read command line options. will consider it interactive");	
+		goto EndFunc;
+	endif;
+	
+	//Initialize
+	gbSilent = FALSE;
+	//Parse through each entry	
+	nResult = ListGetFirstString(lstCmdLine, szString);
+	//gszPWDInfo = "";
+	gszQDBInfo = "";
+	while (nResult = 0)
+		//  Note in installshield5 a space is needed before the string from cmdline,
+		//  ie "silent" here.
+    	if (StrFind(szString, "SILENT") >= 0)  then
+	        gbSilent = TRUE;
+        	NQUtilLogWrite("Setup detects Silent Installation ");
+       	endif;
+ 		// for silent intall on QDB
+    	nStrPos = 0;
+    	nEndPos = 0;
+    	StrToUpper (svCmdLine, szString);
+    	nStrPos = StrFind(svCmdLine, "QDBINFO:");
+    	nEndPos = StrLength(szString);
+    	if (nStrPos >= 0)  then
+    		StrSub(gszQDBInfo,szString,8,nEndPos-7 );
+        	NQUtilLogWrite("QDBInfo Found" + gszQDBInfo );
+        	// get sa pass
+        	lstQDB = ListCreate(STRINGLIST);
+			StrGetTokens (lstQDB, gszQDBInfo, ":");
+			//goto 3rd item
+			ListSetIndex (lstQDB, 2);
+			nResult = ListCurrentString(lstQDB, gszRepositorySaPassword);
+			ListDestroy(lstQDB);
+	   	endif;
+    	
+    	nStrPos = StrFind(svCmdLine, "NEWCOMP");
+    	if (nStrPos >= 0)  then
+    		gbInstAllComp = TRUE;
+    	endif;
+    /*	
+    	nStrPos = StrFind(szString, "QDBSAPWD:");
+    	nEndPos = StrLength(szString);
+    	if (nStrPos >= 0)  then
+    		StrSub(gszPWDInfo,szString,9,nEndPos-8 );
+        	NQUtilLogWrite("szPWDInfo Found" + szPWDInfo );
+    	endif;
+    */
+		//next string
+		nResult = ListGetNextString(lstCmdLine, szString);
+	endwhile; 	
+		
+	//NQUtilLogWrite(" cmd " + svCmdLine);
+	
+	// look for Maint.Cfg file in SRCDIR if found then its silent install
+	// then read the file and look for new if
+	// found then look for yes to set InstAllComp
+	nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+	if (RegDBKeyExist("SOFTWARE\\NetIQ\\NEWCOMP") >= 0)  then
+		gbInstAllComp = TRUE;
+		NQUtilLogWrite("Install all new components!");
+	else
+	  if ( MODE = SILENTMODE ) then
+		NQUtilLogWrite("Do NOT install any new components!");
+	  endif;
+	endif;
+	
+EndFunc :
+	ListDestroy (lstCmdLine);
+	/*
+	
+	//if (FindFile(SRCDIR, "Maint.cfg", szString) = 0) then
+		szString = "";
+		//if (NQUtilReadFile (SRCDIR, "Maint.cfg", szString)=TRUE) then
+		if (NQUtilReadFile ("c:", "Maint.cfg", szString)=TRUE) then
+			gbSilent = TRUE;
+			if (StrFind(szString,"New") >0) then
+				if( StrFind(szString,"YES") >0 ) then
+					gbInstAllComp = TRUE;
+				else
+					gbInstAllComp = FALSE;
+				endif;
+			endif;
+		else
+			NQUtilLogWrite("unable to read Maint.cfg " + SRCDIR);
+		endif;	
+	//else
+	//	NQUtilLogWrite("Maint.cfg not found in " + SRCDIR);
+	//endif;
+	*/
+	/*
+    if (StrCompare(szTmp, " ") = 0)  then
+        StrSub(svCmdLine, CMDLINE, 0, StrLength(CMDLINE) - 1);
+    else
+        svCmdLine = CMDLINE;
+    endif;
+
+    if (StrFind(svCmdLine, "All") >= 0)  then
+        gbInstAllComp = TRUE;
+        NQUtilLogWrite("Install all new components");
+    else
+        gbInstAllComp = FALSE;
+    endif;
+    */
+
+end;
+
+//	NQUtilLogInit
+//	Create and open Error Log file
+function NQUtilLogInit ()
+STRING szResult, szCmd, szArg, szTempPath;
+NUMBER nvType, nvSize;
+begin
+	VarSave(SRCTARGETDIR);
+	
+	//instead pu the log and err file under netiq temp dir.
+	//HKEY_LOCAL_MACHINE\SOFTWARE\NetIQ\Generic\Tracing
+	nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+	if (RegDBGetKeyValueEx ("SOFTWARE\\NetIQ\\Generic\\Tracing", "TraceLogPath", nvType, szTempPath, nvSize)< 0) then
+   		TARGETDIR=WINDIR;
+   	else
+   		TARGETDIR=szTempPath;
+   	endif;
+	OpenFileMode(FILE_MODE_APPEND);
+	if (CreateFile(gnErrorFile, TARGETDIR, HOTFIX_LOG_FILE) < 0) then
+		gbErrorFile = FALSE;
+	else
+		gbErrorFile = TRUE;		
+	endif;	
+	
+	// take a backup for old maint.out file
+	if (FindFile (TARGETDIR, MAINT_OUT_FILE, szResult) =0) then
+		if (FindFile (TARGETDIR, MAINT_OUT_FILE+ ".old", szResult) =0) then
+			//NQUtilReadFile(WINDIR, MAINT_OUT_FILE, szMessage);
+			szArg = TARGETDIR ^ MAINT_OUT_FILE;
+			szCmd = "cmd /c type " + szArg + " >> " + szArg + ".old";
+			nResult = LaunchAppAndWait ( szCmd , "", WAIT);
+			//nResult = NQUtilDllCall ( szCmd );
+		else
+			SRCDIR = TARGETDIR;
+			CopyFile(MAINT_OUT_FILE, MAINT_OUT_FILE + ".old" );
+		endif;
+	endif;
+	
+	OpenFileMode(FILE_MODE_APPEND);
+	if (CreateFile(gnOutFile, TARGETDIR, MAINT_OUT_FILE) < 0) then
+		gbOutFile = FALSE;
+	else
+		gbOutFile = TRUE;		
+	endif;	
+	
+	VarRestore(SRCTARGETDIR);
+end;
+
+//	NQUtilDllIsAdmin
+//	check if NT user (running the setup ) has admin permissions
+function NQUtilDllIsAdmin ()
+    NUMBER nResult;
+    NUMBER nDll;
+    STRING szDll;
+begin
+    nDll = 0;
+    szDll = "";
+    nResult = CallDLLFx(gsvInstDllPath, "NQIsAdmin", nDll, szDll);
+    return(nResult);
+end;
+
+//	NQUtilAbort
+//	Abort with an error message
+function NQUtilAbort (szMessage)
+begin
+	NQUtilError(szMessage);	
+	ManageService(START,gListServiceGroup);
+	NQUtilLogExit();	
+	
+    ListDestroy (glistSummary);
+	ListDestroy (glistFileName);
+	ListDestroy (gListFixComp );
+	ListDestroy (gListFixPath );		
+	ListDestroy (gListSummaryNewComp);		
+	ListDestroy (gListFixNewComp);
+	DestroyInfoList();
+	abort;
+end;
+
+// NQUtilSilent
+// True - silent install and False - Interactive
+function NQUtilSilent ()
+begin
+	if (MODE = SILENTMODE || gbSilent = TRUE)  then
+		return(TRUE);
+	else
+		return(FALSE);
+	endif;
+end;
+
+//	NQUtilMessage
+//	Wrapper for MessageBox
+function NQUtilMessage (szMessage, nFlag)
+	STRING szLog;
+begin
+	if (nFlag = SEVERE)  then
+		szLog = "ERROR: " + szMessage;
+	endif;
+	if (nFlag = WARNING)  then
+		szLog = "WARNING: " + szMessage;
+	endif;
+	if (nFlag = INFORMATION)  then
+		szLog = "INFORMATION: " + szMessage;
+	endif;
+	
+	NQUtilLogWrite(szLog);
+
+    // Write Warnings and Errors to the error log (maint.err)
+	if (nFlag = SEVERE || nFlag = WARNING)  then
+    	if (gbErrorFile = TRUE)  then
+    		WriteLine(gnErrorFile, szLog);
+    	endif;
+    endif;
+	
+	if (NQUtilSilent() != TRUE)  then
+		MessageBox(szMessage, nFlag);
+	endif;
+end;
+
+//	NQUtilLogWrite
+//	To write to log file
+//
+function NQUtilLogWrite (szMessage)
+begin
+	if (gbOutFile = TRUE)  then
+		WriteLine(gnOutFile, szMessage);
+	endif;
+end;
+
+//	NQUtilDllServiceUp
+// 	Check is a service is up or not
+function NQUtilDllServiceUp (szService)
+    NUMBER nResult;
+    NUMBER nDll;
+begin
+    nResult = CallDLLFx(gsvInstDllPath, "NQServiceUp", nDll, szService);
+    return(nResult);
+end;
+
+
+function NQDllServiceExist( szService )
+	NUMBER nResult;
+    NUMBER nDll;
+begin
+
+    nResult = CallDLLFx(gsvInstDllPath, "NQServiceExistCmd", nDll, szService);
+    if ( nResult ) then
+		NQUtilLogWrite(szService + " Service found!" );
+    else
+		NQUtilLogWrite(szService + " Service was NOT found!" );
+    endif;
+
+    return(nResult);	
+
+
+end;
+
+
+//	NQUtilDllStopService
+//	To Stop a service
+function NQUtilDllStopService (szService)
+	NUMBER nResult;
+    NUMBER nDll;
+begin
+    nResult = CallDLLFx(gsvInstDllPath, "NQStopServiceCmd", nDll, szService);
+    NQUtilLogWrite("Stop " + szService + " Service " );
+    return(nResult);	
+end;
+
+//	NQUtilDllStartService
+//	To Start a given service
+function NQUtilDllStartService (szService)
+	NUMBER nResult;
+    NUMBER nDll;
+begin
+    nResult = CallDLLFx(gsvInstDllPath, "NQStartServiceCmd", nDll,
+    	szService);
+    NQUtilLogWrite("Start " + szService + " Service " );
+    return(nResult);	
+end;
+
+// NQUtilDllCall
+// Wrapper to CreateProcess run as DETACHED_PROCESS
+function NQUtilDllCall (szDll)
+    NUMBER nResult;
+    NUMBER nDll;
+begin
+    nDll = 0;
+    nResult = CallDLLFx(gsvInstDllPath, "System", nDll, szDll);
+    return(nResult);
+end;
+
+// Create process uses CREATE_NEW_CONSOLE
+function NQDllCallConsole (szDllString)
+    NUMBER nResult;
+    NUMBER nDllValue;
+begin
+    nDllValue = 0;
+    nResult = CallDLLFx(gsvInstDllPath, "SystemConsole", nDllValue, szDllString);
+    return(nResult);
+end;
+//
+
+//	NQUtilStopService
+//	for Clustered service it should use cluster call. like for MS
+// *** verify if it is required for
+function NQUtilStopService (szService)
+	NUMBER nRetry;
+	STRING szTmp;
+	NUMBER nResult;
+begin
+	RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+	if (RegDBKeyExist("\\SYSTEM\\CurrentControlSet\\Services" ^ szService) < 0)  then
+		return(0);
+	endif;
+	if (NQUtilDllServiceUp(szService) = 0)  then
+		return(1);
+	endif;
+	nRetry = 0;
+	Sprintf(szTmp, NQMSG_STOP_SERVICE_FMT, szService);
+	NQUtilSdShowMsg(szTmp, TRUE);
+	repeat
+		if (gbIsMSCluster = 1 &&  szService = SERVICE_MS) then
+			nqOfflineClusterResourceA(szService);
+		else	
+			nResult=NQUtilDllStopService(szService);
+				
+		endif;
+		nRetry += 1;
+	until (NQUtilDllServiceUp(szService) = 0 || nRetry > NQUTIL_SERVICE_RETRY);
+	if (szService = "netiqmc") then
+		Delay(4);	//Pause 4 seconds after stopping netiqmc.  This delay ensures nqperfprovider.exe will be stopped.
+		NQUtilLogWrite("Pausing after stopping netiqmc service.");
+	endif;
+	NQUtilSdShowMsg("", FALSE);
+	return nResult;
+	//Delay(2);
+end;
+
+
+//
+//
+//
+function NQUtilStartService (szService)
+	NUMBER nRetry;
+	STRING szTmp;
+	NUMBER nResult;
+begin
+	RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+	if (RegDBKeyExist("\\SYSTEM\\CurrentControlSet\\Services" ^ szService) < 0)  then
+		return(0);
+	endif;
+	if (NQUtilDllServiceUp(szService) != 0)  then
+		return(0);
+	endif;
+	nRetry = 0;
+	Sprintf(szTmp, NQMSG_START_SERVICE_FMT, szService);
+	NQUtilSdShowMsg(szTmp, TRUE);	
+	repeat
+		if (gbIsMSCluster = 1 &&  szService = SERVICE_MS) then
+			NQUtilLogWrite("Start " + szService + " clustered Service" );
+//			NQOnlineClusterResourceA(szService);
+			nqOnlineClusterResourceA(szService); //tt 107363
+		else	
+			nResult=NQUtilDllStartService(szService);
+			
+		endif;
+		nRetry += 1;
+	until (NQUtilDllServiceUp(szService) != 0 || nRetry > NQUTIL_SERVICE_RETRY);
+	NQUtilSdShowMsg("", FALSE);
+	return nResult;
+	//Delay(2);
+end;
+
+
+function NQUtilSdShowMsg (szMsg, bFlag)
+begin
+	if(NQUtilSilent() = FALSE) then	
+        SdShowMsg("", FALSE);
+    	SdShowMsg(szMsg, bFlag);
+    endif;
+end;
+
+
+//	Get machine name
+function NQUtilGetHostName (szHostName)
+    STRING szKey;
+    NUMBER nResult;
+    NUMBER nSize;
+    NUMBER nType;
+begin
+    szKey = "\\SYSTEM\\CurrentControlSet\\Control\\ComputerName\\ComputerName";
+    RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+    nResult = RegDBGetKeyValueEx(szKey, "ComputerName", nType,
+        szHostName, nSize);
+    NQUtilLogWrite("GetHostName " + szHostName );
+    return(nResult);
+end;
+
+
+function NQUtilWarning (szMessage)
+begin
+	NQUtilMessage(szMessage, WARNING);
+end;
+
+
+function NQUtilError (szMessage)
+begin
+	NQUtilMessage(szMessage, SEVERE);	
+end;
+
+
+function NQUtilLogExit ()
+begin
+	if (gbErrorFile = TRUE)  then
+		CloseFile(gnErrorFile);
+		gbErrorFile = FALSE;
+	endif;
+	if (gbOutFile = TRUE)  then
+		CloseFile(gnOutFile);
+		gbOutFile = FALSE;
+	endif;
+end;
+
+
+function NQUtilRegisterFileVersion (szFileName, szFileVersion)
+    NUMBER nResult;
+    STRING szKey;
+begin
+	RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+	szKey = REG_NQ4_KEY; //"SOFTWARE\\NetIQ\\AppManager";
+    nResult = RegDBSetKeyValueEx(szKey, szFileName, REGDB_STRING, szFileVersion, -1);
+    NQUtilLogWrite("Update " + szFileName + " Registry key with " + szFileVersion );
+    return(nResult);
+end;
+
+
+function NQUtilDllIsProcessRunning (szName)
+	NUMBER nResult;
+	NUMBER nDll;
+begin
+	nResult = CallDLLFx(gsvInstDllPath, "NQIsProcessRunning", nDll, szName);
+	return(nResult);
+end;
+
+
+// Added on Feb 23 for Cluster - shree
+function NQClusterDll_IS()
+NUMBER nResult;
+STRING szErrMsg;
+begin
+	gszClusterName = "";
+	UseDLL(SUPPORTDIR ^ "nqcluster.dll");
+    nResult = nqOnClusterA(gbIsCluster, gszClusterName);
+
+    if(nResult != 0) then
+        gbIsCluster = FALSE;
+    else
+      if ( gbIsCluster ) then
+        NQUtilLogWrite("Target machine is Clustered" );
+      endif;
+    endif;
+    return(nResult);
+end;
+
+// NQChangePathToUnc : to add UNC path to the given path
+function NQChangePathToUnc(svPath, szMachineName, svPathUnc)
+    STRING szPathDisk, szPathDir, szPathDiskLetter;
+begin
+ 	ParsePath(szPathDisk, svPath + "\\", DISK);
+	ParsePath(szPathDir, svPath + "\\", DIRECTORY);
+	StrSub(szPathDiskLetter,szPathDisk, 0, 1);
+	svPathUnc = "\\\\" + szMachineName + "\\" + szPathDiskLetter + "$" + szPathDir;
+    return;	
+end;
+
+
+function NQOnlineClusterResourceA( szService )
+	NUMBER nResult;
+	NUMBER nDll;
+begin
+    nResult = CallDLLFx(gsvClusterDLL, "nqOnlineClusterResourceA", nDll, szService);
+    return(nResult);
+end;
+
+
+// TT Eng87890
+// NQCompareVersion //////////////////////////////////////////////////////////////////////////////////////
+function NQCompareVersion(szVersion1, szVersion2)
+	LIST	lsVersion1;
+	LIST	lnVersion1;
+	LIST	lsVersion2;
+	LIST	lnVersion2;
+	NUMBER	nResult;
+	NUMBER	nResult1;
+	NUMBER	nResult2;
+	NUMBER	nVersion1;
+	NUMBER	nVersion2;
+	NUMBER	nTemp;
+	STRING	szTemp;
+begin
+	lsVersion1 = ListCreate(STRINGLIST);
+	lsVersion2 = ListCreate(STRINGLIST);
+	lnVersion1 = ListCreate(NUMBERLIST);
+	lnVersion2 = ListCreate(NUMBERLIST);
+	// Parse version, create list with period separated string.
+	if (StrGetTokens (lsVersion1, szVersion1, ".") > 0) then
+         NQUtilLogWrite("Failed to parse version = " + szVersion1);
+		 goto out;
+    endif;
+		if (StrGetTokens (lsVersion2, szVersion2, ".") > 0) then
+         NQUtilLogWrite("Failed to parse version = " + szVersion2);
+		 goto out;
+    endif;
+	// Convert each string into a number and put the number in number list.
+	nResult = ListGetFirstString(lsVersion1, szTemp);
+	while (nResult != END_OF_LIST)
+		StrToNum(nTemp, szTemp);
+		ListAddItem(lnVersion1, nTemp, AFTER);
+		nResult = ListGetNextString(lsVersion1, szTemp);
+	endwhile;
+	nResult = ListGetFirstString(lsVersion2, szTemp);
+	while (nResult != END_OF_LIST)
+		StrToNum(nTemp, szTemp);
+		ListAddItem(lnVersion2, nTemp, AFTER);
+		nResult = ListGetNextString(lsVersion2, szTemp);
+	endwhile;
+	// For each number, compare, start from major version and go down the list.
+	// If the comparison is greater or less than, then return.  If equals, then continue.
+	nResult1 = ListGetFirstItem(lnVersion1, nVersion1);
+	nResult2 = ListGetFirstItem(lnVersion2, nVersion2);
+	while (nResult1 != END_OF_LIST && nResult2 != END_OF_LIST)
+		if (nVersion1 > nVersion2) then
+			return GREATER_THAN;
+		elseif (nVersion1 < nVersion2) then
+			return LESS_THAN;
+		endif;
+		nResult1 = ListGetNextItem(lnVersion1, nVersion1);
+		nResult2 = ListGetNextItem(lnVersion2, nVersion2);
+	endwhile;
+	if (nResult1 = END_OF_LIST && nResult2 = END_OF_LIST) then
+	// Both are end of list, then version must be equal.
+		return EQUALS;
+	elseif (nResult1 != END_OF_LIST && nResult2 = END_OF_LIST) then
+	// First list is longer than the second list.
+		if (nVersion1 = 0) then
+		// If the first version's remaining number is 0, then both version is equal.
+		// For example, 7.0.11.0 is equal to 7.0.11
+
+		// LIMITATION: code will return 7.0.11.0.1 equal to 7.0.11
+			return EQUALS;
+		else
+			return GREATER_THAN;
+		endif;
+	else
+		if (nVersion2 = 0) then
+			return EQUALS;
+		else
+			return LESS_THAN;
+		endif;
+	endif;
+out:
+	// EQUALS = 2
+	// GREATER_THAN = 0
+	// LESS_THAN = 1
+	// -1 signifies error.
+	return -1;
+end;
+
+
+
+
+
+//     _WinSubEnableControl  ( hWnd, nBtnID, nEnable );
+//     This function enables or disables mouse and keyboard input to
+//     the given window or control.  When input is disabled, the window
+//     ignores input such as mouse clicks and key presses.  When input
+//     is enabled, the window processes all input.
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      hWnd    specifies the window or the dialogbox.
+//      nBtnID  specifies the identifier of the control.
+//      nEnable specifies to enable or to disable the control.
+// PURPOSE
+//             This function enables or disables mouse and keyboard input to
+//             the given window or control.  When input is disabled, the window
+//             ignores input such as mouse clicks and key presses.  When input
+//             is enabled, the window processes all input.
+//
+//-----------------------------------------------------------------------------
+function _WinSubEnableControl ( hWnd, nBtnID, nEnable )
+
+INT     hCtrl;
+INT     nRet;
+
+begin
+
+        // Check window handle
+        if ( _WinSubIsWindow ( hWnd ) <= 0 ) then
+           return -1;
+        endif;
+
+        // Retrieve child window handle
+        hCtrl = _WinSubGetChildWindow ( hWnd, nBtnID );
+        if ( hCtrl <= 0 ) then
+           return -1;
+        endif;
+
+        // Enable/disable the window
+        nRet = _WinSubEnableWindow ( hCtrl, nEnable );
+
+        return nRet;
+end;
+
+
+
+//     _WinSubFocusControl   ( hWnd, nBtnId );
+//     This function sets the input focus to the given child window.
+//     all subsequent keyboard input is directed to this child window.
+//     The child window, if any, that previously had the input focus
+//     loses it.
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      hWnd   specifies the window or the dialogbox.
+//      nBtnId specifies the identifier of the control.
+// PURPOSE
+//             This function sets the input focus to the given child window.
+//             all subsequent keyboard input is directed to this child window.
+//             The child window, if any, that previously had the input focus
+//             loses it.
+//
+//-----------------------------------------------------------------------------
+function _WinSubFocusControl ( hWnd, nBtnID )
+
+INT     hCtrl;
+INT     nRet;
+
+begin
+
+        // Check window handle
+        if ( _WinSubIsWindow ( hWnd ) <= 0 ) then
+           return -1;
+        endif;
+
+        // Retrieve child window handle
+        hCtrl = _WinSubGetChildWindow ( hWnd, nBtnID );
+        if ( hCtrl <= 0 ) then
+           return -1;
+        endif;
+
+        // Enable/disable the window
+        nRet = _WinSubFocusWindow ( hCtrl );
+
+        return nRet;
+end;
+
+
+
+//     _WinSubFocusWindow    ( hWnd );
+//     This function sets the input focus to the given  window.
+//     all subsequent keyboard input is directed to this window.  The
+//     window, if any, that previously had the input focus loses it.
+//-----------------------------------------------------------------------------
+// PARAMETER:
+//      hWnd specifies the window
+// PURPOSE
+//             This function sets the input focus to the given  window.
+//             all subsequent keyboard input is directed to this window.  The
+//             window, if any, that previously had the input focus loses it.
+//
+//-----------------------------------------------------------------------------
+function _WinSubFocusWindow ( hWnd )
+
+INT     nRet;
+
+begin
+
+        // Check window handle
+        if ( _WinSubIsWindow ( hWnd ) <= 0 ) then
+           return -1;
+        endif;
+
+        // Check if the given window handle is valid?
+        nRet = SetFocus ( hWnd );
+        if ( nRet = -1 ) then
+
+           _WinSubErrDLLFunc ( "SetFocus" );
+           nRet = -1;
+
+        else
+
+           // Need to mark out the higher 2 bytes
+           nRet = nRet & 0x0000FFFF;
+           if ( nRet != 0 ) then
+              nRet = 1;
+           endif;
+
+        endif;
+
+        return nRet;
+end;
+
+
+//-----------------------------------------------------------------------------
+// PARAMETER:
+//      hWnd is the window or the dialogbox to be centered.
+// PURPOSE
+//        This function determines whether the given window handle is valid.
+//
+//-----------------------------------------------------------------------------
+function _WinSubIsWindow ( hWnd )
+
+INT     nRet;
+
+begin
+
+        // Check if the given window handle is valid?
+        nRet = IsWindow ( hWnd );
+        if ( nRet = -1 ) then
+
+           _WinSubErrDLLFunc ( "IsWindow" );
+           nRet = -1;
+
+        else
+
+           // Need to mark out the higher 2 bytes
+           nRet = nRet & 0x0000FFFF;
+           if ( nRet != 0 ) then
+              nRet = 1;
+           endif;
+
+        endif;
+
+        return nRet;
+end;
+
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      hWnd   specifies the window or the dialogbox.
+//      nBtnID specifies the identifier of the child window.
+// PURPOSE
+//             This function retrieves the handle of a control that is in the
+//             given dialog box.
+//
+//-----------------------------------------------------------------------------
+function _WinSubGetChildWindow ( hWnd, nBtnID )
+
+INT     hCtrl;
+
+begin
+
+        // Check window handle
+        if ( _WinSubIsWindow ( hWnd ) <= 0 ) then
+           return -1;
+        endif;
+
+        // Check if the given window handle is valid?
+        hCtrl = GetDlgItem ( hWnd, nBtnID );
+        if ( hCtrl = -1 ) then
+
+           _WinSubErrDLLFunc ( "GetDlgItem" );
+           hCtrl = -1;
+
+        else
+
+           // Need to mark out the higher 2 bytes
+           hCtrl = hCtrl & 0x0000FFFF;
+
+        endif;
+
+        return hCtrl;
+
+end;
+
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      hWnd   specifies the window.
+//      nBtnID specifies to enable or to disable the window.
+// PURPOSE
+//             This function enables or disables mouse and keyboard input to
+//             the given window or control.  When input is disabled, the window
+//             ignores input such as mouse clicks and key presses.  When input
+//             is enabled, the window processes all input.
+//
+//-----------------------------------------------------------------------------
+function _WinSubEnableWindow ( hWnd, nEnable )
+
+SHORT   sFlag;
+INT     nRet;
+
+begin
+
+        // Check window handle
+        if ( _WinSubIsWindow ( hWnd ) <= 0 ) then
+           return -1;
+        endif;
+
+        // Setup flag
+        if ( nEnable = 0 ) then
+           sFlag = 0;
+        else
+           sFlag = 1;
+        endif;
+
+
+        // Check if the given window handle is valid?
+        nRet = EnableWindow ( hWnd, sFlag );
+        if ( nRet = -1 ) then
+
+           _WinSubErrDLLFunc ( "Enable" );
+           nRet = -1;
+
+        else
+
+           // Need to mark out the higher 2 bytes
+           nRet = nRet & 0x0000FFFF;
+           if ( nRet != 0 ) then
+              nRet = 1;
+           endif;
+
+        endif;
+
+        return nRet;
+
+end;
+
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      szDLLFuncName specifies the DLL function name which returns -1.
+// PURPOSE
+//
+//-----------------------------------------------------------------------------
+function        _WinSubErrDLLFunc ( szDLLFuncName )
+
+STRING          szMsg [MAX_WINSUB_MSGSTRING_LENGTH];
+
+begin
+
+        szMsg = "InstallShield can not call DLL function: " + szDLLFuncName;
+        MessageBox ( szMsg, SEVERE );
+
+end;
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      in/out number, return void
+// PURPOSE
+//	called by NQParseLongVersion
+//-----------------------------------------------------------------------------
+function NQHandleLongVersion (szVersion)
+	NUMBER nResult;
+	NUMBER nVersion;
+	STRING szBuf;
+begin
+	szBuf = szVersion;
+	nResult = StrToNum (nVersion, szBuf);
+	if (nResult < 0) then
+		goto out;
+	endif;
+	if (nVersion < 0) then
+		nVersion = nVersion + 65536;
+	endif;
+	nResult = NumToStr (szBuf, nVersion);
+	if (!nResult) then
+		szVersion = szBuf;
+	endif;
+out:
+	return;
+end;
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      in file name, in/out version 
+// PURPOSE
+//	Fix version overflow problem.
+//	Parse version number and if negative number is found, then add 65536.
+//-----------------------------------------------------------------------------
+function NQParseLongVersion (szFileName, szFileVersion)
+	NUMBER i;
+	NUMBER nCount;
+	NUMBER nResult;
+	LIST lResult;
+	STRING szBuf;
+	STRING szSubVersion;
+begin
+	lResult = ListCreate (STRINGLIST);
+	nResult = StrGetTokens(lResult, szFileVersion, ".");
+	if (nResult < 0) then
+		NQUtilLogWrite ("Failed to parse version for " + szFileName);
+		goto out;
+	endif;
+	nCount = ListCount (lResult);
+	nResult = ListGetFirstString (lResult, szSubVersion);
+	NQHandleLongVersion (szSubVersion);
+	szBuf = szSubVersion;
+	if (nResult = 1 || nResult = -1 || nCount = 1) then
+		goto skiploop;
+	endif;
+	for i = 2 to nCount
+		nResult = ListGetNextString (lResult, szSubVersion);
+		NQHandleLongVersion (szSubVersion);
+		szBuf = szBuf + "." + szSubVersion;
+	endfor;
+skiploop:
+	szFileVersion = szBuf;
+out:
+	ListDestroy (lResult);
+	return;
+end;
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      in component name, in file name, out version 
+// PURPOSE
+//	Get version number from MEDIA and fix version overflow problem.
+//-----------------------------------------------------------------------------
+function NQGetFileVersion (szComponent, szFileName, szFileVersion )
+	NUMBER nResult;
+	LIST lResult;
+	STRING szMedia;
+begin
+//szFileName must given in the full path, including file group, like
+//"MCFiles\\bin\NetiqMC.exe"
+
+	szMedia = MEDIA;
+	lResult = ListCreate(STRINGLIST);
+	nResult = ComponentFileInfo(szMedia, szComponent, szFileName,
+			COMPONENT_INFO_VERSIONSTR,
+			lResult, szFileVersion);
+	ListDestroy(lResult);
+	NQParseLongVersion (szFileName, szFileVersion);
+	return nResult;
+end;
+
+//-----------------------------------------------------------------------------
+// PARAMETERS:
+//      in file name, out version 
+// PURPOSE
+//	Get file version and fix version overflow problem.
+//-----------------------------------------------------------------------------
+function NQVerGetFileVersion (szFileName, szFileVersion)
+	NUMBER nReturn;
+begin
+	nReturn = VerGetFileVersion (szFileName, szFileVersion);
+	if (nReturn != 0) then
+		goto out;
+	endif;
+	NQParseLongVersion (szFileName, szFileVersion);
+out:
+	return nReturn;
+end;
+

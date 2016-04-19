@@ -1,0 +1,557 @@
+APPLICATION_MODULE(
+  NAME("SDKVehicle"),
+  APPLICATION("Vehicle"),
+  VERSION("1.0.0.0"),
+  NETIQ_BRANDED(1),
+  PLATFORMS(
+    ALL(1)),
+  STAGE2_PASSWORD(OpenSesame),
+  AM_RELEASES(
+    AM501(1),
+    AM60(1))
+)
+
+MANAGED_OBJECT(
+  SDK_BUILD_DIR_WIN(C:\AM_SDK),
+  SDK_BUILD_DIR_UNIX(/usr/AM_SDK),
+  NETIQ_BUILD_DIR_UNIX(/opt/netiq),
+  MO_PACKAGE(
+    NAME(SDKVehicle),
+    PERL_PACKAGE_DIR(NetIQ),
+    CLASS(SDKVehicleMO),
+    CLASS(SecondMO)),
+  MO_TEMPLATE_DIR(C:\AM_SDK\templates\mo)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(Discovery_SDKVehicle),
+  SCHEDULE(
+    TYPE(runonce)),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Discovery.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Discovery.qml),
+  VIEW_NAME_VB(SDKVehicle),
+  VIEW_NAME_PERL(SDKVehicleUNIX),
+  SCRIPT_DESC("Discovers SDK Vehicle application resources"),
+  PARAMS_DESC("Discovers resources of the SDK Vehicle 
+application.<BR><BR>Enter the full path to the Vehicle directory 
+in the Installation path parameter."),
+  OBJECT_PREFIX_VB(NT_),
+  OBJECT_PREFIX_PERL(UNIX_),
+  MO_FUNCTION(
+    NAME(Discover),
+    CLASS(SDKVehicleMO),
+    PACKAGE(SDKVehicle),
+    PERL_PACKAGE_DIR(NetIQ))
+  OBJECT(
+    TYPE(MachineFolder),
+    NUM_DELIMITERS(1)),
+  FOLDER(
+    NAME(Discovery),
+    DESCRIPTION("Discover Vehicle application"),
+    FOLDER_FLAG(2)),
+  PARAMETER(
+    NAME(Path),
+    DESCRIPTION("Installation path"),
+    DATATYPE(Filename),
+    UNITS(""),
+    DEFAULT_VALUE(""),
+    IS_REQUIRED(1),
+    PARENT_FOLDER(FDR_Discovery)),
+  EVENT(
+    NAME(DiscoverySuccessful),
+    EVENT_CODE(EVENT_CODE_DISCOVERY_SUCCESSFUL),
+    DESCRIPTION("successful discovery"),
+    DO_EVENT(y),
+    SEVERITY(25),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DISCOVERY_SUCCESSFUL2)),
+  EVENT(
+    NAME(DiscoveryFailed),
+    EVENT_CODE(EVENT_CODE_DISCOVERY_FAILED),
+    DESCRIPTION("discovery fails"),
+    DO_EVENT(y),
+    SEVERITY(40),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DISCOVERY_FAILED2),
+    DETAIL_TABLE(
+      TITLE(MSG_DISCOVERY_FAILED_TITLE),
+      DESCRIPTION(MSG_DEFAULT_DESCRIPTION),
+      COLUMN_BASED(1),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_DISCOVERY_FAILED_HEADER),
+        CELL_MESSAGE_ID(MSG_DISCOVERY_FAILED_CELL)))),
+  EVENT(
+    NAME(NotInstalled),
+    EVENT_CODE(EVENT_CODE_NOT_INSTALLED),
+    DESCRIPTION("Vehicle managed object not installed"),
+    DO_EVENT(y),
+    SEVERITY(15),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_NOT_INSTALLED2),
+    DETAIL_TABLE(
+      TITLE(MSG_NOT_INSTALLED_TITLE),
+      COLUMN_BASED(1),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_DEFAULT_HEADER),
+        CELL_MESSAGE_ID(MSG_NOT_INSTALLED_CELL)))),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DiscoveryMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidFilenameMsgs.txt)
+  MESSAGE_FILE(VehicleMsgs.txt)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_Fuel),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Monitor.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Monitor.qml),
+  SCRIPT_DESC("Monitors the fuel level in a vehicle"),
+  PARAMS_DESC("Monitors the fuel level in a vehicle.  A threshold may be set to detect when the fuel level drops below a certain level."),
+  AC_APPLICATION(SDKVehicle),
+  MO_FUNCTION(
+    NAME(GetFuelLevel),
+    CLASS(SDKVehicleMO),
+    PACKAGE(SDKVehicle),
+    PERL_PACKAGE_DIR(NetIQ)),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+  OBJECT(
+    TYPE(SDK_VEHICLE_INSTANCE_FOLDER), 
+    NUM_DELIMITERS(1), 
+    DETAIL(
+      NUMBER(1),
+      ALIAS(ConfigPath))),
+  DATASTREAM(
+    NAME(FuelLevel),
+    DESCRIPTION("fuel level"),
+    DATATYPE(RealNumber),
+    UNITS("tank"),
+    THRESHOLD(
+      DEFAULT_VALUE(0.25),
+      THRESHOLD_TEST(<),
+      SEVERITY(15),
+      MIN(0.0),
+      MAX(1.0))),
+  EVENT(
+    NAME(DataNotFound),
+    EVENT_CODE(EVENT_CODE_DATA_NOT_FOUND),
+    DESCRIPTION("data file not found"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND_DETAIL)))),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt),
+  MESSAGE_FILE(VehicleMsgs.txt)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_Refuel),
+  SCHEDULE(
+    TYPE(runonce)),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Operation.qml),
+  TEMPLATE_FILE_PERL(c:\AM_SDK\templates\ks\unix\Operation.qml),
+  SCRIPT_DESC("Refuels a vehicle"),
+  PARAMS_DESC("Completely refuels a vehicle."),
+  MO_FUNCTION(
+    NAME(Refuel),
+    CLASS(SDKVehicleMO),
+    PACKAGE(SDKVehicle),
+    PERL_PACKAGE_DIR(NetIQ)),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+  OBJECT(
+    TYPE(SDK_VEHICLE_INSTANCE_FOLDER), 
+    NUM_DELIMITERS(1), 
+    DETAIL(
+      NUMBER(1),
+      ALIAS(ConfigPath))),
+  FOLDER(
+    NAME(Refuel),
+    DESCRIPTION("Refuel the vehicle"),
+    FOLDER_FLAG(2)),
+  EVENT(
+    NAME(Refueled),
+    EVENT_CODE(EVENT_CODE_REFUELED),
+    DESCRIPTION("vehicle refueled"),
+    DO_EVENT(y),
+    SEVERITY(25),
+    SHORT_MESSAGE_ID(MSG_REFUELED),
+    PARENT_FOLDER(Refuel),
+    DETAIL_TABLE(
+      TITLE(MSG_REFUELED),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_REFUELED_DETAIL)))),
+  EVENT(
+    NAME(CannotWriteToFile),
+    EVENT_CODE(EVENT_CODE_CANNOT_WRITE_TO_FILE),
+    DESCRIPTION("cannot write to data file"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    SHORT_MESSAGE_ID(MSG_CANNOT_WRITE_TO_FILE),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_CANNOT_WRITE_TO_FILE_DETAIL)))),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(VehicleMsgs.txt),
+)
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_SpeedAndDistance),
+  SCHEDULE(
+    ALLOWED(
+      RUN_ONCE(0))),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Monitor.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Monitor.qml),
+  SCRIPT_DESC("Monitors a vehicle's speed and distance traveled"),
+  PARAMS_DESC("Monitors the current speed of a vehicle and the distance that it has traveled.  Thresholds may be set to detect when the speed or distance traveled exceeds a certain level."),
+  AC_APPLICATION(SDKVehicle),
+  MO_FUNCTION(
+    NAME(GetSpeedAndDistance),
+    PERL_PACKAGE_DIR(NetIQ),
+    PACKAGE(SDKVehicle),
+    CLASS(SDKVehicleMO)),
+  OBJECT(
+    TYPE(SDK_VEHICLE_INSTANCE_FOLDER), 
+    NUM_DELIMITERS(1), 
+    DETAIL(
+      NUMBER(1),
+      ALIAS(ConfigPath))),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+DATASTREAM(
+  NAME(Speed),
+  DESCRIPTION("speed"),
+  DATATYPE(Integer),
+  UNITS("mph"),
+  THRESHOLD(
+    DEFAULT_VALUE(65),
+    THRESHOLD_TEST(>),
+    SEVERITY(10),
+    MIN(0),
+    MAX(200)),
+  THRESHOLD(
+    DEFAULT_VALUE(45),
+    THRESHOLD_TEST(>),
+    SEVERITY(15),
+    MIN(0),
+    MAX(200))),
+DATASTREAM(
+  NAME(Distance),
+  DESCRIPTION("distance"),
+  DATATYPE(Integer),
+  UNITS("miles"),
+  CALCULATE_DELTA(1),
+  THRESHOLD(
+    DEFAULT_VALUE(45),
+    THRESHOLD_TEST(>),
+    SEVERITY(15),
+    MIN(0),
+    MAX(200))),
+  EVENT(
+    NAME(DataNotFound),
+    EVENT_CODE(EVENT_CODE_DATA_NOT_FOUND),
+    DESCRIPTION("data file not found"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND_DETAIL)))),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt),
+  MESSAGE_FILE(VehicleMsgs.txt)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_TirePressure),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Monitor.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Monitor.qml),
+  SCRIPT_DESC("Monitors the air pressure of a vehicle's tires"),
+  PARAMS_DESC("Monitors the air pressure of a vehicle's tires.  Thresholds may be set to detect when the pressures drops below a certain level."),
+  AC_APPLICATION(SDKVehicle),
+  MO_FUNCTION(
+    NAME(GetTirePressure),
+    PERL_PACKAGE_DIR(NetIQ),
+    PACKAGE(SDKVehicle),
+    CLASS(SDKVehicleMO)),
+  OBJECT(
+    TYPE(SDK_VEHICLE_TIRE_OBJ)
+    DETAIL(
+      NUMBER(1), 
+      ALIAS(ConfigPath)),
+    DETAIL(
+      NUMBER(2), 
+      ALIAS(TireNumber))),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+  DATASTREAM(
+    NAME(Pressure),
+    DESCRIPTION("tire pressure"),
+    DATATYPE(RealNumber),
+    UNITS("psi"),
+    THRESHOLD(
+      DEFAULT_VALUE(10.0),
+      THRESHOLD_TEST(<),
+      SEVERITY(15),
+      MIN(0),
+      MAX(100))),
+  EVENT(
+    NAME(DataNotFound),
+    EVENT_CODE(EVENT_CODE_DATA_NOT_FOUND),
+    DESCRIPTION("data file not found"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND_DETAIL)))),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt),
+  MESSAGE_FILE(VehicleMsgs.txt)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_Temperature),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Monitor.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Monitor.qml),
+  SCRIPT_DESC("Monitors the temperature of a vehicle's engine or interior"),
+  PARAMS_DESC("Monitors the temperature of the engine of a vehicle or the interior of the vehicle.  Thresholds may be set to detect when the temperature exceeds a certain level."),
+  AC_APPLICATION(SDKVehicle),
+  MO_FUNCTION(
+    NAME(GetTemperature),
+    PERL_PACKAGE_DIR(NetIQ),
+    PACKAGE(SDKVehicle),
+    CLASS(SDKVehicleMO)),
+  OBJECT(
+    TYPE(SDK_VEHICLE_ENGINE_OBJ),
+    DETAIL(
+      NUMBER(1), 
+      ALIAS(ConfigPath))),
+  OBJECT(
+    TYPE(SDK_VEHICLE_AC_OBJ), 
+    DETAIL(
+      NUMBER(1),
+      ALIAS(ConfigPath))),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+  DATASTREAM(
+    NAME(Temperature),
+    DESCRIPTION("temperature"),
+    DATATYPE(Integer),
+    UNITS("degrees"),
+    THRESHOLD(
+      DEFAULT_VALUE(100),
+      THRESHOLD_TEST(>),
+      SEVERITY(15))),
+  EVENT(
+    NAME(DataNotFound),
+    EVENT_CODE(EVENT_CODE_DATA_NOT_FOUND),
+    DESCRIPTION("data file not found"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND_DETAIL)))),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt),
+  MESSAGE_FILE(VehicleMsgs.txt)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_PassengerAverageWeight),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Monitor.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Monitor.qml),
+  SCRIPT_DESC("Monitors the number of passengers and their average weight"),
+  PARAMS_DESC("Monitors the number of passengers in the vehicle and the average weight of those passengers.  Thresholds may be set to detect when the number of passengers and/or the average weight of passengers exceeds a certain level."),
+  AC_APPLICATION(SDKVehicle),
+  MO_FUNCTION(
+    NAME(GetPassengerAverageWeight),
+    PERL_PACKAGE_DIR(NetIQ),
+    PACKAGE(SDKVehicle),
+    CLASS(SDKVehicleMO)),
+  OBJECT(
+    TYPE(SDK_VEHICLE_INSTANCE_FOLDER), 
+    NUM_DELIMITERS(1), 
+    DETAIL(
+      NUMBER(1),
+      ALIAS(ConfigPath))),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+  DATASTREAM(
+    NAME(NumPassengers),
+    DESCRIPTION("number of passengers"),
+    DATATYPE(Integer),
+    UNITS("passengers"),
+    THRESHOLD(
+      DEFAULT_VALUE(3),
+      THRESHOLD_TEST(>),
+      SEVERITY(15))),
+  DATASTREAM(
+    NAME(AverageWeight),
+    DESCRIPTION("average passenger weight"),
+    DATATYPE(RealNumber),
+    UNITS("lbs"),
+    CAN_BE_UNDEFINED(1),
+    THRESHOLD(
+      DEFAULT_VALUE(170), 
+      THRESHOLD_TEST(>), 
+      SEVERITY(15))),
+  EVENT(
+    NAME(DataNotFound),
+    EVENT_CODE(EVENT_CODE_DATA_NOT_FOUND),
+    DESCRIPTION("data file not found"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND_DETAIL)))),
+MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt)
+MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt)
+MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt)
+MESSAGE_FILE(VehicleMsgs.txt)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_PassengerIndividualWeight),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\MonitorDynamic.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\MonitorDynamic.qml),
+  SCRIPT_DESC("Monitors the weight of each individual passenger"),
+  PARAMS_DESC("Monitors the weight of each individual passenger.  Thresholds may be set to detect when the weight of a passenger exceeds a certain level."),
+  AC_APPLICATION(SDKVehicle),
+  MO_FUNCTION(
+    NAME(GetPassengerIndividualWeight),
+    PERL_PACKAGE_DIR(NetIQ),
+    PACKAGE(SDKVehicle),
+    CLASS(SDKVehicleMO)),
+  OBJECT(
+    TYPE(SDK_VEHICLE_INSTANCE_FOLDER), 
+    NUM_DELIMITERS(1), 
+    DETAIL(
+      NUMBER(1),
+      ALIAS(ConfigPath))),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+  DATASTREAM(
+    NAME(Weight),
+    DESCRIPTION("passenger weight"),
+    DATATYPE(RealNumber),
+    UNITS("lbs"),
+    THRESHOLD(
+      DEFAULT_VALUE(170),
+      THRESHOLD_TEST(>),
+      SEVERITY(15))),
+  EVENT(
+    NAME(DataNotFound),
+    EVENT_CODE(EVENT_CODE_DATA_NOT_FOUND),
+    DESCRIPTION("data file not found"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND_DETAIL)))),
+MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt)
+MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt)
+MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt)
+MESSAGE_FILE(VehicleMsgs.txt)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(SDKVehicle_Fuel_Secure),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Monitor.qml),
+  TEMPLATE_FILE_PERL(C:\AM_SDK\templates\ks\unix\Monitor.qml),
+  SCRIPT_DESC("Monitors the fuel level in a vehicle"),
+  PARAMS_DESC("Monitors the fuel level in a vehicle.  A threshold may be set to detect when the fuel level drops below a certain level."),
+  AC_APPLICATION(SDKVehicle),
+  MO_FUNCTION(
+    NAME(GetFuelLevel_Secure),
+    PERL_PACKAGE_DIR(NetIQ),
+    PACKAGE(SDKVehicle),
+    CLASS(SDKVehicleMO)),
+  OBJECT(
+    TYPE(SDK_VEHICLE_INSTANCE_FOLDER), 
+    NUM_DELIMITERS(1), 
+    DETAIL(
+      NUMBER(1),
+      ALIAS(ConfigPath))),
+  OBJECT_SUFFIX_VB(_WIN),
+  OBJECT_SUFFIX_PERL(_UNIX),
+  DATASTREAM(
+    NAME(FuelLevel),
+    DESCRIPTION("fuel level"),
+    DATATYPE(RealNumber),
+    UNITS("tank"),
+    THRESHOLD(
+      DEFAULT_VALUE(0.25),
+      THRESHOLD_TEST(<),
+      SEVERITY(15),
+      MIN(0.0),
+      MAX(1.0))),
+  EVENT(
+    NAME(DataNotFound),
+    EVENT_CODE(EVENT_CODE_DATA_NOT_FOUND),
+    DESCRIPTION("data file not found"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_DATA_FILE_NOT_FOUND_DETAIL)))),
+  EVENT(
+    NAME(AccessDenied),
+    EVENT_CODE(EVENT_CODE_ACCESS_DENIED),
+    DESCRIPTION("access denied"),
+    DO_EVENT(y),
+    SEVERITY(10),
+    DO_DATASTREAMS(0),
+    SHORT_MESSAGE_ID(MSG_ACCESS_DENIED),
+    DETAIL_TABLE(
+      TITLE(MSG_DEFAULT_TITLE),
+      ENTRY_DETAIL(
+        HEADER_MESSAGE_ID(MSG_EXPLANATION_HEADER),
+        CELL_MESSAGE_ID(MSG_ACCESS_DENIED_DETAIL)))),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt),
+  MESSAGE_FILE(VehicleMsgs.txt)
+)

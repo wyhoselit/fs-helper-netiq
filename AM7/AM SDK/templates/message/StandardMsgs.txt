@@ -1,0 +1,74 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Standard messages - required by the template KSes
+#
+
+M MSG_NOT_INSTALLED
+. The component is not installed.
+X
+
+M MSG_INTERNAL_FAILURE_SHORT
+. Internal failure
+X
+
+M MSG_INTERNAL_FAILURE_DETAIL
+. An internal failure occurred that prevented the current
++ iteration of the job from completing.  The following
++ information should be provided to NetIQ Support:
+.
+. %1
+X
+
+M MSG_INVALID_KS_PARMS_SHORT
+. Invalid KS parameter(s)
+X
+
+M MSG_INVALID_KS_PARMS_DETAIL
+. The job cannot be run because the value of one or more
++ of the parameters for the Knowledge Script are invalid: 
+.
+. %1
+X
+
+M MSG_INTERNAL_FAILURE_DETAIL2
+. An internal failure occurred that prevented the current
++ iteration of the job from completing.  The following
++ information should be provided to NetIQ Support.
+X
+
+M MSG_DEFAULT_TITLE
+. Job Error Report
+X
+
+M MSG_DEFAULT_DESCRIPTION
+. 
+X
+
+M MSG_DEFAULT_HEADER
+. Error Message
+X
+
+M MSG_NOT_INSTALLED2
+. AppManager for %1 is not installed
+X
+
+M MSG_NOT_INSTALLED_TITLE
+. AppManager for %1 is not installed
+X
+
+M MSG_NOT_INSTALLED_HEADER
+. Explanation
+X
+
+M MSG_NOT_INSTALLED_CELL
+. The managed object could not be found.
+.
+. You must install AppManager for %1 on this computer.
+X
+
+M MSG_NOT_APPLICABLE
+. n/a
+X

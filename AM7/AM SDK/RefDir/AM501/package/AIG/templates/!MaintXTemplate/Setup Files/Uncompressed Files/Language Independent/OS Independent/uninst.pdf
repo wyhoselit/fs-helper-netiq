@@ -1,0 +1,16 @@
+[PDF]
+Version=1.0
+
+[NETIQ De-install Setup]
+CommandLine=%SYSTEMROOT%\nquninst.exe -s
+CommandName=NETIQ de-installation
+UserInputRequired=FALSE
+SynchronousSystemExitRequired=TRUE
+SupportedPlatforms=Windows NT (x86)
+
+
+[Package Definition]
+Product=NETIQ Product De-install
+Version=
+Comment=NETIQ AppManager Product De-installation 
+SetupVariations=NETIQ De-install

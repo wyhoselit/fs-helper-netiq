@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQExtWrapper.1 = s 'NQExtWrapper Class'
+	{
+		CLSID = s '{81A79614-FAB4-4BEE-9BFA-3585B142251D}'
+	}
+	NQMOSDK.NQExtWrapper = s 'NQExtWrapper Class'
+	{
+		CLSID = s '{81A79614-FAB4-4BEE-9BFA-3585B142251D}'
+		CurVer = s 'NQMOSDK.NQExtWrapper.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {81A79614-FAB4-4BEE-9BFA-3585B142251D} = s 'NQExtWrapper Class'
+		{
+			ProgID = s 'NQMOSDK.NQExtWrapper.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQExtWrapper'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

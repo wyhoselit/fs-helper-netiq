@@ -1,0 +1,367 @@
+//Versioning.rul
+//This file contains the code to implement version checking against a
+//File in the CAB
+//Original Date 4/30/2001
+
+//#include "util.h"
+
+//StrSepFileGroupPath
+//Given a string in the format of filegroup\\Path\File return only
+//the path\File portion
+//IN:  szFullFileName
+//OUT:	szPathOnly
+//RETURNS: True if the string was well formed False otherwise
+function StrSepFileGroupPath(szFullFileName, szFileGroup, szPathOnly)
+LIST lstPath;
+NUMBER nRet;
+NUMBER nPos;
+begin
+
+szFileGroup = "";
+szPathOnly = "";
+nRet = -1;
+
+lstPath = ListCreate(STRINGLIST);
+if (lstPath != LIST_NULL) then
+	//if the filename is NOT using UNC and the is in the format of group\\path\name
+	//Then the first token will be the file group and the second will be the name
+	nPos = StrFind ( szFullFileName , "\\\\" );
+	if (nPos>1) then
+		StrSub ( szFileGroup , szFullFileName , 0 , nPos );
+		StrSub ( szPathOnly , szFullFileName , nPos+1 , StrLength(szFullFileName)-nPos-1 );
+	endif;
+
+endif;
+
+return (nRet = 0);
+end;
+
+
+//GetComponentFiles
+//Retrieves a list of component files from the current media given a component name
+//and the file groups
+//IN:	szComp The component name
+//		lstGroups A list of file groups for this component
+//OUT:	lstFiles	A list of files with the path appended.  All paths are relative to the file group
+//					The format is File Group\\Path\File
+//RETURNS:
+function GetComponentFiles(szComp, lstGroups, lstFiles)
+STRING szFileGroup;
+STRING szFileName;
+NUMBER nRet;
+NUMBER nPos;
+
+LIST lstTempFileName;
+
+begin
+	lstTempFileName = ListCreate(STRINGLIST);
+	if (lstTempFileName != LIST_NULL &&
+		lstFiles !=LIST_NULL) then
+		//for each file group
+		nRet = ListGetFirstString(lstGroups,szFileGroup);
+		while (nRet = 0 )		
+			nRet = ComponentFileEnum ( MEDIA ,
+										szComp ,
+										szFileGroup + "\\*.*" ,
+										lstTempFileName ,
+										INCLUDE_SUBDIR );	
+			//We now have a list with all of the paths\filename
+			//We need to add the file group for each in the \\ format
+			nRet=ListGetFirstString(lstTempFileName,szFileName);
+			while (nRet = 0 )
+				nPos=StrFind ( szFileName , "\\" );			
+				StrSub ( szFileName , szFileName, nPos+1, StrLength(szFileName)-nPos - 1 );				
+				szFileName = szFileGroup + "\\\\" + szFileName;
+				ListAddString(lstFiles,szFileName,AFTER);
+				nRet=ListGetNextString(lstTempFileName,szFileName);
+			endwhile;
+			ClearList(lstTempFileName);
+			nRet = ListGetNextString(lstGroups,szFileGroup);
+		endwhile;
+	endif;
+end;
+
+
+//CheckCompVersions
+//Checks all of the files in the CAB for a given component against those
+//found on the target .  Returns a string list of files out of version
+//IN:	szComp The component name
+//		lstGroups A list of file groups for this component
+//		szTarget	The base loaction of the files on the target machine
+//OUT:	lstSummary A list of all file version differences found
+//RETURNS:
+//FALSE if
+//No files from the component were found
+//TRUE otherwise
+
+//	Get the CAB file version
+//	Get the Target file version
+//	If the file exists on the target mark the existence flag to indicate at least one file is present
+//	If the Target file is newer
+//		Mark the NewerTarget Flag
+//		Add a warning to the list indicating a file on the system is newer
+//	Else
+//		Add a replacement string to the list indicating target and install version
+//Next
+//If no files exist then
+//	Add a message closing the component and indicating no files found for this type and that the component will not be applied
+//Else (some files from component were found on target)
+
+function CheckCompVersions(szComp,lstGroups,szTarget,lstSummary)
+NUMBER 	nRet;
+NUMBER	nVersion;
+LIST	lstFiles;
+LIST	lstVersionExtMask;
+STRING 	szFileNameWGroup;
+STRING 	szFileName;
+STRING	szCABVer;
+STRING	szTargetVer;
+STRING	szResult;			//Dummy holder for returns
+STRING 	szGroup;
+BOOL	bAnyExist;			//Do any of the files exist on the target machine
+BOOL 	bFileExists;
+BOOL	bTargetOld;			//Did we hit any occurences of the target having older files than the cab
+BOOL	bTargetNewFound;	//Did we hit any occurences of the target having newer files?
+BOOL 	bRc;
+STRING 	szPath;
+STRING  szDrive;
+STRING 	szFile, svResult;
+NUMBER 	nvDate, nvCABDate, nvResult;
+STRING  svDate, szCABDate, szEngComp;
+BOOL	bCompAlwaysOverwrite;
+begin
+	bTargetOld = FALSE;
+	bTargetNewFound = FALSE;
+	bAnyExist = FALSE;	
+	
+	lstFiles = ListCreate(STRINGLIST);
+	lstVersionExtMask = ListCreate(STRINGLIST);
+	Retrieve(szComp);
+	
+	ComponentGetData (MEDIA, szComp, COMPONENT_FIELD_OVERWRITE, nvResult, svResult);
+
+	if ( nvResult = COMPONENT_VALUE_ALWAYSOVERWRITE ) then
+		bCompAlwaysOverwrite = TRUE;
+	else
+		bCompAlwaysOverwrite = FALSE;
+	endif;
+
+	
+	GetElementValue(glistComponentNameEng, szEngComp);
+	
+	//only grab binary files that may have version info
+	ListAddString(lstVersionExtMask,"exe",AFTER);
+	ListAddString(lstVersionExtMask,"dll",AFTER);
+	ListAddString(lstVersionExtMask,"ocx",AFTER);
+	nRet = ListCount(lstGroups);
+	if (lstFiles != LIST_NULL &&
+		lstVersionExtMask != LIST_NULL &&
+		lstSummary != LIST_NULL) then
+		
+		//Retrieve all of the files for a component
+		GetComponentFiles(szComp, lstGroups, lstFiles);
+	
+		//Add a string to the list for the component name
+		ListAddString(lstSummary, "", AFTER);		
+		ListAddString(lstSummary, szEngComp, AFTER);
+		ListAddString(lstSummary, CHR_BULLET + TAB + "Version checking component.", AFTER);
+	
+
+		//For each version capable file in the component				
+		nRet = ListGetFirstString(lstFiles,szFileNameWGroup);
+		StrSepFileGroupPath(szFileNameWGroup,szGroup, szFileName); //Get a file name w/ and w/o the individual file group names
+		while (nRet=0)		
+			ParsePath ( szDrive , szTarget ^ szFileName , DISK );
+			ParsePath ( szPath , szTarget ^ szFileName , DIRECTORY );
+			szPath = szDrive ^ szPath;
+			ParsePath ( szFile , szFileName , FILENAME );				
+		
+			bFileExists = FindFile ( szPath , szFile , szResult )=0;
+			bAnyExist = bAnyExist || bFileExists;		//Keep track of all existence.
+			szFileNameWGroup = szGroup + szFileName;
+			if (bFileExists) then
+				if (PassMask(lstVersionExtMask,szFileName)) then	//it may have version info.. mask for exe, dll, and ocx
+					nRet = NQVerGetFileVersion (szTarget^szFileName, szTargetVer);				
+					// if nRet = -8 no version the check by date
+					if (nRet = -8) then
+						goto DateChk;
+					elseif (nRet = 0 ) then	
+						nRet = NQGetFileVersion (szComp, szFileNameWGroup, szCABVer);
+						if (nRet = 0) then					
+							//Compare versions
+							nRet = VerCompare(szTargetVer,szCABVer,VERSION);
+							if (nRet >= 1) then	//version smaller than or equal to
+								ListAddString(lstSummary, CHR_BULLET + TAB + "File: " + szFileName + " will be replaced with version: " + szCABVer , AFTER);		
+								bTargetOld = TRUE;
+							else
+								ListAddString(lstSummary, CHR_BULLET + TAB + "Warning: Target version has a newer file than CAB. The file WILL NOT be installed. File" + szFileName + " Target version: " + szTargetVer + " CAB version: " + szCABVer, AFTER);
+								bTargetNewFound = TRUE;
+							endif;
+						else
+							ListAddString(lstSummary, CHR_BULLET + TAB + "Warning: No version information found in the CAB file: " + szFileName, AFTER);
+						endif;//component file info
+					else
+						ListAddString(lstSummary, CHR_BULLET + TAB + "Warning: No version information found in the target file: " + szFileName, AFTER);
+					endif; //Found component file information
+				else
+					// check file date
+DateChk:				nRet = GetFileInfo (szTarget^szFileName, FILE_DATE, nvDate, svDate);					
+					if (nRet = 0) then
+						nRet = ComponentFileInfo ( MEDIA , szComp , szFileNameWGroup, COMPONENT_INFO_DATE_EX , nvCABDate, szCABDate );
+						//ComponentError(MEDIA , szComp , szFileNameWGroup , svFile, nvError);
+
+						//FileCompare (szFileName1, szFileName2, COMPARE_DATE );
+						if (nRet = 0 && nvCABDate >= nvDate ) then	
+							ListAddString(lstSummary, CHR_BULLET + TAB + "File: " + szFileName + " will be replaced with date: " + szCABDate , AFTER);		
+							bTargetOld = TRUE;
+						else
+							if ( bCompAlwaysOverwrite ) then
+								ListAddString(lstSummary, CHR_BULLET + TAB + "Warning: Even though Target file has a newer file than CAB, the file WILL be installed. File: " + szFileName, AFTER);
+							else
+								ListAddString(lstSummary, CHR_BULLET + TAB + "Warning: Target file has a newer file than CAB. The file WILL NOT be installed. File: " + szFileName, AFTER);
+							endif;
+							bTargetNewFound = TRUE;
+						endif;
+					else
+						ListAddString(lstSummary, CHR_BULLET + TAB + "Warning: Date information found in the target file: " + szFileName, AFTER);					
+					endif;						
+				endif;	//File meets Filter criteria
+			else
+				// if help files and its a ui mach then copy it.
+				if ( (StrFind(szFileName, '.chm') >= 0)
+					&& (isRegCompInstalled("netiq.exe", szCABVer) = TRUE)		) then
+					ListAddString(lstSummary, CHR_BULLET + TAB + "New file: " + szFileName + " will be copied to target directory.", AFTER);	
+					bAnyExist = TRUE;
+					bTargetOld = TRUE; //Work around for installing Help component
+				endif;
+			endif;//File exists
+			
+			nRet = ListGetNextString(lstFiles,szFileNameWGroup);
+			StrSepFileGroupPath(szFileNameWGroup,szGroup, szFileName);
+		endwhile;//For each file go
+		
+		
+		if (!bAnyExist) then
+/*			if ( szComp = "Help" ) then
+				bAnyExist = TRUE;
+				NQUtilLogWrite ("CheckCompVersions(): Skip file comparison for Help component");
+			endif;
+*/			ListAddString(lstSummary, CHR_BULLET + TAB + "No files installed.", AFTER);	
+		endif;
+		
+        // bmg 11.18.2002 -- Install the component if some files on target system were found
+		bRc = bAnyExist;
+		
+//		ListAddString(lstSummary, "", AFTER);
+//		ListAddString(lstSummary, szEngComp, AFTER);					
+		if (bRc) then
+			ListAddString(lstSummary, CHR_BULLET + TAB + szEngComp + " will be installed.", AFTER);
+		else
+			ListAddString(lstSummary, CHR_BULLET + TAB + szEngComp + " will not be installed.", AFTER);
+		endif;				
+	endif;//Messed up lists
+	
+	return bRc;
+	ListDestroy(lstFiles);
+	ListDestroy(lstVersionExtMask);
+end;
+
+
+//Retrieves a list of component files from the current media given a component name
+//and the file groups
+//IN:	szComp The component name
+//		lstGroups a list of groups in the above component
+//		szTarget where will the target directory be to look
+//OUT:	None
+//RETURNS: True if at least one of the files in the component exist on the target machine
+function ProductInstalled(szComp,lstGroups,szTarget)
+BOOL	bAnyExist;			//Do any of the files exist on the target machine
+LIST	lstFiles;
+STRING 	szFileNameWGroup;
+STRING 	szGroup;
+STRING	szFileName;
+STRING 	szResult;
+STRING 	szPath;
+STRING  szDrive;
+STRING 	szFile;
+NUMBER	nRet;
+
+begin
+
+bAnyExist = FALSE;
+lstFiles = ListCreate(STRINGLIST);
+if (lstFiles!=LIST_NULL) then
+	//Retrieve all of the files for a component
+	GetComponentFiles(szComp, lstGroups, lstFiles);
+	
+	//for each file in the component
+	nRet = ListGetFirstString(lstFiles,szFileNameWGroup);	
+	while(nRet=0)
+		StrSepFileGroupPath(szFileNameWGroup,szGroup, szFileName); //Get a file name w/ and w/o the individual file group names
+		ParsePath ( szDrive , szTarget ^ szFileName , DISK );
+		ParsePath ( szPath , szTarget ^ szFileName , DIRECTORY );
+		szPath = szDrive ^ szPath;
+		ParsePath ( szFile , szFileName , FILENAME );				
+		bAnyExist = bAnyExist || (FindFile ( szPath , szFile , szResult )=0);
+		nRet = ListGetNextString(lstFiles,szFileNameWGroup);
+	endwhile;
+
+endif;
+
+return bAnyExist;
+end;
+
+
+
+//ClearList
+//Removes all items from a STRING list
+//IN: NONE
+//OUT: The empty string list
+//RETURN:
+function ClearList(lstList)
+NUMBER nRet;
+STRING szTemp;
+begin
+	repeat
+		nRet = ListGetFirstString(lstList,szTemp);
+		ListDeleteString(lstList);
+	until (nRet!=0);
+end;
+
+
+//PassMask
+//Checks a file against a list of extension masks
+//IN: A list of file extensions
+//OUT: The empty string list
+//RETURN: True if the file has on of the masks exentsions
+function PassMask(lstMask, szFileName)
+BOOL bPass;
+NUMBER nRet;
+STRING szMask;
+STRING szExt;
+
+begin
+	bPass = FALSE;
+	ParsePath ( szExt , szFileName , EXTENSION_ONLY );
+	StrToUpper ( szExt , szExt );
+	
+	nRet = ListGetFirstString(lstMask ,szMask);
+	StrToUpper ( szMask , szMask );
+	if (szMask = "*") then
+		bPass = TRUE;
+	endif;
+	
+	while (nRet=0 && bPass = FALSE)
+		if (szMask = szExt) then
+			bPass = TRUE;
+		endif;
+		nRet = ListGetNextString(lstMask ,szMask);
+		StrToUpper ( szMask , szMask );
+		if (szMask = "*") then
+			bPass = TRUE;
+		endif;
+	endwhile;
+	
+return bPass;
+end;
+

@@ -1,0 +1,405 @@
+
+/* Use this style to control spacing for inline related topics tags */
+div.WWHInlineRelatedTopics
+{
+  margin-top:    8px;
+  margin-bottom: 4px;
+}
+
+<!-----NetIQ Document Tags ------------------------------------ -->
+
+body
+	{  
+	background-color: #ffffff; 
+	font-size: 70%;
+	font-family: Verdana, Arial, sans-serif;	
+	}
+a:link
+	{
+	color: #3333CC;
+	} 
+a:visited
+	{  
+	color: #3333CC;
+	}
+a:active
+	{
+	color: #990000;
+	}
+a:hover 
+	{
+	color: #FF0000;
+	}
+ol
+	{
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+ul.Bullet1
+	{
+	margin-top:      .75em;	
+	margin-left:    0em;
+	margin-bottom:  0em;	
+	}
+ul.BulletText
+	{
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+ul.TableBullets
+	{
+	margin-top:      .0em;	
+	margin-bottom:   .0em;
+	}
+table.standard
+	{
+	font-size: 100%;
+	}
+
+<!----- Text & Headings ----------------------------------- -->
+
+div.Body
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.Bullet1
+	{
+	list-style:     square;
+	margin-left:    .75em;
+	margin-top:     .75em;	
+	margin-bottom:  0em;	
+	}
+div.BulletText
+	{
+	margin-left:    .88em;
+	margin-top:     .75em;	
+	margin-bottom:  .25em;	
+	}
+div.Callout
+	{ 
+	font-size:	85%
+	margin-top:     .15em;	
+	margin-bottom:  0em;	
+	}
+div.CellBody
+	{
+	margin-top:      .75em;	
+	margin-bottom:   .25em;	
+	}
+div.CellCode
+	{
+	font-family: "Lucida Console", "Courier New", Courier;
+	}
+div.CellBullets
+	{
+	list-style:     square;
+	margin-left:    -.15em;	
+	margin-top:      .75em;	
+	margin-bottom:   .25em;	
+	}
+div.CellBulletText
+	{ 
+	margin-top:      .5em;	
+	margin-bottom:   .25em;	
+	}
+div.CellHeading
+	{  
+	font-weight: bold; 
+	}
+div.CellStep
+	{
+	margin-left:    -.15in;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.ChapTitle
+	{
+	font-size: 128%;
+	font-weight: bold;
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.Code
+	{
+	font-family: "Lucida Console", "Courier New", Courier;
+	font-size: 100%;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.Code1
+	{
+	font-family: "Lucida Console", "Courier New", Courier;
+	font-size: 100%;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.Code2
+	{
+	font-family: "Lucida Console", "Courier New", Courier;
+	font-size: 95%;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.ContextTopic
+	{
+	font-size: 115%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.Graphic
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.GroupTitlesIX
+	{
+	font-size: 90%;
+	color: #003366;
+	}
+.Heading1
+	{
+	font-size: 120%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+.Heading1_Old
+	{
+	font-size: 120%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+.Heading2
+	{
+	font-size: 110%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+.Heading2NewTopic
+	{
+	font-size: 110%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+.Heading3
+	{
+	font-size: 105%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+.Heading4
+	{
+	font-size: 100%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.Indented1
+	{ }
+div.Indented2
+	{ }
+div.Indented3
+	{ }
+div.Indented4
+	{ }
+div.IndentedRelative
+	{ }
+div.KS_Parameters
+	{
+	font-size: 105%;
+	font-weight: bold; 
+	color: #6666CC;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.Level1IX
+	{ }
+div.Level12IX
+	{ }
+div.Level13IX
+	{ }
+div.Note
+	{ 
+	margin-top:     .75em;	
+	margin-bottom:  0em;	
+	}
+div.NotesBulletLast
+	{ 
+	list-style:     square;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.NotesMultiple
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.NotesLast
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.Preformatted
+	{
+	font-family: "Lucida Console", "Courier New", Courier;
+	font-size: 100%;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+div.PreformattedRelative
+	{ }
+div.RelatedTopicHeading
+	{
+	font-size: 100%;
+	font-weight: bold; 
+	margin-top: 2em;	
+	margin-bottom: 0em;	
+	}
+div.RelatedTopicJump
+	{ 
+	margin-top:      .0em;	
+	margin-bottom:  0em;	
+	}
+div.RelatedTopics
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	font-weight: bold; 
+	}
+div.RelatedTopicItem
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.SmartList1
+	{
+	margin-left:    -.75em;
+	margin-top:     .75em;	
+	margin-bottom:  0em;	
+	}
+div.SmartList2
+	{
+	}
+div.SmartList3
+	{
+	}
+div.SmartList4
+	{
+	}
+div.StepNum
+	{
+	margin-left:    -.25in;
+	margin-top:     .75em;	
+	margin-bottom:  0em;	
+	}
+div.StepBullet
+	{
+	list-style:     square;
+	margin-left:    -1.4em;
+	margin-top:     .75em;	
+	margin-bottom:  .25em;	
+	}
+div.StepCode
+	{ 
+	font-family: "Lucida Console", "Courier New", Courier;
+	margin-left:    -.70em;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.StepGraphic
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.StepNote
+	{ 
+	margin-left:    -.75em;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.StepTip
+	{ 
+	margin-left:   -.75em;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.StepText
+	{ 
+	margin-left:   -.75em;
+	margin-top:     .75em;	
+	margin-bottom:  .25em;	
+	}
+div.StepIndentText
+	{ 
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+div.TableBody
+	{
+	vertical-align: top;
+	margin-top:      .25em;	
+	margin-bottom:   .25em;
+	text-align:           left;
+	}
+div.TableHeading
+	{
+	vertical-align: bottom;
+	margin-top:      .25em;	
+	margin-bottom:   .25em;	
+	text-align:           left;
+	}
+div.TableTitle
+	{
+	text-align: center;
+	font-style: italic;
+	font-weight: bold;
+	}
+div.TOC1
+	{  font-size: 13pt; font-weight: bold}
+div.TOC2
+	{  font-size: 11pt}
+div.TOC3
+	{  font-size: 10pt}
+div.TOC4
+	{  font-size: 9pt}
+
+/* Character Styles */
+
+.cBold
+	{ 
+	font-weight: bold; 
+	}
+.cBookTitle
+	{ 
+	font-style: italic; 
+	}
+.ccell-code {
+	font-family: "Lucida Console", "Courier New", Courier;
+	font-size: 6pt}
+.cCode	{
+	font-family: "Lucida Console", "Courier New", Courier;
+	}
+.cCodeEmphasis { font-style: italic}
+.cCodeStrong { font-weight: bold}
+.cEmphasis { font-style: italic}
+.cEmphasisUnderline { font-style: italic; text-decoration: underline}
+.cstep_number { font-weight: bold}
+.cStrong { font-weight: bold}
+.cStrongUnderline { font-weight: bold; text-decoration: underline}
+.cSubScript { }
+.cSuperScript { }
+.cWebJump { }

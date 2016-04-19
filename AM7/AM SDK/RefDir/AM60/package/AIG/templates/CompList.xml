@@ -1,0 +1,434 @@
+<?xml version="1.0"?>
+<!--##################################Strucuture Definition Section###################-->
+<!DOCTYPE Component_List [
+	<!ELEMENT List_Version (#PCDATA)>
+	<!ELEMENT QDB_Version (#PCDATA)>
+	<!ELEMENT RDB_Version (#PCDATA)>
+	<!ELEMENT Maintenance_VersionLowerRange (#PCDATA)>
+	<!ELEMENT Maintenance_VersionHigherRange (#PCDATA)>
+	<!ELEMENT Maintenance_Version (#PCDATA)>
+	<!ELEMENT Component (Component_Name_Eng, 
+						Component_Name_IS, 
+						Is_New, Kill_EXEs, 
+						Services, 
+						Registry_Version_Info,
+						Register_COM,
+						QDB_Flag,
+						RegAsm_Flag,
+						RDB_Flag,
+						RDB_Target,
+						Domino_Flag,
+						Pre_EXE,
+						Post_EXE)>
+	<!ELEMENT Component_Name_Eng (#PCDATA)>
+	<!ELEMENT Component_Name_IS (#PCDATA)>
+	<!ELEMENT Is_New (#PCDATA)>
+	<!ELEMENT Kill_EXEs (item*)>
+	<!ELEMENT Services (item*)>
+	<!ELEMENT Registry_Version_Info (item*)>
+	<!ELEMENT Register_COM (item*)>
+	<!ELEMENT File_Groups (item*)>
+	<!ELEMENT item (#PCDATA)>
+	<!ELEMENT QDB_Flag (#PCDATA)>
+	<!ELEMENT RDB_Flag (#PCDATA)>
+	<!ELEMENT RDB_Target (#PCDATA)>
+	<!ELEMENT Domino_Flag (#PCDATA)>
+	<!ELEMENT Pre_EXE (#PCDATA)>
+	<!ELEMENT Post_EXE (#PCDATA)>
+	<!ELEMENT MS_Path (#PCDATA)>
+]>
+
+
+
+<!--######################################Data Section#############################-->
+<Component_List>
+
+	<List_Version>1.0</List_Version>
+	<QDB_Version>4.0</QDB_Version>
+	<RDB_Version>4.0</RDB_Version>
+	<Maintenance_VersionLowerRange>$module_min_version</Maintenance_VersionLowerRange>
+	<Maintenance_VersionHigherRange>$module_max_version</Maintenance_VersionHigherRange>
+	<Maintenance_Version>$module_dot_version</Maintenance_Version>
+
+
+<!--One Entry Per Component-->
+<Component>
+
+		<!--The corresponding install shield name of the component-->
+		<Component_Name_Eng>QDB</Component_Name_Eng>
+
+		<!--A Real english display name for the component-->
+   		<Component_Name_IS>QDB</Component_Name_IS>
+
+		<!--Is this a post 4.0 Gold addition to AppManager-->
+		<Is_New>no</Is_New>
+
+		<!--A list of processes that must be stopped prior to installing this component-->
+		<Kill_EXEs>
+			<!--No items in the list-->
+		</Kill_EXEs>
+
+		<!--A list of services that must be stopped (and restarted if they were running) prior to installing this component-->
+		<Services>
+			<!--No items in the list-->
+		</Services>
+
+		<!--A list of files in this component that should have their version information placed in the registry-->
+		<Registry_Version_Info>
+			<!--No items in the list-->
+		</Registry_Version_Info>
+
+		<!--A list of files in the component that need to be registered-->
+		<Register_COM>
+			<!--No items in the list-->
+		</Register_COM>
+
+		<!--A list of the file groups associated with this component-->
+		<File_Groups>
+			$QDB_file_groups
+		</File_Groups>
+
+		<!--Will we be requiring a qdb login for this component?-->
+		<QDB_Flag>yes</QDB_Flag>
+
+		<!--Setting value to 'yes' here will make installer use RegAsm.exe from the .NET Framework, else it will use regsvr32.exe-->
+		<RegAsm_Flag>no</RegAsm_Flag>
+
+		<!--Will we be requiring a rdb login for this component?-->
+		<RDB_Flag>no</RDB_Flag>
+
+		<!--Will the install files be targeted to the RDB directory?-->
+		<RDB_Target>no</RDB_Target>
+
+		<!--Will the install files be targeted to the Domino directory?-->
+		<Domino_Flag>no</Domino_Flag>
+
+		<!--what is the preinstall check this component?-->
+		<Pre_EXE>no</Pre_EXE>
+
+		<!--what is the preinstall check this component?-->
+		<Post_EXE>no</Post_EXE>
+
+		<!--Will the install files be targeted to the MS directory?-->
+		<MS_Path>no</MS_Path>
+
+</Component>
+
+<!--One Entry Per Component-->
+<Component>
+
+		<!--The corresponding install shield name of the component-->
+		<Component_Name_Eng>UI</Component_Name_Eng>
+
+		<!--A Real english display name for the component-->
+   		<Component_Name_IS>UI</Component_Name_IS>
+
+		<!--Is this a post 4.0 Gold addition to AppManager-->
+		<Is_New>no</Is_New>
+
+		<!--A list of processes that must be stopped prior to installing this component-->
+		<Kill_EXEs>
+			$UI_kill_exes
+		</Kill_EXEs>
+
+		<!--A list of services that must be stopped (and restarted if they were running) prior to installing this component-->
+		<Services>
+			<!--No items in the list-->
+		</Services>
+
+		<!--A list of files in this component that should have their version information placed in the registry-->
+		<Registry_Version_Info>
+			<!--No items in the list-->
+		</Registry_Version_Info>
+
+		<!--A list of files in the component that need to be registered-->
+		<Register_COM>
+			<!--No items in the list-->
+		</Register_COM>
+
+		<!--A list of the file groups associated with this component-->
+		<File_Groups>
+			$UI_file_groups
+		</File_Groups>
+
+		<!--Will we be requiring a qdb login for this component?-->
+		<QDB_Flag>no</QDB_Flag>
+
+		<!--Setting value to 'yes' here will make installer use RegAsm.exe from the .NET Framework, else it will use regsvr32.exe-->
+		<RegAsm_Flag>no</RegAsm_Flag>
+
+		<!--Will we be requiring a rdb login for this component?-->
+		<RDB_Flag>no</RDB_Flag>
+
+		<!--Will the install files be targeted to the RDB directory?-->
+		<RDB_Target>no</RDB_Target>
+
+		<!--Will the install files be targeted to the Domino directory?-->
+		<Domino_Flag>no</Domino_Flag>
+
+		<!--what is the preinstall check this component?-->
+		<Pre_EXE>no</Pre_EXE>
+
+		<!--what is the preinstall check this component?-->
+		<Post_EXE>no</Post_EXE>
+
+		<!--Will the install files be targeted to the MS directory?-->
+		<MS_Path>no</MS_Path>
+
+</Component>
+
+<!--One Entry Per Component-->
+<Component>
+
+		<!--The corresponding install shield name of the component-->
+		<Component_Name_Eng>$module_desc</Component_Name_Eng>
+
+		<!--A Real english display name for the component-->
+   		<Component_Name_IS>$module_desc</Component_Name_IS>
+
+		<!--Is this a post 4.0 Gold addition to AppManager-->
+		<Is_New>$mo_is_new</Is_New>
+
+		<!--A list of processes that must be stopped prior to installing this component-->
+		<Kill_EXEs>
+			$mo_kill_exes
+		</Kill_EXEs>
+
+		<!--A list of services that must be stopped (and restarted if they were running) prior to installing this component-->
+		<Services>
+			$mo_stop_services
+		</Services>
+
+		<!--A list of files in this component that should have their version information placed in the registry-->
+		<Registry_Version_Info>
+			$mo_registry_info
+		</Registry_Version_Info>
+
+		<!--A list of files in the component that need to be registered-->
+		<Register_COM>
+			$mo_register_dlls
+		</Register_COM>
+
+		<!--A list of the file groups associated with this component-->
+		<File_Groups>
+			$mo_file_groups
+		</File_Groups>
+
+		<!--Will we be requiring a qdb login for this component?-->
+		<QDB_Flag>no</QDB_Flag>
+
+		<!--Setting value to 'yes' here will make installer use RegAsm.exe from the .NET Framework, else it will use regsvr32.exe-->
+		<RegAsm_Flag>no</RegAsm_Flag>
+
+		<!--Will we be requiring a rdb login for this component?-->
+		<RDB_Flag>no</RDB_Flag>
+
+		<!--Will the install files be targeted to the RDB directory?-->
+		<RDB_Target>no</RDB_Target>
+
+		<!--Will the install files be targeted to the Domino directory?-->
+		<Domino_Flag>no</Domino_Flag>
+
+		<!--what is the preinstall check this component?-->
+		<Pre_EXE>$mo_prereq_checker</Pre_EXE>
+
+		<!--what is the preinstall check this component?-->
+		<Post_EXE>$mo_post_processor</Post_EXE>
+
+		<!--Will the install files be targeted to the MS directory?-->
+		<MS_Path>no</MS_Path>
+
+</Component>
+
+<!--One Entry Per Component-->
+<Component>
+
+		<!--The corresponding install shield name of the component-->
+		<Component_Name_Eng>License</Component_Name_Eng>
+
+		<!--A Real english display name for the component-->
+   		<Component_Name_IS>License</Component_Name_IS>
+
+		<!--Is this a post 4.0 Gold addition to AppManager-->
+		<Is_New>no</Is_New>
+
+		<!--A list of processes that must be stopped prior to installing this component-->
+		<Kill_EXEs>
+			<item>netiq.exe</item>
+			<item>secmgr.exe</item>
+			<item>netiqdec.exe</item>
+		</Kill_EXEs>
+
+		<!--A list of services that must be stopped (and restarted if they were running) prior to installing this component-->
+		<Services>
+			<item>netiqmc</item>
+			<item>netiqccm</item>
+		</Services>
+
+		<!--A list of files in this component that should have their version information placed in the registry-->
+		<Registry_Version_Info>
+			<!--No items in the list-->
+		</Registry_Version_Info>
+
+		<!--A list of files in the component that need to be registered-->
+		<Register_COM>
+			<!--No items in the list-->
+		</Register_COM>
+
+		<!--A list of the file groups associated with this component-->
+		<File_Groups>
+			$License_file_groups
+		</File_Groups>
+
+		<!--Will we be requiring a qdb login for this component?-->
+		<QDB_Flag>no</QDB_Flag>
+
+		<!--Setting value to 'yes' here will make installer use RegAsm.exe from the .NET Framework, else it will use regsvr32.exe-->
+		<RegAsm_Flag>no</RegAsm_Flag>
+
+		<!--Will we be requiring a rdb login for this component?-->
+		<RDB_Flag>no</RDB_Flag>
+
+		<!--Will the install files be targeted to the RDB directory?-->
+		<RDB_Target>no</RDB_Target>
+
+		<!--Will the install files be targeted to the Domino directory?-->
+		<Domino_Flag>no</Domino_Flag>
+
+		<!--what is the preinstall check this component?-->
+		<Pre_EXE>no</Pre_EXE>
+
+		<!--what is the preinstall check this component?-->
+		<Post_EXE>no</Post_EXE>
+
+		<!--Will the install files be targeted to the MS directory?-->
+		<MS_Path>no</MS_Path>
+
+</Component>
+
+<!--One Entry Per Component-->
+<Component>
+
+		<!--The corresponding install shield name of the component-->
+		<Component_Name_Eng>SystemDLLs</Component_Name_Eng>
+
+		<!--A Real english display name for the component-->
+   		<Component_Name_IS>SystemDLLs</Component_Name_IS>
+
+		<!--Is this a post 4.0 Gold addition to AppManager-->
+		<Is_New>no</Is_New>
+
+		<!--A list of processes that must be stopped prior to installing this component-->
+		<Kill_EXEs>
+			<!--No items in the list-->
+		</Kill_EXEs>
+
+		<!--A list of services that must be stopped (and restarted if they were running) prior to installing this component-->
+		<Services>
+			<!--No items in the list-->
+		</Services>
+
+		<!--A list of files in this component that should have their version information placed in the registry-->
+		<Registry_Version_Info>
+			<!--No items in the list-->
+		</Registry_Version_Info>
+
+		<!--A list of files in the component that need to be registered-->
+		<Register_COM>
+			<!--No items in the list-->
+		</Register_COM>
+
+		<!--A list of the file groups associated with this component-->
+		<File_Groups>
+			$SystemDLLs_file_groups
+		</File_Groups>
+
+		<!--Will we be requiring a qdb login for this component?-->
+		<QDB_Flag>no</QDB_Flag>
+
+		<!--Setting value to 'yes' here will make installer use RegAsm.exe from the .NET Framework, else it will use regsvr32.exe-->
+		<RegAsm_Flag>no</RegAsm_Flag>
+
+		<!--Will we be requiring a rdb login for this component?-->
+		<RDB_Flag>no</RDB_Flag>
+
+		<!--Will the install files be targeted to the RDB directory?-->
+		<RDB_Target>no</RDB_Target>
+
+		<!--Will the install files be targeted to the Domino directory?-->
+		<Domino_Flag>no</Domino_Flag>
+
+		<!--what is the preinstall check this component?-->
+		<Pre_EXE>no</Pre_EXE>
+
+		<!--what is the preinstall check this component?-->
+		<Post_EXE>no</Post_EXE>
+
+		<!--Will the install files be targeted to the MS directory?-->
+		<MS_Path>no</MS_Path>
+
+</Component>
+<!--One Entry Per Component-->
+<Component>
+
+		<!--The corresponding install shield name of the component-->
+		<Component_Name_Eng>MS</Component_Name_Eng>
+
+		<!--A Real english display name for the component-->
+   		<Component_Name_IS>MS</Component_Name_IS>
+
+		<!--Is this a post 4.0 Gold addition to AppManager-->
+		<Is_New>no</Is_New>
+
+		<!--A list of processes that must be stopped prior to installing this component-->
+		<Kill_EXEs>
+			<!--No items in the list-->
+		</Kill_EXEs>
+
+		<!--A list of services that must be stopped (and restarted if they were running) prior to installing this component-->
+		<Services>
+			<!--No items in the list-->
+		</Services>
+
+		<!--A list of files in this component that should have their version information placed in the registry-->
+		<Registry_Version_Info>
+			<!--No items in the list-->
+		</Registry_Version_Info>
+
+		<!--A list of files in the component that need to be registered-->
+		<Register_COM>
+			<!--No items in the list-->
+		</Register_COM>
+
+		<!--A list of the file groups associated with this component-->
+		<File_Groups>
+			$MS_file_groups
+		</File_Groups>
+
+		<!--Will we be requiring a qdb login for this component?-->
+		<QDB_Flag>no</QDB_Flag>
+
+		<!--Setting value to 'yes' here will make installer use RegAsm.exe from the .NET Framework, else it will use regsvr32.exe-->
+		<RegAsm_Flag>no</RegAsm_Flag>
+
+		<!--Will we be requiring a rdb login for this component?-->
+		<RDB_Flag>no</RDB_Flag>
+
+		<!--Will the install files be targeted to the RDB directory?-->
+		<RDB_Target>no</RDB_Target>
+
+		<!--Will the install files be targeted to the Domino directory?-->
+		<Domino_Flag>no</Domino_Flag>
+
+		<!--what is the preinstall check this component?-->
+		<Pre_EXE>no</Pre_EXE>
+
+		<!--what is the preinstall check this component?-->
+		<Post_EXE>no</Post_EXE>
+
+		<!--Will the install files be targeted to the MS directory?-->
+		<MS_Path>no</MS_Path>
+
+</Component>
+
+</Component_List>

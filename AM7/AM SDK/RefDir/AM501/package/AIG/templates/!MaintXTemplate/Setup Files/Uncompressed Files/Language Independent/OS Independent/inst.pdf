@@ -1,0 +1,23 @@
+[PDF]
+Version=1.0
+
+[Automated NETIQ CDROM Install Setup]
+CommandLine=./setup.exe -SMS -mappmgr.mif -s -f1.\mcnt.iss
+CommandName=Unattended NETIQ installation
+UserInputRequired=FALSE
+SynchronousSystemExitRequired=TRUE
+SupportedPlatforms=Windows NT (x86)
+
+[Manual NETIQ CDROM Install Setup]
+CommandLine=./setup.exe -SMS -mappmgr.mif
+CommandName=Attended NETIQ installation
+UserInputRequired=TRUE
+SynchronousSystemExitRequired=TRUE
+SupportedPlatforms=Windows NT (x86)
+
+
+[Package Definition]
+Product=NETIQ Product Install
+Version=
+Comment=NETIQ AppManager Product installation 
+SetupVariations=Automated NETIQ CDROM Install, Manual NETIQ CDROM Install

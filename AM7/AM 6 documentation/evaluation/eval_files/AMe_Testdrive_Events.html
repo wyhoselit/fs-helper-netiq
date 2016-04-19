@@ -1,0 +1,175 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Viewing events</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1063142"> </a><h2 class="Heading1">
+Viewing events
+</h2>
+<hr />
+<a name="wp1063144"> </a><p class="Body">
+Because some jobs check for problems that can severely impact your business while other jobs simply provide informational feedback, events range in severity. The event indicators displayed in the Operator Console and Operator Web Console reflect at a glance the relative severity of the problem. By default, in AppManager, events are classified as follows:</p><div align="left">
+<table border=".5">
+  <caption></caption>
+  <tr align="left">    <th><a name="wp1063151"> </a><div class="CellHeading">
+Severity level
+</div>
+</th>
+    <th><a name="wp1063154"> </a><div class="CellHeading">
+Indicator
+</div>
+</th>
+    <th><a name="wp1063156"> </a><div class="CellHeading">
+What it means
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp1063158"> </a><div class="CellBody">
+<b class="cBold">Severe</b>
+</div>
+<a name="wp1063159"> </a><div class="CellBody">
+Levels 1 to 10
+</div>
+</td>
+    <td><a name="wp1063164"> </a><div class="CellBody">
+Red<a href="JOB_I_R_t.html"><img src="Images/JOB_I_R_t.gif" height="6" width="15"/></a><br /><br /><br />Sound: Critical Stop
+</div>
+</td>
+    <td><a name="wp1063167"> </a><div class="CellBody">
+There is a very serious problem that requires your attention. For example, a computer or service is down.
+</div>
+<a name="wp1063168"> </a><div class="CellBody">
+The severe event indicator flashes in the TreeView pane.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063170"> </a><div class="CellBody">
+<b class="cBold">Warning</b>
+</div>
+<a name="wp1063171"> </a><div class="CellBody">
+Levels 11 to 20
+</div>
+</td>
+    <td><a name="wp1063176"> </a><div class="CellBody">
+Yellow<a href="JOB_I_Y_t.html"><img src="Images/JOB_I_Y_t.gif" height="6" width="11"/></a><br /><br /><br /><br /><br /><br /><br />Sound: Exclamation
+</div>
+</td>
+    <td><a name="wp1063179"> </a><div class="CellBody">
+There is unexpected behavior or a minor problem that might require your attention, but it is not affecting network up time or preventing users from doing their work. For example, a counter you want to monitor or an application you want to discover is not found on the selected computer.
+</div>
+<a name="wp1063180"> </a><div class="CellBody">
+By default, the warning event indicator flashes in the TreeView pane, unless you clear the<b class="cBold"> Flash warnings</b> option in the Preferences dialog box.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063182"> </a><div class="CellBody">
+<b class="cBold">Informational</b> 
+</div>
+<a name="wp1063183"> </a><div class="CellBody">
+Levels 21 to 30
+</div>
+</td>
+    <td><a name="wp1063188"> </a><div class="CellBody">
+Blue<a href="JOB_I_B_t.html"><img src="Images/JOB_I_B_t.gif" height="6" width="15"/></a><br /><br /><br />Sound: Asterisk
+</div>
+</td>
+    <td><a name="wp1063191"> </a><div class="CellBody">
+A task was successfully completed. For example, a service is successfully restarted or a discovery is completed.
+</div>
+<a name="wp1063192"> </a><div class="CellBody">
+The informational event indicator does not appear in the TreeView pane.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063194"> </a><div class="CellBody">
+<b class="cBold">Diagnostic</b>
+</div>
+<a name="wp1063195"> </a><div class="CellBody">
+Levels 31 to 40
+</div>
+</td>
+    <td><a name="wp1063200"> </a><div class="CellBody">
+Magenta<a href="JOB_I_M_t.html"><img src="Images/JOB_I_M_t.gif" height="8" width="10"/></a><br /><br />Sound: Default Beep
+</div>
+</td>
+    <td><a name="wp1063203"> </a><div class="CellBody">
+Diagnostic information is returned. For example, when debugging problems.
+</div>
+<a name="wp1063204"> </a><div class="CellBody">
+The diagnostic event indicator does not appear in the TreeView pane.
+</div>
+</td>
+</tr>
+</table>
+</div>
+<p class="Body">
+</p>
+<a name="wp1063205"> </a><p class="Body">
+For our test drive example, the General_ServiceDown Knowledge Script job is configured to raise an event when the MSDTC service is down, when the MSDTC service is started successfully, and when the MSDTC service is shut down normally. The severity of the events that are raised is determined by whether AppManager can successfully restart the down service.
+</p>
+<a name="wp1063209"> </a><p class="Body">
+To demonstrate the Knowledge Script job's responsive action (see <a  href="AMe_Testdrive_Correct.html">Specifying one or more corrective actions</a> for how we configured the test drive example to initiate a responsive action) let's manually stop the MSDTC service to artificially create an event condition. Once stopped, the next time the job checks the status of the service, the job attempts to automatically restart the service. After the job attempts to restart the service, the Messenger action displays a Windows Messenger Service message with AppManager event information. (To display the message, the Messenger Service must be running on both the management server computer and the Operator Console computer.)
+</p>
+<a name="wp1063216"> </a><p class="Body">
+To manually stop the MSDTC service:
+</p>
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1063220"> </a><div style="text-decoration: none" class="SmartList1"><li>On the AppManager repository server, click the <b class="cBold">Start</b> button, and then click Programs &gt; Administrative Tools &gt; Services.</li></div>
+<a name="wp1063221"> </a><div style="text-decoration: none" class="SmartList1"><li>Select <b class="cBold">Distributed Transaction Coordinator </b>in the Services dialog box, and then click Action &gt; Stop.</li></div>
+<p  class="StepNote"><a name="1063222"> </a>
+<span class="cBold">Note  </span>
+The service name of the Distributed Transaction Coordinator displayed in the Distributed Transaction Coordinator Properties dialog box is MSDTC.
+</p><p  class="StepText"><a name="1063226"> </a>
+The next time the Knowledge Script job runs, AppManager detects that the service is down. Do not restart the service manually; the job is configured to automatically restart the service for you.</p><p  class="StepText"><a name="1063227"> </a>
+After the job attempts to restart the service, an event is raised which indicates the status of the restart attempt and the corresponding event severity level. A Messenger Service dialog box also appears on your screen which indicates the same event information.</p><p  class="StepText"><a name="1063228"> </a>
+In the Services dialog box, click the Refresh button on the toolbar to watch the status of the Distributed Transaction Coordinator service return to <b class="cBold">Started</b>.</p></ol></div>
+<a name="wp1063912"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1063916"> </a>
+<a  href="AMe_Testdrive.html">Taking a Test Drive</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQXmlDetailBuilder.1 = s 'NQXmlDetailBuilder Class'
+	{
+		CLSID = s '{175C143B-A109-4536-A90D-624F45F28EF2}'
+	}
+	NQMOSDK.NQXmlDetailBuilder = s 'NQXmlDetailBuilder Class'
+	{
+		CLSID = s '{175C143B-A109-4536-A90D-624F45F28EF2}'
+		CurVer = s 'NQMOSDK.NQXmlDetailBuilder.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {175C143B-A109-4536-A90D-624F45F28EF2} = s 'NQXmlDetailBuilder Class'
+		{
+			ProgID = s 'NQMOSDK.NQXmlDetailBuilder.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQXmlDetailBuilder'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

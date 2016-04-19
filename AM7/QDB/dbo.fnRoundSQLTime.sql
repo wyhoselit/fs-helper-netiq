@@ -1,0 +1,39 @@
+IF OBJECT_ID ( 'dbo.fnRoundSQLTime', 'FN' ) IS NOT NULL
+DROP FUNCTION [dbo].[fnRoundSQLTime]
+GO
+
+
+CREATE FUNCTION [dbo].[fnRoundSQLTime] (
+	@time datetime,
+	@type varchar(10)	
+)  
+RETURNS 
+DATETIME
+WITH ENCRYPTION
+AS
+BEGIN
+	IF UPPER(@type) = 'MINUTE'
+		RETURN 
+			DATEADD (SECOND, -1 * DATEPART( SECOND, @time), 
+				DATEADD (MILLISECOND, -1 * DATEPART (MILLISECOND, @time), @time)
+			)
+	IF UPPER(@type) = 'HOUR'
+		RETURN
+			DATEADD (MINUTE, -1 * DATEPART( MINUTE, @time), 
+				DATEADD (SECOND, -1 * DATEPART( SECOND, @time), 
+				DATEADD (MILLISECOND, -1 * DATEPART (MILLISECOND, @time), @time)
+			))
+
+	RETURN
+		DATEADD (HOUR, -1 * DATEPART( HOUR, @time), 
+			DATEADD (MINUTE, -1 * DATEPART( MINUTE, @time), 
+			DATEADD (SECOND, -1 * DATEPART( SECOND, @time), 
+			DATEADD (MILLISECOND, -1 * DATEPART (MILLISECOND, @time), @time)
+		)))
+
+END
+
+
+GO
+
+

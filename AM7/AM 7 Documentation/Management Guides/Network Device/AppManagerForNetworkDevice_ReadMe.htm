@@ -1,0 +1,536 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager for Network Device ReadMe File</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+<STYLE>
+BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	BACKGROUND-COLOR: #69a4e2; vertical-align: middle; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; vertical-align: middle; horizontal-align: left
+}
+TD.FooterText {
+	BACKGROUND-COLOR: #333333; vertical-align: middle; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	vertical-align: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	BACKGROUND-COLOR: #333333; vertical-align: top; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+
+<BODY>
+
+<!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager for Network Device</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE>
+
+
+<!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A href="#why">Overview</A> 
+        <LI><A href="#before">System Requirements</A> 
+        <LI><A href="#knownlimit">Known Issues</A> 
+        <LI><A href="#install">Installing AppManager for Network Device</A> 
+
+<!-- Hide for RR; expose post-RR <LI><A href="#import">Importing the Knowledge Base Content Bundle</A>  -->
+
+	<!--<LI><A href="#upgradejobs">Upgrading Existing Jobs</A>-->
+        <LI><A href="#contact">Contacting NetIQ Solutions Support</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+ 
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version 
+ 		of AppManager that supports it (most likely AppManager 
+		version 5.0.1 with SP2).                               ******** -->
+
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager for Network Device version 7.0</LI>
+        <LI>Managed object qNetworkDevicea4.dll</UL> 
+</TD></TR></TBODY></TABLE><A name=why></A>
+<H2>Overview</H2>
+
+<P>AppManager for Network Device monitors a wide array of devices, such as switches, routers, and gateways, by means of SNMP polling of MIBs (management information bases). The module includes Knowledge Scripts for
+creating jobs that monitor the health, availability, and performance of
+key devices. For example:
+
+<ul><li>Chassis resources, including CPU, memory, flash memory,
+backplane, power supplies, fans, temperature sensors, and voltage
+sensors
+<li>IP subsystem (all packets flowing through a device) for
+traffic levels and percentage of packet errors
+<li>Physical interfaces for bandwidth utilization, packet loss
+and packet errors, and changes in operational status
+<li>LAN/WAN links from a logical perspective — link utilization
+instead of interface utilization — for changes in operational status,
+bandwidth, usage, and packet loss/errors
+<li>CPU utilization, disk & memory storage
+usage, process CPU, process memory, process status, and device
+status using the Host Resource MIB (on devices for which it is implemented)</ul>
+<P>AppManager for Network Device supports SNMP versions 1, 2, 2c, and 3.
+<P>If you are using SNMP versions 1-2c, the Discovery script can determine the version of SNMP in use on the network devices you want to discover, unless you explicitly indicate the version number in AppManager Security Manager. By updating Security Manager with version numbers and community strings, you significantly reduce the amount of time it will take to discover your network devices. 
+<p>If you are using SNMP version 3, you must update Security Manager with the appropriate User Name (or entity), Context name, protocol name, and protocol passwords.  
+<p>For more information about configuring Security Manager, see the <i>AppManager for Network Device</i> management guide or the Help for the Discovery_NetworkDevice script.
+
+
+
+ 
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<!-- ************************************************** -->
+<!--            System Requirements Section             -->
+<!-- ************************************************** -->
+
+
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+
+<p>On each computer that you want to act as proxy for network devices:<br>-- AppManager 7.0 management agent<br>-- 32-bit version of Microsoft Windows 
+
+  <P>The <A href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications" target="_new">
+  AppManager Supported Products</A> Web site contains complete 
+  and up-to-date information about supported environments for both the agent and 
+  application modules, which are listed separately. 
+  </P>
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ Solutions from Attachmate provide quality solutions for your enterprise software needs.
+AppManager for Network Device had the following known issues at the time of release:
+<ul><li><b>Restarted agent may terminate</b>. If the NetIQ Client Resource Monitor service (<code>netiqmc.exe</code>) is stopped and then quickly restarted while Knowledge Script jobs are running, the service may terminate abnormally. To prevent abnormal termination, simply wait at least one minute before restarting the <code>netiqmc.exe</code> service. 
+<li><b>SNMP v3 discovery incurs processing overhead</b>. It takes about three times as long to discover network devices running SNMP v3 than devices running v1 or v2, especially if you configured SNMP v3 for authentication and privacy. 
+</ul>
+
+<p>For assistance
+with any issue, see the <A href="http://www.netiq.com/support"  target=new>NetIQ Technical Support</A> Web site. </P>
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************************************************** -->
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+
+
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager for Network Device</H2>
+
+
+<p>You can install AppManager for Network Device in one of the following ways:
+<ul><li>Use Control Center to install the module on a remote computer where an AppManager agent is installed. 
+<li>Run the AppManager setup program, and install the module when installing AppManager.
+<li>Use the command prompt to install the module silently.  </ul>
+<p>For more information about each method, see the AppManager <i>Installation Guide</i>.
+<P>You must update your AppManager repositories, each managed computer, and all console computers. The setup program updates all relevant AppManager components on a computer. Regardless of the installation method you choose, the general process is as follows.
+<p><b>Important</b> We recommend that you <b>not</b> install the Network Device managed object on any Cisco servers such as CallManager or Unity. You should install the Network Device managed object on its own computer, although it is fine to also install modules such as VoIP Quality and Phone Quality on that computer. If your repository and management server are on different computers, you can install the Network Device managed object on the management server.
+
+
+
+
+
+
+
+
+<P><B>To install AppManager for Network Device 7.0</B>:</P>
+<OL>
+
+
+
+
+<LI>Run setup on all repository computers to install the Knowledge Scripts, reports, and object type information. For repositories running in a clustered environment, run setup on all nodes in the cluster.
+
+
+<LI>Run setup on the computer that will act as proxy for network devices. For computers running in a clustered environment, run setup on all nodes in the cluster.
+
+<li>Run setup on all Operator Console and Control Center Console computers to install the Help.
+<li>Run the Discovery_NetworkDevice Knowledge Script on each managed computer.
+
+
+
+</OL>
+
+
+
+
+
+
+
+
+<!-- <P>To take advantage of the Knowledge Script enhancements provided with this module, you must upgrade any AppManager jobs that are currently running. See 
+"<a href=#upgradejobs>Upgrading Existing Jobs</a>" for more information.</P>-->
+
+<BR>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************* Importing KB Articles Section  ************ -->
+
+<!-- ******* Use this section to describe the procedures for importing 
+a .kbc file into your KB server. If the download that accompanies your 
+ReadMe includes any new or updated Knowledge Scripts, then it's likely 
+that the download will include a .kbc file. Use the following example 
+as just that -- an example. The name of your .kbc file will be different, 
+as will the name of your executable file. The steps, though, probably 
+won't change much, if at all. Delete this section if your download 
+doesn't include new or updated Knowledge Scripts.   *****************  -->
+
+<!-- Hide this section for RollingRock; expose it post-RR.
+<HR>
+<A name=import></A>
+<H2>Importing the Knowledge Base Content Bundle</H2>
+
+
+<p>If you have the NetIQ Knowledge Base 2.0 or above installed in your environment, 
+you can add the AppManager for [Application Name] Help content to
+your Knowledge Base server by taking the following steps: 
+
+<ol><li>Locate a file named <code>AM-English-[KS Category Name].kbc</code>, which you 
+unpacked when you extracted the contents of the download package.</li>
+
+<li>Copy the <code>.kbc</code> file to a directory on your Knowledge Base server, 
+such as <code>c:\temp\</code>.</li>
+
+<li>From a command prompt on the Knowledge Base server, <code>cd</code> to the Knowledge 
+Base Server <code>\bin</code> directory using the following command:
+<br>
+<code>cd C:\Program Files\NetIQ\Knowledge Base\Server\bin</code></li> 
+
+<li>Log in to the Knowledge Base server using the <code>KBTool.exe</code> utility: <br><code>KBTool.exe -login kb login=Administrator password=Administrator loginType=Windows</code></li><br>
+<br>
+<b>Note</b> This syntax assumes that you have not previously changed the default 
+password for the Administrator account using the KBTool utility.
+
+<li>Import the content bundle using the following command:
+<br> 
+<code>KBTool.exe -import content contentFile=c:\temp\AM-English-[KS Category Name].kbc</code></li>
+
+</ol>
+
+<P>The importing process will take a few moments to complete. The 
+<code>KBServerTrace.log</code> file contains any errors encountered during this process. 
+The <code>KBServerTrace.log</code> file is located by default in the 
+<code>C:\Program Files\NetIQ\Knowledge Base\Server\Log</code> folder. </P>
+
+
+-->
+
+<!-- these tags hide the "Return to top" stuff separately; again, remove them post-RR
+
+  <br>
+
+  <P class=top><A href="#top">Return to Top</A></P>
+
+-->
+
+
+
+<!-- **********  Upgrading Jobs Section  ************* -->
+<!-- *****  Use this section if your download includes any updated 
+	Knowledge Scripts. Hide this section if your download does 
+	not include updated Knowledge Scripts. 
+	If you have updated Knowledge Scripts with changes to the actual 
+	names or object types of the parameters in the script logic 
+	(ENG or QE should provide a list), the user must propagate 
+	script logic AND parameters, or use AMAdmin_UpgradeJobs. In 
+	this case, you will need to update the propagation bullet to 
+	provide explicit instructions for these Knowledge Scripts. If 
+	UpgradeJobs does not work, the script needs the correct parameter 
+	mapping tags (create a TeamTrack issue).   ***** -->
+
+<!--<HR>
+<A name=upgradejobs></A>
+<H2>Upgrading Existing Jobs</H2>
+
+
+<P>To take advantage of the Knowledge Script enhancements provided with this module, 
+you must upgrade any AppManager jobs that are currently running. This module includes 
+updates to the following Knowledge Scripts:</P>
+
+<UL>
+
+<LI>[Knowledge Script]</LI>
+
+<LI>[Knowledge Script]</LI>
+
+<LI>[Knowledge Script]</LI>
+
+</UL> 
+
+<p>The updated Knowledge Scripts provided with AppManager for [Application Name] 
+will work with earlier versions of the AppManager agent.</p>
+
+<P>You have two options for upgrading running jobs:</P>
+
+<UL>
+
+<LI><b>Propagate Knowledge Script logic</b> to ad hoc jobs. Use this option to update 
+all ad hoc or policy-based jobs at once. 
+
+
+<p class="indent">To automatically propagate the Knowledge Script logic 
+to monitoring-policy based jobs, propagate the Knowledge Script logic to the 
+corresponding Knowledge Script group. If you have ad hoc jobs that were started by 
+a Knowledge Script Group, propagate the Knowledge Script logic to the Knowledge 
+Script Group, then propagate the Knowledge Script Group logic to the ad hoc jobs.</p>
+
+<p class="indent">When propagating Knowledge Script properties, do not propagate the 
+Knowledge Script parameters unless you want <b>all</b> running jobs to use the default 
+values specified on the <b>Schedule</b>, <b>Values</b>, <b>Actions</b>, 
+and <b>Advanced</b> tabs of the updated Knowledge Script. For information on 
+how to propagate Knowledge Script properties, see the Operator Console online 
+Help.</p>
+
+<LI>Use the <b>AMAdmin_UpgradeJobs Knowledge Script</b> to upgrade running jobs. Use 
+this option to update jobs based on Knowledge Script name, Knowledge Script category, 
+parent job identifier, or monitoring policy.
+
+<p class="indent">This is the preferred method for upgrading jobs. Make sure that 
+the <b>Override job build version?</b> option is enabled. This option is required 
+to upgrade jobs whose build version is the same as or earlier than the build 
+version of the Knowledge Script to which you are upgrading. 
+
+</UL>
+
+<P>For more information on how to use the AMAdmin_UpgradeJobs Knowledge 
+Script, see the online Help.</P>
+
+<BR>-->
+
+
+<!-- *************  Return to Top  **************** 
+<P class=top><A href="#top">Return to Top</A></P>-->
+
+
+
+<HR>
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support</H2>
+<P>
+Please contact us with your questions and comments. We look forward to hearing from you. 
+
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Telephone:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> 
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  </TBODY></TABLE>
+<br>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<BR>
+
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText>
+
+<!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved. 
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>

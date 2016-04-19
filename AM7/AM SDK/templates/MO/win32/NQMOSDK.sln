@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 8.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NQMOSDK", "NQMOSDK.vcproj", "{447A847D-8AD9-4711-B9BE-67FF4A66E51F}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		AM501 Debug = AM501 Debug
+		AM501 Release = AM501 Release
+		AM60  Debug = AM60  Debug
+		AM60 Release = AM60 Release
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM501 Debug.ActiveCfg = AM501 Debug|Win32
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM501 Debug.Build.0 = AM501 Debug|Win32
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM501 Release.ActiveCfg = AM501 Release|Win32
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM501 Release.Build.0 = AM501 Release|Win32
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM60  Debug.ActiveCfg = AM60  Debug|Win32
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM60  Debug.Build.0 = AM60  Debug|Win32
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM60 Release.ActiveCfg = AM60 Release|Win32
+		{447A847D-8AD9-4711-B9BE-67FF4A66E51F}.AM60 Release.Build.0 = AM60 Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

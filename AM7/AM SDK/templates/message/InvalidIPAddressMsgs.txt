@@ -1,0 +1,33 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Messages for reporting invalid IP addresses
+#
+
+M MSG_INVALID_IP_ADDRESS
+. The value for the "%1" parameter ("%2") is an invalid IP address.  %3
+X
+
+M MSG_INVALID_IP_ADDRESS_MORE_THAN_4
+. It contains more than 4 numbers separated by periods.
+X
+
+M MSG_INVALID_IP_ADDRESS_OUTSIDE_RANGE
+. One of the numbers ("%1") is outside the range of 0 - 255.
+X
+
+M MSG_INVALID_IP_ADDRESS_TOKEN_NOT_NUMBER
+. One of the tokens ("%1") is not a number.
+X
+
+M MSG_INVALID_IP_ADDRESS_LESS_THAN_4
+. It contains less than 4 numbers separated by periods.
+X
+
+M MSG_INVALID_PORT_VALUE
+. The value for the "%1" parameter ("%2") must be a port number
++ between 1 and 65535.
+X
+

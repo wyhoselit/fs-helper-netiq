@@ -1,0 +1,32 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Messages for reporting invalid hostnames
+#
+
+M MSG_INVALID_HOSTNAME
+. The value for the "%1" parameter ("%2") is an invalid hostname.  %3
+X
+
+M MSG_INVALID_HOSTNAME_TOO_LONG
+. It must be between 1 and 254 characters long.
+X
+
+M MSG_INVALID_HOSTNAME_BEGIN_END_PERIOD
+. It cannot begin or end with a period (".").
+X
+
+M MSG_INVALID_HOSTNAME_TWO_PERIODS
+. It cannot contain two periods (".") in a row.
+X
+
+M MSG_INVALID_HOSTNAME_BEGIN_END_DASH
+. It cannot contain a token that begins or ends with a dash ("-").
+X
+
+M MSG_INVALID_HOSTNAME_ILLEGAL_CHARACTER
+. It contains an illegal character ("%1").
+X
+

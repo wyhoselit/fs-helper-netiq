@@ -1,0 +1,28 @@
+<?xml version='1.0'?>
+<APPMANAGER>
+    <OBJTYPE COMPONENT_NAME="SDKVehicle">
+        <SDK_VEHICLE_INSTANCE_FOLDER_WIN OBJ_TYPE_NAME="SDK_VEHICLE_INSTANCE_FOLDER_WIN"
+            IconID="143"
+            HEADER1="Config Path"
+            HEADER2="Make"
+            HEADER3="Model"
+            HEADER4="Year" />
+        <SDK_VEHICLE_ENGINE_OBJ_WIN OBJ_TYPE_NAME="SDK_VEHICLE_ENGINE_OBJ_WIN"
+            IconID="241"
+            HEADER1="Config Path"
+            HEADER2="Cylinders"
+            HEADER3="Horsepower" />
+        <SDK_VEHICLE_TIRES_FOLDER_WIN OBJ_TYPE_NAME="SDK_VEHICLE_TIRES_FOLDER_WIN"
+            IconID="30" />
+        <SDK_VEHICLE_TIRE_OBJ_WIN OBJ_TYPE_NAME="SDK_VEHICLE_TIRE_OBJ_WIN"
+            IconID="30"
+            HEADER1="Config Path"
+            HEADER2="Number"
+            HEADER3="Make"
+            HEADER4="Size"
+            HEADER5="Date Installed" />
+        <SDK_VEHICLE_AC_OBJ_WIN OBJ_TYPE_NAME="SDK_VEHICLE_AC_OBJ_WIN"
+            IconID="256" 
+            HEADER1="Config Path" />
+    </OBJTYPE>
+</APPMANAGER>

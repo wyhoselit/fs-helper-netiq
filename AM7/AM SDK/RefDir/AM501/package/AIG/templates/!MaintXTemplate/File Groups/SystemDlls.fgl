@@ -1,0 +1,12 @@
+[bin]
+file0=\\sjcfs01\engineering\engr01\c\3xBuild\package-PipelineDaily\bin\gdiplus.dll
+file1=\\sjcfs01\engineering\engr01\c\3xBuild\package-PipelineDaily\bin\msvcr70.dll
+fulldirectory=
+
+[TopDir]
+SubDir0=bin
+
+[General]
+Type=FILELIST
+Version=1.10.000
+

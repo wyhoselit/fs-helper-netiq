@@ -1,0 +1,393 @@
+//-------------------------------------------------------------------------------
+//
+//  Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+//
+//-------------------------------------------------------------------------------
+
+// NQMOSDK.idl : IDL source for NQMOSDK.dll
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (NQMOSDK.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+    interface INQAMEnvironment;
+	interface INQExtWrapper;
+
+	[
+		object,
+		uuid(FC194926-7A7A-4E17-9F58-E1A5B85D38A4),
+		dual,
+		helpstring("INQXmlDetailBuilder Interface"),
+		pointer_default(unique)
+	]
+	interface INQXmlDetailBuilder : IDispatch
+	{
+		[id(1), helpstring("method Initialize")] HRESULT Initialize([in, defaultvalue(0)] long longDetailTable, [in, defaultvalue(0)] VARIANT_BOOL boolWriteXmlToFile);
+		[id(2), helpstring("method StartNewTable")] HRESULT StartNewTable([in] BSTR strTableName, [in] BSTR strTableUUID, [in, defaultvalue(0)] long longTableType, [in, defaultvalue("")] BSTR strDescription, [in, defaultvalue("")] BSTR strExtendedName);
+		[id(3), helpstring("method FinishTable")] HRESULT FinishTable();
+		[id(4), helpstring("method AddColumnDefinition")] HRESULT AddColumnDefinition([in] BSTR strColumnName, [in, defaultvalue(0)] int intColumnType, [in, defaultvalue(64)] int intMaxLength, [in, optional] VARIANT varMaxValue, [in, optional] VARIANT varMinValue, [in, defaultvalue(0)] int intKey, [in, defaultvalue(4)] int intNumberOfDecimalPlaces);
+		[id(5), helpstring("method AddRowDefinition")] HRESULT AddRowDefinition([in] BSTR strRowName, [in, defaultvalue(0)] int intRowType, [in, defaultvalue(64)] int intMaxLength, [in, optional] VARIANT varMaxValue, [in, optional] VARIANT varMinValue, [in, defaultvalue(0)] int intKey, [in, defaultvalue(4)] int intNumberOfDecimalPlaces);
+		[id(6), helpstring("method StartRow")] HRESULT StartRow();
+		[id(7), helpstring("method StartColumn")] HRESULT StartColumn();
+		[id(8), helpstring("method FinishRow")] HRESULT FinishRow();
+		[id(9), helpstring("method FinishColumn")] HRESULT FinishColumn();
+		[id(10), helpstring("method AddCell")] HRESULT AddCell([in] VARIANT varValue, [in, defaultvalue("")] BSTR strStyle);
+		[id(11), helpstring("method AsXml")] HRESULT AsXml([out, retval] VARIANT * strXmlString);
+		[id(12), helpstring("method GetXmlFileName")] HRESULT GetXmlFileName([out, retval] VARIANT * strXmlFileName);
+	};
+	[
+		object,
+		uuid(0886AEF7-7ABC-4E50-B39D-A6F456ABDE42),
+		dual,
+		helpstring("INQTreeViewObjectResults Interface"),
+		pointer_default(unique)
+	]
+	interface INQTreeViewObjectResults : IDispatch
+	{
+		[id(1), helpstring("method SetProperty")] HRESULT SetProperty([in] BSTR strPropertyName, [in] VARIANT varPropertyValue);
+		[id(2), helpstring("method GetProperty")] HRESULT GetProperty([in] BSTR strPropertyName, [out, retval] VARIANT * varPropertyValue);
+		[id(3), helpstring("method GetNumberOfProperties")] HRESULT GetNumberOfProperties([out, retval] VARIANT * intNumberOfProperties);
+		[id(4), helpstring("method GetPropertyName")] HRESULT GetPropertyName([in] int intIndex, [out, retval] VARIANT * strPropertyName);
+		[id(5), helpstring("method SetDatastreamProperty")] HRESULT SetDatastreamProperty([in] BSTR strDatastreamName, [in] BSTR strPropertyName, [in] VARIANT varPropertyValue);
+		[id(6), helpstring("method GetDatastreamProperty")] HRESULT GetDatastreamProperty([in] BSTR strDatastreamName, [in] BSTR strPropertyName, [out, retval] VARIANT * varPropertyValue);
+		[id(7), helpstring("method SetDatastreamToUndefined")] HRESULT SetDatastreamToUndefined([in] BSTR strDatastreamName);
+		[id(8), helpstring("method GetNumberOfDatastreams")] HRESULT GetNumberOfDatastreams([out, retval] VARIANT * intNumberOfDatastreams);
+		[id(9), helpstring("method GetDatastreamName")] HRESULT GetDatastreamName([in] int intIndex, [out, retval] VARIANT * strDatastreamName);
+		[id(10), helpstring("method GetNumberOfDatastreamProperties")] HRESULT GetNumberOfDatastreamProperties([in] BSTR strDatastreamName, [out, retval] VARIANT * intNumberOfProperties);
+		[id(11), helpstring("method GetDatastreamPropertyName")] HRESULT GetDatastreamPropertyName([in] BSTR strDatastreamName, [in] int intPropertyIndex, [out, retval] VARIANT * strPropertyName);
+		[id(12), helpstring("method AddDynamicObjectResults")] HRESULT AddDynamicObjectResults([in] BSTR strDynamicObjectName, [in] IDispatch * objDynamicObjectResults);
+		[id(13), helpstring("method GetNumberOfDynamicObjectResults")] HRESULT GetNumberOfDynamicObjectResults([out, retval] VARIANT * intNumberOfDynamicObjectResults);
+		[id(14), helpstring("method GetDynamicObjectResults")] HRESULT GetDynamicObjectResults([in] int intPos, [out, retval] INQTreeViewObjectResults ** objDynamicObjectResults);
+		[propget, id(15), helpstring("property Handle")] HRESULT Handle([out, retval] long *pVal);
+		[propput, id(15), helpstring("property Handle")] HRESULT Handle([in] long newVal);
+		[id(16), helpstring("method SetEventProperties")] HRESULT SetEventProperties([in] BSTR strEventCode, [in, optional] VARIANT varEventMsgArguments);
+		[id(17), helpstring("method GetEventProperties")] HRESULT GetEventProperties([out] VARIANT * strEventCode, [out] VARIANT * varEventMsgArguments);
+		[id(18), helpstring("method SetDatastreamProperties")] HRESULT SetDatastreamProperties([in] BSTR strDatastreamName, [in] BSTR strLegendInstance, [in] VARIANT varValue, [in, defaultvalue(0)] VARIANT_BOOL boolBaselineEstablished, [in, defaultvalue("EVENT_CODE_NO_EVENT")] BSTR strEventCode, [in, optional] VARIANT varEventMsgArguments);
+		[id(19), helpstring("method SetOwnsHandle")] HRESULT SetOwnsHandle([in] VARIANT_BOOL boolOwnsHandle);
+	};
+	[
+		object,
+		uuid(1671425D-77A6-4BA5-83EC-0312C0143B13),
+		dual,
+		helpstring("INQBaseMO Interface"),
+		pointer_default(unique)
+	]
+	interface INQBaseMO : IDispatch
+	{
+		[id(2), helpstring("method Initialize")] HRESULT Initialize([in, defaultvalue(0)] VARIANT_BOOL boolTestMode);
+		[id(3), helpstring("method SetProperty")] HRESULT SetProperty([in] BSTR strPropertyName, [in] VARIANT varPropertyValue);
+		[id(4), helpstring("method GetProperty")] HRESULT GetProperty([in] BSTR strPropertyName, [out, retval] VARIANT * varPropertyValue);
+		[id(5), helpstring("method GetDatastreamProperty")] HRESULT GetDatastreamProperty([in] BSTR strDatastreamName, [in] BSTR strPropertyName, [out, retval] VARIANT * varPropertyValue);
+		[id(6), helpstring("method GetThresholdProperty")] HRESULT GetThresholdProperty([in] BSTR strDatastreamName, [in] int intThresholdIndex, [in] BSTR strPropertyName, [out, retval] VARIANT * varPropertyValue);
+		[id(7), helpstring("method GetEventFlagsProperty")] HRESULT GetEventFlagsProperty([in] BSTR strEventCode, [in] BSTR strPropertyName, [out, retval] VARIANT * varPropertyValue);
+		[id(8), helpstring("method GetKsParameterProperty")] HRESULT GetKsParameterProperty([in] BSTR strKsParameterName, [in] BSTR strPropertyName, [out, retval] VARIANT * varPropertyValue);
+		[id(9), helpstring("method GetMessageTemplate")] HRESULT GetMessageTemplate([in] BSTR strMessageID, [out, retval] VARIANT * strMessageTemplate);
+		[id(10), helpstring("method Validate")] HRESULT Validate([out, retval] VARIANT * strErrorMessage);
+		[id(11), helpstring("method MoveToFirstTreeViewObject")] HRESULT MoveToFirstTreeViewObject([out, retval] VARIANT * boolAnyTreeViewObjects);
+		[id(12), helpstring("method MoveToNextTreeViewObject")] HRESULT MoveToNextTreeViewObject([out, retval] VARIANT * boolMoreTreeViewObjects);
+		[id(13), helpstring("method ValidateResults")] HRESULT ValidateResults([in] INQTreeViewObjectResults * objResults);
+		[id(14), helpstring("method CalculateDeltaBetweenIterations")] HRESULT CalculateDeltaBetweenIterations([in] INQTreeViewObjectResults * objResults);
+		[id(15), helpstring("method CheckIfThresholdsCrossed")] HRESULT CheckIfThresholdsCrossed([in] INQTreeViewObjectResults * objResults);
+		[id(16), helpstring("method GetCurrentTreeViewObjectDetail")] HRESULT GetCurrentTreeViewObjectDetail([in] BSTR strDetailName, [out, retval] VARIANT * strDetailValue);
+		[id(17), helpstring("method GetTreeViewObjectDetail")] HRESULT GetTreeViewObjectDetail([in] long longObjectTypeIndex, [in] long longObjectInstanceIndex, [in] BSTR strDetailName, [out, retval] VARIANT * strDetailValue);
+		[id(18), helpstring("method GetCurrentTreeViewObjectName")] HRESULT GetCurrentTreeViewObjectName([out, retval] VARIANT * strObjectName);
+		[id(19), helpstring("method GetCurrentObjectTypeIndex")] HRESULT GetCurrentObjectTypeIndex([out, retval] VARIANT * longObjectTypeIndex);
+		[id(20), helpstring("method GetCurrentObjectInstanceIndex")] HRESULT GetCurrentObjectInstanceIndex([out, retval] VARIANT *longObjectInstanceIndex);
+		[id(21), helpstring("method Assert")] HRESULT Assert([in] VARIANT_BOOL boolAssertCondition, [in] BSTR strAssertData);
+		[id(22), helpstring("method Trace")] HRESULT Trace([in] int intTraceVerbosityLevel, [in] BSTR strTraceData);
+		[id(23), helpstring("method TraceSection")] HRESULT TraceSection([in] int intTraceSectionNumber, [in] BSTR strTraceData);
+		[id(24), helpstring("method SetTraceLevel")] HRESULT SetTraceLevel([in] int intTraceLevel);
+		[id(25), helpstring("method SetTraceSections")] HRESULT SetTraceSections([in] int intTraceSections);
+		[id(26), helpstring("method LogInfo")] HRESULT LogInfo([in] BSTR strLogData);
+		[id(27), helpstring("method GetAMEnvironment")] HRESULT GetAMEnvironment([out, retval] INQAMEnvironment ** objAMEnvironment);
+		[id(28), helpstring("method GetNQExtWrapper")] HRESULT GetNQExtWrapper([out, retval] INQExtWrapper ** objNQExtWrapper);
+		[id(29), helpstring("method SetNQExtPointer")] HRESULT SetNQExtPointer([in] IDispatch * objNQExt);
+		[id(30), helpstring("method GetCurrentTreeViewObjectLeafName")] HRESULT GetCurrentTreeViewObjectLeafName([out, retval] VARIANT * strLeafName);
+		[id(31), helpstring("method GetCurrentObjectTypeAsString")] HRESULT GetCurrentObjectTypeAsString([out, retval] VARIANT * strObjectType);
+		[id(32), helpstring("method GetThreadLock")] HRESULT GetThreadLock([in] BSTR strFunctionName);
+		[id(33), helpstring("method ReleaseThreadLock")] HRESULT ReleaseThreadLock([in] BSTR strFunctionName);
+		[id(34), helpstring("method GetPlatformCode")] HRESULT GetPlatformCode([out, retval] VARIANT * intPlatformCode);
+		[id(35), helpstring("method CompareVersionStrings")] HRESULT CompareVersionStrings([in] BSTR strVersionA, [in] BSTR strVersionB, [in, defaultvalue(4)] long longNumTokensToCompare, [out, retval] VARIANT * intComparisonValue);
+		[id(36), helpstring("method SetPrincipalMO")] HRESULT SetPrincipalMO([in] INQBaseMO * objPrincipalMO);
+		[propget, id(37), helpstring("property Handle")] HRESULT Handle([out, retval] long *pVal);
+		[id(38), helpstring("method GetLastException")] HRESULT GetLastException([out, retval] VARIANT * strLeafName);
+	};
+	[
+		object,
+		uuid(10317D4A-2B5D-463B-A3E0-C29E1A89A837),
+		dual,
+		helpstring("INQAMEnvironment Interface"),
+		pointer_default(unique)
+	]
+	interface INQAMEnvironment : IDispatch
+	{
+		[propget, id(1), helpstring("property JobID")] HRESULT JobID([out, retval] long *pVal);
+		[propput, id(1), helpstring("property JobID")] HRESULT JobID([in] long newVal);
+		[propget, id(2), helpstring("property MachineName")] HRESULT MachineName([out, retval] BSTR *pVal);
+		[propput, id(2), helpstring("property MachineName")] HRESULT MachineName([in] BSTR newVal);
+		[propget, id(3), helpstring("property ScriptInterval")] HRESULT ScriptInterval([out, retval] long *pVal);
+		[propput, id(3), helpstring("property ScriptInterval")] HRESULT ScriptInterval([in] long newVal);
+		[propget, id(4), helpstring("property IterationCount")] HRESULT IterationCount([out, retval] long *pVal);
+		[propput, id(4), helpstring("property IterationCount")] HRESULT IterationCount([in] long newVal);
+		[id(5), helpstring("method SetSecurityContext")] HRESULT SetSecurityContext([in] BSTR strLabel, [in] BSTR strSublabel, [in] BSTR strValue1, [in] BSTR strValue2, [in] BSTR strValue3, [in] VARIANT_BOOL boolEncryptValues);
+		[id(6), helpstring("method GetSecurityContext")] HRESULT GetSecurityContext([in] BSTR strLabel, [in] BSTR strSublabel, [out] VARIANT * strValue1, [out] VARIANT * strValue2, [out] VARIANT * strValue3, [out] VARIANT * boolEncrypted);
+		[id(7), helpstring("method SetMOID")] HRESULT SetMOID([in] BSTR strProgramID, [in] BSTR strVersion, [in] BSTR strMOID);
+		[id(8), helpstring("method GetMOID")] HRESULT GetMOID([in] BSTR strProgramID, [in] BSTR strVersion, [out] VARIANT * strMOID);
+		[id(9), helpstring("method SetMCVersion")] HRESULT SetMCVersion([in] BSTR strWhichDll, [in] VARIANT_BOOL boolFullpath, [in] BSTR strVersion);
+		[id(10), helpstring("method GetMCVersion")] HRESULT GetMCVersion([in] BSTR strWhichDll, [in] VARIANT_BOOL boolFullpath, [out] VARIANT * strVersion);
+		[id(11), helpstring("method SetIsMCAction")] HRESULT SetIsMCAction([in] VARIANT_BOOL boolMCAction);
+		[id(12), helpstring("method GetIsMCAction")] HRESULT GetIsMCAction([out, retval] VARIANT * boolMCAction);
+		[id(13), helpstring("method SetIsActionAllowed")] HRESULT SetIsActionAllowed([in] long longActionType, [in] long longHoursBetweenActions, [in] VARIANT_BOOL boolAllowed);
+		[id(14), helpstring("method GetIsActionAllowed")] HRESULT GetIsActionAllowed([in] long longActionType, [in] long longHoursBetweenActions, [out, retval] VARIANT * boolAllowed);
+		[id(15), helpstring("method SetMCIsActionRunning")] HRESULT SetMCIsActionRunning([in] BSTR strActionName, [in] VARIANT_BOOL boolRunning);
+		[id(16), helpstring("method GetMCIsActionRunning")] HRESULT GetMCIsActionRunning([in] BSTR strActionName, [out, retval] VARIANT * boolRunning);
+		[id(17), helpstring("method SetLogFile")] HRESULT SetLogFile([in] BSTR strLogFileName);
+		[propget, id(18), helpstring("property AgentVersion")] HRESULT AgentVersion([out, retval] BSTR *pVal);
+		[propput, id(18), helpstring("property AgentVersion")] HRESULT AgentVersion([in] BSTR newVal);
+	};
+	[
+		object,
+		uuid(4F5B3E89-6066-4109-AD38-47AFCD7B02E9),
+		dual,
+		helpstring("INQExtWrapper Interface"),
+		pointer_default(unique)
+	]
+	interface INQExtWrapper : IDispatch
+	{
+		[id(1), helpstring("method AbortScript")] HRESULT AbortScript([in] BSTR strTreeViewObject, [in] BSTR strAbortMessage, [in] long longSeverity, [in] VARIANT_BOOL boolRaiseError);
+		[id(2), helpstring("method CreateData")] HRESULT CreateData([in] BSTR strDatastreamID, [in] BSTR strLegend, [in] BSTR strDynamicLegend, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strDataDetails, [in] VARIANT_BOOL boolAreDetailsInFile);
+		[id(3), helpstring("method CreateData2")] HRESULT CreateData2([in] BSTR strDatastreamID, [in] BSTR strLegend, [in] BSTR strDynamicLegend, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strDataDetails, [in] VARIANT_BOOL boolAreDetailsInFile, [in, defaultvalue("")] BSTR strDynamicTableSchema, [in, defaultvalue(-1)] long longLogLimitInDays, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailsFile);
+		[id(4), helpstring("method CreateEvent")] HRESULT CreateEvent([in] long longSeverity, [in] BSTR strShortMessage, [in] BSTR strActionName, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strEventDetails, [in] BSTR strEventSource, [in] long longEventID, [in] VARIANT_BOOL boolAreDetailsInFile, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailsFile);
+		[id(5), helpstring("method ExportData")] HRESULT ExportData([in] BSTR strExportKey, [in] BSTR strExportValue);
+		[id(6), helpstring("method ExportHugeData")] HRESULT ExportHugeData([in] BSTR strExportKey, [in] VARIANT varExportValue);
+		[id(7), helpstring("method GetJobID")] HRESULT GetJobID([out, retval] VARIANT * longJobID);
+		[id(8), helpstring("method GetMachineName")] HRESULT GetMachineName([out, retval] VARIANT * strMachineName);
+		[id(9), helpstring("method GetScriptInterval")] HRESULT GetScriptInterval([out, retval] VARIANT * longScriptInterval);
+		[id(10), helpstring("method GetSecurityContext")] HRESULT GetSecurityContext([in] BSTR strLabel, [in] BSTR strSublabel, [out] VARIANT * strValue1, [out] VARIANT * strValue2, [out] VARIANT * strValue3);
+		[id(11), helpstring("method GetTempFileName")] HRESULT GetTempFileName([in] BSTR strTempFilePath, [in] BSTR strFileNamePrefix, [in] long longUniqueID, [out, retval] VARIANT * strTempFileName);
+		[id(12), helpstring("method ImportData")] HRESULT ImportData([in] BSTR strImportKey, [out, retval] VARIANT * strImportValue);
+		[id(13), helpstring("method ImportHugeData")] HRESULT ImportHugeData([in] BSTR strImportKey, [out, retval] VARIANT * varImportValue);
+		[id(14), helpstring("method GetIterationCount")] HRESULT GetIterationCount([out, retval] VARIANT * longIterationCount);
+		[id(15), helpstring("method Trace")] HRESULT Trace([in] BSTR strTraceData);
+		[id(16), helpstring("method DataHeader")] HRESULT DataHeader([in] BSTR strLegend, [in] BSTR strDatastreamID, [in, defaultvalue("")] BSTR strTreeViewObject);
+		[id(17), helpstring("method DataLog")] HRESULT DataLog([in] BSTR strDatastreamID, [in] double dblValue, [in] BSTR strDataDetails);
+		[id(18), helpstring("method DynaCollectData")] HRESULT DynaCollectData([in] BSTR strDatastreamID, [in] BSTR strLegend, [in] BSTR strDynamicLegend, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strDataDetails, [in] VARIANT_BOOL boolAreDetailsInFile, [in, defaultvalue("")] BSTR strDynamicTableSchema, [in, defaultvalue(-1)] long longLogLimitInDays, [in, defaultvalue(-1.0)] double dblLowWatermark, [in, defaultvalue(-1.0)] double dblHighWatermark, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailsFile, [in, defaultvalue(-1)] VARIANT_BOOL boolLogOnHeaderCreate);
+		[id(19), helpstring("method DynaDataLog")] HRESULT DynaDataLog([in] BSTR strDatastreamID, [in] BSTR strLegend, [in] double dblValue, [in] BSTR strDataDetails, [in, defaultvalue("")] BSTR strTreeViewObject);
+		[id(20), helpstring("method LongDataLog")] HRESULT LongDataLog([in] BSTR strDatastreamID, [in] double dblValue, [in] BSTR strDataDetailsFileName, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailsFile);
+		[id(21), helpstring("method LongDynaDataLog")] HRESULT LongDynaDataLog([in] BSTR strDatastreamID, [in] BSTR strLegend, [in] double dblValue, [in] BSTR strDataDetailsFileName, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailsFile, [in, defaultvalue("")] BSTR strTreeViewObject);
+		[id(22), helpstring("method MCAbort")] HRESULT MCAbort([in] BSTR strTreeViewObject, [in] BSTR strAbortMessage, [in] long longSeverity, [in] VARIANT_BOOL boolRaiseEvent, [in] VARIANT_BOOL boolRaiseError);
+		[id(23), helpstring("method MCEnterCS")] HRESULT MCEnterCS();
+		[id(24), helpstring("method MCExitCS")] HRESULT MCExitCS();
+		[id(25), helpstring("method MCGetMOID")] HRESULT MCGetMOID([in] BSTR strProgramID, [in] BSTR strVersion, [out, retval] VARIANT * strMOID);
+		[id(26), helpstring("method NQSleep")] HRESULT NQSleep([in] long longMillisecondsToSleep, [in, defaultvalue(0)] VARIANT_BOOL boolNoAbort, [out, retval] VARIANT * longReturnValue);
+		[id(27), helpstring("method MCVersion")] HRESULT MCVersion([in] BSTR strWhichDll, [in, defaultvalue(0)] VARIANT_BOOL boolFullpath, [out, retval] VARIANT * strVersion);
+		[id(28), helpstring("method MSActions")] HRESULT MSActions([in] long longSeverity, [in] BSTR strShortMessage, [in] BSTR strActionName, [in] BSTR strTreeViewObjectName, [in] BSTR strDetailedMessage, [in, defaultvalue(0.0)] double dblValue);
+		[id(29), helpstring("method MSLongActions")] HRESULT MSLongActions([in] long longSeverity, [in] BSTR strShortMessage, [in] BSTR strActionName, [in] BSTR strTreeViewObjectName, [in] BSTR strDetailedMessageFile, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailedMessageFile, [in, defaultvalue(0.0)] double dblValue);
+		[id(30), helpstring("method DictionaryInsertValue")] HRESULT DictionaryInsertValue([in] BSTR strName, [in] BSTR strValue, [out, retval] VARIANT * longReturnValue);
+		[id(31), helpstring("method DictionaryRetrieveValue")] HRESULT DictionaryRetrieveValue([in] BSTR strName, [out, retval] VARIANT * strValue);
+		[id(32), helpstring("method DictionaryRetrieveAllValues")] HRESULT DictionaryRetrieveAllValues([out, retval] VARIANT * arrValues);
+		[id(33), helpstring("method DictionaryRetrieveByPattern")] HRESULT DictionaryRetrieveByPattern([in] BSTR strPattern, [out, retval] VARIANT * arrValues);
+		[id(34), helpstring("method DictionaryRemoveValue")] HRESULT DictionaryRemoveValue([in] BSTR strName, [out, retval] VARIANT * longReturnValue);
+		[id(35), helpstring("method IsMCAction")] HRESULT IsMCAction([out, retval] VARIANT * boolAction);
+		[id(36), helpstring("method IsActionAllowed")] HRESULT IsActionAllowed([in] long longActionType, [in] long longHoursBetweenActions, [out] VARIANT * strErrorMessage, [out, retval] VARIANT * boolActionAllowed);
+		[id(37), helpstring("method MCIsActionRunning")] HRESULT MCIsActionRunning([in] BSTR strActionName, [out, retval] VARIANT * boolActionRunning);
+		[id(38), helpstring("method CreateProxyEvent")] HRESULT CreateProxyEvent([in] long longSeverity, [in] BSTR strShortMessage, [in] BSTR strActionName, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strEventDetails, [in] BSTR strEventSource, [in] long longEventID, [in] VARIANT_BOOL boolAreDetailsInFile, [in] VARIANT_BOOL boolDeleteDetailsFile);
+		[id(39), helpstring("method PerformCommand")] HRESULT PerformCommand([in] BSTR strCommandAndArgs, [in] VARIANT_BOOL boolIncludeStderr, [in] VARIANT_BOOL boolWriteResultsToFile, [in] VARIANT_BOOL boolEncryptInLogFile, [in] BSTR strWorkingDirectory, [in] VARIANT arrEnvironmentVariables, [out, retval] VARIANT * strResults);
+		[id(40), helpstring("method StartBackgroundProcess")] HRESULT StartBackgroundProcess([in] BSTR strExecutableName, [in] BSTR strParameters, [in] VARIANT_BOOL boolEncryptInLogFile, [in] BSTR strWorkingDirectory, [in] VARIANT arrEnvironmentVariables);
+		[id(41), helpstring("method GetAgentVersion")] HRESULT GetAgentVersion([out, retval] VARIANT * strAgentVersion);
+		[id(42), helpstring("method AbortScriptEx")] HRESULT AbortScriptEx([in] BSTR strKBID, [in] BSTR strMetadataXML, [in] BSTR strTreeViewObject, [in] BSTR strAbortMessage, [in] long longSeverity, [in] VARIANT_BOOL boolRaiseError);
+		[id(43), helpstring("method CreateDataEx")] HRESULT CreateDataEx([in] BSTR strKBID, [in] BSTR strMetadataXML, [in] BSTR strDatastreamID, [in] BSTR strLegend, [in] BSTR strDynamicLegend, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strDataDetails, [in] VARIANT_BOOL boolAreDetailsInFile);
+		[id(44), helpstring("method CreateDataEx2")] HRESULT CreateDataEx2([in] BSTR strKBID, [in] BSTR strMetadataXML, [in] BSTR strDatastreamID, [in] BSTR strLegend, [in] BSTR strDynamicLegend, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strDataDetails, [in] VARIANT_BOOL boolAreDetailsInFile, [in, defaultvalue("")] BSTR strDynamicTableSchema, [in, defaultvalue(-1)] long longLogLimitInDays, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailsFile);
+		[id(45), helpstring("method CreateEventEx")] HRESULT CreateEventEx([in] BSTR strKBID, [in] BSTR strMetadataXML, [in] long longSeverity, [in] BSTR strShortMessage, [in] BSTR strActionName, [in] BSTR strTreeViewObject, [in] double dblValue, [in] BSTR strEventDetails, [in] BSTR strEventSource, [in] long longEventID, [in] VARIANT_BOOL boolAreDetailsInFile, [in, defaultvalue(-1)] VARIANT_BOOL boolDeleteDetailsFile);
+	};
+	[
+		object,
+		uuid(BB733019-8771-4E88-9130-7C2A7AD4DFA0),
+		dual,
+		helpstring("INQOIDValue Interface"),
+		pointer_default(unique)
+	]
+	interface INQOIDValue : IDispatch
+	{
+		[id(1), helpstring("method SetValue")] HRESULT SetValue([in] VARIANT varOID);
+		[id(2), helpstring("method AsString")] HRESULT AsString([out, retval] VARIANT * strOID);
+		[id(3), helpstring("method GetOID")] HRESULT GetOID([out, retval] VARIANT * arrOID);
+	};
+	[
+		object,
+		uuid(53E6AA20-FF40-406E-B568-754AE3499D16),
+		dual,
+		helpstring("INQIPAddressValue Interface"),
+		pointer_default(unique)
+	]
+	interface INQIPAddressValue : IDispatch
+	{
+		[id(1), helpstring("method SetValue")] HRESULT SetValue([in] VARIANT varIPAddress);
+		[id(2), helpstring("method AsString")] HRESULT AsString([out, retval] VARIANT * strIPAddress);
+		[id(3), helpstring("method AsLong")] HRESULT AsLong([out, retval] VARIANT * longIPAddress);
+	};
+	[
+		object,
+		uuid(7927BADD-148F-44AA-B8B0-A62143DF1CD8),
+		dual,
+		helpstring("INQOctetStringValue Interface"),
+		pointer_default(unique)
+	]
+	interface INQOctetStringValue : IDispatch
+	{
+		[id(1), helpstring("method SetValue")] HRESULT SetValue([in] VARIANT varOctets);
+		[id(2), helpstring("method AsString")] HRESULT AsString([out, retval] VARIANT * strOctets);
+		[id(3), helpstring("method GetOctets")] HRESULT GetOctets([out, retval] VARIANT * varOctets);
+	};
+	[
+		object,
+		uuid(9E146A1D-2759-4821-A805-8BF00DD714C8),
+		dual,
+		helpstring("INQDatetimeValue Interface"),
+		pointer_default(unique)
+	]
+	interface INQDatetimeValue : IDispatch
+	{
+		[id(1), helpstring("method SetValue")] HRESULT SetValue([in] BSTR strDatetime);
+		[id(2), helpstring("method AsString")] HRESULT AsString([out, retval] VARIANT * strDatetime);
+		[id(3), helpstring("method GetSecondsSinceEpoch")] HRESULT GetSecondsSinceEpoch([out, retval] VARIANT * longSeconds);
+	};
+	[
+		object,
+		uuid(5EB4B46E-643A-4B1C-B7CC-66459B7690C1),
+		dual,
+		helpstring("INQTimeValue Interface"),
+		pointer_default(unique)
+	]
+	interface INQTimeValue : IDispatch
+	{
+		[id(1), helpstring("method SetValue")] HRESULT SetValue([in] int intHours, [in] int intMinutes, [in] int intSeconds);
+		[id(2), helpstring("method AsString")] HRESULT AsString([out, retval] VARIANT * strTime);
+		[id(3), helpstring("method GetHourMinSec")] HRESULT GetHourMinSec([out] VARIANT * longHour, [out] VARIANT * longMin, [out] VARIANT * longSec);
+	};
+@@IDL_INTERFACES@@
+	[
+		object,
+		uuid(4596BA65-D587-4D15-9F3A-FC5974676616),
+		dual,
+		helpstring("INQCounter64Value Interface"),
+		pointer_default(unique)
+	]
+	interface INQCounter64Value : IDispatch
+	{
+		[id(1), helpstring("method AsString")] HRESULT AsString([out, retval] VARIANT * strValue);
+		[id(2), helpstring("method GetHighOrderWord")] HRESULT GetHighOrderWord([out, retval] VARIANT * longHighOrderWord);
+		[id(3), helpstring("method GetLowOrderWord")] HRESULT GetLowOrderWord([out, retval] VARIANT * longLowOrderWord);
+		[id(4), helpstring("method AsDouble")] HRESULT AsDouble([out, retval] VARIANT * dblValue);
+		[id(5), helpstring("method SetValueFromString")] HRESULT SetValueFromString([in] BSTR strValue);
+		[id(6), helpstring("method SetValue")] HRESULT SetValue([in] long longHighOrderWord, [in] long longLowOrderWord);
+		[id(7), helpstring("method Subtract")] HRESULT Subtract([in] INQCounter64Value * objCounter64Value);
+		[id(8), helpstring("method Equals")] HRESULT Equals([in] INQCounter64Value * objOther, [out, retval] VARIANT * boolEquals);
+		[id(9), helpstring("method LessThan")] HRESULT LessThan([in] INQCounter64Value * objOther, [out, retval] VARIANT * boolLessThan);
+		[id(10), helpstring("method GreaterThan")] HRESULT GreaterThan([in] INQCounter64Value * objOther, [out, retval] VARIANT * boolGreaterThan);
+		[id(11), helpstring("method Add")] HRESULT Add([in] INQCounter64Value * objCounter64Value);
+	};
+
+[
+	uuid(E98446E8-1D84-4036-9EF8-8BB5F1F00DD7),
+	version(1.0),
+	helpstring("NQMOSDK 1.0 Type Library")
+]
+library NQMOSDKLib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(175C143B-A109-4536-A90D-624F45F28EF2),
+		helpstring("NQXmlDetailBuilder Class")
+	]
+	coclass NQXmlDetailBuilder
+	{
+		[default] interface INQXmlDetailBuilder;
+	};
+	[
+		uuid(AA77380E-6B69-46BD-B2B7-2A11C3717058),
+		helpstring("NQTreeViewObjectResults Class")
+	]
+	coclass NQTreeViewObjectResults
+	{
+		[default] interface INQTreeViewObjectResults;
+	};
+	[
+		uuid(EA7D24F3-4339-4BD1-8634-6D3D4C2CF9B1),
+		helpstring("NQBaseMO Class")
+	]
+	coclass NQBaseMO
+	{
+		[default] interface INQBaseMO;
+	};
+	[
+		uuid(3BB11164-F274-4A4C-8BEC-E0F694B2D307),
+		helpstring("NQAMEnvironment Class")
+	]
+	coclass NQAMEnvironment
+	{
+		[default] interface INQAMEnvironment;
+	};
+	[
+		uuid(81A79614-FAB4-4BEE-9BFA-3585B142251D),
+		helpstring("NQExtWrapper Class")
+	]
+	coclass NQExtWrapper
+	{
+		[default] interface INQExtWrapper;
+	};
+	[
+		uuid(9E2BA21E-7F9F-47BD-977D-EEA6FDEFE95E),
+		helpstring("NQOIDValue Class")
+	]
+	coclass NQOIDValue
+	{
+		[default] interface INQOIDValue;
+	};
+	[
+		uuid(D224CAF0-7432-4B51-A3CC-03ED2FE3E22E),
+		helpstring("NQIPAddressValue Class")
+	]
+	coclass NQIPAddressValue
+	{
+		[default] interface INQIPAddressValue;
+	};
+	[
+		uuid(CF24EF59-99EB-4AD8-86A2-2D43E0246C51),
+		helpstring("NQOctetStringValue Class")
+	]
+	coclass NQOctetStringValue
+	{
+		[default] interface INQOctetStringValue;
+	};
+	[
+		uuid(BD08847A-7AF3-4974-A0CB-319CD2D05AAC),
+		helpstring("NQDatetimeValue Class")
+	]
+	coclass NQDatetimeValue
+	{
+		[default] interface INQDatetimeValue;
+	};
+	[
+		uuid(AD1FCA3E-6896-4EDC-B4C7-7000007D41AA),
+		helpstring("NQTimeValue Class")
+	]
+	coclass NQTimeValue
+	{
+		[default] interface INQTimeValue;
+	};
+@@IDL_COCLASSES@@
+	[
+		uuid(0CA6F93D-C5B3-4803-9C19-CBFF43D06266),
+		helpstring("NQCounter64Value Class")
+	]
+	coclass NQCounter64Value
+	{
+		[default] interface INQCounter64Value;
+	};
+};

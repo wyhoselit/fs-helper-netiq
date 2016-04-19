@@ -1,0 +1,496 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager ResponseTime for Networks ReadMe File</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+<STYLE>
+BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	BACKGROUND-COLOR: #69a4e2; vertical-align: middle; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; vertical-align: middle; horizontal-align: left
+}
+TD.FooterText {
+	BACKGROUND-COLOR: #333333; vertical-align: middle; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	vertical-align: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	BACKGROUND-COLOR: #333333; vertical-align: top; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+
+<BODY>
+
+<!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager ResponseTime for Networks</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE>
+
+
+<!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A href="#why">What's New?</A> 
+        <LI><A href="#before">System Requirements</A> 
+        <LI><A href="#knownlimit">Known Issues</A> 
+        <LI><A href="#install">Installing AppManager ResponseTime for Networks</A> 
+<!--	<LI><A href="#import">Importing the Knowledge Base Content Bundle</A>  -->
+<!--	<LI><A href="#upgradejobs">Upgrading Existing Jobs</A>  -->
+        <LI><A href="#contact">Contacting NetIQ Solutions Support</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+ 
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version 
+ 		of AppManager that supports it (most likely AppManager 
+		version 5.0.1 with SP2).                               ******** -->
+
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager ResponseTime for Networks version 7.0</LI>
+     
+
+</TD></TR></TBODY></TABLE><A name=why></A>
+<H2>What's New?</H2>
+
+<P>AppManager ResponseTime for Networks version 7.0 works with AppManager version 7.0.
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<!-- ************************************************** -->
+<!--            System Requirements Section             -->
+<!-- ************************************************** -->
+
+
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+<P>AppManager ResponseTime for Networks requires: 
+
+<UL>
+
+<LI>NetIQ AppManager version 7.0.
+<LI>NetIQ Performance Endpoint software. 
+
+  <P class="indent">Version 5.0 of the Performance Endpoint is included with 
+   AppManager ResponseTime for Networks and is installed automatically on 
+   the managed client. See the <i>AppManager ResponseTime for Networks Management Guide</i> for specific information 
+   about endpoint versions and support for proxy monitoring on systems other 
+   than Windows.</P>
+
+<LI>Windows 2000 Professional or Server, Windows Server 2003, or Windows XP 
+ Professional. 
+  <P class="indent">Windows XP Home is not supported.</P>
+  <P class="indent">64-bit versions of Windows are not supported.</P>
+<LI>Microsoft Internet Explorer 5.0 or later.
+<LI>Later versions of the software, including service packs, may work properly with this module update, but they have not been tested.
+ 
+</UL>
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ Solutions from Attachmate provide quality solutions 
+for your enterprise software needs. The following known issues were found in 
+this release of this module:
+
+<UL>
+<LI><b>Unable to check in Knowledge Scripts whose names begin with a bracket 
+character</b>. Knowledge Scripts whose names begin with a [ character, such as 
+the [ResponseTime] and [Throughput] Knowledge Scripts, cannot be checked in 
+or checked out of the AppManager repository. The workaround is to copy the 
+Knowledge Script and save it with a name that doesn't contain brackets, then 
+use it like other Knowledge Scripts.
+
+<LI><b>Unable to use Add Jobs option on certain proxy computers</b>.
+In our testing, we found that we could not select Endpoint 1 computers using the 
+Add Jobs option if those computers were being proxied by the same computer. Normally, 
+if you right-click a job in the Operator Console and select <b>Add Jobs</b>, the 
+values of the job are copied and that job can then be started on a new object. 
+However, AppManager ResponseTime for Networks will not allow you to start new jobs on 
+remote computers that are using the same proxy as the original job.
+
+<LI><b>Changes to Knowledge Scripts not automatically applied</b>. 
+Any changes you make to Knowledge Scripts that you have previously generated 
+using the ResponseTime for Networks Knowledge Script Generator utility, or to
+  Knowledge Scripts whose names have been changed, are not automatically applied. 
+However, the template that is used by the Knowledge Script Generator is updated
+  when you install the upgraded version of AppManager ResponseTime for Networks. 
+Therefore, any Knowledge Scripts generated after the upgrade will contain the 6.1 updates.
+</UL>
+
+<P>If you need further assistance with any issue, 
+please contact NetIQ Solutions Support 
+(<A href="http://www.netiq.com/support">www.netiq.com/support</A>). </P>
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************************************************** -->
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+<!-- *******    Use this section to describe the procedures for
+		installing the module. If your module already has 
+		a Management Guide with an excellent set of installation
+		instructions, there's no need to duplicate those in-
+		structions here. You can instead keep the intro paragraphs
+		in this section and when you get to the "Take the follow-
+		ing steps" sentence, replace it and all the rest of the 
+		steps with a cross-reference to the MG or even to the 
+		AppManager Installation Guide.             **********  -->
+  
+
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager ResponseTime for Networks</H2>
+
+<P>You must update your AppManager repositories, and each managed computer, and console computers. The setup program
+updates all relevant AppManager components on a computer. You need to run the setup program only once
+on any computer.</P>
+ 
+
+
+<P>For more information about how to install this module, see the <i>AppManager ResponseTime for Networks Management Guide</i>.</P>
+
+
+<!--  **********  The following information should normally be commented out, down to the 
+end of the OL, if the module has a MG with installation instructions):  ********** 
+
+
+<P><B>Take the following steps to install the module</B>:</P>
+<OL>
+<LI>Copy the download package (<code>AMxx_Networks-RT_xx.exe</code>) to your 
+   computer. Place the copy in an empty <code>TEMP</code> folder.
+
+<LI>Run the executable file. This will unpack several files,
+   including this ReadMe file, into a folder you specify. 
+   The default location is <code>C:\Program Files\NetIQ</code>.
+
+<P class="indent">Since you are reading this Readme file, you have probably 
+   already completed Steps 1 and 2 successfully.</P>
+
+<LI>Run the setup program (with <code>.exe</code> or <code>.msi</code> extension, 
+depending on your version of AppManager) on the computers 
+   you plan to monitor. This updates the managed object on each 
+   computer where you plan to test network response time.
+
+
+<LI>In addition, run the setup program on all repositories to 
+   install the Knowledge Scripts, and on any console computers 
+   where you will want to access the online Help files.
+
+</OL>  -->
+
+
+
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************* Importing KB Articles Section  ************ -->
+
+<!-- ******* Use this section to describe the procedures for importing 
+a .kbc file into your KB server. If the download that accompanies your 
+ReadMe includes any new or updated Knowledge Scripts, then it's likely 
+that the download will include a .kbc file. Use the following example 
+as just that -- an example. The name of your .kbc file will be different, 
+as will the name of your executable file. The steps, though, probably 
+won't change much, if at all. Delete this section if your download 
+doesn't include new or updated Knowledge Scripts.   *****************  -->
+
+
+<!-- 
+
+<HR>
+<A name=import></A>
+<H2>Importing the Knowledge Base Content Bundle</H2>
+
+
+<p>If you have the NetIQ Knowledge Base 2.0 or later installed in your environment, 
+you can add the AppManager ResponseTime for Networks Help content to
+your Knowledge Base server by taking the following steps: 
+
+<ol><li>Locate a file named <code>AM-English-Networks-RT.kbc</code>, which you 
+unpacked when you extracted the contents of the download package.</li>
+
+<li>Copy the <code>.kbc</code> file to a directory on your Knowledge Base server, 
+such as <code>c:\temp\</code>.</li>
+
+<li>From a command prompt on the Knowledge Base server, <code>cd</code> to the Knowledge 
+Base Server <code>\bin</code> directory using the following command:
+<br>
+<code>cd C:\Program Files\NetIQ\Knowledge Base\Server\bin</code></li> 
+
+<li>Log in to the Knowledge Base server using the <code>KBTool.exe</code> utility: <br><code>KBTool.exe -login kb login=Administrator password=Administrator loginType=Windows</code></li><br>
+<br>
+<b>Note</b> This syntax assumes that you have not previously changed the default 
+password for the Administrator account using the KBTool utility.
+
+<li>Import the content bundle using the following command:
+<br> 
+<code>KBTool.exe -import content contentFile=c:\temp\AM-English-Networks-RT.kbc</code></li>
+
+</ol>
+
+<P>The importing process will take a few moments to complete. The 
+<code>KBServerTrace.log</code> file contains any errors encountered during this process. 
+The <code>KBServerTrace.log</code> file is located by default in the 
+<code>C:\Program Files\NetIQ\Knowledge Base\Server\Log</code> folder. </P>
+
+
+-->
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<!-- <P class=top><A href="#top">Return to Top</A></P>  -->
+
+
+<!-- **********  Upgrading Jobs Section  ************* -->
+<!-- *****  Use this section if your download includes any updated 
+	Knowledge Scripts. Hide this section if your download does 
+	not include updated Knowledge Scripts. 
+	If you have updated Knowledge Scripts with changes to the actual 
+	names or object types of the parameters in the script logic 
+	(ENG or QE should provide a list), the user must propagate 
+	script logic AND parameters, or use AMAdmin_UpgradeJobs. In 
+	this case, you will need to update the propagation bullet to 
+	provide explicit instructions for these Knowledge Scripts. If 
+	UpgradeJobs does not work, the script needs the correct parameter 
+	mapping tags (create a TeamTrack issue).   ***** -->
+
+
+
+<!-- *************  Return to Top  **************** -->
+
+<!--
+<P class=top><A href="#top">Return to Top</A></P>
+
+-->
+
+
+<HR>
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support</H2>
+<P>
+Please contact us with your questions and comments. We look forward to hearing from you. 
+
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Telephone:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> 
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  </TBODY></TABLE>
+<br>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<BR>
+
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText>
+
+<!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved.
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>

@@ -1,0 +1,46 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Messages related to Discovery
+#
+
+M MSG_DISCOVERY_SUCCESSFUL
+. Discovery successful
+X
+
+M MSG_DISCOVERY_SUCCESSFUL_DETAIL
+. Discovery successful.
+X
+
+M MSG_DISCOVERY_FAILED
+. Discovery failed
+X
+
+M MSG_DISCOVERY_FAILED_DETAIL
+. Discovery failed.
+.
+. %1
+X
+
+M MSG_DISCOVERY_FAILED_TITLE
+. %1 discovery failed
+X
+
+M MSG_DISCOVERY_FAILED_HEADER
+. Reason for failure
+X
+
+M MSG_DISCOVERY_FAILED_CELL
+. %1
+X
+
+M MSG_DISCOVERY_SUCCESSFUL2
+. %1 discovery successful
+X
+
+M MSG_DISCOVERY_FAILED2
+. %1 discovery failed
+X
+

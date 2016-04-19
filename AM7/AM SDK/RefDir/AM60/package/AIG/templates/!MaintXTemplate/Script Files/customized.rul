@@ -1,0 +1,58 @@
+//Following function controls the flow of custom code to execute or not based on the boolean values set below.
+function _setVarSoCustomCodeRuns()
+begin
+	NQUtilLogWrite("=== _setVarSoCustomCodeRuns() ===" );
+	//====================================================================
+	//Setting value to true will allow custom methods/functions to run
+	gbExecuteCustomDialogCode = FALSE;
+	//====================================================================
+
+	if ( gbExecuteCustomDialogCode ) then
+		NQUtilLogWrite("Note: Setup is configured to execute custom code." );
+	else
+		NQUtilLogWrite("Note: Setup is NOT configured to execute custom code." );
+	endif;
+end;
+
+
+function ExecuteTheCustomDialogCode( gFlagDirectWhichWayToNavigate )
+	NUMBER nRtnValue;
+begin
+	NQUtilLogWrite("=== ExecuteTheCustomDialogCode() ===" );
+	if ( NQUtilSilent () = TRUE) then
+		return gFlagDirectWhichWayToNavigate;
+	endif;
+	if ( gbExecuteCustomDialogCode ) then
+		//TO DO:  Place your dialog below and make sure nRtnValue captures dialog's exit values... (i.e., BACK / NEXT etc...)
+		//For Example:
+		//nRtnValue = SdShowInfoList ("CUSTOM DIALOG", "This is a place holder for Custom Dialog", gListSummaryNewComp);
+                nRtnValue = gFlagDirectWhichWayToNavigate;
+	else
+		nRtnValue = gFlagDirectWhichWayToNavigate;
+	endif;
+	
+	return nRtnValue ;
+end;
+
+
+function ExecuteBeforeFileTransferCode()
+begin
+	NQUtilLogWrite("=== ExecuteBeforeFileTransferCode() ===" );
+end;
+
+function ExecuteAfterFileTransferCode()
+begin
+	NQUtilLogWrite("=== ExecuteAfterFileTransferCode() ===" );
+end;
+
+/*=========================================================================================================================
+
+
+		FROM HERE ON BELOW CUSTOMIZED BEHAVIOR RELATED CODE STARTS
+		 ( Of course, few key methods are called in code above. )
+
+
+=========================================================================================================================*/
+
+
+

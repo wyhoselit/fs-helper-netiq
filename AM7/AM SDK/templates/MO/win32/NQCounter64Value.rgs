@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQCounter64Value.1 = s 'NQCounter64Value Class'
+	{
+		CLSID = s '{0CA6F93D-C5B3-4803-9C19-CBFF43D06266}'
+	}
+	NQMOSDK.NQCounter64Value = s 'NQCounter64Value Class'
+	{
+		CLSID = s '{0CA6F93D-C5B3-4803-9C19-CBFF43D06266}'
+		CurVer = s 'NQMOSDK.NQCounter64Value.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {0CA6F93D-C5B3-4803-9C19-CBFF43D06266} = s 'NQCounter64Value Class'
+		{
+			ProgID = s 'NQMOSDK.NQCounter64Value.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQCounter64Value'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

@@ -1,0 +1,17 @@
+[Registry-MCcnt]
+---Comment---=
+---FileGroup---=MC
+HKLM0=System\CurrentControlSet\Services\Eventlog\Application\NetiqMccnt
+
+[Data]
+Set0=Registry-MCcnt
+
+[General]
+Type=REGISTRYDATA
+Version=1.00.000
+
+[Registry-MCcnt:HKLM:System\CurrentControlSet\Services\Eventlog\Application\NetiqMccnt]
+---Comment---=
+(Default)=S,
+EventMessageFile=S,<TARGETDIR>\bin\mccnt.dll
+

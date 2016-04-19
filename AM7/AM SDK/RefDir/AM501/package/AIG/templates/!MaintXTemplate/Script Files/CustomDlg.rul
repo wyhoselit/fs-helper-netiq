@@ -1,0 +1,212 @@
+//CustomDlg.h
+//This file contains the code to implement the custom dialog
+
+//--------------
+
+//DLGGetGeneralInfo
+//Executes a dialog that displays a selection allowing the user to determine general
+//characteristics of the component.
+//IN: 	szComp - the name of the component
+//		The initial boolean state of the dialog box
+//OUT: 	Name of the component (display) and The boolean results of the dialog box
+//RETURN: BACK NEXT or CANCEL
+function DLGGetSaPwd(svTitle, svMsg, svValue)
+NUMBER 	nResult;
+NUMBER 	nRC;
+NUMBER 	nCmdValue;
+NUMBER 	nIndex;
+STRING 	szTemp;
+STRING	szDialogName;
+BOOL 	bDone;
+NUMBER 	nState;
+
+begin
+BACKTOHERE:	
+	//Initialize the custom dialog
+	szDialogName = "Repository Information";
+	
+	nRC = CANCEL;
+	nResult = EzDefineDialog (szDialogName, SUPPORTDIR ^"Dialog.dll", "", IDC_OPT);
+	bDone = FALSE;
+	
+   	if (nResult < 0) then
+    	NQUtilError("Could not create the dialog box!");
+    	return -1;
+      //	NQUtilAbort();
+   	endif;
+	
+	//Display this intially
+	nCmdValue = WaitOnDialog(szDialogName);
+	
+	nCmdValue = CtrlSetText (szDialogName, IDC_OPT, svTitle);
+	nCmdValue = CtrlSetText (szDialogName, IDC_DESCRIPT, svMsg);
+	//nCmdValue = CtrlSetText (szDialogName, IDC_NAME, szComp);			
+	//do message pump
+	repeat
+		nCmdValue = WaitOnDialog(szDialogName);
+		
+		switch (nCmdValue)
+				
+		case SD_PBUT_EXITSETUP:
+        	bDone = TRUE;
+        	nRC = CANCEL;
+
+        //case SD_PBUT_CONTINUE:
+        case SD_PBUT_CONTINUE2:
+            bDone = TRUE;
+            nRC = NEXT;
+
+        case SD_PBUT_BACK:
+            bDone = TRUE;
+            nRC = BACK;
+		endswitch;
+	until bDone;
+	
+	
+	if (nRC = NEXT) then	
+		nState = CtrlGetState (szDialogName, IDC_NT_AUTH);
+		if (nState = BUTTON_CHECKED) then			
+			gszSQLMode="1";
+		else
+			gszSQLMode="2";
+		endif;
+		
+		nResult = CtrlGetText(szDialogName, IDC_PASSWORD, svValue);
+	else
+		if (nRC = CANCEL) then
+			if(AskYesNo("This setup program will be aborted. Please confirm.", YES) = YES) then
+			  NQUtilAbort("Setup Aborted");
+			else
+			  EndDialog (szDialogName);
+   			  ReleaseDialog (szDialogName);
+			  goto BACKTOHERE;
+			endif;
+		endif;
+	endif;
+	
+	//Free the dialog
+	EndDialog (szDialogName);
+   	ReleaseDialog (szDialogName);
+	
+	return nRC;
+end;
+
+
+
+
+//Added due to TT ENG123231 
+function custom_SdShowListBoxDialog( pStructCustom, listThatWasPassed )
+    STRING  szDialogName, szDLLName;
+    NUMBER  nDialog, nResult, nCmdValue;
+    STRING  svSection, szVal;
+    BOOL    bDone;
+    HWND    hInstance, hwndDlg, hwndParent;
+	STRING szTitle, szSubTitle, szMainMsg, svText;
+	NUMBER nCount, nLen;
+//    STRING szDLLName;
+begin
+	NQUtilLogWrite( "custom_SdShowListBoxDialog()" );
+	if ( MODE = SILENTMODE ) then
+		nResult = pStructCustom->nDialogNumber;
+		SdMakeName (svSection, pStructCustom->szDialogName, "", nResult );
+		SilentReadData (svSection, "RepositoryServerName", DATA_STRING, gszRepositoryServerName, nCmdValue);	
+		SilentReadData (svSection, "RepositoryDatabaseName", DATA_STRING, gszRepositoryDatabaseName, nCmdValue);			
+		SilentReadData (svSection, "Result", DATA_NUMBER, szVal, nCmdValue);		
+    	return nCmdValue; //at this stage exiting function.
+    else
+    	//if ( MODE = NORMALMODE || RECORDMODE ) then
+		//In most cases, the following if block will be executed since it will be in
+		//normal mode, and not silent mode.
+
+	    // Specify a name to identify the custom dialog in this setup.
+	    szDialogName = DLG_LISTBOXONLY_STR;	//"SdShowHTMLFile"
+	
+	    // Define the dialog.  Pass a null string in the second parameter
+	    // to get the dialog from _isuser.dll or _isres.dll.  Pass a null
+	    // string in the third parameter because the dialog is identified
+	    // by its ID in the fourth parameter.
+	    szDLLName = SUPPORTDIR ^ "_ISUSER.dll";
+	    LongPathToQuote( szDLLName, TRUE );
+	
+	    nResult = EzDefineDialog (szDialogName, "", "", DLG_LISTBOXONLY_ID); // RES_CUSTDIALOGID2FLD);
+	
+	    if (nResult < 0) then
+	        // Report an error; then terminate.
+	        NQUtilAbort ("Error in defining dialog" );
+	        abort;
+	    endif;
+	
+	    // Initialize the indicator used to control the while loop.
+	    bDone = FALSE;
+		
+	    // Loop until done.
+	    repeat
+	
+	        // Display the dialog and return the next dialog event.
+	        nCmdValue = WaitOnDialog(szDialogName);
+	
+	        // Respond to the event.
+	        switch (nCmdValue)
+	            case DLG_CLOSE:
+	                // The user clicked the window's close button.
+	                Do (EXIT);
+	            case DLG_ERR:
+	                NQUtilAbort ("Unable to display dialog. Setup canceled." );
+	                abort;
+	            case DLG_INIT: ;
+					hwndDlg = CmdGetHwndDlg(szDialogName);
+					if ( hwndDlg > 0 ) then
+						nResult = CtrlSetText (szDialogName, 23008, pStructCustom->szTitle);
+						nResult = CtrlSetText (szDialogName, 710, pStructCustom->szMsg);
+						nResult = CtrlSetList( szDialogName, RES_LISTBOX, listThatWasPassed );
+					else
+						NQUtilAbort("Error setting title, label and field text values in the custom dialog." );
+						abort;
+					endif;
+					
+					 				
+	            case RES_PBUT_CANCEL:
+	                // The user clicked the Cancel button.
+	                Do (EXIT);
+	            case RES_PBUT_NEXT:
+					CtrlGetCurSel(szDialogName, RES_LISTBOX, svText);
+			  		nLen = StrFind(svText, " " );
+			      	if ( nLen <= 0 ) then
+			      		NQUtilError("Unable to obtain QDB name from " + svText);
+			   		else
+   						StrSub( gszRepositoryServerName, svText, 0, nLen );
+						StrSub( gszRepositoryDatabaseName, svText, nLen + 1, StrLength( svText ) - nLen );								   		
+      				endif;					
+					NQUtilLogWrite( "Server Selected: " + gszRepositoryServerName );
+					NQUtilLogWrite( "Database Selected: " + gszRepositoryDatabaseName );
+
+					if ( MODE = RECORDMODE ) then
+						nResult = pStructCustom->nDialogNumber;
+						szVal = "";
+						SdMakeName( svSection, pStructCustom->szDialogName, "", nResult );
+				        SilentWriteData( svSection, "RepositoryServerName", DATA_STRING, gszRepositoryServerName, nCmdValue);
+				        SilentWriteData( svSection, "RepositoryDatabaseName", DATA_STRING, gszRepositoryDatabaseName, nCmdValue);
+				        SilentWriteData (svSection, "Result", DATA_NUMBER, szVal, nCmdValue);
+					endif;
+	
+	                bDone = TRUE;
+	
+	            case RES_PBUT_BACK:
+	                bDone = TRUE;
+	        endswitch;
+	
+	    until bDone;
+	
+	    // Close the dialog box.
+	    EndDialog (szDialogName);
+	
+	    // Free the dialog box from memory.
+	    ReleaseDialog (szDialogName);
+
+//	    UnUseDLL ( szDLLName );
+	    return nCmdValue;
+	
+	endif;
+
+end;
+

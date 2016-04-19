@@ -1,0 +1,3121 @@
+/////////////////////////////////////////////////////////////////////////////////
+//  File Name:  Maint.rul
+//	Descrption: derived from Hotfix.rul of 3.4
+//	
+// 	Date 	: 27th Apr 2001
+////////////////////////////////////////////////////////////////////////////////
+
+// IsAM4Installed
+// Checks is AppManager 4.0 or later is installed in the system
+function IsAM4Installed()
+	BOOL   bRc;
+	NUMBER nResult;
+	STRING szKey;
+	NUMBER nvSize, nvType;
+	STRING svValue, svSrcfile, svFoundFile;	
+	STRING szMsg;
+begin
+
+	//if lower and higher range equals "-1" then do not care about if AppManager is Installed at ALL.
+	//this feature is provided so when we want to skip/bypass these type of checks.. back door
+	if ( ( gszMaintVersionLowerRange = SKIP_VERSION ) && ( gszMaintVersionHigherRange = SKIP_VERSION ) )then
+		bRc = TRUE;
+		goto GoToOut;
+	endif;
+
+	bRc = FALSE;
+	
+	nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+	if (nResult < 0 ) then //"Unable to read registry" 					
+		NQUtilAbort(NQERR_ERR_REG);
+		goto GoToOut;
+	endif;	 			
+
+	//Check if AppManager is installed
+ 	if (RegDBKeyExist(REG_NQ_ROOT) < 0)  then
+   	 	//AM not installed
+   	 	NQUtilLogWrite("IsAM4Installed:AppManager 4.x or later not installed");
+   	 	NQUtilAbort(NQMSG_APPMGR_NOT_INSTALLED); 	
+ 		goto GoToOut;
+ 	endif;
+ 	
+	if (RegDBKeyExist(REG_NQ4_KEY) < 0)  then
+		// AM40not installed but some other netiq product installed installed
+   		NQUtilAbort("AppManager 4.x or later not installed");
+   		goto GoToOut;
+   	endif;
+   	
+   	if (RegDBGetKeyValueEx (REG_NQ4_KEY, "InstallPath", nvType, gsvInstallPath, nvSize)< 0) then
+   		NQUtilAbort("AppManager 4.x or later installpath not found");   		
+   		goto GoToOut;
+   	endif;
+   	
+   	if (RegDBGetKeyValueEx (REG_NQCMN_KEY, "InstallPath", nvType, gsvCommonPath, nvSize)< 0) then
+   		NQUtilAbort("AppManager 4.x or later Common Install not found");   	
+   		goto GoToOut;	
+   	endif;
+   	
+   	NQUtilLogWrite("IsAM4Installed: AppManager 4.x or later installed in " + gsvInstallPath);
+   	
+   	//Checking and setting MC version info and flags   	
+	if (RegDBGetKeyValueEx (REG_NQ4_KEY, "NetIQmc.exe", nvType, gszMCVersion, nvSize)< 0) then
+		bMCFlag = FALSE;
+	else
+		NQUtilLogWrite("IsAM4Installed: AppManager 4.x or later MC installed in " + gsvInstallPath);
+		bMCFlag = TRUE;
+	endif;
+
+   	//Checking and setting QDB version info and flags   	
+	if (RegDBGetKeyValueEx (REG_NQ4_KEY, "Repository", nvType, gszQDBRepositoryVersion, nvSize)< 0) then
+		bQDBFlag = FALSE;
+	else
+	   NQUtilLogWrite("IsAM4Installed: AppManager 4.x or later QDB installed in " + gsvInstallPath);
+		bQDBFlag = TRUE;
+	endif;
+
+   	//Checking and setting Operator Console/UI version info and flags   	
+	if (RegDBGetKeyValueEx (REG_NQ4_KEY, "NetIQ.exe", nvType, gszUIVersion, nvSize)< 0) then
+		bUIFlag = FALSE;
+	else
+	   NQUtilLogWrite("IsAM4Installed: AppManager 4.x or later Operator Console installed in " + gsvInstallPath);
+		bUIFlag = TRUE;
+	endif;
+
+   	//Checking and setting Managed Server version info and flags   	
+	if (RegDBGetKeyValueEx (REG_NQ4_KEY, "NetIQms.exe", nvType, gszMSVersion, nvSize)< 0) then
+		bMSFlag = FALSE;
+	else
+	   NQUtilLogWrite("IsAM4Installed: AppManager 4.x or later Managed Server installed in " + gsvInstallPath);
+		bMSFlag = TRUE;
+	endif;
+		
+   	//Checking and setting Web Operator Console version info and flags
+   	//NOTES ON STYLE CHANGE:
+   	//To make this IF block less complex, POSITIVE conditions are checked, unlike others above.
+   	bWebFlag = FALSE;
+	if (RegDBKeyExist(REG_NQ4_WEB_KEY) = 1)  then
+		if (RegDBGetKeyValueEx (REG_NQ4_WEB_KEY, "InstallPath", nvType, gsvWebInstallPath, nvSize) = 0 ) then
+			if ( FindFile ( gsvWebInstallPath , "Login.asp" , svFoundFile ) = 0 ) then //first find the file needed for Login
+				if (RegDBGetKeyValueEx (REG_NQ4_KEY, "Netiqole.dll", nvType, gszWebVersion, nvSize) = 0) then //only then check Netiqole.dll version in reg.
+					NQUtilLogWrite("IsAM4Installed: AppManager 4.x or later Operator Web Console version " + gszWebVersion + " installed in " + gsvWebInstallPath);
+					bWebFlag = TRUE;				
+				endif;
+			endif;
+		endif;
+   	endif;
+
+	//if none of AppManager components are installed, no business installing Maintenance Installer..
+	//so it will abort. Else let it rip.
+	if ( !(bQDBFlag) && !(bMCFlag) && !(bUIFlag) && !(bMSFlag) && !(bWebFlag) ) then
+		NQUtilAbort(@ERR_NOAM);
+		goto GoToOut;
+	endif;		   		
+	
+	svSrcfile = SRCDIR ^ "COMPLIST.XML";
+	LongPathToQuote (svSrcfile, TRUE);
+	
+	//if lower and higher range equals "0" then do not care about AppManager's individual component checks..
+	//this feature is provided so when we want to skip/bypass these type of checks.. back door
+	if ( ( gszMaintVersionLowerRange = ZERO_VERSION ) && ( gszMaintVersionHigherRange = ZERO_VERSION ) )then
+		bRc = TRUE;
+		goto GoToOut;
+	endif;
+
+	//Check for installed QDB version against the lower and higher range specified in COMPLIST.XML file
+   	if ( bQDBFlag ) then
+		if ((NQCompareVersion(gszQDBRepositoryVersion, gszMaintVersionLowerRange)=0 || NQCompareVersion(gszQDBRepositoryVersion, gszMaintVersionLowerRange)=2)
+		   && (NQCompareVersion(gszMaintVersionHigherRange, gszQDBRepositoryVersion)=0) ) then
+		else
+			MsgAMNotMeetMinVersion (szMsg, @AM_REPOSITORY, gszMaintVersionLowerRange, gszMaintVersionHigherRange);
+			NQUtilAbort (szMsg);
+			goto GoToOut;
+		endif;
+	endif;
+
+	//Check for installed Managed Agent version against the lower and higher range specified in COMPLIST.XML file
+	if ( bMCFlag ) then
+		if ((NQCompareVersion(gszMCVersion, gszMaintVersionLowerRange)=0 || NQCompareVersion(gszMCVersion, gszMaintVersionLowerRange)=2)
+		   && (NQCompareVersion(gszMaintVersionHigherRange, gszMCVersion)=0) ) then
+		else
+			MsgAMNotMeetMinVersion (szMsg, @AM_MC, gszMaintVersionLowerRange, gszMaintVersionHigherRange);
+			NQUtilAbort (szMsg);
+			goto GoToOut;
+		endif;
+	endif;
+	
+	//Check for installed Operator Console/UI version against the lower and higher range specified in COMPLIST.XML file
+	if ( bUIFlag ) then
+		if ((NQCompareVersion(gszUIVersion, gszMaintVersionLowerRange)=0 || NQCompareVersion(gszUIVersion, gszMaintVersionLowerRange)=2)
+		   && (NQCompareVersion(gszMaintVersionHigherRange, gszUIVersion)=0) ) then
+		else
+			MsgAMNotMeetMinVersion (szMsg, @AM_CONSOLE, gszMaintVersionLowerRange, gszMaintVersionHigherRange);
+			NQUtilAbort (szMsg);
+			goto GoToOut;
+		endif;
+	endif;	
+
+	//Check for installed Managed Server version against the lower and higher range specified in COMPLIST.XML file
+	if ( bMSFlag ) then
+		if ((NQCompareVersion(gszMSVersion, gszMaintVersionLowerRange)=0 || NQCompareVersion(gszMSVersion, gszMaintVersionLowerRange)=2)
+		   && (NQCompareVersion(gszMaintVersionHigherRange, gszMSVersion)=0) ) then
+		else
+			MsgAMNotMeetMinVersion (szMsg, @AM_MS, gszMaintVersionLowerRange, gszMaintVersionHigherRange);
+			NQUtilAbort (szMsg);
+			goto GoToOut;
+		endif;
+	endif;		
+
+	//Check for installed Web Component version against the lower and higher range specified in COMPLIST.XML file
+	if ( bWebFlag ) then
+		if ((NQCompareVersion(gszWebVersion, gszMaintVersionLowerRange)=0 || NQCompareVersion(gszWebVersion, gszMaintVersionLowerRange)=2)
+		   && (NQCompareVersion(gszMaintVersionHigherRange, gszWebVersion)=0) ) then
+		else
+			MsgAMNotMeetMinVersion (szMsg, @AM_WEB, gszMaintVersionLowerRange, gszMaintVersionHigherRange);
+			NQUtilAbort (szMsg);
+			goto GoToOut;
+		endif;
+	endif;	
+
+
+bRc = TRUE;
+GoToOut:
+
+	return bRc;
+end;
+
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: InitMaintParam()
+//  Purpose: This function is used to initilaize the parameters for installation.
+//
+//  Input  : None
+//  Output : None
+//
+///////////////////////////////////////////////////////////////////////////////
+function InitMaintParam()
+NUMBER nResult;
+begin
+	nResult = 1;
+	bgSuccessInstall = FALSE;
+	gnNewCompFlag = 0;
+// SQLStuff
+	gsvISqlPath = "";
+	gsvSQLPath = "";	
+// Domino
+	gszDominoPath = "";
+// For identifing Cluster machine
+	gbIsCluster = FALSE;
+	gbIsMSCluster = FALSE;
+	gsvInstDllPath = SUPPORTDIR ^ NQINSTALL_DLL;
+	NQUtilGetHostName(gsvHostName);
+// For Cluster :
+	gszMSClusterPath = "";	
+	gszMCClusterPath = "";
+	gszKSClusterPath = "";
+// For QDB:
+	gnApplyQDBFix =FALSE;
+	gbQDBInfoFlag =FALSE;	
+	gbQDBFlag = 0;
+	//gbIsNode2 = FALSE;	
+// For RDB:
+	gbRDBInfoFlag = FALSE;
+	gnApplyRDBFix = FALSE;
+	gszRDB = "RDB";
+	gszRDBServer = gsvHostName;
+	gszCube = "RDB";	
+	
+	pStructCustomDialogData = &StructCustomDialogData;
+	StructCustomDialogData.nDialogNumber = 0;
+	
+	// Check for return and exit acc/
+	glistSummary = ListCreate(STRINGLIST);
+	if (glistSummary = -1) then		
+		return FALSE;
+	endif;
+	glistFileName = ListCreate(STRINGLIST);
+	if (glistFileName = -1) then		
+		return FALSE;
+	endif;
+	gListFixComp =  ListCreate(STRINGLIST);
+	if (gListFixComp = -1) then		
+		return FALSE;
+	endif;
+	gListFixPath =  ListCreate(STRINGLIST);		// By default
+	if (gListFixPath = -1) then		
+		return FALSE;
+	endif;
+	gListNewComp =  ListCreate(STRINGLIST);		
+	if (gListNewComp = -1) then		
+		return FALSE;
+	endif;
+	gListServiceGroup = ListCreate(STRINGLIST);		
+	if (gListServiceGroup = -1) then
+		return FALSE;
+	endif;
+	gListFixNewComp = ListCreate(STRINGLIST);		
+	if (gListFixNewComp= -1) then
+		return FALSE;
+	endif;
+	gListSummaryNewComp= ListCreate(STRINGLIST);		
+	if (gListSummaryNewComp = -1) then
+		return FALSE;
+	endif;	
+	if (InitInfoList() = FALSE) then
+		NQUtilAbort("Unable to create list");
+	endif;
+	return nResult;
+
+end;
+
+// Cleaning
+function CleenupLists()
+begin
+	ListDestroy (glistSummary);
+	ListDestroy (glistFileName);
+	ListDestroy (glistFixComp);
+	ListDestroy (gListNewComp);		
+	ListDestroy (gListServiceGroup);
+	gListServiceGroup = ListCreate(STRINGLIST);		
+	glistSummary = ListCreate(STRINGLIST);
+	glistFileName = ListCreate(STRINGLIST);
+	gListFixPath =  ListCreate(STRINGLIST);		
+	gListNewComp =  ListCreate(STRINGLIST);		
+end;
+
+///////////
+//	GetDominoPath : its a known issue with domino that an exe
+//				needs to be copied over to domino path
+///////////
+function GetDominoPath()
+STRING szKey, svPath;
+NUMBER nResult, nvType, nvSize;
+	STRING	szDominoPath5AndHigher, szDominoPath4AndLower, szValue;
+	BOOL	bKeysDetected, bPathOK;
+begin	
+/*	Per Yongjin Yan, this is what we should be looking for:
+	Please get the destination path from this first:
+	*	HKEY_LOCAL_MACHINE\\SOFTWARE\\Lotus\\Domino\\Path    (for Domino R5 and up)
+	If not, then check this for version 4
+	*	HKEY_LOCAL_MACHINE\\SOFTWARE\\Lotus\\Notes\\4.0\\Path  */
+	
+	szDominoPath5AndHigher = "SOFTWARE\\Lotus\\Domino";
+	szDominoPath4AndLower = "SOFTWARE\\Lotus\\Notes\\4.0";
+
+	szValue = "Path";
+	gszDominoPath = "";
+    nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+	
+	szKey = szDominoPath5AndHigher;	
+	nResult = RegDBKeyExist( szKey );
+	if( nResult < 0 )  then
+		NQUtilLogWrite("GetDominoPath: Setup failed to detect Lotus Domino Server >= 5 registry keys.");
+		szKey = szDominoPath4AndLower;	
+		nResult = RegDBKeyExist( szKey );	
+		if( nResult < 0 )  then
+			NQUtilLogWrite("GetDominoPath: Setup failed to detect Lotus Domino Server <= 4 registry keys.");
+			bKeysDetected = FALSE;
+		else
+			bKeysDetected = TRUE;
+    endif;
+	else
+		bKeysDetected = TRUE;		
+	endif;
+
+	if ( bKeysDetected ) then
+		nResult = RegDBGetKeyValueEx( szKey, szValue, nvType, svPath, nvSize);
+	    if ( nResult < 0 ) then
+    	  	NQUtilLogWrite("GetDominoPath: Lotus Domino Server is not properly installed");
+    	  	bPathOK = FALSE;
+		else
+		    if ( ExistsDir( svPath ) = NOTEXISTS )  then
+		      	NQUtilLogWrite("GetDominoPath: Lotus Domino Path " + svPath + " does not exist.");
+		      	bPathOK = FALSE;
+			else
+                            bPathOK = TRUE;
+                            gszDominoPath = svPath;
+	//ComponentSetTarget(MEDIA,"<domino>",svPath);   //set the script defined for domino nnetiq.exe
+				NQUtilLogWrite("GetDominoPath: Lotus Domino Path is " + svPath );
+			endif;
+	    endif;
+	else
+	   bPathOK = FALSE;
+	endif;
+
+	return bPathOK;
+	
+end;
+
+// isRegCompInstalled
+// Sply to be used for QDB and RDB for rest use file compare
+function isRegCompInstalled(svCompStr, svVersion)
+STRING szKey;
+NUMBER nvSize, nvType;
+begin
+	szKey = REG_NQ4_KEY;
+	if (RegDBGetKeyValueEx (szKey, svCompStr, nvType, svVersion , nvSize)<0) then
+		return FALSE;
+	endif;
+	return TRUE;
+end;
+
+// GetQDBName
+// To get the qdbdatabase name if it is installed
+// Note : there can be more than one QDB installed in more than one instance of SQL server
+//			so QDBname and SQL server name needs to be in an array
+//		and prompt user to select 1 qdb that he would like to apply maint to and use that
+/*
+	Look for NetIQ QDB key in registry
+		if not found then QDB not installed (set QDBFlag to -1 ie; not installed or not to be updated)
+	else
+	look for QDB names.
+	As you can have more than one QDB installed in the same machine and they can point to diff SQL servers,
+	get all the SQL server names found in the reg (from netiq\appmanager\4.0\qdb\
+	and then get qdb names from under each servername
+	if more then one qdb found then prompt for selecting or entering qdb name
+	and validate the QDB name selected and get SQL servername for the same
+	and set qdb flag to 1.
+	
+*/
+function GetQDBName()
+STRING szKey, svPath, szName, szDBKey, szDBKeyDevices;
+NUMBER nResult, nvType, nvSize;
+NUMBER nNumQDB, nNumServ, szQDBName;
+STRING svValue, szInfostring;
+STRING szTitle, szMsg, szField1, szField2, szField3;
+STRING szHPQDBName;
+LIST listResults, listDB, listTmp, listTotal, lstQDB;
+begin
+    nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+	listResults = ListCreate (STRINGLIST);	
+	listDB = ListCreate (STRINGLIST);		
+	listTotal= ListCreate (STRINGLIST);		
+	gbQDBInfoFlag = FALSE;
+	gnApplyQDBFix = 1;
+	NQUtilLogWrite("Begin GetQDBName");
+	// Default error message
+	// *** message needs to be changed,
+	Sprintf(szInfostring,NQMSG_COMP_NOT_INSTALLED_FMT,"Database Name");
+
+    szKey = "SOFTWARE\\NetIQ\\AppManager\\4.0\\QDB"; //"SOFTWARE\\NetIQ\\NetIQrp";
+    if (RegDBQueryKey (szKey, REGDB_KEYS, listResults) < 0 ) then
+    	// in Cluster is QDB is installed on the other node and not clustered or in this node
+    	//if cluster then see it regkey for qdb is found else prompt user to enter details
+/*    	if(gbIsCluster = TRUE) then //NQUtilSilent() = FALSE &&
+    		//check is sql machine
+    		nResult = IsSQLCluster();
+    		if (nResult != 0 ) then
+    			//gnApplyQDBFix = -1;
+    			NQUtilLogWrite("GetQDBName : SQL/QDB not installed ");
+    			goto RET_ERROR;
+    		endif;
+    		NQUtilLogWrite("GetQDBName: QDB might be installed. Get infor from user.");    	     		
+    		
+    		szMsg = "";
+    		szField1 = "Virtual Server Name (ServerName\InstanceName):";
+    		szField2 = "Repository Name :";
+    		//szField3 = "SA Password (leave blank for NT authentication":";
+			nResult = SdShowDlgEdit2 ("Repository Information", szMsg,
+							 szField1, szField2,
+							 gszRepositoryServerName, gszRepositoryDatabaseName);
+			if (nResult = BACK) then
+				goto OUT;
+			endif;
+			NQUtilLogWrite("GetQDBName : details obtained Server : "
+				+ gszRepositoryServerName + " QDB :" + gszRepositoryDatabaseName);
+			gbQDBInfoFlag = TRUE;			
+			goto RETURN_MAIN;
+    	endif;
+  */  	//gnApplyQDBFix = -1;
+    	NQUtilLogWrite("GetQDBName : SQL/QDB not installed ");
+    	gnApplyQDBFix = -1;
+    	goto OUT;
+    endif;
+
+    nNumServ= ListCount (listResults);
+    if (nNumServ < 0) then	
+    	NQUtilLogWrite("GetQDBName :QDB list is empty, Ignore QDB components ");	    	
+	    goto RET_ERROR;	
+	endif;
+	
+	nResult = ListGetFirstString (listResults, svValue);
+    while (nResult =0)
+    	szDBKey = szKey ^ svValue;
+        // Add QDB names to db list
+		listTmp = ListCreate (STRINGLIST);	
+    	nResult = RegDBQueryKey (szDBKey, REGDB_KEYS, listTmp);
+    	if (ListCount(listTmp) >0 ) then
+    		AddtoList(listDB, listTmp);
+    		//AddtoList(listTotal, listTmp);
+    		//ListAddString(listTotal, svValue + ":" + listTmp, AFTER);
+    		AddQDBNametoList(listTotal, svValue, listTmp, szHPQDBName );
+
+			szDBKeyDevices = szDBKey ^ szHPQDBName;
+			RegDBGetKeyValueEx (szDBKeyDevices, "Database Name", nvType, szHPQDBName, nvSize);
+
+    		NQUtilLogWrite("  Server: " + svValue );
+    		NQUtilLogWrite("Database: " + szHPQDBName );
+    	endif;
+    	ListDestroy (listTmp);		
+    	nResult = ListGetNextString (listResults, svValue);	    	
+    endwhile;
+
+    nNumQDB= ListCount (listDB);
+    if (nNumQDB =1) then    	
+		ListGetFirstString  (listDB, gszRepositoryDatabaseName);	
+		szDBKey = szKey ^ svValue^ gszRepositoryDatabaseName;
+		NQUtilLogWrite("db key" + szDBKey );  	
+		nResult = RegDBGetKeyValueEx (szDBKey, "SQL Server", nvType, gszRepositoryServerName, nvSize);
+		if (nResult < 0 ) then
+			NQUtilLogWrite("GetQDBName :Unable to get QDB Server Name :" + gszRepositoryServerName);	
+		else
+			NQUtilLogWrite("GetQDBName :QDB Server Name :" + gszRepositoryServerName);	
+		endif;				
+		gbQDBInfoFlag = TRUE;			
+		NQUtilLogWrite("GetQDBName :QDB DB Name :" + gszRepositoryDatabaseName);			
+		goto RETURN_MAIN;
+	endif;    	
+	if nNumQDB < 0 then // not possible as it should have a qdb name
+		NQUtilLogWrite("GetQDBName :Unable to get database name");
+		Sprintf(szInfostring,NQMSG_COMP_NOT_INSTALLED_FMT,"Database Name");
+		goto RET_ERROR;	    	
+	endif;
+	
+    if (nNumQDB > 1 ) then
+		//prompt user to select QDB name which he wants to run upgrade on
+    	//and check if the qdb is valid
+    	// add a list or combo to show todo later if time permits ***
+    	// *** Message to be modified and put into definatios
+    	/*
+retry :	szMsg= "Setup has detected multiple QDB database, Enter the active repository name:";    					
+		NQUtilLogWrite("Multiple QDB installed ");
+    	nResult = AskText(szMsg, gszRepositoryDatabaseName, svValue);
+    	
+    	if (nResult != NEXT)  then	return(nResult); endif;
+    		SdRemoveEndSpace( gszRepositoryDatabaseName );	
+    		// Compare it with the list of db and if not found error and go to retry    			
+    	*/
+    	if (NQUtilSilent ()	 = TRUE ) then
+			NQUtilLogWrite ("GetQDBName :use command line param" );
+			// gszQDBInfo - command lines
+			if (gszQDBInfo ="") then
+				gnApplyQDBFix = -1;
+				NQUtilLogWrite ("GetQDBName :Incorrect Commandline" + gszQDBInfo);			
+				goto OUT;
+			else
+				//NQUtilLogWrite ("GetQDBName :correct Commandline" + gszQDBInfo);			
+				//Parse QDB info to get server name, qdbname and sa password
+				lstQDB = ListCreate(STRINGLIST);
+				StrGetTokens (lstQDB, gszQDBInfo, ":");
+				/*
+				if (StrGetTokens (lstQDB, gszQDBInfo, ":")< 0) then 	
+					gnApplyQDBFix = -1;
+					NQUtilLogWrite ("GetQDBName :Incorrect Commandline" + gszQDBInfo);			
+				else
+				*/
+					nResult = ListGetFirstString(lstQDB,gszRepositoryServerName );	
+					if (gszRepositoryServerName="") then
+						gszRepositoryServerName=gsvHostName;
+					endif;
+					nResult = ListGetNextString(lstQDB, gszRepositoryDatabaseName);
+					if 	(gszRepositoryDatabaseName="") then			
+						gszRepositoryDatabaseName="QDB";
+					endif;
+					nResult = ListGetNextString(lstQDB, gszRepositorySaPassword);
+					gbQDBInfoFlag = TRUE;	  			
+				//endif;
+				ListDestroy(lstQDB);
+			endif;
+			
+		else
+
+			pStructCustomDialogData->szTitle = "Select Repository Name";
+			pStructCustomDialogData->szMsg = "Setup detected more than one repository. Select one repository to install. You'll need to rerun the Setup for additional repositories.";
+			pStructCustomDialogData->nDialogNumber = StructCustomDialogData.nDialogNumber + 1;
+
+			nResult = custom_SdShowListBoxDialog( pStructCustomDialogData, listTotal );
+
+    		        if (nResult = BACK) then
+    			        goto OUT;
+    		        endif;				
+
+    		        gbQDBInfoFlag = TRUE;
+    	endif;
+	endif;
+	goto RETURN_MAIN;
+		
+RET_ERROR:
+	NQUtilError(szInfostring);	
+	gnApplyQDBFix = -1;
+	goto OUT;
+	
+RETURN_MAIN:	
+	if (gbQDBInfoFlag = TRUE && (gsvISqlPath = "") ) then
+		ConvertDollarToBackSlash (gszRepositoryServerName);
+		NQUtilLogWrite("GetQDBName :ServerName name : " + gszRepositoryServerName);
+		nResult = GetSQLPath();			
+		//Check password
+		// check for flag
+		nResult =NQRepositoryParameters();
+		NQUtilLogWrite("GetQDBName SQL login " + gszSQLMode);
+		if ( nResult = BACK ) then
+			gbQDBInfoFlag = FALSE;
+			return BACK;
+		endif;
+	endif;
+	nResult = gbQDBInfoFlag;
+	
+OUT:
+	ListDestroy(listTotal);
+	ListDestroy (listResults);
+	ListDestroy (listDB);
+	NQUtilLogWrite("End GetQDBName " + gszRepositoryDatabaseName);
+	return nResult;
+end;
+
+
+// To add the contents of listin to listout
+function AddQDBNametoList(svlistOut, svValue,  svlistIn, szRtnQDBName)
+NUMBER nResult, nInCount, nCounter;
+STRING szStrVal;
+begin
+	nInCount = ListCount(svlistIn);
+	
+	for nCounter = 1 to nInCount
+		if (nCounter = 1) then
+			ListGetFirstString (svlistIn, szStrVal);
+		else
+			ListGetNextString (svlistIn, szStrVal);
+		endif;
+		ListAddString (svlistOut, svValue + " " + szStrVal, AFTER);		
+		szRtnQDBName = szStrVal;
+	endfor;
+end;
+
+//////////
+// To add the contents of listin to listout
+function AddtoList(svlistOut, svlistIn)
+NUMBER nResult, nInCount, nCounter;
+STRING szStrVal;
+begin
+	nInCount = ListCount(svlistIn);
+	
+	for nCounter = 1 to nInCount
+		if (nCounter = 1) then
+			ListGetFirstString (svlistIn, szStrVal);
+		else
+			ListGetNextString (svlistIn, szStrVal);
+		endif;
+		ListAddString (svlistOut, szStrVal, AFTER);		
+//		NQUtilLogWrite("AddtoList :" + szStrVal);
+	endfor;
+	// NQUtilLogWrite("AddtoList Complete");
+end;
+
+// GetSqlPath
+// get sql path, osqlpath , sql version and sql mode // svSqlPath, svISqlPath
+function GetSQLPath()
+    NUMBER nResult, nvType, nvSize,nLength;
+    STRING szKey,  szKeyName, szKey1, szKey_v, szKey2;
+    STRING svCmd, svPath, svPathTest,szServer;
+begin
+	//get szServer and szInstName from gszRepositoryServerName
+	nLength = StrFind (gszRepositoryServerName, "\\");
+	if (nLength >0 )then
+		StrSub (szServer, gszRepositoryServerName, 0, nLength); // *** verify
+		StrSub (gszInstName, gszRepositoryServerName, nLength + 1, StrLength(gszRepositoryServerName) -nLength ); // *** verify
+		gszQDBServiceName = "MSSQL$" + gszInstName;
+		NQUtilLogWrite("GetSQLPath: Server name : "+ szServer );
+		NQUtilLogWrite("GetSQLPath: Instance name : " + gszInstName);
+		NQUtilLogWrite("GetSQLPath: Service name : "+ gszQDBServiceName  );
+	else
+		// CRS: 20845 : if sql 7 and cluster then service name changes
+		// in which case the service name will be MSSQLServer$vname
+		gszQDBServiceName = "MSSQLServer";
+		szServer=gszRepositoryServerName;
+		NQUtilLogWrite("GetSQLPath: Server name : "+ gszRepositoryServerName );
+		NQUtilLogWrite("GetSQLPath: Service name : "+ gszQDBServiceName  );
+	endif;
+	
+    RegDBSetDefaultRoot( HKEY_LOCAL_MACHINE );
+    if(gszInstName != "") then //sql80 with instance
+  	  	szKey = "SOFTWARE\\Microsoft\\Microsoft SQL Server\\" + gszInstName + "\\Setup";
+ 	  	szKey1 = "SOFTWARE\\Microsoft\\Microsoft SQL Server\\80\\Tools\\ClientSetup";	
+  	  	szKey2 = "SOFTWARE\\Microsoft\\Microsoft SQL Server\\" + gszInstName + "\\MSSQLServer";  	//for LogonMode checking
+		gszSQLVersion = "80";
+	elseif(szServer = "" ||  szServer = gsvHostName) then
+	   	szKey = "SOFTWARE\\Microsoft\\MSSQLServer\\Setup";
+    	szKey2 = "SOFTWARE\\Microsoft\\MSSQLServer\\MSSQLServer";
+    	szKey_v = "SOFTWARE\\Microsoft\\MSSQLServer\\MSSQLServer\\CurrentVersion";
+    	if ( RegDBKeyExist( szKey_v ) != 1 ) then
+    		nResult=2;	 //no proper registry key is found
+    		goto out;
+    	endif;
+    	
+    	if(RegDBGetKeyValueEx( szKey_v, "CurrentVersion", nvType, gszSQLVersion, nvSize )!=0) then
+    		nResult=2;	//no proper registry key is found
+    		goto out;
+    	endif;
+				
+		if (gszSQLVersion >= "8.0"  ) then
+			gszSQLVersion = "80";
+			szKey1 = "SOFTWARE\\Microsoft\\Microsoft SQL Server\\80\\Tools\\ClientSetup";	//Local Sql80  	
+		else
+			if(RegDBGetKeyValueEx( szKey_v, "CSDVersion", nvType, gszSQLVersion, nvSize )!=0) then
+        		gszSQLVersion = "";
+            	nResult=1; // below sql7sp1
+            	goto out;
+            endif;
+
+        	//if(gszSQLVersion >= "7.00.699") then
+        	if (NQCompareVersion(gszSQLVersion, "7.00.699") =GREATER_THAN) then
+            	gszSQLVersion = "71";
+            	szKey1 = szKey; //Local Sql71 or clustered
+            	if (gbIsCluster =TRUE ) then
+            	   	gszQDBServiceName  =  "MSSQLServer$" + gszRepositoryServerName;
+            	   	goto Clust7;
+       /*     	szKey = "SOFTWARE\\Microsoft\\" + gszQDBServiceName + "\\Setup";
+    			szKey2 = "SOFTWARE\\Microsoft\\" + gszQDBServiceName + "\\"+ gszQDBServiceName;
+    			szKey_v = "SOFTWARE\\Microsoft\\" + gszQDBServiceName  + "\\" + gszQDBServiceName +"\\CurrentVersion";
+	   			NQUtilLogWrite("GetSQLPath: Service name : "+ gszQDBServiceName  );
+	   	*/		endif;
+            else	
+            	gszSQLVersion = "";
+            	nResult=1; // below sql7sp1
+            	goto out;
+            endif;
+
+        endif;
+
+    elseif(szServer != "" && szServer != gsvHostName) then
+Clust7: // 7 or 2000		
+    	szKey = "SOFTWARE\\Microsoft\\MSSQLServer$" + szServer + "\\Setup";
+	    if ( RegDBKeyExist( szKey ) = 1 ) then
+	    	gszQDBServiceName  =  "MSSQLServer$" + gszRepositoryServerName;
+	    	szKey1 = "SOFTWARE\\Microsoft\\MSSQLServer$" + szServer + "\\Setup";
+	    	szKey2 = "SOFTWARE\\Microsoft\\MSSQLServer$" + szServer + "\\MSSQLServer$"+szServer ;
+	 	    szKey_v = szKey2 + "\\CurrentVersion";
+	 	    //gszQDBServiceName  =  "MSSQLServer$" + gszRepositoryServerName;
+	 	    NQUtilLogWrite("GetSQLPath: Service name : "+ gszQDBServiceName  );
+	 	    if ( RegDBKeyExist( szKey_v ) = 1 ) then
+        		szKeyName = "CSDVersion";
+        		RegDBGetKeyValueEx( szKey_v, szKeyName, nvType, gszSQLVersion, nvSize );
+				//if(gszSQLVersion >= "7.00.699")then
+				if (NQCompareVersion(gszSQLVersion, "7.00.699") =GREATER_THAN) then
+            		gszSQLVersion = "71";
+            		szKey1 = szKey; //Local Sql71
+            	else
+            		gszSQLVersion = "";
+            		return(1); // below sql7sp1
+            	endif;
+        	endif;
+    	else
+    		szKey = "SOFTWARE\\Microsoft\\MSSQLServer\\Setup";
+ 	  		szKey1 = "SOFTWARE\\Microsoft\\Microsoft SQL Server\\80\\Tools\\ClientSetup";
+ 	  		szKey2 = "SOFTWARE\\Microsoft\\MSSQLServer\\MSSQLServer";
+ 	  		gszSQLVersion = "80"; 	  		
+    	endif;
+    endif;
+
+//get isql path
+    if ( RegDBKeyExist( szKey1 ) = 1 ) then
+        szKeyName = "SQLPath";
+        RegDBGetKeyValueEx( szKey1, szKeyName, nvType, svPath, nvSize );
+		NQUtilLogWrite("In GetSqlPath for isql path svPath = " + svPath);
+        nLength = StrLength(svPath);
+        if (nLength > 0) then
+        	if(szServer != "" && szServer != gsvHostName) then
+    			NQChangePathToUnc(svPath, szServer, gsvISqlPath);	
+    		else
+    			gsvISqlPath = svPath;
+            endif;
+            LongPathToShortPath(gsvISqlPath);
+            svCmd = gsvISqlPath ^ "binn" ^ ISQL;
+            if(Is(FILE_EXISTS,svCmd  ) = 1)then
+            	goto Next;
+            else            	
+            	return(3); //osql.exe is not found
+            endif;
+        else
+          return(4); //did not get sql path
+        endif;
+    else //Key doesn't exist
+        return(2); //SQL registry key is not found
+    endif;
+
+Next :
+// This path is reqd for nqsql.dll
+    if ( RegDBKeyExist( szKey ) = 1 ) then
+        szKeyName = "SQLPath";
+        RegDBGetKeyValueEx( szKey, szKeyName, nvType, svPath, nvSize );
+        nLength = StrLength(svPath);
+		NQUtilLogWrite("GetSQLPath: svPath = " + svPath);
+        if (nLength > 0) then
+        	if(szServer != "" && szServer != gsvHostName) then
+    			NQChangePathToUnc(svPath, szServer, svPathTest);
+    		else
+    			svPathTest = svPath;
+            endif;
+            LongPathToShortPath(svPathTest );
+            svCmd = svPathTest ^ "binn" ^ "sqlservr.exe"; //UNC in only used here for checking
+            if(Is(FILE_EXISTS,svCmd  ) = 1)then
+                gsvSQLPath = svPath ; //this path is used in QDBinstall and does not need UNC	
+            	goto Next2;
+            else
+            	return(5); //sqlservr.exe is not found
+            endif;
+        else
+          return(4); //did not get sql path
+        endif;
+	endif;
+//To get SQL mode
+Next2:
+	NQUtilLogWrite(szKey2);
+    if (RegDBKeyExist(szKey2) = 1) then
+        if(RegDBGetKeyValueEx(szKey2, "LoginMode", nvType, gszSQLMode, nvSize) = 0) then
+        	NQUtilLogWrite("Login Mode : " + gszSQLMode);
+			return(0);			
+		else
+			return(1);	//no proper registry key is found
+		endif;
+	else
+	   return(1); //no proper registry key is found
+   endif;
+
+nResult=0;
+out:
+	return nResult;
+end;
+
+// GetRDBInfo
+function GetRDBInfo()
+STRING szKey;
+NUMBER nvSize, nType;
+begin
+	gnApplyRDBFix = -1;
+	szKey = REG_RDB_KEY;
+	if (RegDBGetKeyValueEx (szKey, "RDBName", nType,gszRDB , nvSize)<0) then
+		NQUtilLogWrite("Error reading RDB name  " );
+		return FALSE;
+	endif;
+	if (RegDBGetKeyValueEx (szKey, "SQL Server", nType,gszRDBServer , nvSize)<0) then
+		NQUtilLogWrite("Error reading RDB Server name  " );
+		return FALSE;
+	endif;
+	if (RegDBGetKeyValueEx (szKey, "OLAPDBName", nType,gszCube , nvSize)<0) then
+		NQUtilLogWrite("Error reading RDB Cube name  " );
+		return FALSE;
+	endif;
+	NQUtilLogWrite("RDB cube name : " + gszCube);
+	NQUtilLogWrite("RDB name : " + gszRDB);
+	NQUtilLogWrite("RDB Server name : " + gszRDBServer);
+	gbRDBInfoFlag = TRUE;
+	gnApplyRDBFix = TRUE;
+	return TRUE;
+end;
+
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function:  ManageService(nAction,nService)
+//
+//  Purpose: This function is used to stop or start Appmanager services
+//           MC(NetIQccm, NetIQmc), and MS(NetIQms).
+//
+//  Input  : nAction -- Start or Stop.
+//			 svListService -- list of services to be stopped or started.
+//  Output : nResult
+//
+///////////////////////////////////////////////////////////////////////////////
+function ManageService(nAction,svListService)
+	NUMBER nResult, nIndex, nServiceCount;
+	STRING szService;
+begin
+	nResult=1;
+	nServiceCount =ListCount(svListService);
+	if( nServiceCount<= 0) then
+		goto RETURN_MAIN;
+	endif;
+	for nIndex = 1 to nServiceCount
+		if nIndex= 1 then
+			ListGetFirstString (svListService, szService);
+		else
+			ListGetNextString (svListService, szService);
+		endif;
+		switch(nAction)
+		case STOP:
+				if(NQUtilStopService(szService)< 0) goto RETURN_FAIL;
+		case START:
+			if(NQUtilStartService(szService)< 0) goto RETURN_FAIL;	
+		endswitch;
+	endfor;
+RETURN_MAIN:
+	return nResult;
+RETURN_FAIL:
+	nResult=-1;
+	NQUtilError("Failed to STOP or START AppManager Services!");			
+	return nResult;
+end;
+
+
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: NQRepositoryParameters()
+//
+//  Purpose: This function is used to retrieve the DB sa password
+//           by asking user. if QDB name is known
+//
+//  Input  :
+//  Output : gszRepositorySaPassword  (global variable)
+//
+///////////////////////////////////////////////////////////////////////////////
+function NQRepositoryParameters ()
+	NUMBER nResult;
+	BOOL bSaPassword;
+	NUMBER nYesNo, tmpSQLMode;
+	STRING szQDBISqlCmd,szService, szResult;
+begin
+//Disable(BACKBUTTON);
+// Check if the service is up or not before trying to connect
+StrToNum(tmpSQLMode, gszSQLMode);
+testService:
+
+NQUtilLogWrite("NQRepositoryParameters : " +gszQDBServiceName  + " " + gszSQLMode );
+/*
+if ( (( gbIsCluster ) &&
+	 ( NQOnlineClusterResourceA( gszQDBServiceName ) = 0 ) ) ||
+	 ( NQUtilDllServiceUp( gszQDBServiceName ) = 0 ) ) then
+	 nResult = nqOnlineClusterResourceA(gszQDBServiceName);
+	 NumToStr(szResult, nResult);
+	 NQUtilLogWrite("NQRepositoryParameters :res " +szResult );
+	// Service down Errorout and wait for them to bring it up
+	nYesNo = RetryAbort("Maintenance Installer", "SQL Server service is down. To Continue, Start the service and Click on Retry." );
+	if (nYesNo = FALSE)  then
+		NQUtilAbort(NQMSG_SETUP_INCOMPLETE);
+	endif;
+	/*
+	if (gbIsCluster = TRUE) then
+		nqOnlineClusterResourceA(gszQDBServiceName);
+	else	
+		NQUtilDllStartService(gszQDBServiceName);						
+	endif;
+	 * /
+	goto testService;
+endif;
+*/
+// try to connect
+szQDBISqlCmd = gsvISqlPath ^ "binn" ^ ISQL ;
+	if (gszSQLMode="1") then
+NTAuth:
+			szQDBISqlCmd = szQDBISqlCmd + " -E";
+			if (NQUtilDllCall(szQDBISqlCmd + " /S " +  gszRepositoryServerName
+							+ " /d \"" + gszRepositoryDatabaseName + "\"") != 0)  then;
+				//+ " /U sa /P " + gszRepositorySaPassword) != 0)  then;
+				/*nYesNo = AskYesNo("Unable to access repository, Would you like to continue with , YES);
+				if (nYesNo = NO)  then
+					NQUtilAbort(NQMSG_SETUP_INCOMPLETE);
+				endif;				
+				*/
+				NQUtilAbort("Setup is unable to login to Repository as NT user currently logged into this machine, please login as a different user and retry installation");
+				if (tmpSQLMode != 1) then
+					goto VerifyPwd;
+				endif;				
+				return FALSE;
+			endif;
+			tmpSQLMode =1;
+			gszSQLMode="1";
+	else			
+			 	
+	
+VerifyPwd :
+	NQUtilLogWrite("NQRepositoryParameters : Get SQL login details" +
+				szQDBISqlCmd + " /S " +  gszRepositoryServerName +
+			" /U sa /P ***" +
+			" /d \"" + gszRepositoryDatabaseName + "\"");
+	if (NQUtilDllCall(szQDBISqlCmd + " /S " +  gszRepositoryServerName +
+			" /U sa /P " +	gszRepositorySaPassword +
+			" /d \"" + gszRepositoryDatabaseName + "\"") != 0)  then
+		bSaPassword =FALSE;
+	else
+		bSaPassword =TRUE;
+	endif;	
+		
+	while (bSaPassword != TRUE)
+		//
+		// SQL Server is in
+//		nResult = AskText("Enter SA Password :", gszRepositorySaPassword, gszRepositorySaPassword);
+		// if silent mode then read iss file to get password
+		if (NQUtilSilent ()	 = TRUE ) then
+			// for now try using nt authentication
+			goto NTAuth;
+		endif;	
+
+		nResult = DLGGetSaPwd("QDB Info", "Enter Repository SQL Server's sa account password or select the check box to use NT Authentication ", gszRepositorySaPassword );
+		if (nResult = BACK)  then			
+			return(nResult);
+		endif;
+		//  verify sa password gszRepositoryDatabaseName
+		if (gszSQLMode="1") then
+			goto NTAuth;
+		else			
+			if (NQUtilDllCall(szQDBISqlCmd + " /S " +  gszRepositoryServerName +
+			" /U sa /P " +	gszRepositorySaPassword +
+			" /d \"" + gszRepositoryDatabaseName + "\"") != 0)  then
+				nYesNo = AskYesNo("Unable to connect to SQL Server. Would you like to retry?" , YES);
+				if (nYesNo = NO)  then
+					NQUtilAbort(NQMSG_SETUP_INCOMPLETE);
+				endif;
+			else
+				bSaPassword = TRUE;
+				return TRUE;
+			endif;
+		endif;
+	
+	endwhile;
+	endif;
+end;
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: RegisterCOMObj()
+//
+//  Purpose: This function registers COm Object, for a give component
+//  to modify it to work for all components just uncomment the comments and it should work
+//  Input  : Component name
+//  Output : None
+//  Return : return 0 if ok, return -1 if not ok.
+//
+///////////////////////////////////////////////////////////////////////////////
+function RegisterCOMObj(szComponent, szTgtPath)
+	STRING svCmdPath, svFileName;
+	STRING svArg1Path, svRes, svArgSwitches;
+	NUMBER nResult,nLstCnt,nIndex;
+	LIST slistTmp;
+begin	
+	nResult = TRUE;
+	//  register COM Object
+	//if (svFileName = "") then
+	/*
+	slistTmp= ListCreate(STRINGLIST);
+	nLstCnt = ListCount(gListFixComp);
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (gListFixComp, szComponent);
+		else
+			ListGetNextString (gListFixComp, szComponent);	 		
+		endif;
+	*/
+		Retrieve(szComponent);
+		//GetElementValue("Register_CoM", slistTmp );		
+		GetItemValue(glistRegisterCOM, slistTmp);		
+	
+	//endfor;
+	VarSave(SRCTARGETDIR);
+	if (ExistsDir (szTgtPath) !=0) then
+		TARGETDIR = gsvInstallPath; // *** assumption that all dlls are under
+	else
+		TARGETDIR = szTgtPath;
+	endif;
+	nLstCnt = ListCount(slistTmp);
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (slistTmp, svFileName);
+		else
+			ListGetNextString (slistTmp, svFileName);	 		
+		endif;	
+		if (StrFind(svFileName, ".dll") > 0 ) then//(svFileName % ".dll")  then // its a dll
+			svArg1Path = TARGETDIR ^ "bin" ^ svFileName;
+			//bRegAsm_Flag = IsTagSet('RegAsm_Flag', glistRegAsmFlag, szComponent);
+			NumToStr(svRes, gbRegAsm_Flag);
+			NQUtilLogWrite ("START=======================================================================");
+			if (gbRegAsm_Flag) then
+				if !( gbOSXPDotNet ) goto JumpHere;  //if this is not DOTNET server do not register dlls
+				getSetFrameWorkInstalledPath( svCmdPath );
+				svArgSwitches = " /silent /codebase ";
+			else
+				svCmdPath = SUPPORTDIR ^ "regsvr32.exe";
+				svArgSwitches = " /s ";
+			endif;
+			LongPathToQuote (svCmdPath, TRUE);
+			LongPathToQuote (svArg1Path, TRUE);
+			NQUtilLogWrite ("Register " + svArg1Path);
+			NQUtilSdShowMsg("registering " + svFileName, TRUE);			
+			if (gbRegAsm_Flag) then
+				nResult = NQUtilDllCall(svCmdPath + svArgSwitches + svArg1Path );
+			else
+				nResult = NQUtilDllCall(svCmdPath + " " + svArg1Path + svArgSwitches );
+			endif;
+			NumToStr(svRes, nResult);
+			if (gbRegAsm_Flag) then
+				NQUtilLogWrite (svCmdPath + " " + svArg1Path + svArgSwitches + " RetCode: " +svRes) ;
+			else
+				NQUtilLogWrite (svCmdPath + svArgSwitches + svArg1Path + " RetCode: " +svRes) ;
+			endif;
+			NQUtilLogWrite ("END=======================================================================");
+		else//if (StrFind(svFileName, ".exe") < 0 ) then // its exe
+			// to reg a COM exe run exename /regserver
+			svCmdPath = TARGETDIR ^ "bin" ^ svFileName;	
+			LongPathToQuote(svCmdPath, TRUE);			
+			NQUtilLogWrite ("Register " + svCmdPath);
+			NQUtilSdShowMsg("registering " + svFileName, TRUE);						
+			svArgSwitches = "/regserver";
+			nResult = NQUtilDllCall(svCmdPath + " " + svArgSwitches);	
+			NumToStr(svRes, nResult);
+			NQUtilLogWrite (svCmdPath + " " + svArgSwitches + " RetCode: " +svRes) ;
+		endif;		
+JumpHere:
+		nResult = (nResult = 0);
+		NQUtilSdShowMsg("", FALSE);		
+		
+	endfor;
+	ListDestroy(slistTmp);
+	VarRestore(SRCTARGETDIR);
+	return nResult;
+end;
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: KillExe()
+//
+//  Purpose: This function Kill exe, i.e. MOs
+//
+//  Input  : None
+//  Output : None
+//  Return : return 0 if ok, return -1 if not ok.
+//
+///////////////////////////////////////////////////////////////////////////////
+function KillExe()
+	STRING svCmdPath, szComponent;
+	STRING svArg1Path, svFileName;
+	NUMBER nResult,nLstCnt,nIndex;	
+	LIST   slistTmp, slistTmp1;
+	STRING  szTitle, szMsg;
+begin
+	nResult=0;
+	szTitle = "Stopping Process List";
+	szMsg = "Check and Stop the following processes :";	
+	//  register COM Object
+	//if (svFileName = "") then
+	slistTmp= ListCreate(STRINGLIST);
+	slistTmp1= ListCreate(STRINGLIST);
+	nLstCnt = ListCount(gListFixComp);
+	if (nLstCnt <=0) then
+		return NEXT;
+	endif;
+	// eng107848 give a generic message to stop all AM apps before proceeding
+	if(NQUtilSilent() = FALSE) then	
+    	if (AskYesNo("Before you proceed, be sure to close all AppManager Console Applications. Proceed with installation?", YES) = NO) then
+    		return BACK;
+    	endif;
+    endif;
+	
+    // OK, they had their chance to follow directions.  If there are still
+    // programs running that will cause the install to file, kill them now...
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (gListFixComp, szComponent);
+		else
+			ListGetNextString (gListFixComp, szComponent);	 		
+		endif;
+	
+		Retrieve(szComponent);
+		GetItemValue(glistKillEXEs, slistTmp);	
+		//GetElementValue("Kill_EXEs", slistTmp);	
+		AddtoList(slistTmp1, slistTmp);
+	endfor;
+	nLstCnt = ListCount(slistTmp1);
+	//Kill.exe is limited to W2K.
+    // There is an open issue re: this, and it will need to be fixed...
+	svCmdPath = SUPPORTDIR ^ "kill.exe";	
+	LongPathToQuote(svCmdPath, TRUE);
+	LongPathToQuote(svArg1Path, TRUE);
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (slistTmp1, svFileName);
+		else
+			ListGetNextString (slistTmp1, svFileName);	 		
+		endif;	
+		
+		// check if process exist
+		if (NQUtilDllIsProcessRunning(svFileName)) then	
+			NQUtilSdShowMsg("Closing " + svFileName, TRUE);
+			nResult = NQUtilDllCall(svCmdPath + " -f "+ svFileName);
+			NQUtilSdShowMsg("", FALSE);
+			NQUtilLogWrite ("Issued kill for running pgm " + svFileName);
+		else
+			NQUtilLogWrite (svFileName + " is not running, doesn't need to be forced close.");
+	    endif;
+	endfor;
+	
+	//if (nLstCnt > 0 )then
+	//	nResult = SdShowInfoList(szTitle,szMsg,slistTmp1);
+	//endif;
+	
+	ListDestroy(slistTmp);
+	ListDestroy(slistTmp1);
+	//return nResult;
+
+    return NEXT;
+end;
+
+	
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: UpdateRegistry()
+//
+//  Purpose: This function updates the registry Name-Values.
+//
+//  Input  : None
+//  Output : None
+//  Return : None
+//
+///////////////////////////////////////////////////////////////////////////////
+function UpdateRegistry()
+	STRING svCmdPath, szComponent;
+	STRING svArg1Path, svFileName, szVer;
+	NUMBER nResult,nLstCnt,nIndex, nLstCnt1, nIndex1;	
+	LIST   slistTmp;
+begin
+	slistTmp= ListCreate(STRINGLIST);
+	nLstCnt = ListCount(gListFixComp);
+	
+	nResult = NQUtilRegisterFileVersion ("Maintenance", gszMaintVersion);
+	
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (gListFixComp, szComponent);
+		else
+			ListGetNextString (gListFixComp, szComponent);	 		
+		endif;	
+		Retrieve(szComponent);
+		ListDestroy(slistTmp);
+		slistTmp = ListCreate(STRINGLIST);
+		GetItemValue(glistRegistryVersionInfo, slistTmp);				
+		//GetElementValue("Registry_Version_Info", slistTmp);	
+			
+		nLstCnt1 = ListCount(slistTmp);
+		for nIndex1 = 1 to nLstCnt1
+			if (nIndex1 = 1) then
+				ListGetFirstString (slistTmp, svFileName);
+			else
+				ListGetNextString (slistTmp, svFileName);	 		
+			endif;	
+					
+			NQUtilSdShowMsg("Updating registery for " + svFileName, TRUE);
+			//VerGetFileVersion (szFileName, szVer);
+			// **** uses XML version Please verify with  complist.xml
+			if (svFileName="Repository"  ) then
+				szVer = gszQDBVersion;
+			elseif (svFileName= "Report Repository") then
+				szVer = gszRDBVersion;
+			else
+				nResult = GetFileVersion(szComponent, svFileName, szVer);
+				if (nResult = FALSE) then
+					NQUtilLogWrite ("Could not find the version info via GetFileVersion( " + szComponent + ", " + svFileName + ", " + szVer + " )");
+					goto ERR;
+				else
+					NQUtilLogWrite ("Component: " + szComponent + " \t" + "File Name: " + svFileName + "\t" + "File Version: " + szVer );
+				endif;
+			endif;
+			
+			NQUtilLogWrite ("Version updated in registry for " + svFileName + " " + szVer);
+			nResult = NQUtilRegisterFileVersion (svFileName, szVer);
+			if (nResult < 0) then
+ERR:				NQUtilError ("Unable to update information in the registry for " + svFileName + " file with version number: " + szVer );
+			endif;			
+			if (( svFileName = "Repository" && gbQDBFlag = 1)
+					|| svFileName= "netiqms.exe")  then
+				UpdateClusterNodeRegistry(svFileName,szVer );
+			endif;
+			NQUtilSdShowMsg("", FALSE);				
+		endfor;
+	endfor;
+	
+	ListDestroy(slistTmp);
+	return nResult;	 		
+end;
+
+///
+// To get Clustered MS installed Path
+function GetClusterMSPath()
+   STRING szKey, svValue;
+   NUMBER nvType, nvSize;
+begin
+	
+	RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+    szKey = "\\System\\CurrentControlset\\Services\\NetIQms";
+    if (RegDBGetKeyValueEx(szKey, "ImagePath", nvType, svValue, nvSize) < 0)  then
+    	NQUtilLogWrite("GetClusterMSPath: unable to read " + szKey + " MSPath not found " );
+        return(FALSE);
+    else
+    	if (StrFind (svValue, "\"") >=0) then
+    		StrSub (svValue, svValue, 1, StrLength(svValue)-2);
+    	endif;
+    	ParsePath (gszMSClusterPath, svValue, PATH);
+    	/*StrSub (gszMSClusterPath, svValue, 0, StrLength(svValue) - StrLength("netiqms.exe") );
+    	*/
+    	NQUtilLogWrite("MS path " + gszMSClusterPath);
+    	return(TRUE);
+    endif;
+
+end;
+
+//GetClusterMCPath
+// To get the path where netiqmc is installed
+
+function GetClusterMCPath()
+   STRING szKey, svValue;
+   NUMBER nvType, nvSize;
+begin
+	
+	RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+    szKey = "\\System\\CurrentControlset\\Services\\NetIQmc";
+    if (RegDBGetKeyValueEx(szKey, "ImagePath", nvType, svValue, nvSize) < 0)  then
+        return(FALSE);
+    else
+    	//StrSub (gszMCClusterPath, svValue, 0, StrLength(svValue) - StrLength("netiqmc.exe") );
+    	if (StrFind (svValue, "\"") >=0) then
+    		StrSub (svValue, svValue, 1, StrLength(svValue)-2);
+    	endif;
+    	ParsePath (gszMCClusterPath, svValue, PATH);
+    	//MessageBox(gszMCClusterPath, INFORMATION);
+    	return(TRUE);
+    endif;
+
+end;
+
+
+// To get the path where Ks are checked in/out from during installation
+function GetClusterKSPath()
+   STRING szKSPath, svValue, svResult;
+   NUMBER nResult, nvSize;
+begin
+/*
+	if (gszMSClusterPath != "") then
+		nResult = StrSub(szKSPath, gszMSClusterPath, 0, StrLength(gszMSClusterPath) - StrLength("bin\\"));
+		gszKSClusterPath = szKSPath; //+ "\\qdb";		
+	else
+		//nResult = GetInstallPath();
+		NQUtilLogWrite("GetClusterKSPath: MSPath not found " );
+		gszKSClusterPath = gsvInstallPath; //+ "\\qdb";
+	endif;
+	*/
+	gszKSClusterPath = gsvInstallPath;
+	if (FindFile(gszKSClusterPath ^ "QDB", "*.*", svResult) < 0) then
+		NQUtilLogWrite("GetClusterKSPath: Find QDB path in MC path" + gszMCClusterPath);
+		nResult = StrSub(szKSPath, gszMCClusterPath, 0, StrLength(gszMCClusterPath) - StrLength("bin\\"));
+		gszKSClusterPath = szKSPath; //+ "\\qdb";
+		NQUtilLogWrite("QDBPath " + gszKSClusterPath);
+/*		if (FindFile(gszKSClusterPath+ "\\QDB", "*.*", svResult) < 0) then
+			NQUtilLogWrite("QDB path not found in MC Path.ask user for if not silent" + svResult);
+retry :		
+			if (NQUtilSilent() = TRUE) then
+				return TRUE; // use mc path irrespective
+			endif;
+			AskPath("Unable to find installed QDB path. Please enter the QDB path ", gszKSClusterPath,gszKSClusterPath );
+			if (ExistsDir (gszKSClusterPath)!=0 ) then
+				goto retry;
+			endif;			
+		endif;
+		*/
+	endif;
+	//MessageBox ("gszKSClusterPath " + gszKSClusterPath, INFORMATION);
+end;
+/*
+//CompareAndMove
+// In case of cluster : after the files are moved to TARGETDIR
+//	use this to move to shared/netiq path
+function CompareAndMove()
+STRING szRightPath;
+STRING szSRC, szTarget, szMessage;
+NUMBER nResult, nOp;
+begin
+	nResult = 0;
+	nOp = COMP_NORMAL;
+	szSRC = SRCDIR;
+	szTarget = TARGETDIR;
+	if( StrCompare(szSRC,"") = 0 || StrCompare(szTarget, "") = 0) then
+		NQUtilMessage("Scource : " + szSRC+ " to destination : " + szTarget, INFORMATION);
+		return -1;
+	endif;
+	if (StrCompare(szSRC,szTarget) != 0) then	
+		nResult = XCopyFile(gszFileName,"", nOp);
+		if nResult = 0 then
+			TARGETDIR = SRCDIR;
+	//		MessageBox ("Delete from " + TARGETDIR, INFORMATION);
+			DeleteFile (gszFileName);
+		else
+			szMessage = "Unable to copy file " + gszFileName + " from " +szSRC +  " to " + szTarget + ".";
+			NQUtilMessage (szMessage, INFORMATION);
+		endif;
+		//VarRestore(SRCTARGETDIR );
+	endif;
+	return nResult;
+end;
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: GetFileName(svFullFileName) ( similar to CovertFileName)
+//
+//  Purpose: This function converts file name from IS FileGroup path to the
+//           installled TargetDIR path
+//
+//  Input  : svFullFileName as in FileGroup
+//  Output : gsvStrPath a global, as in TargetDIR
+//  Return : return 0 if ok, return -1 if not ok.
+//
+///////////////////////////////////////////////////////////////////////////////
+function GetFileName(svFullFileName)
+   LIST   listID;
+   STRING szString, szDelimiterSet, svString, svResult, szPath;
+   STRING szTitle, szMsg;
+   NUMBER nResult;
+begin
+  // Set necessary variables.
+   listID         = ListCreate(STRINGLIST);
+   szDelimiterSet = "\\";
+
+  if (StrGetTokens(listID, svFullFileName, szDelimiterSet) < 0) then
+   	  NQMessageBox("StrGetTokens failed.", SEVERE);
+   endif;
+
+   nResult=ListGetFirstString(listID,svString);
+   while(nResult!=END_OF_LIST)
+   	nResult=ListGetNextString(listID,svString);
+   	if(nResult!=END_OF_LIST) then
+  //		MessageBox ("Get File Name " + svString, INFORMATION);
+   		gszFileName = svString;
+   	endif;  	
+   endwhile;
+
+  // Destroy the list.
+   ListDestroy(listID);
+
+end;
+*/
+// Funtion FindMSOwner()
+// Purpose : Fine if ms component is true and cluster is true then
+//			find if MS is on cluster
+// 			if so then find if this node is the owner of MS
+//			if not then ask user to change owner
+	
+//gbIsMSCluster
+function FindMSOwner()
+NUMBER nResult;
+STRING svResult;
+begin
+	nResult = -1;
+	
+	//if (gbInCompMS = TRUE && NEW_COMP_MS = TRUE && gbIsCluster = TRUE) then
+		// If ms on cluster  nqMSOnClusterEx
+			//if (AskYesNo("Is Management Server installed on the Cluster?", NO) = YES) then
+			// this Doesn't seem to work right
+			//if (nqResourceOnClusterExA("netiqms") = 1) then
+			if ( GetClusterMSPath() = TRUE) then
+					while (FindFile(gszMSClusterPath, "netiqms.exe", svResult)<0)
+
+					if (NQUtilSilent ()	 = TRUE ) then
+						NQUtilLogWrite("Management Server is not owned by the current node. " +
+						" MS will not be updated");
+						gbIsMSCluster =FALSE ;
+						return FALSE;
+					endif;
+					if (AskYesNo("Management Server is not owned by the current node. " +
+						" Use Cluster Admin to MoveOver management server to this node and click Yes to Continue", YES) = NO) then
+						return nResult;
+					endif;
+			  endwhile;
+				gbIsMSCluster = TRUE;
+				NQUtilLogWrite("MS may or may not be on cluster but setup can find ms exe" );
+				nResult = 0;				
+			else
+			    gbIsMSCluster =FALSE ;		
+			    NQUtilLogWrite("MS not installed" );
+				 nResult = 0;				
+			endif;
+	
+	//else
+	//	nResult = 0;
+	//endif;
+	return nResult;
+end;
+
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: UpdateRemoteRegistry()
+//
+//  Purpose: This function updates the registry Name-Values on the remote machine.
+//			In case of Cluster active ms and qdb, this updates registry on the other nodes.
+//
+//  Input  : None
+//  Output : None
+//  Return : None
+// updates ms or repository key in all node if they are clustered and found
+///////////////////////////////////////////////////////////////////////////////
+function UpdateRemoteRegistry(szKey1, szStrName, szValue, nvValueType, nSize)
+NUMBER nResult, nvType, nvSize, nvValue, nReserved, nError, nNodes;
+STRING szName, szNodeName, svString, szVal, szTemp, szKey;
+LIST slNodes, slNodeNames;
+begin
+	nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+	//Check Registry key Cluster
+	szKey = REGISTRY_CLUSTERKEY;
+	slNodes = ListCreate(STRINGLIST);
+	slNodeNames = ListCreate(STRINGLIST);
+	nNodes=0;
+	nReserved= 0;
+	
+	if (szKey1 = "") then
+		szKey1 = REG_NQ4_KEY; // "SOFTWARE\\" + @COMPANY_NAME + "\\AppManager"
+		nvValueType = REGDB_STRING;
+	endif;
+	//NQUtilLogWrite("UpdateRemoteRegistry");
+	if(RegDBKeyExist(szKey) < 0)  then
+		nResult = -1;
+	else
+		nResult = RegDBQueryKey(szKey, REGDB_KEYS, slNodes);
+		nResult = ListGetFirstString (slNodes, svString);
+		while(nResult != END_OF_LIST)		
+			szKey =  REGISTRY_CLUSTERKEY + "\\" + svString;
+			nError = RegDBGetKeyValueEx (szKey, "NodeName", nvType, szNodeName, nvSize);
+			//MessageBox ("Nodename : " + szNodeName, INFORMATION);
+			ListAddString(slNodeNames,szNodeName ,AFTER);
+   			nResult=ListGetNextString(slNodes,svString);	  	
+   			nNodes = nNodes+ 1;
+   		endwhile;	
+	endif;
+	
+	nResult = ListGetFirstString (slNodeNames, szNodeName);
+	while (nResult != END_OF_LIST)
+		NQUtilLogWrite("UpdateClusterNodeRegistry: update registry for " + szNodeName);
+			
+ 		nError = RegDBConnectRegistry (szNodeName, REGISTRY_ROOTKEY, nReserved);
+ 		nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+   		if nError < 0 then
+ 			NQUtilError ("Failed to connect to node " + szNodeName);
+   		else
+   			NQUtilLogWrite("value : " +szKey1+ szStrName+ szValue);
+   			//if (RegDBGetKeyValueEx (szKey, szStrName, nvType, szTemp, nvSize)= 0) then
+   					nError = RegDBSetKeyValueEx (szKey1, szStrName, nvValueType, szValue, nSize);
+				if nError < 0 then
+					NQUtilError ("UpdateClusterNodeRegistry: Unable to update registry in " + szNodeName);
+				endif;	
+			//endif;
+		endif;
+		nError = RegDBDisConnectRegistry (nReserved);
+	nResult=ListGetNextString(slNodeNames,szNodeName );	  	
+  	endwhile;
+	ListDestroy(slNodes);
+	ListDestroy(slNodeNames);
+end;
+
+function UpdateClusterNodeRegistry(svFileName, svVer)
+NUMBER nResult, nvType, nvSize, nvValue, nReserved, nError, nNodes;
+STRING szKey, szName, szNodeName, svString, szVal, szTemp;
+LIST slNodes, slNodeNames;
+begin
+	UpdateRemoteRegistry("", svFileName, svVer, REGDB_STRING, -1);
+	
+/*
+	nResult = RegDBSetDefaultRoot(REGISTRY_ROOTKEY);
+	//Check Registry key Cluster
+	szKey = REGISTRY_CLUSTERKEY;
+	slNodes = ListCreate(STRINGLIST);
+	slNodeNames = ListCreate(STRINGLIST);
+	nNodes=0;
+	nReserved= 0;
+	
+	if(RegDBKeyExist(szKey) < 0)  then
+		nResult = -1;
+	else
+		nResult = RegDBQueryKey(szKey, REGDB_KEYS, slNodes);
+		nResult = ListGetFirstString (slNodes, svString);
+		while(nResult != END_OF_LIST)		
+			szKey =  REGISTRY_CLUSTERKEY + "\\" + svString;
+			nError = RegDBGetKeyValueEx (szKey, "NodeName", nvType, szNodeName, nvSize);
+			//MessageBox ("Nodename : " + szNodeName, INFORMATION);
+			ListAddString(slNodeNames,szNodeName ,AFTER);
+   			nResult=ListGetNextString(slNodes,svString);	  	
+   			nNodes = nNodes+ 1;
+   		endwhile;	
+	endif;
+	
+	szKey = REG_NQ4_KEY; // "SOFTWARE\\" + @COMPANY_NAME + "\\AppManager";
+	nResult = ListGetFirstString (slNodeNames, szNodeName);
+	while (nResult != END_OF_LIST)
+		NQUtilLogWrite("UpdateClusterNodeRegistry: update registry for " + szNodeName);
+			
+ 		nError = RegDBConnectRegistry (szNodeName, REGISTRY_ROOTKEY, nReserved);
+   		if nError < 0 then
+ 			NQUtilError ("Failed to connect to node " + szNodeName);
+   		else
+   			if (RegDBGetKeyValueEx (szKey, svFileName, nvType, szTemp, nvSize)= 0) then
+				nError = RegDBSetKeyValueEx (szKey, svFileName, REGDB_STRING, svVer, -1);
+				if nError < 0 then
+					NQUtilError ("UpdateClusterNodeRegistry: Unable to update registry in " + szNodeName);
+				endif;		
+			endif;
+		endif;
+		nError = RegDBDisConnectRegistry (nReserved);
+	nResult=ListGetNextString(slNodeNames,szNodeName );	  	
+  	endwhile;
+	ListDestroy(slNodes);
+	ListDestroy(slNodeNames);
+	*/
+end;
+
+
+// isFixApplicable
+// To make a list of all applicable components their file list and version comparison
+//	and including them for install
+function isFixApplicable(nvCompNum, svCompName)
+LIST slistFG;
+STRING szFileGroup, szFileName, szTarget, sztmpStr, szEngComp;
+NUMBER nCount, nIndex, nType,nSize;
+begin
+	// look into glistFileName list and read each file name
+	//for each file get the filegroup name and path for the targetfile.
+	//and compare versions and add to SummaryList details on updation applicable or not
+	//Component name
+	// get path for the components
+	slistFG = ListCreate (STRINGLIST);
+	Retrieve(svCompName);
+	GetItemValue(glistFileGroups, slistFG);
+	if (ListCount(slistFG ) < 0) then
+		NQUtilLogWrite("Unable to find file for File Group " );									
+		goto next;	
+	endif;
+	
+	GetElementValue(glistComponentNameEng, szEngComp);
+	szTarget = gsvInstallPath;
+	
+	if (SetTargetPath(szTarget, svCompName) = FALSE) then
+		goto next; // ***
+	endif;
+	/*
+	if (gbIsCluster =TRUE) then				
+		//if ms, qdb or rdb then get ms path				
+		if ((IsTagSet('QDB_Flag', glistQDBFlag, svCompName))
+				|| (IsTagSet('MS_Path', glistMSFlag, svCompName)) ) then
+				szTarget = gszKSClusterPath;
+		endif;				
+	endif;
+	//
+	// *** do same for orac
+	
+	if ( IsTagSet('Domino_Flag', glistDominoFlag, svCompName)) then
+		if (gszDominoPath = "" ) then
+			 //|| IsTagSet('Oracle_Flag')) then
+		 	goto next;
+		else
+			szTarget = "";
+		endif;
+	endif;
+	*/
+	// gnApplyRDBFix > 0 as if there is an rdb sql fix then both should be fixed or none
+	//RDB_Target
+	if (IsTagSet('RDB_Target', glistRDBTarget, svCompName) && gnApplyRDBFix >0) then //(IsTagSet('RDB_Flag') && gnApplyRDBFix)  then
+		if (RegDBGetKeyValueEx ("SOFTWARE\\NetIQ\\AnalysisCenter", "InstallPath", nType, szTarget, nSize)< 0) then
+			NQUtilLogWrite(" RDB path not found, ignore all rdb components");
+			gnApplyRDBFix = -1;
+			goto next;
+		endif;		
+	endif;				
+	
+	if (IsTagSet('QDB_Flag', glistQDBFlag, svCompName)
+		|| IsTagSet('RDB_Flag', glistRDBFlag, svCompName))  then
+		if ((IsTagSet('QDB_Flag', glistQDBFlag, svCompName)&& gnApplyQDBFix >0)
+			|| (IsTagSet('RDB_Flag', glistRDBFlag, svCompName)&& gnApplyRDBFix >0) )then					
+		// Add to summary list and fix list
+		// added to summarylist filewise
+			ListAddString(glistSummary, "", AFTER);
+			ListAddString(glistSummary, svCompName, AFTER);
+			ListAddString(glistSummary, CHR_BULLET + TAB + "Version checking not required.", AFTER);
+			ListAddString(glistSummary, CHR_BULLET + TAB + "Display name: " + szEngComp, AFTER );
+			ListAddString(glistSummary, CHR_BULLET + TAB + "Selected for installation " , AFTER);	
+			
+			ListAddString(gListFixComp, svCompName, AFTER);			
+		else
+			ListAddString(glistSummary, "", AFTER);		
+			ListAddString(glistSummary, svCompName, AFTER);		
+			ListAddString(glistSummary, CHR_BULLET + TAB + "Not selected for installation " , AFTER);			
+		endif;
+		goto next;
+	endif;
+	
+	// ENG103783 Actually... for main components that we know about and where we already checked the registry
+	// and they don't exist, we should NOT do any work here.  I.e. there is no reason to
+	// go looking at installing files for a component that we KNOW is not installed...
+	// Danger here was when a file is shared between components, like UI and MO for example.
+	// In this case, UI, even though not installed, found a file that MO installed previously
+	// and therefore the UI portion thought it should install itself, which of course it shouldn't...
+	// Ideally any MO component should also check the MC flag, but there is no way to generically identify
+	// a MO component since names are always different...  BEST solution would probably be something like
+	// having the INF file be able to list a Reg Key list, if it wants to, for each component installed
+	// where the install would check for existance of the key before installing the component.  That way, for
+	// example, MOs could list the netiqmc.exe key, and UI could list the netiq.exe key, etc...
+	if StrCompare(svCompName, "UI") = 0 && bUIFlag = FALSE then
+		ListAddString(glistSummary, "", AFTER);
+		ListAddString(glistSummary, svCompName, AFTER);
+		ListAddString(glistSummary, CHR_BULLET + TAB + "Skipped, component not installed", AFTER);
+		goto next;
+	endif;
+
+    // At long last, we finally check component and potentially at it to be installed
+	nResult = CheckCompVersions(svCompName,slistFG,szTarget,glistSummary);
+	if (nResult) then
+		ListAddString(gListFixComp, svCompName, AFTER);
+//		NQUtilLogWrite(svCompName + " applicable for install");
+		// Summary list already filled by version call
+	endif;
+			/*
+			if (ComponentFileEnum (MEDIA, szComponent, szFileGroup+ "\\*.*", glistFileName, INCLUDE_SUBDIR)< 0) then
+				NQUtilLogWrite("Unable to find file for File Group " + szFileGroup);									
+				goto next;	
+			endif;
+			//Compare file versions		
+			for nIndex1 = 1 to ListCount(glistFileName )
+				ListSetIndex (glistFileName, nIndex1);
+				if (ListCurrentString (glistFileName, szFileName)=0 ) then
+					// by default it is relative path from netiqinstallpath
+					// otherwise it is
+					szTarget = szFileName;
+					// *** verify this
+					nResult = CheckCompVersions(svCompName,szFileGroup,szTarget,glistSummary)
+					if (nResult) then
+						ListAddString(gListFixComp, szComponents, AFTER);
+						// Summary list already filled by version call
+					endif;
+				endif;
+			endfor;
+			*/
+	
+next:
+	//szTarget = gsvInstallPath;	// reset the target path
+	return TRUE;
+end;
+
+//PromptNewCompForInstall
+// Prompt user with list of new components for installation
+function PromptNewCompForInstall()
+STRING szTitle, szMsg, szComponents, szSaveMEDIAValue,szString,svResult ;
+NUMBER nStyle, nResult, nvSize, NumVisbleItems ;
+BOOL 	bSelected, bIsAtLeastOneOptionSelected;
+LIST 	Listtmp;
+
+STRING xsvComponentSource, xsvComponent, xsvFileGroup, xsvFile, xszErrMsg;
+NUMBER	xnvError;
+
+begin
+
+	szTitle = "New Components ";
+	szMsg = "Select components for installation";
+	NumVisbleItems =0;
+	ClearList (gListFixNewComp);
+	ClearList (gListSummaryNewComp);
+
+	bgPromptNewCompForInstallShown = TRUE;	//if this screen is shown we want to know so we can navigate properly..
+	
+	// Save the value of the system variable MEDIA
+   	szSaveMEDIAValue = MEDIA;
+   	MEDIA = "New Components";
+   	// Put the drive names into the script-created component set.
+   nResult = ListGetFirstString(gListNewComp, szComponents);
+   while (nResult != END_OF_LIST)
+   		Retrieve(szComponents);
+		GetElementValue(glistComponentNameEng, szString);
+   		//'Component_Name_Eng'
+		MEDIA = "DATA"; //change it back to MEDIA, so we can get the size from original
+		nResult = ComponentGetItemSize (MEDIA, szComponents, nvSize);
+		if ( nResult < 0 ) then
+			ComponentError(xsvComponentSource, xsvComponent, xsvFileGroup, xsvFile, xnvError);
+			Sprintf(xszErrMsg, "ComponentMoveData Error Information",
+				"ComponentMoveData had the following error:\n\n" +
+				"Media Name: %s\nComponent: %s\nFile Group: %s\n" +
+				"File: %s\nError Number: %ld",
+				xsvComponentSource, xsvComponent, xsvFileGroup, xsvFile, xnvError);
+			NQUtilLogWrite( xszErrMsg );				
+			nvSize = 0;
+			nResult = TRUE;
+		else
+	  		nResult = TRUE;
+		endif;	
+	
+	  ComponentGetData(MEDIA, szComponents, COMPONENT_FIELD_VISIBLE, nResult, svResult);   		
+   	  if (nResult = FALSE) then
+		  //mark it for install  	  	
+		  MEDIA = "New Components";	  //set it back to what it was before;
+	      ComponentAddItem(MEDIA, szString, nvSize, TRUE);	
+	      ComponentSetData(MEDIA, szComponents, COMPONENT_FIELD_VISIBLE, FALSE, svResult);
+   	  else
+   	  	  NumVisbleItems = NumVisbleItems + 1;
+   		  MEDIA = "New Components";	  //set it back to what it was before;
+	      ComponentAddItem(MEDIA, szString, nvSize, FALSE);
+   	  endif;
+   	
+      nResult = ListGetNextString(gListNewComp, szComponents);
+   endwhile;
+	
+	if (NumVisbleItems >0) then
+	if (SdAskOptionsList (szTitle, szMsg, "" , NONEXCLUSIVE) = BACK) then
+		MEDIA = szSaveMEDIAValue;
+		return BACK;
+	endif;
+	endif;
+	// Find the selected drive in the list.
+   bSelected = FALSE;
+   bIsAtLeastOneOptionSelected = FALSE;
+   nResult = ListGetFirstString(gListNewComp, szComponents);
+   //bSelected = ComponentIsItemSelected (MEDIA , szComponents);
+   Listtmp = ListCreate(STRINGLIST);
+   while (nResult = 0)
+   		RetrieveIS(szComponents);
+	   	GetElementValue(glistComponentNameEng, szString);      	
+   		bSelected = ComponentIsItemSelected (MEDIA , szString);
+      	if (bSelected) then      		
+      		ListAddString (Listtmp, szComponents, AFTER);      	
+      		//add to summary list and also to Component List
+      		ListAddString(gListSummaryNewComp, "", AFTER );
+      		ListAddString(gListSummaryNewComp, szComponents, AFTER );
+    		ListAddString(gListSummaryNewComp, CHR_BULLET + TAB + "This is a new component and it is selected for installation.", AFTER);
+      		ListAddString(gListFixNewComp, szComponents, AFTER);
+      		bIsAtLeastOneOptionSelected = TRUE;
+
+			if ( szComponents = @PRODUCT_NAME ) then
+				gbCompSelected = TRUE;
+			endif;
+		else
+      		ListAddString(gListSummaryNewComp, "", AFTER );
+      		ListAddString(gListSummaryNewComp, szComponents, AFTER );
+    		ListAddString(gListSummaryNewComp, CHR_BULLET + TAB + "This component is NOT selected for installation.", AFTER);
+			if ( szComponents = @PRODUCT_NAME ) then
+				gbCompSelected = FALSE;
+			endif;    		
+      	endif;
+      	nResult = ListGetNextString(gListNewComp, szComponents);
+   endwhile;
+	
+/*
+   if ( !bIsAtLeastOneOptionSelected ) then
+   		MessageBox( "You must select at least one of this components", WARNING );
+   		goto ShowDialogNewOptionsAgain;
+   endif;
+*/
+   //gListNewComp= Listtmp;
+   gnNewCompFlag  = ListCount(Listtmp);
+   ListDestroy(Listtmp);
+   MEDIA = szSaveMEDIAValue;
+   return NEXT;
+end;
+
+//InstallComponents
+// if failed then set bComponentSuccess to FALSE else to TRUE
+//so that qdb will know if it need to be applied
+//For each components in gListFixComp  *** remember backup
+// select file names, get path to install
+/* if file type : sql then run isql
+				  qml : kscheckin.exe
+				  xml : typeutil.exe
+				  others incld dll, exe, vbs, asp copy				
+Steps : Clear Backup directory :
+		For each component in gListFixComp
+		1. GetFileList and their target path
+		2. take backup of file to BackDir = <Apppath>\Backup
+		3. file transfer
+		4. Register dll if needed
+		5. updated registry if needed
+		6. update file to qdb like kscheckin, or typeutil or isql.
+*/
+
+function InstallComponents()
+NUMBER nResult, nIndex, nLstCnt, nIndex1, nFileCnt, nCount, nIndex2, nvDisk;
+STRING szComponent, szBack, szFile, szTgtPath,szGroup, szFileName, szFileWithoutPath, szRes;
+LIST slistFiles, slistFG, slistTmp;
+BOOL bKSCustExe;
+STRING ErrorComp, ErrorFGroup, ErrorFile,svReturnString;
+NUMBER nvError;
+begin
+	slistFiles = ListCreate(STRINGLIST);
+	slistFG = ListCreate(STRINGLIST);
+	nResult = TRUE;
+	// Backup dir
+	if (BackupComponents() = FALSE) then
+		// Errorout ???
+		nResult = FALSE;
+		goto exitfunc;
+	endif;
+	szBack = gsvInstallPath;
+	
+	// deselect all the components in CAB file
+	nLstCnt = ListCount(glistComponentNameIS);
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (glistComponentNameIS, szComponent);
+		else
+			ListGetNextString (glistComponentNameIS, szComponent);	 		
+		endif;
+		ComponentSelectItem (MEDIA, szComponent, FALSE);
+	endfor;
+	
+	bKSCustExe = isKSCustExe();
+	
+	nLstCnt = ListCount(gListFixComp);
+	
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (gListFixComp, szComponent);
+		else
+			ListGetNextString (gListFixComp, szComponent);	 		
+		endif;		
+			//slistFG = ListCreate(STRINGLIST);
+		NQUtilSdShowMsg("Updating " + szComponent, TRUE);
+		ClearList(slistFG);
+		ClearList(slistFiles);
+		Retrieve(szComponent);
+//		MessageBox ("component " + szComponent, INFORMATION);
+		// Set szTgtPath
+		if (SetTargetPath(szTgtPath, szComponent) = FALSE) then
+			goto nextfor; // ***
+		endif;
+		if ( (IsTagSet('QDB_Flag', glistQDBFlag, szComponent)=TRUE)
+				&& (gnApplyQDBFix = -1)) then
+			NQUtilLogWrite("QDB N/A");
+			goto nextfor;
+		endif;
+		if ( (IsTagSet('RDB_Flag', glistRDBFlag, szComponent)=TRUE )
+			 && (gnApplyRDBFix = -1)) then
+			NQUtilLogWrite("RDB N/A");
+			goto nextfor;
+		endif;
+  	// Get FileGroup
+//		MessageBox ("get fg for " + szComponent, INFORMATION);
+		GetItemValue(glistFileGroups, slistFG);
+		//GetElementValue("File_Groups", slistTmp);	
+		NQUtilSdShowMsg("Copying file for " + szComponent, TRUE);			
+		//Retrieve all of the files for a component
+		// slistFiles has filegroup name and relative path in it
+		GetComponentFiles(szComponent, slistFG, slistFiles);	
+		nFileCnt = ListCount(slistFiles);
+		
+		//tt eng83471 if this component contain KS and if KSCust is true
+		//	then rename QDB dir to QDB_old and create a new qdb dir	
+		if (bKSCustExe=0 && IsTagSet('QDB_Flag', glistQDBFlag, szComponent)=TRUE
+			&& gnApplyQDBFix >0) then
+		/*
+			in QDB path
+			if KP_Old then delete it
+			if exsits KP dir rename to KP_Old
+			create KP dir
+			so that the copy statement doesn't overwrite old files
+			there by causing confusion to KScust exe on which KS to be checkedin and which to not
+			
+			*/
+			//MessageBox ("test dir rename" + szTgtPath , INFO);
+			if (ExistsDir(szTgtPath ^ "QDB" ^ "KP") =0) then
+				DeleteDir(szTgtPath ^ "QDB" ^ "KP_old" , ALLCONTENTS);
+				VarSave(SRCTARGETDIR);
+				//ChangeDirectory(szTgtPath ^ "QDB");
+				 //szTgtPath ^ "QDB" ^
+				//nResult = NQUtilDllCall("rename " + "QDB" + " " +  "QDB_old" );			
+				SRCDIR = szTgtPath ^ "QDB" ;
+				TARGETDIR =szTgtPath ^ "QDB" ;
+				nResult =RenameFile("KP", "KP_old");
+				//ChangeDirectory (SUPPORTDIR);
+				VarRestore(SRCTARGETDIR);
+			/*else
+				CreateDir(szTgtPath ^ "KP");*/
+				endif;				
+		endif;
+		// Move new files for the component for to tgt
+//		MessageBox("Copy begins", INFORMATION);
+		TARGETDIR = szTgtPath;	
+		LongPathToShortPath (TARGETDIR);	
+	 	nResult = ComponentSelectItem (MEDIA, szComponent, TRUE);
+RECOPY:
+	 	nResult = ComponentMoveData(MEDIA,nvDisk, 0);
+	 	HandleMoveDataError( nResult );
+//	 	ComponentError(MEDIA, ErrorComp, ErrorFGroup, ErrorFile, nvError);
+	 		/* as some dlls need web service 	
+	 	if (nResult = -115 ) then
+	 		// try to renmae the old file and then copy
+	 		NQUtilLogWrite("Unable to move Data for " + szComponent + " Try to rename the old file and then retry");	 	
+	 		ComponentError(MEDIA, ErrorComp, ErrorFGroup, ErrorFile, nvError);
+	 		VarSave(SRCTARGETDIR);
+	 		ParsePath (svReturnString, ErrorFile, PATH);
+	 		TARGETDIR = svReturnString;
+	 		SRCDIR = svReturnString;
+	 		ParsePath (svReturnString, ErrorFile, FILENAME);
+			DeleteFile(svReturnString + ".1");
+	 		RenameFile(svReturnString, svReturnString + ".1");
+	 		VarRestore(SRCTARGETDIR);
+	 		goto RECOPY;
+	 	endif;
+	 */	
+	 	if (nResult != 0 ) then
+	 		NumToStr (szRes, nResult );
+	 		NQUtilError(szRes + "unable to copy files for component " + szComponent + " to "+ szTgtPath);
+	 		nResult = FALSE;
+	 		goto exitfunc;
+	 	else
+	 		nResult = TRUE;
+	 	endif;
+	 	NQUtilLogWrite("Move Data complete for " + szComponent);	 	
+	 	ComponentSelectItem (MEDIA, szComponent, FALSE);
+	 	// sort list
+		SortByFileType (slistFiles, ".xml");
+
+		if (IsTagSet('RegAsm_Flag', glistRegAsmFlag, szComponent)=TRUE ) then
+			NQUtilLogWrite("====================================Setting RegAsm_Flag = TRUE");	
+			gbRegAsm_Flag = TRUE;
+		else
+			NQUtilLogWrite("====================================Setting RegAsm_Flag = FALSE");	
+			gbRegAsm_Flag = FALSE;
+		endif;
+	 	
+	 	if (IsTagSet('Is_New', glistIsNew, szComponent)=TRUE ) then
+			goto nextfor;
+		 endif;
+		// Backup for QDB alone
+		//if ( gnApplyQDBFix >=0) then
+		//	NQUtilSdShowMsg(NQMSG_UPDATE_QDB, TRUE);
+		//endif;
+				
+	 	for nIndex2 = 1 to nFileCnt	
+			if (nIndex2 = 1) then
+					ListGetFirstString(slistFiles, szFile);
+			else
+					ListGetNextString(slistFiles, szFile);
+			endif;
+			StrSepFileGroupPath(szFile,szGroup, szFileName); //Get a file name w/ and w/o the individual file group names
+		
+			
+			// get file path and name
+	 		VarSave(SRCTARGETDIR);
+	 		GetFileNameEx(szFileName, szFileWithoutPath);
+	 		SRCDIR= szTgtPath ^ szFileName; //filegrouprelativepath
+	 		TARGETDIR  = szBack ^ "Backup"; //^ szFileName;
+	 		
+	 	   	//	or
+	 		// do checkout to backup dir
+			// 			
+	 		// copy file from cab to tgt
+	 		// do checkin, regedit or regsvr32 if appl
+	 		if ((IsTagSet('QDB_Flag', glistQDBFlag, szComponent)=TRUE)
+	 				&& (gnApplyQDBFix >=0)) then
+	 			if (StrFind(szFileWithoutPath, '.sql') >= 0) then
+	 				gbQDBFlag = 1;
+	 			endif;
+	 			if (bKSCustExe=0 && (StrFind(szFileWithoutPath, '.qml') >= 0)) then
+	 				goto NextFile;
+	 			endif;
+			endif;
+			if ((IsTagSet('QDB_Flag', glistQDBFlag, szComponent)=TRUE && gnApplyQDBFix >=0)
+				|| (IsTagSet('RDB_Flag', glistRDBFlag, szComponent)=TRUE && gnApplyRDBFix >=0)) then
+				gszISComp = szComponent;
+				if (ApplyQDBRDB(szFileWithoutPath) = FALSE) then
+					nResult=FALSE;	
+					NQUtilError("Failed to update " + szComponent + " database component");
+					goto exitfunc;
+				else
+					nResult = TRUE;
+				endif;	
+			endif;
+NextFile:		 	VarRestore(SRCTARGETDIR);
+	 		
+		endfor;	// for each file
+		//tt eng83471 if this component contain KS and if KSCust is true
+		if (bKSCustExe=0 && IsTagSet('QDB_Flag', glistQDBFlag, szComponent)=TRUE
+			&& gnApplyQDBFix >0) then
+			/* call the KSCust Exe		*/
+			//MessageBox ("Calling KSCustom", INFORMATION);
+			if (CallKSCustom(szTgtPath ^ "QDB" ) != TRUE)then
+				NQUtilWarning ("KSCustomization failed. for more details check KSCust.log ");
+			endif;
+		endif;
+/*
+		if bKSCustExe then //eng83471
+			CallKSCustom();
+		endif;
+*/
+//		NQUtilSdShowMsg("", FALSE);
+		// Register com objects
+nextfor:
+//		MessageBox ("component done " + szComponent, INFORMATION);
+		NQUtilSdShowMsg("Registering COM Objects", TRUE);
+		if (RegisterCOMObj(szComponent, szTgtPath) = FALSE) then
+	 		NQUtilWarning("Registering " + szComponent + " objects failed");	 		
+	 	endif;
+	 	// Call Postinst Exe
+	 	if (CallPrePostInst(szComponent, POSTINST) != TRUE )then
+	 		NQUtilError("Post install for " + szComponent + " failed");	 			 		
+	 	endif;
+ 		NQUtilLogWrite (szComponent + " Component done "  );
+	 	
+	 	ClearList(slistFiles);
+	endfor;
+
+    // Finally, save copy of precheck pgm if exists and we're on qdb...
+    doCopyPreinstallPgm();
+
+exitfunc:	
+	ListDestroy(slistFiles);
+	ListDestroy(slistFG);
+	NQUtilSdShowMsg("", FALSE);
+	return nResult;
+end;
+
+// Backup part ripped of installComponents
+function BackupComponents()
+NUMBER nResult, nIndex, nLstCnt, nIndex1, nFileCnt, nCount, nIndex2, nvDisk;
+STRING szComponent, szBack, szFile, szTgtPath,szGroup, szFileName, szFileWithoutPath, szRes;
+LIST slistFiles, slistFG, slistTmp;
+BOOL bAnySucess;
+begin
+	//NQUtilSdShowMsg("Backup files...", TRUE);
+	
+	slistFiles = ListCreate(STRINGLIST);
+	slistFG = ListCreate(STRINGLIST);
+	// Cleen or create Backup dir :
+	szBack = gsvInstallPath;
+	bAnySucess =  FALSE;
+	LongPathToShortPath (szBack);
+	ClearBackupDir(szBack ); //^ "Backup"
+	nResult = TRUE;
+	nLstCnt = ListCount(gListFixComp);
+	
+	for nIndex = 1 to nLstCnt
+		if (nIndex = 1) then
+			ListGetFirstString (gListFixComp, szComponent);
+		else
+			ListGetNextString (gListFixComp, szComponent);	 		
+		endif;
+		
+		// Set szTgtPath
+		if (SetTargetPath(szTgtPath, szComponent) = FALSE) then
+			//nResult = FALSE;
+			goto nextfor; // ***
+		endif;
+
+		//get service and stop them
+	 	Retrieve(szComponent);
+	 	slistTmp= ListCreate(STRINGLIST);
+		GetItemValue(glistServices, slistTmp);		
+		//GetElementValue("Services", slistTmp);		
+		AddtoList(gListServiceGroup, slistTmp);	
+		nResult = ManageService(STOP,slistTmp);
+		ListDestroy(slistTmp);
+		if (nResult = -1) then
+			NQUtilError("Unable to Stop services. Please stop the services mannualy and rerun the setup");
+			return FALSE;
+			goto exitfunc;
+		endif;
+
+		
+		// Get FileGroup
+		slistFG = ListCreate(STRINGLIST);
+		Retrieve(szComponent);
+		GetItemValue(glistFileGroups, slistFG);
+		//GetElementValue("File_Groups", slistFG);
+		
+		//Retrieve all of the files for a component
+		// slistFiles has filegroup name and relative path in it
+		ClearList(slistFiles);
+		GetComponentFiles(szComponent, slistFG, slistFiles);	
+		// For new components : no backups
+		// *** check qdb rdb too
+		
+	 	if (IsTagSet('Is_New', glistIsNew, szComponent) = TRUE) then	
+			
+			if (IsNewCompInstalled(szComponent) = FALSE ) then				
+				goto nextfor;
+			endif;
+	
+	 	endif;		
+	
+	 NQUtilSdShowMsg("Backup files...", TRUE);	
+	
+		nFileCnt = ListCount(slistFiles);
+		for nIndex2 = 1 to nFileCnt	
+			if (nIndex2 = 1) then
+					ListGetFirstString(slistFiles, szFile);
+			else
+					ListGetNextString(slistFiles, szFile);
+			endif;
+			StrSepFileGroupPath(szFile,szGroup, szFileName); //Get a file name w/ and w/o the individual file group names
+		
+			// get file path and name
+	 		VarSave(SRCTARGETDIR);
+	 		GetFileNameEx(szFileName, szFileWithoutPath);
+	 		SRCDIR= szTgtPath ^ szFileName; //filegrouprelativepath
+	 		TARGETDIR  = szBack ^ "Backup"; //^ szFileName;
+	 		
+	 		//copy file from tgt to backup dir	 				 			
+	 		if (ChkFileType(szFileWithoutPath) = TRUE) then
+	 			goto nextfile;
+	 		endif;
+	 		if (FindFile(SRCDIR,szFileWithoutPath, szRes ) = 0) then
+	 			nResult = XCopyFile(szFileWithoutPath,szFileWithoutPath, INCLUDE_SUBDIR);
+	 			if (nResult = 0 ) then
+	 				NQUtilLogWrite(szFileWithoutPath + " Backup successful");
+	 				nResult = TRUE;
+	 				bAnySucess = TRUE;
+	 			else
+	 				NumToStr (szRes, nResult );
+	 				//NQUtilLogWrite(szRes + " unable to take backup for file " + szFileWithoutPath);
+	 				NQUtilError(szRes + "unable to take backup for file " + szFileWithoutPath);
+	 				nResult = FALSE;
+	 				goto exitfunc;
+	 			endif;
+	 		else
+	 			NQUtilLogWrite("Backup not required. As file not present " + szFileWithoutPath);
+	 		endif;
+nextfile:	 		
+			VarRestore(SRCTARGETDIR);	 		
+	 	endfor; // End of File list
+	 	/*
+	 	if (bAnySucess = FALSE) then
+	 		NQUtilError("Unable to take backup for component " + szComponent);
+	 		goto exitfunc;
+	 	endif;
+	 	*/
+ 		bAnySucess =FALSE;
+nextfor: NQUtilLogWrite (" Component Back up complete for " + szComponent);
+	 		
+	endfor;	// end of component
+exitfunc:	
+	ListDestroy(slistFiles);
+	ListDestroy(slistFG);
+	NQUtilSdShowMsg("", FALSE);
+	return nResult;
+end;
+
+// check if file ext is .sql, .qml, .xml
+// ChkFileType(szFileWithoutPath)
+function ChkFileType(svFileName)
+NUMBER nLen;
+begin
+	//svFileName
+	nLen = StrFind(svFileName, '.qml');	
+	if (nLen > 0 ) then
+		return TRUE;	
+	endif;
+	nLen = StrFind(svFileName, '.ksg');
+	if (nLen > 0) then
+		return TRUE;
+	endif;
+	nLen = StrFind(svFileName, '.xml');	
+	if (nLen > 0 ) then
+		return TRUE;	
+	endif;
+	nLen = StrFind(svFileName, '.sql');	
+	if (nLen > 0 ) then
+		return TRUE;	
+	endif;
+	/*
+	nLen = StrFind(svFileName, '.vbs');	
+	if (nLen > 0 ) then
+		return TRUE;	
+	endif;
+	*/
+	return FALSE;
+end;
+
+//ApplyQDBRDB(szFileWithoutPath)
+// To chekc for file types and if sql file then call isql else call checkin out etc
+
+function ApplyQDBRDB(svFileName)
+NUMBER nLen, nRet;
+STRING szComp;
+begin
+	if (ChkFileType(svFileName) != TRUE ) then
+	//if (!(StrFind(svFileName, '.sql')
+	//	|| StrFind(svFileName, '.qml')
+	//	||StrFind(svFileName, '.xml')) ) then
+		NQUtilLogWrite("file :' " + svFileName);
+		return TRUE;
+ 	endif;
+	nLen = StrFind(svFileName, '.qml');
+	StrSub(szComp, svFileName, 0, nLen);
+	if (nLen > 0 ) then
+		if ( isKSCustExe() = 0 ) then // if KScust exe is not packaged with then you can not retain custom property changes to KS
+			return TRUE;
+		endif;
+		nRet = Checkinout(svFileName, szComp, KSCHECKOUT); // KScheckout
+		nRet = Checkinout(svFileName, szComp, KSCHECKIN); // KScheckin 		
+	endif;
+
+	nLen = StrFind(svFileName, '.ksg');
+	StrSub(szComp, svFileName, 0, nLen);
+	if (nLen > 0) then
+		nRet = Checkinout(svFileName, szComp, KSGCHECKOUT);
+		nRet = Checkinout(svFileName, szComp, KSGCHECKIN);
+	endif;
+	
+	nLen = StrFind(svFileName, '.xml');	
+	StrSub(szComp, svFileName, 0, nLen);
+	if (nLen > 0 ) then
+			// currently XML cannot be checked out
+		//nRet = Checkinout(svFileName, szComp, XMLCHECKOUT); // XMLcheckout
+		nRet = Checkinout(svFileName, szComp, XMLCHECKIN); // XMLcheckin 		
+	endif;
+	
+	nLen = StrFind(svFileName, '.sql');
+	StrSub(szComp, svFileName, 0, nLen);
+	if (nLen > 0 ) then		
+		nRet = RunSQL(svFileName, szComp); // KScheckout		
+	endif;
+	return nRet;
+end;
+
+//Checkinout
+// to call KSCheckin.exe or KScheckout.exe or Typeutil.exe according to file ext.
+function Checkinout(svFileName, svComp, nFlag)
+STRING szRepository, svCmdPath,szArgDisp ;
+NUMBER nRet;
+STRING szArg, szLine, szTempFile;
+begin
+//
+// for isql gsvISqlPath ^ "binn" ^ ISQL ;
+	if (gszSQLMode="1") then
+		szRepository = "\"" + gszRepositoryServerName + ":" + gszRepositoryDatabaseName + "::\"";
+		szArgDisp =szRepository;
+	else
+    	szRepository = "\"" + gszRepositoryServerName + ":" + gszRepositoryDatabaseName +
+    		":sa:" + gszRepositorySaPassword + "\"";
+    	szArgDisp="\"" + gszRepositoryServerName + ":" + gszRepositoryDatabaseName +
+    		":sa:*****\"";
+    endif;
+
+   	switch (nFlag)
+	case KSGCHECKIN:
+		NQUtilSdShowMsg("Checking in " + svFileName, TRUE);
+		szLine = "---------------------ksCheckIn---------------------";
+
+		if (FindFile(gsvInstallPath ^ "bin", "kscheckin.exe", szTempFile) = 0) then
+			svCmdPath = gsvInstallPath ^ "bin" ^ "kscheckin.exe";
+		else
+			svCmdPath = SUPPORTDIR ^ "kscheckin.exe";
+		endif;
+
+		szArg     = " -e " + szRepository + " -g \"" + SRCDIR ^ svFileName + "\" ";
+		szArgDisp = " -e " + szArgDisp + " -g \"" + SRCDIR ^ svFileName + "\" ";
+	case KSGCHECKOUT:
+		NQUtilSdShowMsg("Checking out " + svFileName, TRUE);
+		szLine = "---------------------ksCheckOut--------------------";
+
+		CreateDir (TARGETDIR);
+		svCmdPath = gsvInstallPath ^ "bin" ^ "kscheckout.exe";
+
+		if (FindFile(gsvInstallPath ^ "bin", "kscheckout.exe", szTempFile) = 0) then
+			svCmdPath = gsvInstallPath ^ "bin" ^ "kscheckout.exe";
+		else
+			svCmdPath = SUPPORTDIR ^ "kscheckout.exe";
+		endif;
+		
+		szArg = " -e " + szRepository + " -d \"" + TARGETDIR + "\" -g \"" + svComp + ":4:\"";
+   		szArgDisp = " -e " + szArgDisp + " -d \"" + TARGETDIR + "\" -g \"" + svComp + ":4:\"";
+   	case KSCHECKIN:
+		NQUtilSdShowMsg("Checking in " + svFileName, TRUE);
+   		szLine = "---------------------ksCheckIn---------------------";  //HP Added these lines to make Log more readable
+   		//svCmdPath = SUPPORTDIR ^ "kscheckin.exe";   		
+   		//svCmdPath = gsvInstallPath ^ "bin" ^ "kscheckin.exe";  //hp ENG73811 & ENG63614
+   		
+   		if ( FindFile(gsvInstallPath ^ "bin", "kscheckin.exe", szTempFile) = 0 ) then
+   		  svCmdPath = gsvInstallPath ^ "bin" ^ "kscheckin.exe";  //hp ENG73811 & ENG63614
+	   	else
+	   	  svCmdPath = SUPPORTDIR ^ "kscheckin.exe";  // but just in case, if not found use locally packaged.
+	   	endif;
+
+   		szArg =  " -e "  + szRepository + " -k \"" + SRCDIR  ^ svFileName + "\" ";
+   		szArgDisp =" -e " + szArgDisp + " -k \"" + SRCDIR  ^ svFileName + "\" ";
+   	case KSCHECKOUT:
+		NQUtilSdShowMsg("Checking out " + svFileName, TRUE);
+   		szLine = "---------------------ksCheckOut---------------------";   //HP Added these lines to make Log more readable
+   		CreateDir (TARGETDIR);
+   		svCmdPath = gsvInstallPath ^ "bin" ^ "kscheckout.exe"; // Per Leon,
+
+   		if ( FindFile(gsvInstallPath ^ "bin", "kscheckout.exe", szTempFile) = 0 ) then
+	   		svCmdPath = gsvInstallPath ^ "bin" ^ "kscheckout.exe"; // Per Leon, his KScheckout.exe will work for all AM 4.x versions
+	   	else
+	   		svCmdPath = SUPPORTDIR ^ "kscheckout.exe";  // but just in case, if not found use locally packaged.
+	   	endif;
+    		
+   		//following changes were made to fix bug#: ENG63614 and ENG73811
+   		//someone had replaced the kscheckout.exe that Shree wrote with Leon's--they both had exe with same
+   		//name but it accepted different paramaters, so now we use Leon's kscheckout.exe as official.
+   		
+  		szArg = " -e " + szRepository + " -d \"" + TARGETDIR + "\" -k \"" + svComp + ":4:\""; //^ svFileName + "\" "; //hp ENG73811 & ENG63614
+   		szArgDisp = " -e " + szArgDisp + " -d \"" + TARGETDIR + "\" -k \"" + svComp + ":4:\""; //^ svFileName + "\" "; //hp ENG73811 & ENG63614
+
+		//following are the options for Shree's kscheckout.exe
+//   		szArg =  " -e "  + szRepository + " -t \"" + TARGETDIR + "\"  -k " + svComp; //^ svFileName + "\" ";   		
+//   		szArgDisp = " -e " + szArgDisp + " -t \"" + TARGETDIR + "\"  -k " + svComp;
+   	case XMLCHECKIN:
+		NQUtilSdShowMsg("Checking in " + svFileName, TRUE);
+   		szLine = "---------------------TypeUtil XMLCheckIn---------------------";   	   //HP Added these lines to make Log more readable
+   		svCmdPath = SUPPORTDIR ^ "typeutil.exe";
+   		szArg =  " checkin "  + szRepository + " \"" + SRCDIR ^ svFileName + "\"";   		
+   		szArgDisp = " checkin " + szArgDisp + "\"" + SRCDIR ^ svFileName + "\"";   		
+   	case XMLCHECKOUT:
+		NQUtilSdShowMsg("Checking out " + svFileName, TRUE);
+   	   	szLine = "---------------------TypeUtil XMLCheckOut---------------------";   	  //HP Added these lines to make Log more readable
+   		CreateDir (TARGETDIR);
+   		svCmdPath = SUPPORTDIR ^ "typeutil.exe";
+   		szArg =  " checkout "  + szRepository + " \"" + TARGETDIR^ svFileName + "\" " + svComp;
+   		szArgDisp = " checkout " + szArgDisp+ " \"" + TARGETDIR^ svFileName + "\" " + svComp;
+   		return TRUE;
+   	endswitch;
+   	LongPathToQuote(svCmdPath, TRUE);	
+   	NQUtilLogWrite(szLine);    //HP Added these lines to make Log more readable
+   	NQUtilLogWrite(svCmdPath + szArgDisp);
+   	nResult = NQUtilDllCall(svCmdPath + szArg );
+	if (nResult != 0)  then		
+		if (nFlag = KSCHECKIN || nFlag = XMLCHECKIN || nFlag = KSGCHECKIN) then
+			NQUtilError("Unable to checkin " + TARGETDIR^svFileName + ". Setup will continue updating rest of the component");
+		endif;
+		NQUtilLogWrite("-+-FAILED-+-" + szLine);   //HP Added these lines to make Log more readable
+		NQUtilLogWrite("Unable to checkin/checkout " + TARGETDIR^svFileName + ". Setup will continue updating rest of the component");
+//		NQUtilSdShowMsg("", FALSE);
+//		CRS 19175/173 : ignore KS checking error messages
+//		return FALSE;
+	endif;
+return TRUE;
+end;
+
+// RunSQL
+// to exec isql call
+function RunSQL(svFileName, svComp)
+STRING szRepository, svCmdPath, szOutFile ;
+NUMBER nRet;
+STRING szArg, szDispParam, tempPath;
+STRING szRepositoryServerName, szRepositoryDatabaseName, szRepositorySaPassword, szSQLMode ;
+begin
+	NQUtilSdShowMsg("Updating " +  svFileName, TRUE);
+	//
+	// for isql gsvISqlPath ^ "binn" ^ ISQL ;
+	if (IsTagSet('QDB_Flag', glistQDBFlag, gszISComp )=TRUE) then // QDB
+		szRepositoryServerName = gszRepositoryServerName;
+		szRepositoryDatabaseName = gszRepositoryDatabaseName;
+		szRepositorySaPassword = gszRepositorySaPassword ;
+		szSQLMode = gszSQLMode;
+	elseif (IsTagSet('RDB_Flag', glistRDBFlag, gszISComp )=TRUE) then
+		szRepositoryServerName = gszRDBServer;
+		szRepositoryDatabaseName = gszRDB;		
+		szSQLMode ="1";
+	else
+		return FALSE;
+	endif;		
+	if (szSQLMode="1") then
+		szRepository = " -S \"" + szRepositoryServerName + "\" -d \"" + szRepositoryDatabaseName + "\" -E ";
+		szDispParam =  " -S \"" + szRepositoryServerName + "\" -d \"" + szRepositoryDatabaseName + "\" -E ";
+	else
+    	szRepository = " -S \"" + szRepositoryServerName + "\" -d \"" + szRepositoryDatabaseName +
+    		"\" -U sa -P \"" + szRepositorySaPassword + "\"";
+    	szDispParam =  " -S \"" + szRepositoryServerName + "\" -d \"" + szRepositoryDatabaseName +
+    						"\" -U sa -P *****";
+    endif;
+    svCmdPath = gsvISqlPath ^ "binn" ^ ISQL;
+    szRepository  = szRepository  + " -i \"" + SRCDIR ^ svFileName + "\" " ;
+    szOutFile  = svComp + ".out";
+    szArg = SRCDIR ^ szOutFile ;
+    LongPathToQuote(szArg , TRUE);
+	NQUtilLogWrite(svCmdPath + szDispParam + " -i \"" + SRCDIR ^ svFileName + "\" "  + " -o " + szArg);
+   	nResult = NQUtilDllCall(svCmdPath + szRepository  + " -o " + szArg);
+   	//delete the sql file
+   	tempPath=TARGETDIR;
+   	TARGETDIR = SRCDIR;
+   	DeleteFile(svFileName);
+   	TARGETDIR =tempPath;
+   	NQUtilLogWrite ("Deleting file " + svFileName);
+	if (nResult != 0)  then		
+		NQUtilError("Unable to run " + SRCDIR^svFileName);
+		NQUtilSdShowMsg("", FALSE);		
+		return FALSE;
+	endif;
+//	NQUtilSdShowMsg("", FALSE);
+	return TRUE;
+end;
+
+//
+//ClearBackupDir : to create a backup dir or delete the contents of prev.backups
+function ClearBackupDir(szBack)
+begin
+	//DeleteDir(szBack, ALLCONTENTS);
+	VarSave(SRCTARGETDIR );
+	TARGETDIR = szBack ^ "Backup";
+	
+	if (ExistsDir (TARGETDIR) != EXISTS) then
+	
+      if (CreateDir (TARGETDIR) < 0) then
+         NQUtilError("Unable to create directory " + szBack);
+         NQUtilAbort("Unable to create directory " + szBack );
+      else         // should not come to this as backup dir is deleted
+      	// Do i need to cleen the contents of back up dir??? ***      	
+      	 DeleteFile ("*.*");
+         NQUtilLogWrite("Backup Dir: created " + TARGETDIR );
+      endif;
+	else
+		 DeleteFile ("*.*");
+         NQUtilLogWrite("Backup Dir: Clean the contents of " + TARGETDIR );
+    endif;
+   VarRestore (SRCTARGETDIR );
+   return TRUE;
+end;
+
+//
+//GetFileName(BYREF STRING, BYREF STRING)
+// To get the file name from give relative path
+function GetFileNameEx(svFileName, svFileWithoutPath)
+NUMBER nRet, nCount,nIndex;
+LIST listID;
+STRING szTemp;
+begin
+	listID =  ListCreate(STRINGLIST);
+	
+	StrGetTokens (listID, svFileName, "\\");
+	nCount = ListCount(listID);
+	if nCount < 0 then
+		nRet= FALSE;
+	else
+		svFileName= "";
+		for nIndex = 1 to nCount
+			if (nIndex =1 ) then
+				ListGetFirstString (listID, szTemp );
+			else
+				ListGetNextString (listID, szTemp);
+			endif;
+			if (nIndex = nCount) then
+				svFileWithoutPath=szTemp ;
+			elseif (nIndex = 1) then
+				svFileName= szTemp;		
+			else
+				svFileName= svFileName + "\\" +szTemp;		
+			endif;
+			
+			nRet =  TRUE;
+		endfor;
+	endif;
+	ListDestroy(listID);
+	//NQUtilLogWrite("GetFileName : Path =" + svFileName + " File name :" + svFileWithoutPath);
+	return nRet;
+end;
+
+// SetTargerPath is to set target path based on the component name/type
+function SetTargetPath(szTarget, svComp)
+NUMBER nType, nSize;
+begin
+	szTarget = gsvInstallPath;
+			
+	if (gbIsCluster =TRUE) then				
+		//if ms, qdb then get ms path				
+		if ( (IsTagSet('QDB_Flag',glistQDBFlag, svComp ) && gnApplyQDBFix) ) then			
+			szTarget = gszKSClusterPath;
+		endif;
+		if ( (IsTagSet('MS_Path', glistMSFlag, svComp)) ) then			
+		// when using ms cluster path it mwill contain bin with it so remove it
+			nResult = StrSub(szTarget, gszMSClusterPath, 0, StrLength(gszMSClusterPath) - StrLength("bin\\"));
+			//szTarget = gszMSClusterPath;
+		endif;		
+		goto RET_TGT;		
+	endif;
+	
+	if (StrCompare (svComp, 'Common')=0) then
+		szTarget = gsvCommonPath;
+		goto RET_TGT;		
+	endif;
+	//
+	// *** do same for orac
+	if ( IsTagSet('Domino_Flag', glistDominoFlag, svComp)) then
+		if (gszDominoPath = "" ) then
+			 //|| IsTagSet('Oracle_Flag')) then
+		 	return FALSE;
+		else
+			szTarget = gszDominoPath; //""; // because the file group is already set with path for same
+		endif;
+		goto RET_TGT;		
+	endif;
+	if (IsTagSet('RDB_Flag', glistRDBFlag, svComp) && gnApplyRDBFix)  then
+		if (RegDBGetKeyValueEx ("SOFTWARE\\NetIQ\\AnalysisCenter", "InstallPath", nType, szTarget, nSize)< 0) then
+			NQUtilLogWrite(" RDB path not found, ignore all rdb components");
+			gnApplyRDBFix = -1;
+			return FALSE;
+		endif;		
+	endif;			
+	
+RET_TGT:
+	NQUtilLogWrite(" Target Path  for " + svComp + "  : " + szTarget );		
+	if (szTarget = "") then
+		szTarget = gsvInstallPath;
+		NQUtilLogWrite( szTarget );		
+	endif;
+	StrRemoveLastSlash(szTarget);
+	return TRUE;
+end;
+/*
+// GetFileList : To generate list of all files under a give components
+// read filegroup and use it to get all file under a component and append it to flelist
+function GetFileList(svComponent, svFileList)
+STRING szFileGroup;
+NUMBER nCount, nIndex;
+LIST slistFG;
+begin
+	slistFG = ListCreate(STRINGLIST);
+	slistFG = getFileGroup(svComponent);
+	nCount = ListCount(slistFG );
+	if (nCount <= 0) then
+		ListDestroy(sListFG);
+		return -1;		
+	endif
+	
+	for (nIndex = 1 to nCount)
+		ListSetIndex (slistFG, nIndex);
+		if (ListCurrentString (slistFG, szFileGroup)=0 ) then
+			if (ComponentFileEnum (MEDIA, szComponent, szFileGroup + "\\*.*", glistFileName, INCLUDE_SUBDIR)< 0) then
+				NQUtilLogWrite("Unable to find file for File Group " + szFileGroup);									
+				goto next;	
+			endif;
+			AddtoList(svFileList, glistFileName);	
+		end;
+next:
+	endfor;	
+	ListDestroy(sListFG);
+	return TRUE;
+end;
+*/
+
+
+// CallPrePostInst()
+// Calls preinstall or postinstall exe and returns true for success,
+// false for failure.
+function CallPrePostInst(svISComp, nFlag)
+STRING szCmdLine, szCommand, szArg, szResult, szString, szSQLInfo;
+STRING szCmdLineDisp, szSQLInfoDisp, szArgDisp;
+STRING szDummy, szPrefix, szSuffix;
+NUMBER nReturn, nIndex;
+STRING svFromPath;
+BOOL	bFlag;
+begin
+	Retrieve(svISComp);
+
+	if (nFlag = PREINST) then
+
+		GetElementValue(glistPreCheck, szString);
+		szCommand = szString;
+		szArg = " -instcheck";             // could also use " -instcheck "
+
+	elseif (nFlag = TRUEPREINST) then
+		// Generate all the output we can from precheck...
+		// If it's silent install, it's nice to have text, interactive html+text
+		GetElementValue(glistPreCheck, szString);
+		szCommand = szString;
+		szArg = " -precheck -text -html";
+
+	elseif (nFlag = POSTINST) then
+
+		GetElementValue(glistPostCheck, szString);
+
+                // The post-install string can contain a program along with
+                // optional arguments, so we split the string up here.
+
+                // First we strip off any leading space characters.
+                repeat
+                    // See if it starts with a space.
+                    StrSub(szDummy, szString, 0, 1);
+                    if (szDummy = " ") then
+                        // Remove the initial space from the string.
+                        StrSub(szString, szString, 1, StrLength(szString)-1);
+                    endif;
+                until szDummy != " ";
+
+                // Now see if there are any additional spaces.  If so, the
+                // first such space separates the program name from the
+                // arguments.
+                //
+                // !!! Note that this assumes that the program name does
+                // !!! not contain spaces.
+                nIndex = StrFind(szString, " ");
+                if (nIndex >= 0) then
+                    // Split into command and arguments.
+                    StrSub(szCommand, szString, 0, nIndex);
+                    StrSub(szArg, szString, nIndex, StrLength(szString)-nIndex);
+
+                    // Perform macro subtitutions for "well known" macros.
+                    // Currently the only well known macro is "$sql_info".
+
+                    nIndex = StrFind(szArg, "$sql_info");
+                    while (nIndex >= 0)
+                        // Get everything before $sql_info.
+                        StrSub(szPrefix, szArg, 0, nIndex);
+                        // Get everything following $sql_info.
+                        StrSub(szSuffix, szArg, nIndex+StrLength("$sql_info"),
+                          StrLength(szArg) - (nIndex+StrLength("$sql_info")));
+
+                        szSQLInfo = gszRepositoryServerName   + ":"
+                                  + gszRepositoryDatabaseName + ":"
+                                  + "sa"                      + ":"
+                                  + gszRepositorySaPassword;
+
+                        szSQLInfoDisp = gszRepositoryServerName   + ":"
+                                  		+ gszRepositoryDatabaseName + ":"
+                                  		+ "sa"                      + ":******";
+
+                        szArg = szPrefix + szSQLInfo + szSuffix;
+
+                        //for display/logging only
+                        szArgDisp = szPrefix + szSQLInfoDisp + szSuffix;
+
+                        nIndex = StrFind(szArg, "$sql_info");
+                    endwhile;
+                else
+                    szCommand = szString;
+                    szArg = "";
+                    szArgDisp = "";
+                endif;
+	endif;
+	// the file to be run should be present in eitehr uncomporessed directory or compressed dir or in install path
+	svFromPath= SUPPORTDIR;
+	nResult =FindFile(svFromPath, szCommand , szResult);
+	if ( nResult <0) then
+		svFromPath=SRCDIR;
+		nResult = FindFile(svFromPath, szCommand , szResult);
+	endif;
+	if ( nResult <0) then
+		svFromPath=gsvInstallPath ^ "bin";
+		nResult = FindFile(svFromPath, szCommand , szResult);
+	endif;	
+	if ( nResult = 0) then
+		VarSave(SRCTARGETDIR);
+		ChangeDirectory(svFromPath);
+		szCmdLine = svFromPath^ szCommand + szArg;
+		szCmdLineDisp = svFromPath^ szCommand + szArgDisp;
+		NQUtilLogWrite("Execute command: " + szCmdLineDisp);
+
+		bFlag = FALSE;	
+		
+                // If it's an InstallShield setup program, we need to execute
+                // it via DoInstall; otherwise we use NQDllCallConsole.
+
+		if (szCommand % "setup.ins") then
+                        NQUtilSdShowMsg("Updating Report Sharing Components...", TRUE);
+			nReturn = DoInstall(szCmdLine, "-s AppManager", WAIT);
+			if (nReturn = 1 || nReturn = 2) then
+				// Report successful second setup launch.
+				NQUtilLogWrite(szCommand+ " ran successfully.");
+				VarRestore(SRCTARGETDIR);
+				return TRUE;
+			else
+				// Report failure to launch second setup.
+				NQUtilLogWrite(szCommand + " FAILED to run.");
+				Sprintf(szDummy, "RSC update failed with a"
+                                         + " return code of %d.", nReturn);
+				NQUtilLogWrite(szDummy);
+			endif;
+		else
+			nResult = NQDllCallConsole(szCmdLine);
+			// If the program is a batch file it returns
+                        // zero rather than one to indicate success.
+			if (StrFind(szCommand, ".bat") < 0) then
+				bFlag = nResult;
+			else
+				bFlag = ! nResult;
+			endif;	
+		endif;	
+		
+		VarRestore(SRCTARGETDIR);
+
+		return bFlag;
+	else
+        if (szString % "childinst:")  then
+            // Cycle through the child installs, executing each
+            StrSub(szSuffix, szString, StrLength("childinst:"), StrLength(szString));
+            repeat
+                nIndex = StrFind(szSuffix, ":");
+                if (nIndex >= 0) then
+                    StrSub(szPrefix, szSuffix, 0, nIndex);
+                    StrSub(szDummy, szSuffix, nIndex+1, StrLength(szSuffix));
+                    szSuffix = szDummy;
+                else
+                    // Last iteration
+                    szPrefix = szSuffix;
+                    szSuffix = "";
+                endif;
+
+                StrSub(szDummy, szPrefix, 0, StrFind(szPrefix, "\\"));
+                NQUtilSdShowMsg("Installing " + szDummy + "...", TRUE);
+                NQUtilLogWrite("Install child install: " + SRCDIR + szPrefix + ".");
+                nReturn = DoInstall(SRCDIR ^ szPrefix, " SILENT NEWCOMP -s", WAIT);
+                if (nReturn = 1 || nReturn = 2) then
+                    // Report successful second setup launch.
+                    NQUtilLogWrite(szPrefix + " ran successfully.");
+                else
+                    // Report failure to launch second setup.
+                    Sprintf(szDummy, "Child Install " + szPrefix + " failed with a "
+                            + "return code of %d.", nReturn);
+                    NQUtilLogWrite(szDummy);
+                endif;
+            until (StrLength(szSuffix) = 0);
+
+        else
+		if (StrCompare(szString, 'no') != 0) then
+			NQUtilLogWrite(SUPPORTDIR + szString + " not found");
+		endif;
+        endif;
+
+		return TRUE; // no preinstall reqd as no file present
+	endif;
+end;
+
+
+/*
+//
+//
+function CleanSpecialRegKey()
+STRING szSubKey;
+NUMBER nResult1, nResult2;
+begin
+	szSubKey = "SOFTWARE\\NETIQAPPMGRSETUP";
+	RegDBSetDefaultRoot(HKEY_LOCAL_MACHINE);
+	if(RegDBKeyExist(szSubKey)) then
+		RegDBDeleteKey (szSubKey);
+	endif;
+end;
+*/
+
+//
+//
+//  eof.
+//
+
+
+// To sort list of files by file ext.
+//this is to see to it that .xml is checked in before ks
+function SortByFileType (vlistFiles, svFileExt)
+NUMBER nLen, nCnt, nInx;
+LIST listTmp, listTmp2;
+STRING szFile;
+begin
+	listTmp = ListCreate(STRINGLIST);
+	listTmp2 = ListCreate(STRINGLIST);
+	
+	nCnt = ListCount(vlistFiles);
+	for nInx = 1 to nCnt
+		if (nInx = 1) then
+			ListGetFirstString(vlistFiles, szFile);
+		else
+			ListGetNextString(vlistFiles, szFile);
+		endif;
+		nLen = 0;
+		nLen = StrFind(szFile, svFileExt);	
+		if (nLen > 0) then
+			ListAddString(listTmp, szFile, AFTER);
+		else
+			ListAddString(listTmp2, szFile, AFTER);
+		endif;
+		
+	endfor;
+	ClearList(vlistFiles);	
+	AddtoList(vlistFiles, listTmp);
+	AddtoList(vlistFiles, listTmp2);
+	ListDestroy(listTmp);
+	ListDestroy(listTmp2);
+end;
+
+// To getfile version from dest path
+function GetFileVersion(svComp, svFile, svVer)
+NUMBER nResult, nFileCount, nLen;
+LIST listFG, listFiles;
+STRING	szFile, szPathOnly, szFileGroup, szTarget;
+begin
+	listFG = ListCreate(STRINGLIST);
+	
+	Retrieve(svComp);
+	GetItemValue(glistFileGroups, listFG);
+	
+	listFiles = ListCreate(STRINGLIST);
+	GetComponentFiles(svComp, listFG, listFiles );
+	nResult = ListGetFirstString(listFiles , szFile);
+	while (nResult =0)
+		nLen = StrFind(szFile,"\\"+ svFile);		
+		if (nLen >=0) then
+			StrSepFileGroupPath(szFile, szFileGroup, szPathOnly);
+			SetTargetPath(szTarget, svComp);
+			szTarget = szTarget ^ szPathOnly;
+			if (NQVerGetFileVersion ( szTarget , svVer ) =0) then				
+				nResult = TRUE;		
+			else
+				nResult = FALSE;			
+				NQUtilLogWrite("Unable to find file :" + szTarget);
+			endif;
+			goto OUT;
+		endif;
+		nResult = ListGetNextString(listFiles , szFile);
+	endwhile;
+	
+	nResult = FALSE;
+OUT:	
+	ListDestroy(listFiles);	
+	ListDestroy(listFG);	
+	return nResult;
+end;
+
+
+// IsNewCompInstalled
+// in case of components that are marked as new component in COMPLIST.XML
+// BUT might have got installed need to be treated as product update
+// this function return sucess if the comp is already installed
+function IsNewCompInstalled(svComp)
+LIST lstGroups;
+STRING szTarget;
+NUMBER nRet;
+begin
+	lstGroups = ListCreate(STRINGLIST);
+	Retrieve(svComp);
+	GetItemValue(glistFileGroups, lstGroups);
+	
+	SetTargetPath(szTarget, svComp);
+//	szTarget =
+	nRet = ProductInstalled(svComp,lstGroups,szTarget);
+	ListDestroy(lstGroups);	
+	return nRet;
+end;		
+
+// Function to add 30days License for new components
+function Add30DaysLic()
+STRING szArg, szArgDisplay, szCmd, szFile,svResult, CDPath ;
+begin
+	// Lan -Test: Change to SUPPORTDIR do the LicenseManager then go back
+	//            to previous dir via SRCDIR
+	
+	szCmd = gsvInstallPath ^ "bin" ^ "LicenseManager.exe";
+	//LongPathToShortPath(szCmd);	
+	LongPathToQuote(szCmd, TRUE);
+	szFile = SUPPORTDIR ^ "License.txt";
+	//LongPathToShortPath(szFile);
+	LongPathToQuote(szFile, TRUE);	
+	//Check if file exists
+	if (FindFile (SUPPORTDIR, "License.txt", svResult) < 0) then
+		NQUtilLogWrite ("AddLic: No new license needed...");		
+		return TRUE;
+	endif;
+	if (gszSQLMode="1") then
+		szArg 		 = " -Trust -DB \"" + gszRepositoryDatabaseName + "\" -M " + gszRepositoryServerName ;
+		szArgDisplay = szArg;
+	else
+		szArg		 = " -U sa -P " +	gszRepositorySaPassword + " -DB \"" + gszRepositoryDatabaseName + "\" -M " + gszRepositoryServerName + "";
+		szArgDisplay = " -U sa -P ***** -DB \"" + gszRepositoryDatabaseName + "\" -M " + gszRepositoryServerName ;
+	endif;
+	
+	szArg = szArg + " -F " + szFile ;
+	NQUtilLogWrite ("AddLic: Add 30days License...");
+	NQUtilLogWrite ("Add30DaysLic(): executing " + szCmd + " " + szArgDisplay );		
+	// save current path
+	CDPath = SRCDIR;
+	ChangeDirectory(SUPPORTDIR);
+	if (NQUtilDllCall(szCmd + szArg) != 0)  then
+		NQUtilWarning("AddLic: Error in executing ");
+	endif;
+	ChangeDirectory(CDPath);
+end;
+
+
+// IsOSXPDotNet() determines whether OS is .net server by running ckDotNet.exe
+function IsOSXPDotNet()
+	STRING svExeName, szCkDotNet, svExeArgs, szCmdAndOption, svCurrentInstPath;
+//	BOOL bOSXPDotNet;
+	NUMBER nResult;
+begin
+	gbOSXPDotNet = FALSE;
+	szCkDotNet = "ckdotnet.exe";
+	
+	//Check if file exists, for now, do nothing if not found...
+    if ( FindFile ( SUPPORTDIR, szCkDotNet, svResult ) = 0 ) then
+    	svExeName = SUPPORTDIR ^ szCkDotNet;
+	svExeArgs = " -instcheck";
+	svCurrentInstPath = SRCDIR;
+   	ChangeDirectory( SUPPORTDIR );
+   	szCmdAndOption= svExeName + svExeArgs ;
+    nResult = NQUtilDllCall( szCmdAndOption );
+    if (nResult = 1) then
+    	gbOSXPDotNet = TRUE;
+    		NQUtilLogWrite ("Setup has determined that this OS is Windows XP or Windows .NET Server." );
+    else
+        	NQUtilLogWrite ("Setup has determined that this OS is NOT Windows XP nor Windows .NET Server." );
+	endif;
+   	ChangeDirectory( svCurrentInstPath );
+    else
+        NQUtilLogWrite ("Cannot determine if OS is Windows XP or Windows .NET Server because following file was not found: " + szCkDotNet );
+    endif; 	
+
+	return gbOSXPDotNet;
+end;
+
+
+// getSetFrameWorkInstalledPath handles:
+// 1. finds the all the version under .NET Framework directroy and finds the LAST version
+// 2. Passed variable is assigned the value of the LAST path found for RegAsm.exe
+function getSetFrameWorkInstalledPath( svRegAsmExeInstalledPath )
+BOOL bNetPathFlag, bRegAsmPath, bSetFrameworkInstalledPath;
+begin
+	bSetFrameworkInstalledPath = FALSE;
+	bNetPathFlag = findSetValidNetFrameWorkPath( gsvFrameWorkInstalledPath );
+	if ( bNetPathFlag ) then
+		//NQUtilLogWrite (".NET FrameWork Path is: " + gsvFrameWorkInstalledPath );
+		bRegAsmPath = findSetValidRegAsmExeInstalledPath( gsvFrameWorkInstalledPath, gsvRegAsmExeInstalledPath );
+		if ( bRegAsmPath > 0 ) then
+			bSetFrameworkInstalledPath = TRUE;
+			svRegAsmExeInstalledPath = gsvRegAsmExeInstalledPath;
+			//NQUtilLogWrite ("Latest RegAsm Exe Path is: " + gsvRegAsmExeInstalledPath );
+		endif;
+	endif;
+	return bSetFrameworkInstalledPath;
+end;
+
+
+// findSetValidNetFrameWorkPath finds .NET Framework Path in Registry
+// and assigns it to parameter passed.
+function findSetValidNetFrameWorkPath( szPathValue )
+	NUMBER	nvSize;
+	NUMBER	nvType;
+	STRING	szKey;
+	STRING	szKeyName;
+//	STRING	szPathValue;
+	STRING	szResult;
+	STRING	szString;
+	BOOL 	bReturnFlag;
+begin
+	bReturnFlag = FALSE;
+	RegDBSetDefaultRoot( HKEY_LOCAL_MACHINE );
+	szKey = "\\Software\\Microsoft\\.NETFramework";
+	szKeyName = "InstallRoot";
+	if (RegDBKeyExist (szKey) < 0) then
+		NQUtilLogWrite ("Unable to read " + szKeyName + "key value in .NET Framework related key in HKEY_LOCAL_MACHINE\\" + szKey);
+	else
+		if (RegDBGetKeyValueEx ( szKey, szKeyName, nvType, szPathValue, nvSize) = 0 ) then
+			bReturnFlag = TRUE;
+			//NQUtilLogWrite (szKeyName + " key value in .NET Framework related key in HKEY_LOCAL_MACHINE\\" + szKey);
+//			gsvFrameWorkInstalledPath = szPathValue;
+		endif;
+	endif;
+	return bReturnFlag;
+end;
+
+
+// findSetValidRegAsmExeInstalledPath handles
+// 1. finds the all the version under .NET Framework directroy and finds the LAST version
+// 2. Passed variable is assigned the value of the LAST path found for RegAsm.exe
+function findSetValidRegAsmExeInstalledPath( strFrameWorkInstalledPath, strRegAsmExeInstalledPath )
+	LIST listFiles;
+	NUMBER nResult, nNumFiles;
+	STRING svString, svFileSpec, svMatchingFileName, strNum;
+	BOOL bRegAsmPath;
+begin
+	bRegAsmPath = FALSE;
+	listFiles = ListCreate (STRINGLIST);	
+	svFileSpec = "RegAsm.exe";
+	nResult = FindAllFiles (strFrameWorkInstalledPath, svFileSpec, svMatchingFileName, RESET);
+	while(nResult = 0)
+      // Add the file to the list.
+		if ListAddString (listFiles, svMatchingFileName, AFTER) < 0 then
+       		goto showmatches;
+       		NumToStr( strNum, nNumFiles);
+       		//NQUtilLogWrite ("Path " + strNum + " : " + svMatchingFileName );
+       	endif;
+      nNumFiles = nNumFiles + 1;
+      // Find the next matching file name.
+      nResult = FindAllFiles(strFrameWorkInstalledPath, svFileSpec, svMatchingFileName, CONTINUE);
+   endwhile;
+showmatches:
+	if ( ListCount( listFiles ) > 0 ) then
+		bRegAsmPath = TRUE;
+	endif;	
+	ListSetIndex (listFiles, LISTLAST);
+	ListCurrentString (listFiles, svString);
+	strRegAsmExeInstalledPath = svString;
+	ListDestroy(listFiles);
+	return bRegAsmPath;
+end;
+
+// eng83471 :Check fis KsCust.Exe is preset in the Support Dir, if so then it will rename
+function isKSCustExe()
+number nResult;
+STRING svFile;
+begin
+	nResult = FindFile(SUPPORTDIR, "KSCust.exe"  , svFile);
+	return nResult;
+end;
+
+// This function calls KSCust exe to update the new KS with QDB's KS's property values.
+//
+function CallKSCustom(szQDBPath)
+STRING szFile, szArg, szServer;
+NUMBER nLength,nRes;
+begin
+	szFile = SUPPORTDIR ^"KSCust.exe" ;
+	nLength = StrFind (gszRepositoryServerName, "\\");
+	if (nLength >0 )then
+		StrSub (szServer, gszRepositoryServerName, 0, nLength);
+	else
+		szServer = gszRepositoryServerName;
+	endif;
+
+	szArg = " \"1^" + szQDBPath ^ "KP_Old" + "^" + szQDBPath + "^kp^sa^"
+			+ gszRepositorySaPassword  + "^C:\\MSSQL^" + gszRepositoryDatabaseName + "^"
+			+ gszSQLMode + "^"+ szServer + "^" + gszInstName + "^1\" ";
+	//MessageBox (szFile   + szArg , INFORMATION);
+	NQUtilSdShowMsg("checking in new KS", TRUE);			
+	
+	if (NQUtilDllCall(szFile  + szArg)=0) then
+		NQUtilSdShowMsg("", FALSE);
+		return TRUE;
+	else
+		NQUtilSdShowMsg("", FALSE);
+		return FALSE;
+	endif;
+	
+end;
+
+// This function creates the error message when proper AM is not installed on target machine.
+//
+function MsgAMNotMeetMinVersion (szMsg, szComponent, szMinVersion, szMaxVersion)
+	STRING szMin;
+	STRING szMax;
+begin
+	if (@VER_MAX != "" && @VER_MIN != "") then
+		Sprintf (szMsg, @ERR_AM_NOT_BETWEEN_MIN_MAX, szComponent, @VER_MIN, @VER_MAX);
+	elseif (@VER_MAX = "" && @VER_MIN != "") then
+		Sprintf (szMsg, @ERR_AM_NOT_MEET_MIN_VER, szComponent, @VER_MIN);
+	elseif (@VER_MAX != "" && @VER_MIN = "") then
+		Sprintf (szMsg, @ERR_AM_EXCEED_MAX_VER, szComponent, @VER_MAX);
+	else
+		Sprintf (szMsg, @ERR_AM_NOT_BETWEEN_MIN_MAX, szComponent, szMinVersion, szMaxVersion);
+	endif;
+end;
+
+function ConvertDollarToBackSlash (szInput)
+	LIST listID;
+	NUMBER nCount;
+	STRING szBuf;
+begin
+	// Replace $ with \ or remove trailing $
+	if (szInput % "$") then
+		listID = ListCreate (STRINGLIST);
+		if (StrGetTokens (listID, szInput, "$") < 0) then
+			NQUtilError ("Failed to parse input " + szInput);
+		else
+			nCount = ListCount (listID);
+			ListGetFirstString (listID, szInput);
+			if (nCount > 1) then
+				ListGetNextString (listID, szBuf);
+				if (szBuf != "") then
+					szInput = szInput+"\\"+szBuf;
+				endif;
+			endif;
+		endif;
+		ListDestroy (listID);
+	endif;
+end;
+
+
+

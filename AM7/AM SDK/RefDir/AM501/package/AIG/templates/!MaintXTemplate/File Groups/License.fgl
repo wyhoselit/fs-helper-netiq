@@ -1,0 +1,11 @@
+[bin]
+file0=\\sjcfs01\engineering\engr01\users1\netiq\tools\makekey40\component.dat
+fulldirectory=
+
+[TopDir]
+SubDir0=bin
+
+[General]
+Type=FILELIST
+Version=1.10.000
+

@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Console</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1036205"> </a><h3 class="Heading2">
+Console
+</h3>
+<hr /><a name="wp1054366"> </a><p class="Body">
+The first tier is the console, which is a collection of programs for managing various aspects of your environment:
+</p>
+<div class="Bullet1"><ul class="Bullet1">
+<a name="wp1063094"> </a><div class="Bullet1"><li>Using the Operator Console you can configure and control the execution of Knowledge Scripts on the systems and applications you manage. (There is also a Microsoft Management Console (MMC) snap-in version of the Operator Console.)</li></div>
+<a name="wp1063105"> </a><div class="Bullet1"><li>Using the Operator Web Console and Microsoft Internet Explorer you can check the status of jobs and events, create and view 3-D charts and reports, run Knowledge Scripts, view details about the computers you are monitoring, and view reports.</li></div>
+<a name="wp1063115"> </a><div class="Bullet1"><li>Using the Chart Console you can generate and view 3-D charts of AppManager repository data. (The Chart Console can also be run from the Operator Web Console.)</li></div>
+<a name="wp1063125"> </a><div class="Bullet1"><li>Using the Distributed Event Console you can view and respond to event information on one or more AppManager repositories.</li></div>
+<a name="wp1063133"> </a><div class="Bullet1"><li>Using the AppManager Security Manager Console you can manage security for an AppManager site.</li></div>
+</ul></div>
+<a name="wp1063141"> </a><p class="Body">
+Each of these programs can be selectively installed on computers.
+</p>
+<a name="wp1067372"> </a><p class="Body">
+<a href="intro_console2_t.html"><img src="Images/intro_console2_t.gif" height="115" width="195"/></a> 
+</p>
+<a name="wp1056551"> </a><p class="Body">
+In this section, we focus on the Operator Console and its views:
+</p>
+<div class="Bullet1"><ul class="Bullet1">
+<a name="wp1063468"> </a><div class="Bullet1"><li><b class="cBold">Master view</b>. The default view in the Operator Console is called the Master<b class="cBold"> </b>view<b class="cBold">, </b>which includes information about all of the computers you are managing in your environment, and all relevant Knowledge Script categories.</li></div>
+<a name="wp1056553"> </a><div class="Bullet1"><li><b class="cBold">Standard view</b>. Using standard views you can limit the information displayed in the Operator Console to the specific systems or applications you are concerned with (for example, only Exchange servers or computers running SQL Server). AppManager creates standard views in the Operator Console when you discover new types of servers or applications.</li></div>
+<a name="wp1056555"> </a><div class="Bullet1"><li><b class="cBold">Snapshot view</b>. You can create a snapshot view, based on a standard view, to display a snapshot of the systems and applications you are concerned with (for example, you can create a snapshot view that is based on the SQL view and have it display a specific set of SQL servers, or only the databases managed by your SQL servers).</li></div>
+<a name="wp1061398"> </a><div class="Bullet1"><li><b class="cBold">Dynamic view</b>. Dynamic views are based on sets of rules that describe which resources appear in the TreeView. The rules that define dynamic views are essentially SQL queries that are periodically submitted to the AppManager repository and return any matching objects to update the TreeView. These queries can be inclusive and/or exclusive.</li></div>
+</ul></div>
+<a name="wp1062227"> </a><p class="Body">
+In the Master view, you can add custom properties to computers. Custom properties can include anything that can be expressed as a string, number, or date. For example, you can add custom properties that identify computers by location, number of processors, or the date they were brought online. You can use custom properties to define dynamic views.
+</p>
+<a name="wp1056556"> </a><p class="Body">
+In the NetIQ Security Manager, AppManager users are assigned security roles, which include rights as to which views the user can see in the Operator Console and the Operator Web Console. Additionally, a user can customize the Operator Console to show only those views that are of interest.
+</p>
+<a name="wp1063737"> </a><p class="Body">
+After resources are discovered and displayed in the Operator Console TreeView pane, you can configure Knowledge Scripts to collect performance data and monitor for simple or complex events. You can also define actions<em class="cEmphasis"> </em>to automatically execute when a specific event occurs. Actions include sending an e-mail, issuing a page, generating an SNMP trap to a network manager, or running a corrective program. The result is a powerful and automated closed-loop solution for both proactive problem detection and resolution across a distributed Windows&#160;NT, Windows&#160;2000, and UNIX environment.
+</p>
+<a name="wp1067167"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1067171"> </a>
+<a  href="AME_Intro_How.html">How does AppManager work?</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

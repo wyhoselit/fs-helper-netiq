@@ -1,0 +1,57 @@
+[Language]
+LanguageSupport0=0009
+
+[OperatingSystem]
+OSSupport=0000000000030000
+
+[Data]
+CurrentMedia=default
+set_mifserial=
+ProductName=AppManager
+CurrentComponentDef=Default.cdf
+set_dlldebug=No
+AppExe=
+DevEnvironment=Microsoft Visual C++
+FreshBits=FALSE
+set_mif=No
+set_testmode=No
+Instructions=Instructions.txt
+EmailAddresss=
+SummaryText=
+Department=
+Type=Software Development Application
+Author=
+HomeURL=
+InstallRoot=D:\WorkingSourceCode\SJCDepot\AppManager\main\dev\Maintenance\MOInstallers\!MaintXTemplate
+UpdateURL=http://
+set_level=Level 3
+InstallationGUID=d3f968e0-6a36-11d3-b6b8-0050040579b4
+Version=5.0.x
+set_miffile=Status.mif
+set_args=
+set_maxerr=99999999
+Notes=Notes.txt
+CurrentFileGroupDef=Default.fdf
+set_dllcmdline=
+set_warnaserr=No
+Copyright=
+set_preproc=
+Category=Development Tool
+CurrentPlatform=
+set_compileb4build=No
+set_crc=Yes
+set_maxwarn=9999999
+Description=Description.txt
+CompanyName=NetIQ, Inc.
+CurrentLanguage=English
+
+[MediaInfo]
+mediadata0=default/Media\default
+
+[General]
+PassData=
+ReadOnly=N
+Type=INSTALLMAIN
+Version=1.20.000
+PassOn=N
+

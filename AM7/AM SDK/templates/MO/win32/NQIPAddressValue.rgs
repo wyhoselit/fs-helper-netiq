@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQIPAddressValue.1 = s 'NQIPAddressValue Class'
+	{
+		CLSID = s '{D224CAF0-7432-4B51-A3CC-03ED2FE3E22E}'
+	}
+	NQMOSDK.NQIPAddressValue = s 'NQIPAddressValue Class'
+	{
+		CLSID = s '{D224CAF0-7432-4B51-A3CC-03ED2FE3E22E}'
+		CurVer = s 'NQMOSDK.NQIPAddressValue.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {D224CAF0-7432-4B51-A3CC-03ED2FE3E22E} = s 'NQIPAddressValue Class'
+		{
+			ProgID = s 'NQMOSDK.NQIPAddressValue.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQIPAddressValue'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

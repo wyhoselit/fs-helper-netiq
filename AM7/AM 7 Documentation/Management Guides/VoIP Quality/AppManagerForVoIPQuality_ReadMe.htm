@@ -1,0 +1,524 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager for VoIP Quality ReadMe File</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+<STYLE>
+BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	BACKGROUND-COLOR: #69a4e2; vertical-align: middle; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; vertical-align: middle; horizontal-align: left
+}
+TD.FooterText {
+	BACKGROUND-COLOR: #333333; vertical-align: middle; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	vertical-align: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	BACKGROUND-COLOR: #333333; vertical-align: top; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+
+<BODY>
+
+<!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager for VoIP Quality</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE>
+
+
+<!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A href="#why">Overview</A> 
+        <LI><A href="#before">System Requirements</A> 
+        <LI><A href="#knownlimit">Known Issues</A> 
+        <LI><A href="#install">Installing AppManager for VoIP Quality</A> 
+
+<!-- Hide for RR; expose post-RR <LI><A href="#import">Importing the Knowledge Base Content Bundle</A>  -->
+
+	<!--<LI><A href="#upgradejobs">Upgrading Existing Jobs</A>-->
+        <LI><A href="#contact">Contacting NetIQ Solutions Support</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+ 
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version 
+ 		of AppManager that supports it (most likely AppManager 
+		version 5.0.1 with SP2).                               ******** -->
+
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager for VoIP Quality version 7.0</LI>
+<li>Managed object qCallPerfa4.dll
+<li>Managed object qCiscoSAAa4.dll
+         
+</TD></TR></TBODY></TABLE><A name=why></A>
+<H2>Overview</H2>
+
+<P>For most organizations, managing voice over IP (VoIP) systems and
+networks is essential to keep mission-critical resources up and running.
+AppManager for VoIP Quality helps you optimize call performance and
+ensure the availability of your VoIP systems and networks by providing
+automated problem detection and correction.
+<p>AppManager for VoIP Quality is a combination of two separate, but
+related, modules: AppManager for Call Performance, which allows you
+to monitor VoIP performance between Performance Endpoints, and
+AppManager for Cisco SAA, which allows you to monitor VoIP
+performance between Cisco routers using the Cisco Service Assurance
+Agent.
+<p>The following are just a few of the features and benefits of monitoring
+VoIP call quality with AppManager:
+<ul><li>Proactive monitoring of end-to-end call quality using simulated VoIP
+traffic between key points in the network
+<li>Objective call quality measurement using the Mean Opinion Score
+(MOS)
+<li>Identification of the issues impairing call quality, such as delay, jitter,
+and lost data
+<li>Identification of call quality and network problems before end users
+are affected
+<li>Use of NetIQ Performance Endpoints to generate real-time transport
+protocol (RTP) streams that mimic complex VoIP traffic
+<li>Use of the Cisco SAA agent to collect network performance data
+from simulated VoIP traffic between routers
+<li>Support for the leading codecs, including G.711a, G.711u, G.723-
+ACELP, G.723-MPMLQ, G.726, G.729, and G.729A</ul>
+
+
+
+ 
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<!-- ************************************************** -->
+<!--            System Requirements Section             -->
+<!-- ************************************************** -->
+
+
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+
+<p>AppManager for VoIP Quality requires:
+<ul><li>AppManager 7.0
+<li>32-bit Windows NT (SP5+) or 32-bit Windows 2000
+
+<li>An installed and running Performance Endpoint at least as current as that included with the
+VoIP Quality managed object (<code>qCallPerfa4.dll</code>). AppManager installs the most
+current endpoint during setup.
+<li>Internet Explorer 5.0 or later
+<li>Cisco IOS version 12.0 or later. Monitoring for delay requires version
+12.2(2)T or later. </ul>
+
+  <P>The <A href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications" target="_new">
+  AppManager Supported Products</A> Web site contains complete 
+  and up-to-date information about supported environments for both the agent and 
+  application modules, which are listed separately. 
+  </P>
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ Solutions from Attachmate provide quality solutions 
+for your enterprise software needs. AppManager for VoIP Quality had no known issues at the time of release. If you need further assistance with any issue, 
+please contact 
+<A href="http://www.netiq.com/support">NetIQ Solutions Support</A>. </P>
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************************************************** -->
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+<!-- *******    Use this section to describe the procedures for
+		installing the module. If your module already has 
+		a Management Guide with an excellent set of installation
+		instructions, there's no need to duplicate those in-
+		structions here. You can instead keep the intro paragraphs
+		in this section and when you get to the "Take the follow-
+		ing steps" sentence, replace it and all the rest of the 
+		steps with a cross-reference to the MG or even to the 
+		AppManager Installation Guide.             **********  -->
+  
+
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager for VoIP Quality</H2>
+
+
+<P>For information about installing AppManager for
+VoIP Quality and a complete list of configuration requirements for AppManager Security Manager, see the <i>NetIQ AppManager for VoIP Quality</i> management guide.
+
+
+
+
+
+
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************* Importing KB Articles Section  ************ -->
+
+<!-- ******* Use this section to describe the procedures for importing 
+a .kbc file into your KB server. If the download that accompanies your 
+ReadMe includes any new or updated Knowledge Scripts, then it's likely 
+that the download will include a .kbc file. Use the following example 
+as just that -- an example. The name of your .kbc file will be different, 
+as will the name of your executable file. The steps, though, probably 
+won't change much, if at all. Delete this section if your download 
+doesn't include new or updated Knowledge Scripts.   *****************  -->
+
+<!-- Hide this section for RollingRock; expose it post-RR.
+<HR>
+<A name=import></A>
+<H2>Importing the Knowledge Base Content Bundle</H2>
+
+
+<p>If you have the NetIQ Knowledge Base 2.0 or above installed in your environment, 
+you can add the AppManager for [Application Name] Help content to
+your Knowledge Base server by taking the following steps: 
+
+<ol><li>Locate a file named <code>AM-English-[KS Category Name].kbc</code>, which you 
+unpacked when you extracted the contents of the download package.</li>
+
+<li>Copy the <code>.kbc</code> file to a directory on your Knowledge Base server, 
+such as <code>c:\temp\</code>.</li>
+
+<li>From a command prompt on the Knowledge Base server, <code>cd</code> to the Knowledge 
+Base Server <code>\bin</code> directory using the following command:
+<br>
+<code>cd C:\Program Files\NetIQ\Knowledge Base\Server\bin</code></li> 
+
+<li>Log in to the Knowledge Base server using the <code>KBTool.exe</code> utility: <br><code>KBTool.exe -login kb login=Administrator password=Administrator loginType=Windows</code></li><br>
+<br>
+<b>Note</b> This syntax assumes that you have not previously changed the default 
+password for the Administrator account using the KBTool utility.
+
+<li>Import the content bundle using the following command:
+<br> 
+<code>KBTool.exe -import content contentFile=c:\temp\AM-English-[KS Category Name].kbc</code></li>
+
+</ol>
+
+<P>The importing process will take a few moments to complete. The 
+<code>KBServerTrace.log</code> file contains any errors encountered during this process. 
+The <code>KBServerTrace.log</code> file is located by default in the 
+<code>C:\Program Files\NetIQ\Knowledge Base\Server\Log</code> folder. </P>
+
+
+-->
+
+<!-- these tags hide the "Return to top" stuff separately; again, remove them post-RR
+
+  <br>
+
+  <P class=top><A href="#top">Return to Top</A></P>
+
+-->
+
+
+
+<!-- **********  Upgrading Jobs Section  ************* -->
+<!-- *****  Use this section if your download includes any updated 
+	Knowledge Scripts. Hide this section if your download does 
+	not include updated Knowledge Scripts. 
+	If you have updated Knowledge Scripts with changes to the actual 
+	names or object types of the parameters in the script logic 
+	(ENG or QE should provide a list), the user must propagate 
+	script logic AND parameters, or use AMAdmin_UpgradeJobs. In 
+	this case, you will need to update the propagation bullet to 
+	provide explicit instructions for these Knowledge Scripts. If 
+	UpgradeJobs does not work, the script needs the correct parameter 
+	mapping tags (create a TeamTrack issue).   ***** -->
+
+<!--<HR>
+<A name=upgradejobs></A>
+<H2>Upgrading Existing Jobs</H2>
+
+
+<P>To take advantage of the Knowledge Script enhancements provided with this module, 
+you must upgrade any AppManager jobs that are currently running. This module includes 
+updates to the following Knowledge Scripts:</P>
+
+<UL>
+
+<LI>[Knowledge Script]</LI>
+
+<LI>[Knowledge Script]</LI>
+
+<LI>[Knowledge Script]</LI>
+
+</UL> 
+
+<p>The updated Knowledge Scripts provided with AppManager for [Application Name] 
+will work with earlier versions of the AppManager agent.</p>
+
+<P>You have two options for upgrading running jobs:</P>
+
+<UL>
+
+<LI><b>Propagate Knowledge Script logic</b> to ad hoc jobs. Use this option to update 
+all ad hoc or policy-based jobs at once. 
+
+
+<p class="indent">To automatically propagate the Knowledge Script logic 
+to monitoring-policy based jobs, propagate the Knowledge Script logic to the 
+corresponding Knowledge Script group. If you have ad hoc jobs that were started by 
+a Knowledge Script Group, propagate the Knowledge Script logic to the Knowledge 
+Script Group, then propagate the Knowledge Script Group logic to the ad hoc jobs.</p>
+
+<p class="indent">When propagating Knowledge Script properties, do not propagate the 
+Knowledge Script parameters unless you want <b>all</b> running jobs to use the default 
+values specified on the <b>Schedule</b>, <b>Values</b>, <b>Actions</b>, 
+and <b>Advanced</b> tabs of the updated Knowledge Script. For information on 
+how to propagate Knowledge Script properties, see the Operator Console online 
+Help.</p>
+
+<LI>Use the <b>AMAdmin_UpgradeJobs Knowledge Script</b> to upgrade running jobs. Use 
+this option to update jobs based on Knowledge Script name, Knowledge Script category, 
+parent job identifier, or monitoring policy.
+
+<p class="indent">This is the preferred method for upgrading jobs. Make sure that 
+the <b>Override job build version?</b> option is enabled. This option is required 
+to upgrade jobs whose build version is the same as or earlier than the build 
+version of the Knowledge Script to which you are upgrading. 
+
+</UL>
+
+<P>For more information on how to use the AMAdmin_UpgradeJobs Knowledge 
+Script, see the online Help.</P>
+
+<BR>-->
+
+
+<!-- *************  Return to Top  **************** 
+<P class=top><A href="#top">Return to Top</A></P>-->
+
+
+
+<HR>
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support</H2>
+<P>
+Please contact us with your questions and comments. We look forward to hearing from you. 
+
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Telephone:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> 
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  </TBODY></TABLE>
+<br>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<BR>
+
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText>
+
+<!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved. 
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>

@@ -1,0 +1,232 @@
+#
+# This is a sample configuration file intended for use with buildInstallPackage.pl.
+#
+
+#
+# The Global section is used to specify the name of the module that this
+# configuration file is for, and to define macros for use in later sections.
+#
+# There are four well known macros which must be defined; other macros are
+# optional.  The four required macros are:
+#
+# module                The name of the module (short name, with no spaces)
+# $module_desc          The human-readable module description
+# $prereq_checker       The pre-install / install prereq checker program
+# $register_dlls        The list of DLLs that need to be registered
+#
+# The values of $macro and $macro_desc must be non-empty; the values of the
+# other macros can be empty if there is no prereq checker program or DLLs
+# to be registered (e.g., if the module has no MO).
+#
+
+[Global]
+module          SunONEWSUNIX                # Generally the view name
+S1TempDir       0                           # Specifies a temporary directory where
+                                            # Stage One files are copied before being
+                                            # packaged. This only applies to files
+                                            # specified in the file groups defined below.
+
+# The following are macros for use in FileGroup specifications below.
+# Paths can be UNC paths, absolute paths, or relative paths. Relative paths
+# must be relative to the .../dev/ directory. 
+
+$ks_dir         unixapps\SunONEWebSvr\ks
+$xml_dir        unixapps\SunONEWebSvr\objtype
+$help_dir       doc\LatestHelpBuilds
+$win_xml_dir    objtype
+$conf_dir       Maintenance\tools
+$lic_dir        \\nodoubt\pub\license\SunONEWSUNIX\30
+$comp_dat_dir   \\sjcfs01\engineering\engr01\users1\netiq\tools\makekey40
+
+# The following are macros for use in CompList.xml. Several of these macros define
+# the values for item lists. These macros must be of the form:
+#
+#               <item>somevalue</item><item>somothervalue</item>....
+#
+# The macros used as item list values are:
+#       $mo_kill_exes
+#       $mo_stop_services
+#       $mo_registry_info
+#       $mo_register_dlls
+#       $XXX_file_groups   (where XXX is mo, QDB, UI, License, SystemDLLs)
+#
+
+$module_desc             AppManager for Sun ONE Web Server UNIX
+$module_comment  
+$module_version          1.0
+$mo_prereq_checker       no
+$mo_post_processor       no
+$mo_regasm_flag          no
+$mo_registry_info        <!-- none -->
+$mo_register_dlls        <!-- none -->
+$mo_kill_exes            <!-- none -->
+$mo_stop_services        <!-- none -->
+$mo_is_new               yes
+$mo_file_groups          <item>Sun ONE Web Server</item>
+$SystemDLLs_file_groups  <!-- none -->
+
+
+#
+# The CompressedFiles section lists all the files that are to be copied to
+# the Compressed Files directory in the InstallShield project.  The source
+# file is shown on the left, and the target file is shown on the right.
+# The target files should not include a path, but may be named differently
+# than the source files.
+#
+
+### Compressed Files
+
+[CompressedFiles]
+$lic_dir\license.txt              => license.txt
+
+
+#
+# The UncompressedFiles section lists all the files that are to be copied
+# to the Uncompressed Files directory in the InstallShield project.  This
+# section has the same format as the CompressedFiles format above.  The
+# only file that needs to be listed in this section is CompList.xml, which
+# MUST be in this section, or the installer will not work.
+#
+
+### Uncompressed Files
+
+[UncompressedFiles]
+$conf_dir\CompList.xml            => CompList.xml
+
+#
+# The FileGroup sections list the files in the InstallShield file groups.
+# Each section has the form:
+#
+#    [FileGroup-<group>-<directory>]
+#
+# The <group> specifies the name of the File Group.  The <directory>
+# specifies the directory (relative to ...\NetIQ\AppManager) in which the
+# associated files should be placed.  The special directory "TopDir" can
+# be used to indicate the top-level AppManager directory.
+#
+# It's possible that directories which contain no files do not need to be
+# listed here.  However, this hasn't been tested, so in this sample all
+# directories which are ancestors of a directory containing files are
+# themselves listed, even if empty.
+#
+
+### File Group - License
+
+[FileGroup-License-TopDir]
+
+[FileGroup-License-bin]
+$comp_dat_dir\component.dat
+$lic_dir\license.txt
+
+### File Group - QDB
+
+[FileGroup-QDB-TopDir]
+
+[FileGroup-QDB-QDB]
+
+[FileGroup-QDB-QDB\KP]
+
+[FileGroup-QDB-QDB\KP\Discovery]
+$ks_dir\Discovery_SunONEWebSvrUNIX.qml
+
+[FileGroup-QDB-QDB\KP\SunONEWebSvrUNIX]
+$ks_dir\SunONEWebSvrUNIX_AccessActivity.qml
+$ks_dir\SunONEWebSvrUNIX_Availability.qml
+$ks_dir\SunONEWebSvrUNIX_BucketStatistics.qml
+$ks_dir\SunONEWebSvrUNIX_ConfFileUpdateCheck.qml
+$ks_dir\SunONEWebSvrUNIX_ConnectionQueue.qml
+$ks_dir\SunONEWebSvrUNIX_DNSCacheHitRatio.qml
+$ks_dir\SunONEWebSvrUNIX_ErrorLogSearch.qml
+$ks_dir\SunONEWebSvrUNIX_FileCacheStatus.qml
+$ks_dir\SunONEWebSvrUNIX_HealthCheck.qml
+$ks_dir\SunONEWebSvrUNIX_KeepAlive.qml
+$ks_dir\SunONEWebSvrUNIX_RestartServer.qml
+$ks_dir\SunONEWebSvrUNIX_StartServer.qml
+$ks_dir\SunONEWebSvrUNIX_StopServer.qml
+$ks_dir\SunONEWebSvrUNIX_TopNPageActivity.qml
+$ks_dir\SunONEWebSvrUNIX_Uptime.qml
+$ks_dir\SunONEWebSvrUNIX_Report_HealthSummary.qml
+$ks_dir\SunONEWebSvrUNIX_Report_PerfSummary.qml
+
+[FileGroup-QDB-QDB\XML]
+$xml_dir\SunONEWebSvrUNIX.xml
+$win_xml_dir\ReportAgent.xml
+
+### File Group - SystemDLLs
+
+[FileGroup-SystemDLLs-TopDir]
+
+[FileGroup-SystemDLLs-bin]
+
+
+### File Group - UI
+
+[FileGroup-UI-TopDir]
+
+[FileGroup-UI-bin]
+
+[FileGroup-UI-bin\Help]
+$help_dir\am_main.chm
+$help_dir\kssunonewebsvrunix.chm
+$help_dir\ksdiscovery.chm
+
+### File Group - Sun ONE Web Server
+
+[FileGroup-Sun ONE Web Server-TopDir]
+
+[FileGroup-Sun ONE Web Server-bin]
+
+
+#
+# The FileGrpOption sections list the options for the file group. Each
+# section has the form:
+#
+#   [FileGrpOption-<group>]
+#
+# The <group> lists the File Group to which the options apply. Only options
+# that vary from the default need to be listed. If no options differ, the
+# section *can* be omitted. The QDB section below lists all file group options
+# along with their default values. Where no value is listed in the second 
+# column, the default value is empty. The Sun ONE Web Server secton shows  
+# more typical file group option changes
+#
+
+### File Group - QDB
+
+[FileGrpOption-QDB]
+SELFREGISTERING         No
+HTTPLOCATION
+LANGUAGE
+OPERATINGSYSTEM
+FTPLOCATION
+FILETYPE                No
+INFOTYPE                Standard
+COMMENT
+COMPRESS                Yes
+COMPRESSDLL
+LINKTYPE                Static Link
+POTENTIALLY             No
+MISC
+
+
+### File Group - Sun ONE Web Server
+[FileGrpOption-Sun ONE Web Server]
+SELFREGISTERING         Yes
+COMMENT                 These files pertain to the Sun ONE Web Server MO
+
+
+#
+# The StringTable section sets the values of certain string constants used
+# in the component install template.  All the keywords shown below should be
+# included; just change the value of each to the module description.
+#
+
+### String Table
+
+[StringTable]
+TITLE_MAIN              AppManager for Sun ONE Web Server UNIX
+UNINST_KEY              AppManager for Sun ONE Web Server UNIX
+TITLE_CAPTIONBAR        AppManager for Sun ONE Web Server UNIX
+UNINST_DISPLAY_NAME     AppManager for Sun ONE Web Server UNIX
+PRODUCT_NAME            AppManager for Sun ONE Web Server UNIX
+

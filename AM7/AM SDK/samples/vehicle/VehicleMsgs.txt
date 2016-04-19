@@ -1,0 +1,58 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Messages for the Vehicle application
+#
+
+M MSG_CANNOT_OPEN_FILE
+. Cannot open configuration file "%1".
+X
+
+M MSG_CANNOT_READ_FILE
+. Cannot read any lines from configuration file "%1".
+X
+
+M MSG_DATA_FILE_NOT_FOUND
+. Cannot find data file
+X
+
+M MSG_DATA_FILE_NOT_FOUND_DETAIL
+. The data file "%1" does not exist or cannot be read.
+X
+
+M MSG_REFUELED
+. The Vehicle has been refueled
+X
+
+M MSG_REFUELED_DETAIL
+. The Vehicle has been refueled.
+X
+
+M MSG_CANNOT_WRITE_TO_FILE
+. Cannot update data file
+X
+
+M MSG_CANNOT_WRITE_TO_FILE_DETAIL
+. Cannot update date file "%1".  
+.
+. The disk may be full or the permissions on the file may 
++ not allow for updates.
+X
+
+M MSG_ACCESS_DENIED
+. Access denied
+X
+
+M MSG_ACCESS_DENIED_DETAIL
+. Access denied.
+.
+. Either you have not configured a username and password
++ in Security Manager, or the username and/or password that
++ you have configured are invalid.
+X
+
+M MSG_EXPLANATION_HEADER
+. Explanation
+X

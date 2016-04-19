@@ -1,0 +1,14 @@
+[bin]
+SubDir0=bin\help
+fulldirectory=
+
+[bin\help]
+fulldirectory=
+
+[TopDir]
+SubDir0=bin
+
+[General]
+Type=FILELIST
+Version=1.10.000
+

@@ -1,0 +1,46 @@
+function  WWHBookData_Files(P)
+{
+P.fA("Introducing the NetIQ AppManager Suite","AME_Intro.html");
+P.fA("What is AppManager?","AME_Intro_What.html");
+P.fA("What is unique about AppManager?","AME_Intro_What_Unique.html");
+P.fA("How does AppManager work?","AME_Intro_How.html");
+P.fA("Console","AME_Intro_How_Console.html");
+P.fA("Repository","AME_Intro_How_Repository.html");
+P.fA("Management server","AME_Intro_How_MS.html");
+P.fA("Agent","AME_Intro_How_Agent.html");
+P.fA("Web management server","AME_Intro_How_Web.html");
+P.fA("Does AppManager provide reporting capabilities?","AME_Intro_Reporting.html");
+P.fA("What are the major new features in AppManager 6.0?","AME_Intro_Features.html");
+P.fA("How can I evaluate features in AppManager?","AME_Intro_Eval.html");
+P.fA("Whom do I contact for technical support and sales information?","AME_Intro_Contact.html");
+P.fA("Installing AppManager","AMe_Install.html");
+P.fA("Pre-installation suggestions","AMe_Install_Suggest.html");
+P.fA("System requirements for evaluating AppManager","AMe_Install_Req.html");
+P.fA("Supported products","file.html");
+P.fA("AppManager installation","AMe_Install_Install.html");
+P.fA("Post-installation steps","AMe_Install_PostInstall.html");
+P.fA("Working with AppManager","AMe_Working.html");
+P.fA("Starting the Operator Console","AMe_Working_StartCon.html");
+P.fA("Getting started with the Operator Console","eval_working3.html");
+P.fA("TreeView pane","AMe_Working_Tree.html");
+P.fA("Knowledge Script pane","AMe_Working_GetStart_KS.html");
+P.fA("List pane","AMe_Working_GetStart_List.html");
+P.fA("Taking a Test Drive","AMe_Testdrive.html");
+P.fA("Starting a monitoring job","AMe_Testdrive_Monitor.html");
+P.fA("Setting schedule parameters","AMe_Testdrive_Schedule.html");
+P.fA("Setting the values to monitor","AMe_Testdrive_Values.html");
+P.fA("Specifying one or more corrective actions","AMe_Testdrive_Correct.html");
+P.fA("Selecting objects on which to run the job","AMe_Testdrive_Objects.html");
+P.fA("Setting advanced job properties","AMe_Testdrive_AdvProp.html");
+P.fA("Viewing job status ","AMe_Testdrive_Status.html");
+P.fA("Viewing events","AMe_Testdrive_Events.html");
+P.fA("Expanding and collapsing events","AMe_Testdrive_ExpandE.html");
+P.fA("Viewing details about an event","AMe_Testdrive_DetailsE.html");
+P.fA("Responding to events","AMe_Testdrive_RespondE.html");
+P.fA("Viewing data in a 3-D chart","AMe_Testdrive_ViewData.html");
+P.fA("Creating a report","AMe_Testdrive_CreateR.html");
+P.fA("Viewing a report","AMe_Testdrive_ViewR.html");
+P.fA("Deploying StartPoint","AMe_StartPoint.html");
+P.fA("What is AppManager StartPoint?","AMe_StartPoint_What.html");
+P.fA("Deploying StartPoint","AMe_StartPoint_Deploy.html");
+}

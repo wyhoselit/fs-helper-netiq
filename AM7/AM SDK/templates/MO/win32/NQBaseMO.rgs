@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQBaseMO.1 = s 'NQBaseMO Class'
+	{
+		CLSID = s '{EA7D24F3-4339-4BD1-8634-6D3D4C2CF9B1}'
+	}
+	NQMOSDK.NQBaseMO = s 'NQBaseMO Class'
+	{
+		CLSID = s '{EA7D24F3-4339-4BD1-8634-6D3D4C2CF9B1}'
+		CurVer = s 'NQMOSDK.NQBaseMO.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {EA7D24F3-4339-4BD1-8634-6D3D4C2CF9B1} = s 'NQBaseMO Class'
+		{
+			ProgID = s 'NQMOSDK.NQBaseMO.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQBaseMO'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

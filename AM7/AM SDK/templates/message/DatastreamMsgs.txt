@@ -1,0 +1,54 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Messages related to datastreams
+#
+
+M MSG_DATASTREAM_LEGEND
+. %1\%2^^%3
+X
+
+M MSG_DATASTREAM_ID
+. %1\%2\%3
+X
+
+M MSG_BASELINE_ESTABLISHED_SHORT
+. Baseline established for datastream.
+X
+
+M MSG_BASELINE_ESTABLISHED_DETAIL
+. Collected initial %1 value for instance %2.
+.
+. Raw value = %3.
+X
+
+M MSG_THRESHOLD_GREATER_THAN
+. %1 for %2 exceeded threshold
+X
+
+M MSG_THRESHOLD_GREATER_THAN_OR_EQUAL
+. %1 for %2 exceeded or equalled threshold
+X
+
+M MSG_THRESHOLD_LESS_THAN
+. %1 for %2 fell below threshold
+X
+
+M MSG_THRESHOLD_LESS_THAN_OR_EQUAL
+. %1 for %2 fell below or equalled to threshold
+X
+
+M MSG_THRESHOLD_NOT_EQUAL
+. %1 for %2 did not equal threshold
+X
+
+M MSG_THRESHOLD_EQUAL
+. %1 for %2 equalled threshold
+X
+
+
+
+
+

@@ -1,0 +1,461 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>NetIQ AppManager for CA ARCserve ReadMe File</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="MSHTML 6.00.2900.2838" name=GENERATOR>
+
+<STYLE>
+BODY {
+	FONT-SIZE: 10pt; MARGIN: -1px 0px 0px -1px; COLOR: #000000; FONT-STYLE: normal; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left; TEXT-DECORATION: none
+}
+TABLE.Header {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 100%; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; border-spacing: 0px
+}
+TD.HeaderTitle {
+	BACKGROUND-COLOR: #69a4e2; vertical-align: middle; horizontal-align: left
+}
+TD.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal; BACKGROUND-COLOR: #1170cf; vertical-align: middle; horizontal-align: left
+}
+TD.FooterText {
+	BACKGROUND-COLOR: #333333; vertical-align: middle; horizontal-align: left; nowrap: nowrap
+}
+P.HeaderText {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 14pt; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 10px; COLOR: #ffffff; FONT-STYLE: normal
+}
+TABLE.Details {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; BACKGROUND-COLOR: #e6e6e6; border-spacing: 0px
+}
+TD.Details {
+	vertical-align: top; horizontal-align: left
+}
+H2.Details {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 10px 15px; COLOR: #722946
+}
+TABLE.Footer {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; MARGIN-TOP: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN-LEFT: 0px; BORDER-LEFT: 0px; WIDTH: 100%; MARGIN-RIGHT: 0px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; BORDER-COLLAPSE: collapse; HEIGHT: 40px; border-spacing: 0px
+}
+P.Copyright {
+	MARGIN-TOP: 10px; FONT-WEIGHT: normal; FONT-SIZE: 7pt; MARGIN-LEFT: 15px; COLOR: #cacaca; FONT-STYLE: normal; WHITE-SPACE: nowrap
+}
+TD.FooterLogo {
+	BACKGROUND-COLOR: #333333; vertical-align: top; horizontal-align: center
+}
+H1 {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt; MARGIN: 20px 15px 15px
+}
+H2 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 24px 15px 10px; COLOR: #722946
+}
+H3 {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; MARGIN: 18px 15px 10px 30px
+}
+A {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #003399; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #1170cf; TEXT-DECORATION: underline
+}
+P {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 0px 15px 10px 30px
+}
+P.TaskIntro {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 30px
+}
+P.Indent {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 0px
+}
+P.dl {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px 15px 10px 0px
+}
+P.Table {
+	FONT-WEIGHT: normal; FONT-SIZE: 10pt; MARGIN: 6px
+}
+P.top {
+	FONT-WEIGHT: normal; FONT-SIZE: 8pt; MARGIN: 15px
+}
+UL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: disc
+}
+UL.Level2 {
+	MARGIN-TOP: 6px; LIST-STYLE-IMAGE: url(dash.gif); MARGIN-BOTTOM: 6px; MARGIN-LEFT: 0px
+}
+UL.NumberList {
+	MARGIN: 10px 0px; LIST-STYLE-TYPE: disc
+}
+UL.Table {
+	MARGIN: 0px 15px 6px 0px; LIST-STYLE-TYPE: disc
+}
+LI {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; MARGIN-LEFT: 30px
+}
+LI.Table {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 6px; LIST-STYLE-TYPE: disc
+}
+OL {
+	MARGIN: 0px 15px 10px 30px; LIST-STYLE-TYPE: decimal
+}
+OL.Level2 {
+	MARGIN: 6px 0px; LIST-STYLE-TYPE: lower-alpha
+}
+OL.table {
+	MARGIN: 0px; LIST-STYLE-TYPE: decimal
+}
+DL {
+	MARGIN: 0px 15px 10px 30px
+}
+DT {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px
+}
+DD {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+DL.Indent {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px; MARGIN-LEFT: 0px
+}
+DT.Indent {
+	MARGIN-TOP: 6px; FONT-WEIGHT: bold; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+DD.Indent {
+	MARGIN-BOTTOM: 0px; MARGIN-LEFT: 30px
+}
+TABLE {
+	MARGIN-TOP: 6px; MARGIN-BOTTOM: 10px; MARGIN-RIGHT: 15px
+}
+TH {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif; BACKGROUND-COLOR: #e6e6e6
+}
+TR {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 10px
+}
+TD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Arial, Helvetica, sans-serif
+}
+IMG {
+	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 0px
+}
+IMG.Inline {
+	MARGIN: 0px
+}
+B {
+	FONT-WEIGHT: bold
+}
+CITE {
+	FONT-STYLE: italic
+}
+CODE {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+I {
+	FONT-STYLE: italic
+}
+KBD {
+	FONT-SIZE: 10pt; FONT-FAMILY: Courier New, Courier, monospace
+}
+VAR {
+	FONT-STYLE: italic
+}
+</STYLE>
+
+<META content="MSHTML 6.00.2900.2802" name=GENERATOR></HEAD>
+
+<BODY>
+
+<!-- ************************************* -->
+<!-- Header Row with Policy Template Name  -->
+<!-- ************************************* -->
+<TABLE class=Header cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=HeaderTitle height=10></TD>
+    <TD class=HeaderTitle height=10></TD></TR>
+
+<!-- ********* Specify the template name here *********** -->
+  <TR>
+    <TD class=HeaderText>
+      <P class=HeaderText>AppManager for CA ARCserve</P></TD>
+    <TD class=HeaderText align=right>&nbsp;</TD></TR></TBODY></TABLE>
+
+
+<!-- ************************************************** -->
+<!-- Affected Products and Date Published Section       -->
+<!-- ************************************************** -->
+
+<TABLE class=Details cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Table of Contents</H2>
+      <UL>
+        <LI><A href="#why">What's New?</A>
+        <LI><A href="#before">System Requirements</A>
+        <LI><A href="#knownlimit">Known Issues</A>
+        <LI><A href="#install">Installing AppManager for CA ARCserve</A>
+	<!--<LI><A href="#import">Importing the Knowledge Base Content Bundle</A> -->
+	<!--<LI><A href="#upgradejobs">Upgrading Existing Jobs</A> -->
+        <LI><A href="#contact">Contacting NetIQ</A> </LI></UL>
+
+<!-- ********* List affected products here *********** --></TD>
+    <TD class=Details width=40>&nbsp;</TD>
+    <TD class=Details vAlign=top>
+      <H2 class=Details>Date&nbsp;Published </H2>
+
+<!-- ********* Specify the published date here *********** -->
+
+      <UL>
+        <LI>March 2007</LI></UL>
+
+<!-- *********  List the version of the module and the earliest version
+ 		of AppManager that supports it (most likely AppManager
+		version 6.0.2 with SP2).                               ******** -->
+
+      <H2 class=Details>Version </H2>
+      <UL>
+        <LI>AppManager for CA ARCserve version 7.0</LI>
+        <!--<LI>Managed object [Managed Object Filename.dll] version [build version]</LI></UL>-->
+</TD></TR></TBODY></TABLE><A name=why></A>
+
+<H2>What's New?</H2>
+
+<P>This version of AppManager for CA ARCserve adds support for CA ARCserve version 11.5.
+
+</UL>
+
+<!-- ************************************************** -->
+<!--            System Requirements Section             -->
+<!-- ************************************************** -->
+
+
+<HR>
+<A name=before></A>
+<H2>System Requirements</H2>
+<P>This release of AppManager for CA ARCserve runs on
+AppManager 7.0.
+<UL>
+  <LI>Managed computer: CA ARCserve version 11.5. Later versions of CA ARCserve, including service packs, may work properly with this module update, but they have not been tested.</P>
+  <LI>AppManager 7.0
+  <LI>Windows 2003 Server
+  <LI>Windows 2000 Server or Advanced Server</LI>
+</UL>
+  <P>
+
+  <P>Other versions were not tested at the time of release, but may be supported later. The AppManager Supported
+  Products Web site contains a complete and up-to-date list of application versions:
+  <A href="http://www.netiq.com/support/am/supportedproducts.asp#WinApplications" target="_new">
+  www.netiq.com/support/am/supportedproducts.asp#WinApplications</A>.
+  </P>
+</UL>
+
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<HR>
+
+<A name=knownlimit></A>
+<H2>Known Issues</H2>
+
+<P>NetIQ, now part of Attachmate Corporation, strives to ensure that our products
+provide quality solutions
+for your enterprise software needs. The following known issues were reported as of
+the release of this module. If you need further assistance with any issue,
+please contact NetIQ Technical Support
+(<A href="http://www.netiq.com/support">www.netiq.com/support</A>). </P>
+
+<ul>
+<li> When running on CA ARCserve 11, the DeleteJobs and
+RescheduleJobs Knowledge Script jobs require that the AppManager agent netiqmc service run as a Windows user with
+"caroot" equivalence in ARCserve. Set up an account with "caroot" equivalence using the
+ca_auth utility that ships with ARCserve. For information about how to set up equivalence,
+see the ARCserve Help for the ca_auth utility. The ARCserve Help topic titled
+"ca_auth" explains how to set up equivalence.
+
+<li> On a CA ARCserve version 11 server, the cas_user_logs directory containing job log files is not created until the first ARCserve job is run on the server. If you attempt to run the LogFiles Knowledge Script against a CA ARCserve Backup version 11 server before an ARCserve Backup job has started, this Knowledge Script generates the following error: LogFiles script failed, Log directory not found: E:\Program Files\CA\BrightStor, ARCserve Backup\Log\cas_user_logs, Script Failed with Status =-21.
+
+<li> The RescheduleJobs Knowledge Script does not reschedule completed jobs that are set to "Run now" or "Run Once". By default, an event is raised if the job fails. You can also set this Knowledge Script to raise an event if the job is successful.
+
+<li> A SetLoggingType Knowledge Script job may generate
+a "SetLoggingType Failed" event message if the registry key
+UseEventNTLog is not present when the job is created. This
+registry key is not created in the registry of your CA ARCserve
+server until the Server Admin utility has been accessed and the
+Configuration option has been selected.
+
+To create the "UseEventNTLog" registry key, do the following:
+<ol>
+1. From the Windows computer where ARCServe is installed,
+open the Server Admin utility for the version of ARCServe
+that you are running.
+<br>
+2. Click <b>Admin > Configuration</b>. The Configuration dialog
+box is shown.
+<br>
+3. Click the <b>Log</b> tab. Select <b>Enable message Logging in NT</b>
+to enable logging.
+<br>
+4. Click <b>OK</b>.
+</ol>
+<li> When you select <b>Scan whole log on first iteration</b>, the CancelledJobs, FailedJobs, IncompleteJobs, and SuccessfulJobs Knowledge Scripts may take a while to return values for the first iteration (interval) run if the BrightStor.log is large.
+
+<li> If you select <b>Include Error Messages?</b> or <b>Include Warning Messages?</b>, and also select <b>Scan whole log on first iteration?</b>, the FailedJobs and IncompleteJobs Knowledge Scripts may take a significant time to return if the BrightStor.log contains a large number of error and warning messages.
+
+</LI>
+</UL>
+
+
+<br>
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<!-- ************************************************** -->
+<!--       Installation Instructions Section            -->
+<!-- ************************************************** -->
+
+<!-- *******    Use this section to describe the procedures for
+		installing the module. If your module already has
+		a Management Guide with an excellent set of installation
+		instructions, there's no need to duplicate those in-
+		structions here. You can instead keep the intro paragraphs
+		in this section and when you get to the "Take the follow-
+		ing steps" sentence, replace it and all the rest of the
+		steps with a cross-reference to the MG or even to the
+		AppManager Installation Guide.             **********  -->
+
+
+<HR>
+
+<A name=install></A>
+<H2>Installing AppManager for CA ARCserve</H2>
+
+<P>You must update your AppManager repositories, and each managed computer, and console computers. The setup program
+updates all relevant AppManager components on a computer. You need to run the setup program only once
+on any computer.
+
+<!-- <P>This module updates an AppManager agent that is configured to monitor CA ARCserve servers and installs new monitoring support for CA ARCserve servers running on Windows.
+<P>When you run the setup program, it automatically identifies and updates all
+relevant AppManager components on a computer. Therefore, you need to run the
+setup program only once on any computer. Install this module on AppManager 6.0.2
+(or later) computers. -->
+
+<!--<P>After the setup program finishes, you can find a record of any problems
+encountered in a file named <CODE>MAINT.ERR</CODE>, which can be found in the
+<CODE>\NetIQ\Temp\NetIQ_Debug</CODE> folder. A record of all changes for this
+update (including problems encountered) is written to the <CODE>MAINT.LOG</CODE>
+file, which can also be found in the same folder.
+
+<P>To properly install this module, you must update your AppManager repository
+database, console computers, and each managed client computer.-->
+
+<P>For more information about how to install, see the <I>AppManager for CA ARCserve Management Guide</I>.</P>
+
+<!--<BR>
+
+<!-- *************  Return to Top  **************** -->
+<!-- <P class=top><A href="#top">Return to Top</A></P> -->
+
+
+<!-- ************* Importing KB Articles Section  ************ -->
+
+<!-- ******* Use this section to describe the procedures for importing
+a .kbc file into your KB server. If the download that accompanies your
+ReadMe includes any new or updated Knowledge Scripts, then it's likely
+that the download will include a .kbc file. Use the following example
+as just that -- an example. The name of your .kbc file will be different,
+as will the name of your executable file. The steps, though, probably
+won't change much, if at all. Delete this section if your download
+doesn't include new or updated Knowledge Scripts.   *****************  -->
+
+
+<!--<HR>
+<!--<A name=import></A>
+<H2>Importing the Knowledge Base Content Bundle</H2>
+
+
+<p>If you have the NetIQ Knowledge Base 2.0 or above installed in your environment,
+you can add the AppManager for CA ARCserve Help content to
+your Knowledge Base server by taking the following steps:
+
+<ol><li>Locate a file named <code>AM-English-ARCserve.kbc</code>, which you
+unpacked when you extracted the contents of
+<code>AM602_ARCserve_71.exe</code>.</li>
+
+<li>Copy the <code>.kbc</code> file to a directory on your Knowledge Base server,
+such as <code>c:\temp\</code>.</li>
+
+<li>From a command prompt on the Knowledge Base server, <code>cd</code> to the Knowledge
+Base Server <code>\bin</code> directory using the following command:
+<br>
+<code>cd C:\Program Files\NetIQ\Knowledge Base\Server\bin</code></li>
+
+<li>Log in to the Knowledge Base server using the <code>KBTool.exe</code> utility: <br><code>KBTool.exe -login kb login=Administrator password=Administrator loginType=Windows</code></li><br>
+<br>
+<b>Note</b> This syntax assumes that you have not previously changed the default
+password for the Administrator account using the KBTool utility.
+
+<li>Import the content bundle using the following command:
+<br>
+<code>KBTool.exe -import content contentFile=c:\temp\AM-English-ARCserve.kbc</code></li>
+
+</ol>
+
+<P>The importing process will take a few moments to complete. The
+<code>KBServerTrace.log</code> file contains any errors encountered during this process.
+The <code>KBServerTrace.log</code> file is located by default in the
+<code>C:\Program Files\NetIQ\Knowledge Base\Server\Log</code> folder. </P>
+
+
+<br> -->
+
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+
+<HR>
+
+<A name=contact></A>
+<H2>Contacting NetIQ Solutions Support</H2>
+<P>
+Please contact us with your questions and comments. We look forward to hearing from you.
+
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+  <TBODY>
+  <TR>
+    <TD vAlign=top><B>Sales Email:</B></TD>
+    <TD vAlign=top>
+      <P><A href="mailto:info@netiq.com">info@netiq.com</A> </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Telephone:</B></TD>
+    <TD vAlign=top>
+      <P>713.418.5555 (United States) <BR>+353 (0) 91 782 677 (Europe, Middle East, and Africa)<BR>For other locations, see our Support Contact Information Web site at <A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A>
+    </P></TD></TR>
+  <TR>
+    <TD vAlign=top><B>Support Web Site:</B></TD>
+    <TD vAlign=top>
+      <P><A href="http://www.netiq.com/support" target=new>www.netiq.com/support</A> </P></TD></TR>
+  </TBODY></TABLE>
+<br>
+<!-- *************  Return to Top  **************** -->
+<P class=top><A href="#top">Return to Top</A></P>
+
+<BR>
+
+<!-- Footer Section with copyright notice and NetIQ logo -->
+<!-- *************************************************** -->
+<P>&nbsp;</P>
+<TABLE class=Footer cellSpacing=0>
+  <TBODY>
+  <TR>
+    <TD class=FooterText>
+
+<!-- ********* Specify copyright date here for latest change *********** -->
+      <P class=Copyright>© 2004 - 2007 NetIQ Corporation. All rights reserved.
+      </P></TD>
+    <TD class=FooterLogo width=105></TD></TR></TBODY></TABLE></BODY></HTML>
+

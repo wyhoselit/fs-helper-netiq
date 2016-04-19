@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="GENERATOR" content="Quadralay WebWorks Publisher Professional Edition 7.0.6.1058" />
+  <meta name="TEMPLATEBASE" content="NetIQ WebWorks Help Template Version 1.0" />
+  <title>Creating a report</title>
+  <link rel="StyleSheet" href="document.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+ <body onLoad="WWHUpdate();">
+ <blockquote>
+<a name="wp1063345"> </a><h2 class="Heading1">
+Creating a report
+</h2>
+<hr />
+<a name="wp1063350"> </a><p class="Body">
+In AppManager, Knowledge Script-based reporting enables you to report on service-level conformance, historical trends, and ad hoc performance results. To create a report, you must run a Report Knowledge Script.
+</p>
+<a name="wp1063352"> </a><p class="Body">
+A Report Knowledge Script provides a set of instructions to the report agent about which data streams to retrieve, for which computers, and during what time frame. A Report Knowledge Script also defines how the retrieved information is presented in a report (for example, as tabular data or a chart, and the graphic properties of the chart). Reports are generated in HTML and viewed through the Report Viewer displayed in the Operator Web Console.
+</p>
+<p ><a name="1063353"> </a>
+<span class="cBold">Note  </span>
+If the Report View tab is not displayed in the Operator Console, you need to discover the AppManager report agent. For more information, see <a  href="AMe_Install_PostInstall.html">Post-installation steps</a>.
+</p><a name="wp1063360"> </a><p class="Body">
+For our test drive example, let's create a report based on the up and down status information collected by the General_ServiceDown Knowledge Script. To run the ReportAM_SerLevAvailability Knowledge Script:
+</p>
+<div class="SmartList1" style="text-decoration: none"><ol type="1" class="SmartList1" style="text-decoration: none">
+<a name="wp1063361"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <b class="cBold">Report</b> View tab in the Operator Console.</li></div>
+<a name="wp1063362"> </a><div style="text-decoration: none" class="SmartList1"><li>Expand the Report TreeView.</li></div>
+<a name="wp1063363"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <b class="cBold">REPORTAM</b> tab in the Knowledge Script pane and drag the <b class="cBold">SerLevAvailability</b> Knowledge Script icon to the TreeView pane and drop it on the appropriate AM Repository object.</li></div>
+<a name="wp1063364"> </a><div style="text-decoration: none" class="SmartList1"><li>Click the <b class="cBold">Values</b> tab in the Properties for ReportAM_SevLevAvailability dialog box and set the properties for the Report Knowledge Script.</li></div>
+<a name="wp1064246"> </a><div class="BulletText"><a href="reportvals14_t.html"><img src="Images/reportvals14_t.gif" height="120" width="195"/></a></div>
+<p  class="StepText"><a name="1063399"> </a>
+<div align="left">
+<table border="1">
+  <caption></caption>
+  <tr align="center">    <th><a name="wp1063379"> </a><div class="CellHeading">
+For this parameter
+</div>
+</th>
+    <th><a name="wp1063381"> </a><div class="CellHeading">
+Do this
+</div>
+</th>
+</tr>
+  <tr align="left">    <td><a name="wp1063383"> </a><div class="CellBody">
+Select data wizard
+</div>
+</td>
+    <td><a name="wp1063385"> </a><div class="CellBody">
+Click the browse [...] button to start the data wizard, and then:
+</div>
+<a name="wp1063386"> </a><div class="CellBody">
+<b class="cBold">1</b>. Select <b class="cBold">SQL </b>to specify the Operator Console View from which you want to select computers.
+</div>
+<a name="wp1063387"> </a><div class="CellBody">
+<b class="cBold">2</b>. Select <b class="cBold">Computer</b>, and then click <b class="cBold">Next </b>to specify the filter to limit the computers listed in the Select Computer(s) dialog box.
+</div>
+<a name="wp1063388"> </a><div class="CellBody">
+<b class="cBold">3</b>. Select the computer on which you ran the General_ServiceDown Knowledge Script, and then click <b class="cBold">Next</b>.
+</div>
+<a name="wp1063389"> </a><div class="CellBody">
+<b class="cBold">4</b>. Select <b class="cBold">By Data Stream</b>, and then click <b class="cBold">Next </b>to specify the method by which you want to select data streams (either By Knowledge Script or By Data Stream).
+</div>
+<a name="wp1063390"> </a><div class="CellBody">
+<b class="cBold">5</b>. Select <b class="cBold">General_ServiceDown</b>, and then click <b class="cBold">Finish</b>.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063392"> </a><div class="CellBody">
+Select properties
+</div>
+</td>
+    <td><a name="wp1063394"> </a><div class="CellBody">
+Click the browse [...] button to specify a title for the report. For our test drive example, type `First Report' in Title, and then click <b class="cBold">OK</b>.
+</div>
+</td>
+</tr>
+  <tr align="left">    <td><a name="wp1063396"> </a><div class="CellBody">
+All other parameters
+</div>
+</td>
+    <td><a name="wp1063398"> </a><div class="CellBody">
+Accept the default settings.
+</div>
+</td>
+</tr>
+</table>
+</div>
+</p><a name="wp1063400"> </a><div style="text-decoration: none" class="SmartList1"><li>Click <b class="cBold">OK</b> to run the Report Knowledge Script.</li></div>
+</ol></div>
+<a name="wp1063963"> </a><h4 style="margin-bottom: 0.5em">
+Related Topics
+
+</h4>
+<a name="wp1063967"> </a>
+<a  href="AMe_Testdrive.html">Taking a Test Drive</a>
+<br />
+<hr />
+<table align="right" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com">
+    <img src="images/netiqsmall.gif" border="0"/></a><br/>
+    NetIQ Corporation<br/>
+    http://www.netiq.com<br/>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br/>
+    </span>
+    </td>
+  </tr>
+</table>
+</blockquote>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+
+ </body>
+</html>

@@ -1,0 +1,45 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Messages for reporting invalid directory and file names
+#
+
+M MSG_INVALID_FILENAME
+. The value for the "%1" parameter ("%2") is an invalid filename. %3
+X
+
+M MSG_INVALID_DIRECTORY_NAME
+. The value for the "%1" parameter ("%2") is an invalid directory name. %3
+X
+
+M MSG_INVALID_FILE_SINGLE_BACKSLASH
+. It cannot begin with a single backslash ("\").
+X
+
+M MSG_INVALID_FILE_DRIVE
+. The drive name is invalid.  You may have forgotten a backslash ("\")
++ after the colon (":").
+X
+
+M MSG_INVALID_FILE_TWO_BACKSLASHES
+. It cannot contain two backslashes ("\") in a row.
+X
+
+M MSG_INVALID_FILE_ENDS_WITH_BACKSLASH
+. It cannot end with a backslash ("\").
+X
+
+M MSG_INVALID_FILE_ILLEGAL_CHARACTER
+. It contains an illegal character ("%1").
+X
+
+M MSG_INVALID_FILE_TWO_SLASHES
+. It cannot contain two slashes ("/") in a row.
+X
+
+M MSG_INVALID_FILE_ENDS_WITH_SLASH
+. It cannot end with a slash ("/").
+X
+

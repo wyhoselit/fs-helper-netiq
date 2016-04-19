@@ -1,0 +1,19 @@
+M MSG_HELLO_WORLD
+. Hello, World!
+X
+
+M MSG_DETAIL_TITLE
+. Hello World
+X
+
+M MSG_DETAIL_DESCRIPTION
+. A Special Greeting
+X
+
+M MSG_DETAIL_HEADER
+. Greeting
+X
+
+M MSG_DETAIL_CELL
+. And a very special hello to %1.
+X

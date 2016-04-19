@@ -1,0 +1,378 @@
+NetIQ(R) AppManager(R) License Agreement
+
+IMPORTANT - READ CAREFULLY:
+
+THIS CONSTITUTES A LEGAL AGREEMENT BETWEEN YOU (EITHER AN 
+INDIVIDUAL OR A LEGAL ENTITY THAT WILL USE THE PRODUCT AND THAT 
+YOU REPRESENT AS AN EMPLOYEE OR AUTHORIZED AGENT) AND NETIQ WITH 
+RESPECT TO THE SOFTWARE IDENTIFIED ABOVE.  BY INSTALLING, 
+COPYING, DOWNLOADING OR OTHERWISE ACCESSING THE SOFTWARE YOU 
+AGREE TO BE BOUND BY THE TERMS OF THIS AGREEMENT.  IF YOU DO NOT 
+AGREE TO THE TERMS OF THIS AGREEMENT, NETIQ IS UNWILLING TO 
+LICENSE THE SOFTWARE TO YOU.  IN SUCH EVENT, YOU MAY NOT USE OR 
+COPY THE SOFTWARE, AND YOU SHOULD PROMPTLY DESTROY ALL COPIES OF 
+THE SOFTWARE AND ACCOMPANYING DOCUMENTATION ("DOCUMENTATION"), 
+OR NOTIFY NETIQ TO OBTAIN INSTRUCTIONS ON RETURN OF THE UNUSED 
+SOFTWARE IN ACCORDANCE WITH ITS RETURN POLICIES. 
+
+THE SOFTWARE IS PROTECTED BY COPYRIGHT LAWS AND INTERNATIONAL 
+COPYRIGHT TREATIES, AS WELL AS OTHER INTELLECTUAL PROPERTY LAWS 
+AND TREATIES.  THE SOFTWARE IS LICENSED, NOT SOLD.
+
+GRANT.
+NetIQ Corporation ("NetIQ") hereby grants to you as licensee, a 
+personal, nonexclusive, nontransferable license, without right 
+of sublicense, to install, use and execute, NetIQ AppManager, 
+together with any updates and modifications to the foregoing, if 
+any, provided to you by NetIQ (collectively "Software").  The 
+Software is licensed solely in machine readable object code 
+format.  You may install, use and execute the Software on that 
+number and type of applications and computers for which you have 
+paid NetIQ a license fee.  The manner of calculating the type 
+and number of applications and computers shall be determined by 
+the operation and configuration of the Software, the terms of 
+the Documentation, and/or NetIQ's standard practices, unless 
+otherwise agreed in a fully executed agreement between you and 
+NetIQ.  NetIQ further grants you a personal, nonexclusive, 
+nontransferable license to install, use, execute and modify the 
+Knowledge Scripts supplied, in their source code form, as part 
+of the Software, solely for the purpose of modifying the 
+Knowledge Scripts and Reports to meet your specific needs 
+("Modified Knowledge Scripts and Reports").  Except as provided 
+herein, the Modified Knowledge Scripts and Reports shall be 
+deemed to be Software hereunder.
+ 
+EVALUATION USE. 
+In the event that the Software is licensed only for Evaluation 
+Use, the terms of this paragraph shall apply. Your license to 
+use the Software commences on installation of the Software and 
+continues for a period of 30 days (the "Evaluation Period"). You 
+may use the Software for an unlimited number of users during the 
+Evaluation Period. Software licensed for Evaluation Use will 
+automatically disable itself at the end of the Evaluation 
+Period, as it employs a restriction mechanism, which restricts 
+the program to a limited working time. This restriction 
+mechanism and the manner in which it enforces the restriction is 
+maintained in confidence by NetIQ as a trade secret, and you may 
+not publish, disclose or reveal it.  You agree that you will not 
+do anything to circumvent or defeat the restriction mechanism.   
+
+RESTRICTIONS. 
+The rights granted herein are subject to the following 
+restrictions: (i) you may not copy (except for back-up 
+purposes), modify, port, adapt, translate, localize, reverse 
+engineer, de-compile, disassemble or otherwise attempt to 
+discover the source code of the Software, except and only to the 
+extent that it is expressly permitted by the law in effect in 
+the jurisdiction in which you are located notwithstanding this 
+limitation; (ii) you may not create derivative works based on 
+the Software; (iii) you may not remove any patent, trademark, 
+copyright, trade secret or other proprietary notices or labels 
+on the Software or Documentation; (iv) you may not transfer, 
+lease, assign, sublicense, pledge, rent, share or distribute the 
+Software or make it available for timesharing, service bureau or 
+on-line use, unless previously agreed to in writing by NetIQ; 
+and (v) you may not disclose the results of any performance, 
+functional or other evaluation or benchmarking of the Software 
+to any third party without the prior written permission of 
+NetIQ.
+
+SOFTWARE.
+If you receive your first copy of the Software electronically, 
+and a second copy on physical media, the second copy may be used 
+for archival purposes only.  This license does not grant you any 
+right to receive, or any license to, any enhancement or update 
+of the Software, or any other NetIQ software.
+
+TITLE.
+The Software and Documentation are confidential and proprietary 
+information of NetIQ and/or its suppliers.  Title, ownership 
+rights, and intellectual property rights in and to the foregoing 
+shall remain with NetIQ and/or its suppliers. The Software and 
+Documentation are protected by the copyright laws of the United 
+States and international copyright treaties. Title, ownership 
+rights, and intellectual property rights in and to the content 
+accessed through the Software are the property of the applicable 
+content owner and may be protected by applicable copyright or 
+other law. This License gives you no rights to such content. 
+This Agreement does not convey to you an interest in or to the 
+Software, but only grants you a limited right of use, which may 
+be revocable in accordance with the terms of this Agreement.
+
+DISCLAIMER OF WARRANTIES.
+THE SOFTWARE IS PROVIDED TO YOU AS IS AND THERE ARE NO 
+WARRANTIES, CLAIMS OR REPRESENTATIONS MADE BY NETIQ OR ITS 
+SUPPLIERS, EITHER EXPRESS, IMPLIED, OR STATUTORY, WITH RESPECT 
+TO THE SOFTWARE, INCLUDING WARRANTIES OR CONDITIONS OF TITLE, 
+QUALITY, PERFORMANCE, NONINFRINGEMENT, MERCHANTABILITY, OR 
+FITNESS FOR A PARTICULAR PURPOSE, NOR ARE THERE ANY WARRANTIES 
+CREATED BY COURSE OF DEALING, COURSE OF PERFORMANCE, OR TRADE 
+USAGE. NETIQ AND ITS SUPPLIERS DO NOT WARRANT THAT THE SOFTWARE 
+WILL MEET YOUR NEEDS OR BE FREE FROM ERRORS, OR THAT THE 
+OPERATIONS OF THE SOFTWARE WILL BE UNINTERRUPTED.   NETIQ AND 
+ITS SUPPLIERS DO NOT WARRANT THE ACCURACY OF THE REPORTS 
+GENERATED. THE FOREGOING EXCLUSIONS AND DISCLAIMERS ARE AN 
+ESSENTIAL PART OF THIS AGREEMENT AND FORMED THE BASIS FOR 
+DETERMINING THE PRICE CHARGED FOR THE PRODUCTS.  SOME STATES DO 
+NOT ALLOW EXCLUSION OF AN IMPLIED WARRANTY, SO THIS DISCLAIMER 
+MAY NOT APPLY TO YOU.
+
+LIMITATION OF LIABILITY.
+NetIQ and its suppliers' cumulative liability to you or any 
+other party for any loss or damages resulting from any claims, 
+demands, or actions arising out of or relating to this Agreement 
+shall not exceed the license fee paid to NetIQ for use of the 
+Software. 
+
+EXCLUSION OF CONSEQUENTIAL AND OTHER DAMAGES.
+NETIQ AND ITS SUPPLIERS WILL NOT BE LIABLE TO YOU OR ANY THIRD-
+PARTY CLAIMANT FOR ANY INDIRECT, SPECIAL, PUNITIVE, 
+CONSEQUENTIAL, OR INCIDENTAL DAMAGES, WHETHER BASED ON CONTRACT, 
+NEGLIGENCE, STRICT LIABILITY, OR OTHER TORT, BREACH OF ANY 
+STATUTORY DUTY, INDEMNITY OR CONTRIBUTION, OR OTHERWISE, EVEN IF 
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. SOME STATES DO NOT 
+ALLOW THE LIMITATION OR EXCLUSION OF LIABILITY FOR INCIDENTAL OR 
+CONSEQUENTIAL DAMAGES, SO THE LIMITATIONS OR EXCLUSIONS IN THIS 
+PARAGRAPH MAY NOT APPLY TO YOU.
+
+SPECIAL PROVISIONS REGARDING OPEN SOURCE AND THIRD PARTY SOFTWARE
+AppManager ("Software") is distributed with certain Third Party 
+Software and Open Source Software (as defined in the License 
+Agreement provided with the Software).  The Software includes, 
+but is not limited to, the following Third Party Software and/or 
+Open Source Software:
+--------------------------------------------------------------------
+LEADTOOLS © 1991-2002, LEAD Technologies, Inc.  ALL RIGHTS RESERVED.
+--------------------------------------------------------------------
+BasicScript © 1992-1998 Summit Software Company.  All rights reserved.
+---------------------------------------------------------------------
+Code from the University of California, Berkeley (Regents of the 
+University of California).  
+
+This code is licensed under the following terms:
+
+Copyright (c) 1983, 1993
+The Regents of the University of California.  All rights reserved.
+ 
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+3. All advertising materials mentioning features or use of this software
+must display the following acknowledgement:
+This product includes software developed by the University of
+California, Berkeley and its contributors.
+4. Neither the name of the University nor the names of its contributors
+may be used to endorse or promote products derived from this software
+without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+------------------------------------------------------------------------
+ChartFX 3.0
+
+The ChartFX software components and its "run time" modules may not be 
+used for development purposes.
+
+------------------------------------------------------------------------
+Java/Perl 4.x. module
+
+The Java/Perl.4.x module consists of two components: Java.pm and JavaServer.  
+
+JavaServer is licensed under the terms of Lesser General Public License, 
+a copy which may be obtained at www.opensource.org.  The source code version 
+of JavaServer is available at www.zzo.com/Java/getit.html.
+
+Java.pm is licensed under the terms of the Perl Artistic License, a copy of 
+which may be obtained at http://www.perl.com/pub/a/language/misc/Artistic.html.
+------------------------------------------------------------------------------
+Perl Engine (from Perl 5.6.1)
+
+The Perl Engine is licensed under the terms of the Perl Artistic License, a 
+copy of which may be obtained at 
+http://www.perl.com/pub/a/language/misc/Artistic.html.
+------------------------------------------------------------------------------
+IBM Runtime Environment for AIX®, Java™ 2 Technology Edition Runtime Modules
+
+© Copyright IBM Corporation 1999, 2000 All Rights Reserved
+-----------------------------------------------------------------------------
+Java™ 2 Runtime Environment
+
+This product includes codes licensed from RSA Security, Inc.
+Some portions licensed from IBM are available at 
+http://oss.software.ibm.com/icu4j/
+-----------------------------------------------------------------------------
+The following CPAN Modules:  
+
+Storable-1.011
+FreezeThaw-0.41
+Crypt-RC4-2.02/
+Crypt-SSLeay-0.45/
+Digest-MD5-2.20/
+HTML-Parser-3.26/
+HTML-Tagset-3.03/
+Java-4.2/
+libnet-1.12/
+libwww-perl-5.65/
+libxml-perl-0.07/
+MIME-Base64-2.12/
+Net-SNMP-4.0.2/
+Proc-ProcessTable-0.35/
+URI-1.19/
+XML-DOM-1.39/
+XML-Parser-2.31/
+XML-RegExp-0.03/
+
+The CPAN modules are licensed under the terms of the Perl Artistic License, 
+a copy of which may be obtained at 
+http://www.perl.com/pub/a/language/misc/Artistic.html.
+-----------------------------------------------------------------------------
+lsof 
+
+Copyright 2002. Purdue Research Foundation, West Lafayette, Indiana 47907.  
+All rights reserved.
+Written by Victor A. Abell
+
+This software is not subject to any license of the American Telephone and 
+Telegraph Company or the Regents of the University of California.
+ 
+Permission is granted to anyone to use this software for any purpose on any 
+computer system, and to alter it and redistribute it freely, subject to the 
+following restrictions:
+1. Neither the authors nor Purdue University are responsible for any 
+consequences of the use of this software.
+2. The origin of this software must not be misrepresented, either by explicit 
+claim or by omission.  Credit to the authors and Purdue University must 
+appear in documentation and sources.
+3. Altered versions must be plainly marked as such, and must not be 
+misrepresented as being the original software.
+4. This notice may not be removed or altered.
+-----------------------------------------------------------------------------
+Net-SNMP
+
+Codes licensed from the Net-SNMP Project. Please refer to the copyright 
+information for Net-SNMP at http://net-snmp.sourceforge.net/COPYING.txt
+-----------------------------------------------------------------------------
+
+TERMINATION.
+Unless this license is granted for Evaluation Use, this 
+Agreement will commence on installation of the Software and 
+continue until terminated.  This license will terminate 
+automatically if you fail to comply with any term hereof. No 
+notice shall be required from NetIQ to effect such termination. 
+You may also terminate this Agreement at any time by notifying 
+NetIQ in writing of termination. On termination, you must 
+destroy all copies of the Software. Your obligation to pay 
+accrued charges and fees shall survive any termination of this 
+Agreement.
+
+COMMUNICATION.
+By registering or downloading this product, you make the 
+registered e-mail address available to receive information about 
+NetIQ Corporation and our products. To remove yourself from this 
+mailing list, please visit:
+http://www.netiq.com/Account/lists.asp
+
+PAYMENT.
+You are responsible for making full and timely payment for the 
+Software. You shall pay all of NetIQ's reasonable fees, costs 
+and expenses (including reasonable attorneys' fees) if legal 
+action is required to collect outstanding balances.
+
+ASSIGNMENT.  
+Neither this Agreement nor any rights granted hereunder may be 
+sold, leased, assigned, or otherwise transferred, in whole or in 
+part, by you, whether voluntary or by operation of law.  Any 
+such attempted assignment shall be void and of no effect without 
+the prior written consent of NetIQ. 
+
+MISCELLANEOUS
+ENTIRE AGREEMENT.  This Agreement represents the complete 
+agreement concerning this license and supersedes (i) all prior 
+agreements and representations with respect to its subject 
+matter; and (ii) prevails over any conflicting or additional 
+terms of any order, acknowledgment, or similar communication 
+between the parties. It may be amended only by a writing 
+executed by both parties. 
+
+SEVERABILITY.  If any provision of this Agreement is held to be 
+unenforceable for any reason, such provision shall be reformed 
+only to the extent necessary to make it enforceable.  
+
+GOVERNING LAW.  This Agreement shall be governed by and 
+construed under California law as such law applies to agreements 
+between California residents entered into and to be performed 
+within California, except as governed by Federal law. If any 
+term of this Agreement is inconsistent with any provision of the 
+Uniform Computer Information Transactions Act ("UCITA"), as 
+UCITA may be enacted in the state whose law applies, such term 
+shall be enforced to the full extent allowed by law.
+
+AUDIT RIGHTS. NetIQ may, upon fifteen (15) days' advance notice 
+and at its expense, conduct an annual audit, during your normal 
+business hours, of your use of the Software and Documentation to 
+verify compliance with this Agreement. You shall provide NetIQ 
+or an authorized representative with access to records, hardware 
+and employees in order to perform the audit. 
+
+EXPORT LAW ASSURANCES.   You acknowledge and agree that the 
+Software may be subject to the U.S. Export Administration 
+Regulations. Diversion of such Software contrary to U.S. law is 
+prohibited.  You agree that none of the Software, which is 
+subject to the U.S. Export Administration Act, is being or will 
+be acquired for, shipped, transferred, or re-exported, directly 
+or indirectly, to proscribed or embargoed countries or their 
+nationals, nor be used for nuclear activities, chemical or 
+biological weapons, or missile projects unless authorized by the 
+U.S. government. Proscribed countries are set forth in the U.S. 
+Export Administration Regulations. Countries subject to U.S. 
+embargo are: Cuba, Iran, Iraq, Libya, North Korea, Syria, and 
+the Sudan. This list is subject to change and you must comply 
+with the list as it exists in fact. You certify that you are not 
+on the U.S. Department of Commerce's Denied Persons List.  You 
+are responsible for complying with any applicable local laws, 
+including but not limited to the export and import regulations 
+of other countries. These obligations survive expiration or 
+termination of this Agreement.
+
+FORCE MAJEURE. NetIQ and its suppliers shall not be liable in 
+any respect for failures to perform hereunder due wholly or 
+substantially to the elements, acts of God, labor disputes, acts 
+of terrorism, acts of civil or military authority, fires, 
+floods, epidemics, quarantine restrictions, armed hostilities, 
+riots and other unavoidable events beyond the control of NetIQ 
+or its suppliers, and the time for performance of obligations 
+hereunder by NetIQ or its suppliers subject to such event shall 
+be extended for the duration of such event.
+
+U.S. GOVERNMENT RESTRICTED RIGHTS.  If the Software is being 
+acquired by or on behalf of the U.S. Government or by a U.S. 
+Government prime contractor or subcontractor (at any tier), in 
+accordance with 48 C.F.R. 227.7202-4 (for Department of Defense 
+(DOD) acquisitions) and 48 C.F.R. 2.101 and 12.212 (for non-DOD 
+acquisitions), the government's rights in Software and 
+Documentation, including its rights to use, modify, reproduce, 
+release, perform, display or disclose the Software or 
+Documentation, will be subject in all respects to the commercial 
+license rights and restrictions provided in this Agreement. 
+
+NetIQ and AppManager are registered trademarks of NetIQ 
+Corporation in certain jurisdictions.
+
+NetIQ Corporation
+3553 N. First St.
+San Jose, CA 95134 
+U.S.A.

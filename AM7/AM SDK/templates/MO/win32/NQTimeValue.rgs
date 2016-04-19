@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQTimeValue.1 = s 'NQTimeValue Class'
+	{
+		CLSID = s '{AD1FCA3E-6896-4EDC-B4C7-7000007D41AA}'
+	}
+	NQMOSDK.NQTimeValue = s 'NQTimeValue Class'
+	{
+		CLSID = s '{AD1FCA3E-6896-4EDC-B4C7-7000007D41AA}'
+		CurVer = s 'NQMOSDK.NQTimeValue.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {AD1FCA3E-6896-4EDC-B4C7-7000007D41AA} = s 'NQTimeValue Class'
+		{
+			ProgID = s 'NQMOSDK.NQTimeValue.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQTimeValue'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

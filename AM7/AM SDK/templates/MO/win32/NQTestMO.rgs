@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.@@CLASS_NAME@@.@@MO_VERSION@@ = s '@@CLASS_NAME@@ Class'
+	{
+		CLSID = s '{@@COCLASS_GUID@@}'
+	}
+	NQMOSDK.@@CLASS_NAME@@ = s '@@CLASS_NAME@@ Class'
+	{
+		CLSID = s '{@@COCLASS_GUID@@}'
+		CurVer = s 'NQMOSDK.@@CLASS_NAME@@.@@MO_VERSION@@'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {@@COCLASS_GUID@@} = s '@@CLASS_NAME@@ Class'
+		{
+			ProgID = s 'NQMOSDK.@@CLASS_NAME@@.@@MO_VERSION@@'
+			VersionIndependentProgID = s 'NQMOSDK.@@CLASS_NAME@@'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

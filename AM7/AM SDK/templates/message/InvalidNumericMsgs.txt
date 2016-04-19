@@ -1,0 +1,31 @@
+#
+# Copyright (c) 2004  NetIQ Corporation. All rights reserved.
+#
+
+#
+# Messages for reporting invalid numeric values
+#
+
+M MSG_VALUE_TOO_SMALL
+. The smallest value allowed for the "%1" parameter ("%2") is %3.
+X
+
+M MSG_VALUE_TOO_LARGE
+. The largest value allowed for the "%1" parameter ("%2") is %3.
+X
+
+M MSG_VALUE_NOT_INTEGER
+. The value for the "%1" parameter ("%2") must be an integer.
+X
+
+M MSG_INVALID_PERCENTAGE
+. The value for the "%1" parameter ("%2") is an invalid percentage.
+X
+
+M MSG_INVALID_REAL_NUMBER
+. The value for the "%1" parameter ("%2") is an invalid real number.
+X
+
+M MSG_INVALID_BOOLEAN
+. The value for the "%1" parameter ("%2") must be either 0 or 1.
+X

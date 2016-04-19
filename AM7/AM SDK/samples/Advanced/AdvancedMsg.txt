@@ -1,0 +1,15 @@
+M MSG_SERVER_NOT_AVAILABLE
+. Server %2 is not available
+X
+
+M MSG_DETAIL_TITLE
+. Server not available
+X
+
+M MSG_DETAIL_HEADER
+. Error Message
+X
+
+M MSG_DETAIL_CELL
+. Server %2 is not responding to requests.
+X

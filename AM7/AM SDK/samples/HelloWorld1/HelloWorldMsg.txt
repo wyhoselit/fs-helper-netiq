@@ -1,0 +1,7 @@
+#
+# Our very first message template
+#
+
+M MSG_HELLO_WORLD
+. Hello, World!
+X

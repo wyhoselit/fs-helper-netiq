@@ -1,0 +1,26 @@
+HKCR
+{
+	NQMOSDK.NQTreeViewObjectResults.1 = s 'NQTreeViewObjectResults Class'
+	{
+		CLSID = s '{AA77380E-6B69-46BD-B2B7-2A11C3717058}'
+	}
+	NQMOSDK.NQTreeViewObjectResults = s 'NQTreeViewObjectResults Class'
+	{
+		CLSID = s '{AA77380E-6B69-46BD-B2B7-2A11C3717058}'
+		CurVer = s 'NQMOSDK.NQTreeViewObjectResults.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {AA77380E-6B69-46BD-B2B7-2A11C3717058} = s 'NQTreeViewObjectResults Class'
+		{
+			ProgID = s 'NQMOSDK.NQTreeViewObjectResults.1'
+			VersionIndependentProgID = s 'NQMOSDK.NQTreeViewObjectResults'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{E98446E8-1D84-4036-9EF8-8BB5F1F00DD7}'
+		}
+	}
+}

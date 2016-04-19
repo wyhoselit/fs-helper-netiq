@@ -1,0 +1,639 @@
+///////////////////////////////////////////////////////////
+//
+// 	 File Name: parsing.rul
+//
+// Description: This script is designed to read the
+// 				MaintenanceInstall.xml file, parse it, and
+//				get the information for our installing
+//				procedure needs.
+//
+//	    Author: Philip Chao
+//
+//	   Version: 1.0
+//
+//		  Date: 5/8/01
+//
+///////////////////////////////////////////////////////////
+
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: ParseXML
+//
+// Description: This function performs the major
+//				functionalities of parsing
+//				MaintenanceInstall.xml file, and store the
+//				infromation we get into certain variables
+//
+///////////////////////////////////////////////////////////
+function ParseXML(svPath, svFile, bScanFullFlag )
+	LIST testOutputList;
+	STRING szLine, szData, testOutput;
+	NUMBER nFile, i;
+	STRING szString, szNum;
+begin
+/*
+	OpenFileMode(FILE_MODE_NORMAL);
+	if (OpenFile(nFile, svPath, svFile) < 0) then
+    	return(FALSE);
+   	endif;
+*/
+	gnComponentCount = 0;
+	gnHeaderCount=0;
+//	InitInfoList();
+	//nFile=gnXMLFile;
+   	while (GetLine(gnXMLFile, szLine) = 0 )
+   	
+   		// Get the XML version
+    	if (StrFind(szLine, "<?") >= 0) then
+			ReadXMLVersion(szLine);
+   		endif;
+
+    	//scan this block only if this is going to be a full scan of a file
+		//when version checking we do not need this block...
+		if ( bScanFullFlag =FALSE) then		
+		
+    	
+    	// Get the component list version
+    	// here the list is ignored
+			ReadElementValue(szLine, "List_Version", glistComponentNameEng);			
+			ReadElementValue(szLine, "QDB_Version", glistComponentNameEng);		
+			ReadElementValue(szLine, "RDB_Version", glistComponentNameEng);
+			ReadElementValue(szLine, "Maintenance_VersionLowerRange", glistComponentNameEng);		
+			ReadElementValue(szLine, "Maintenance_VersionHigherRange", glistComponentNameEng);
+			ReadElementValue(szLine, "Maintenance_Version", glistComponentNameEng);
+
+			if (gnHeaderCount>=6) then
+				return TRUE;
+			endif;
+		else
+			// Count # of components in this XML file
+			// Get each component's info and input to our database
+		
+			if (StrFind(szLine, "<Component>") >= 0) then
+				gnComponentCount++;
+				NumToStr(szNum, gnComponentCount);
+				//NQUtilMessage("Num of components " + szNum, INFO);
+				repeat
+					if (GetLine(gnXMLFile, szLine) = 0) then
+						// Read the element that contains only a single value
+						ReadElementValue(szLine, "Component_Name_Eng", glistComponentNameEng);
+						ReadElementValue(szLine, "Component_Name_IS", glistComponentNameIS);
+						ReadElementValue(szLine, "Is_New", glistIsNew);
+						ReadElementValue(szLine, "QDB_Flag", glistQDBFlag);
+						ReadElementValue(szLine, "RegAsm_Flag", glistRegAsmFlag);
+						ReadElementValue(szLine, "RDB_Flag", glistRDBFlag);
+						ReadElementValue(szLine, "RDB_Target", glistRDBTarget);					
+						ReadElementValue(szLine, "MS_Path", glistMSFlag);
+						ReadElementValue(szLine, "Domino_Flag", glistDominoFlag);
+						// Read the element that contains multiple items	
+						ReadItemValue(gnXMLFile, szLine, "Kill_EXEs", glistKillEXEs);
+						ReadItemValue(gnXMLFile, szLine, "Services", glistServices);
+						ReadItemValue(gnXMLFile, szLine, "Registry_Version_Info", glistRegistryVersionInfo);
+						ReadItemValue(gnXMLFile, szLine, "Register_COM", glistRegisterCOM);
+						ReadItemValue(gnXMLFile, szLine, "File_Groups", glistFileGroups);
+						//ReadItemValue(nFile, szLine, "OID_Check", glistOIDCheck);
+						//ReadItemValue(nFile, szLine, "Registry_Check", glistRegistryCheck);
+						ReadElementValue(szLine, "Pre_EXE", glistPreCheck);
+						ReadElementValue(szLine, "Post_EXE", glistPostCheck);
+					else
+						 NQUtilMessage("File ends abnormally", SEVERE);
+						 return(FALSE);
+					endif;
+				until (StrFind(szLine, "</Component>")>=0);
+				
+			endif;
+
+		endif; //bScanFullFlag
+		
+   	endwhile;
+next:
+/*
+   	if (CloseFile(nFile) < 0) then
+    	return(FALSE);
+   	endif;
+  */ 	
+   	return(TRUE);	
+
+end;
+
+
+/*
+	// test example   	
+   	testOutputList = ListCreate(STRINGLIST);
+   	if (testOutputList = LIST_NULL) then
+   		NQUtilMessage("Failed to create list", SEVERE);
+   		return FALSE;
+   	endif;
+	Retrieve("New Component 1\\New Component2");
+	GetElementValue(glistComponentNameEng, szData);
+	NQUtilMessage(szData, INFORMATION);
+	GetElementValue(glistIsNew, szData);
+	NQUtilMessage(szData, INFORMATION);
+	GetElementValue(glistQDBFlag, szData);
+	NQUtilMessage(szData, INFORMATION);
+	GetElementValue(glistRDBFlag, szData);
+	NQUtilMessage(szData, INFORMATION);
+	GetElementValue(glistRDBTarget, szData);
+	NQUtilMessage(szData, INFORMATION);
+	GetElementValue(glistDominoFlag, szData);
+	NQUtilMessage(szData, INFORMATION);
+	GetItemValue(glistKillEXEs, testOutputList);
+	for i = 1 to ListCount(testOutputList)
+		if (i = 1) then
+			ListGetFirstString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		else
+			ListGetNextString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		endif;
+	endfor;
+	GetItemValue(glistServices, testOutputList);
+	for i = 1 to ListCount(testOutputList)
+		if (i = 1) then
+			ListGetFirstString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		else
+			ListGetNextString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		endif;
+	endfor;
+	GetItemValue(glistRegistryVersionInfo, testOutputList);
+	for i = 1 to ListCount(testOutputList)
+		if (i = 1) then
+			ListGetFirstString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		else
+			ListGetNextString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		endif;
+	endfor;
+	GetItemValue(glistRegisterCOM, testOutputList);
+	for i = 1 to ListCount(testOutputList)
+		if (i = 1) then
+			ListGetFirstString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		else
+			ListGetNextString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		endif;
+	endfor;
+	GetItemValue(glistFileGroups, testOutputList);
+	for i = 1 to ListCount(testOutputList)
+		if (i = 1) then
+			ListGetFirstString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		else
+			ListGetNextString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		endif;
+	endfor;
+	GetItemValue(glistOIDCheck, testOutputList);
+	for i = 1 to ListCount(testOutputList)
+		if (i = 1) then
+			ListGetFirstString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		else
+			ListGetNextString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		endif;
+	endfor;
+	GetItemValue(glistRegistryCheck, testOutputList);
+	for i = 1 to ListCount(testOutputList)
+		if (i = 1) then
+			ListGetFirstString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		else
+			ListGetNextString(testOutputList, szData);
+			NQUtilMessage(szData, INFORMATION);
+		endif;
+	endfor;
+	DestroyInfoList();
+*/	
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: ReadXMLVersion
+//
+// Description: This function helps you to get the XML
+//				version of this XML file
+//
+///////////////////////////////////////////////////////////
+function ReadXMLVersion(svLine)
+	NUMBER nPos;
+	STRING szValue;
+begin
+    nPos = StrFind(svLine, "\"");
+    StrSub(szValue, svLine, nPos + 1,
+    	   StrLength(svLine) - nPos);
+    nPos = StrFind(szValue, "\"");
+    StrSub(szValue, szValue, 0, nPos);
+    gszXMLVersion = szValue;
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: ReadElementValue
+//
+// Description: This function helps you to get the value
+//				of each element inside the XML file. To
+//				apply this function successfully, elements
+//				must not contain any attribute
+//
+///////////////////////////////////////////////////////////
+function ReadElementValue(svLine, svElement, glistID)
+	STRING szOpeningTag, szEndingTag;
+	NUMBER nOpeningPos, nEndingPos, nRes;
+	STRING szValue, szNum;
+	STRING szLineRemaining;
+begin
+	szOpeningTag = "<" + svElement + ">";
+	szEndingTag = "<\/" + svElement + ">";
+	NumToStr(szNum, gnComponentCount);
+	szLineRemaining = svLine;
+	nOpeningPos = StrFind(szLineRemaining, szOpeningTag);
+	while (nOpeningPos >= 0)
+		// Skip past the opening tag
+		StrSub(szLineRemaining, szLineRemaining, nOpeningPos + StrLength(szOpeningTag),
+		StrLength(szLineRemaining) - (nOpeningPos + StrLength(szOpeningTag)));
+		nEndingPos = StrFind(szLineRemaining, szEndingTag);
+		// Pull out the value, i.e. everything up to the ending tag
+		StrSub(szValue, szLineRemaining, 0, nEndingPos);
+		// Skip past the ending tag
+		StrSub(szLineRemaining, szLineRemaining, nEndingPos + StrLength(szEndingTag),
+		StrLength(szLineRemaining) - (nEndingPos + StrLength(szEndingTag)));
+		if (svElement = "List_Version") then
+			gszListVersion = szValue;
+			gnHeaderCount=gnHeaderCount+1;
+		elseif (svElement = "QDB_Version") then
+			gszQDBVersion = szValue;
+			gnHeaderCount=gnHeaderCount+1;
+		elseif (svElement = "RDB_Version") then
+			gszRDBVersion = szValue;
+			gnHeaderCount=gnHeaderCount+1;
+		elseif (svElement = "Maintenance_VersionLowerRange") then
+			gszMaintVersionLowerRange = szValue;
+			gnHeaderCount=gnHeaderCount+1;
+		elseif (svElement = "Maintenance_VersionHigherRange") then
+			gszMaintVersionHigherRange = szValue;
+			gnHeaderCount=gnHeaderCount+1;
+		elseif (svElement = "Maintenance_Version") then
+			gszMaintVersion = szValue;
+			gnHeaderCount=gnHeaderCount+1;
+		elseif (svElement = "item") then
+			szValue = "[" + szNum + "]" + szValue;
+			ListAddString(glistID, szValue, AFTER);
+			//ListCurrentString(glistID, szValue);
+			//NQUtilMessage(szValue, INFORMATION);
+			//NQUtilLogWrite("Item Found: " + szValue);
+		else
+			ListAddString(glistID, szValue, AFTER);
+			//ListCurrentString(glistID, szValue);
+			//NQUtilMessage(szValue, INFORMATION);
+			//NQUtilLogWrite("value " + szValue);
+		endif;
+		nOpeningPos = StrFind(szLineRemaining, szOpeningTag);
+	endwhile;
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: ReadItemValue
+//
+// Description: This function helps you to get the values
+//				of each element that contains more than one
+//				item.
+//
+///////////////////////////////////////////////////////////
+function ReadItemValue(nFile, svLine, svElement, glistID)
+	STRING szString, szNum, testOutput;
+	STRING szData, szLine;
+	STRING szOpeningTag, szEndingTag;
+begin
+	szOpeningTag = "<" + svElement + ">";
+    szEndingTag = "<\/" + svElement + ">";		
+	if (StrFind(svLine, szOpeningTag) >= 0) then
+		repeat
+			if (GetLine(nFile, szLine) = 0) then
+				ReadElementValue(szLine, "item", glistID);
+			else
+				NQUtilMessage("File ends abnormally", SEVERE);
+				return(FALSE);
+			endif;
+		until (StrFind(szLine, szEndingTag)>=0);			
+	endif;
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: InitInfoList
+//
+// Description: This function initializes list data in our
+//				data list and also performs a checking
+//				status
+//
+///////////////////////////////////////////////////////////
+function InitInfoList()
+begin
+	glistComponentNameEng = ListCreate(STRINGLIST);
+	if (glistComponentNameEng = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+	
+	glistComponentNameIS = ListCreate(STRINGLIST);
+	if (glistComponentNameIS = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+	
+	glistIsNew = ListCreate(STRINGLIST);
+	if (glistIsNew = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+			
+	glistQDBFlag = ListCreate(STRINGLIST);
+	if (glistQDBFlag = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+
+    glistRegAsmFlag = ListCreate(STRINGLIST);
+	if (glistRegAsmFlag = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+	
+	glistRDBFlag = ListCreate(STRINGLIST);
+	if (glistRDBFlag = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+
+	glistRDBTarget = ListCreate(STRINGLIST);
+	if (glistRDBTarget = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+
+    glistDominoFlag = ListCreate(STRINGLIST);
+	if (glistDominoFlag = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+    	
+	glistKillEXEs = ListCreate(STRINGLIST);
+	if (glistKillEXEs = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+		
+	glistServices = ListCreate(STRINGLIST);
+	if (glistServices = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+		
+	glistRegistryVersionInfo = ListCreate(STRINGLIST);
+	if (glistRegistryVersionInfo = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+		
+	glistRegisterCOM = ListCreate(STRINGLIST);
+	if (glistRegisterCOM = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+		
+	glistFileGroups = ListCreate(STRINGLIST);
+	if (glistFileGroups = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+/*
+	glistOIDCheck = ListCreate(STRINGLIST);
+	if (glistOIDCheck = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+
+    glistRegistryCheck = ListCreate(STRINGLIST);
+	if (glistRegistryCheck = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+*/
+	glistPreCheck = ListCreate(STRINGLIST);
+	if (glistPreCheck = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+    glistPostCheck = ListCreate(STRINGLIST);
+	if (glistPostCheck = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+    glistMSFlag = ListCreate(STRINGLIST);
+	if (glistMSFlag = LIST_NULL) then
+      	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+
+    return TRUE;
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: DestroyInfoList
+//
+// Description: This function frees the memory that is
+//				occupied by our data list, after you apply
+//				this function, the information will be
+//				totally gone
+//
+///////////////////////////////////////////////////////////
+function DestroyInfoList()
+begin
+	ListDestroy(glistComponentNameEng);
+	ListDestroy(glistComponentNameIS);
+	ListDestroy(glistIsNew);
+	ListDestroy(glistQDBFlag);
+	ListDestroy(glistRegAsmFlag);
+	ListDestroy(glistRDBFlag);
+	ListDestroy(glistRDBTarget);
+	ListDestroy(glistDominoFlag);
+	ListDestroy(glistKillEXEs);
+	ListDestroy(glistServices);
+	ListDestroy(glistRegistryVersionInfo);
+	ListDestroy(glistRegisterCOM);
+	ListDestroy(glistFileGroups);
+	//ListDestroy(glistOIDCheck);
+	//ListDestroy(glistRegistryCheck);
+	ListDestroy(glistMSFlag);
+	ListDestroy(glistPreCheck);
+	ListDestroy(glistPostCheck);
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: Retrieve
+//
+// Description: This function retrieves a certain component
+//				information with its English Name
+//
+///////////////////////////////////////////////////////////
+function Retrieve(svComponentNameIS)
+	STRING szString;
+	NUMBER i;
+begin
+	ListGetFirstString(glistComponentNameIS, szString);
+	if (StrFind(szString, svComponentNameIS) >= 0) then
+		gnThisComponent = 1;
+		return TRUE;
+	else
+		for i= 2 to ListCount(glistComponentNameIS)
+			ListGetNextString(glistComponentNameIS, szString);
+			//if (StrFind(szString, svComponentNameIS) >= 0) then
+			if (StrCompare (szString, svComponentNameIS) = 0)then
+				gnThisComponent = i;
+				return TRUE;
+			endif;
+		endfor;
+	endif;
+	return FALSE;
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: GetElementValue
+//
+// Description: This function gets a given element's value
+//				from our data list.  Note that you have to
+//				apply Retrieve function first in order to
+//				know what component we are looking for.
+//
+///////////////////////////////////////////////////////////
+function GetElementValue(glistID, svData)
+	STRING szString;
+	NUMBER i;
+begin
+	ListGetFirstString(glistID, szString);
+	if (gnThisComponent = 1) then
+		svData = szString;
+		return TRUE;
+	else
+		for i = 2 to gnThisComponent
+			ListGetNextString(glistID, szString);
+		endfor;
+		svData = szString;
+		return TRUE;
+	endif;
+	return FALSE;
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: GetItemValue
+//
+// Description: If your element contains more than one item
+//				you need to apply this function to get all
+//				of their values.
+//
+///////////////////////////////////////////////////////////
+function GetItemValue(glistID, OutlistID)
+	LIST myList;
+	STRING szString, szNum;
+	NUMBER i;
+begin
+	NumToStr(szNum, gnThisComponent);
+	szNum = "[" + szNum + "]";
+	myList = ListCreate(STRINGLIST);
+	if (myList = LIST_NULL) then
+     	NQUtilMessage ("Unable to create list.", SEVERE);
+      	return FALSE;
+    endif;
+
+	for i = 1 to ListCount(glistID)
+		if (i = 1) then
+			ListGetFirstString(glistID, szString);
+		else
+			ListGetNextString(glistID, szString);
+		endif;
+		if (StrFind(szString, szNum) >= 0) then
+			DeNumberlize(szString);
+			ListAddString(myList, szString, AFTER);
+		endif;
+	endfor;
+	OutlistID = myList;
+	return TRUE;
+end;
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: DeNumberlize
+//
+// Description: This function helps you to remove the
+//				number header on each item value
+//
+///////////////////////////////////////////////////////////
+function DeNumberlize(svString)
+	STRING szNum, szSub;
+	NUMBER nPos;
+begin
+	NumToStr(szNum, gnThisComponent);
+	szNum = "[" + szNum + "]";	
+	nPos = StrFind(svString, szNum);
+	StrSub(szSub, svString, nPos + StrLength(szNum),
+		   StrLength(svString) - (nPos + StrLength(szNum)));
+	svString = szSub;
+end;
+
+// Function IsTagSet
+// returns True if the current component (element = qdb , rdb etc) is 'yes'
+function IsTagSet(svElement, glistID, svComp)
+	STRING szString;
+	BOOL nReturn;
+begin		
+	Retrieve(svComp);
+	if (GetElementValue(glistID, szString)) then	
+		nReturn = StrCompare(szString,"yes") = 0;			
+	else
+		NQUtilMessage(svElement + " not found in component list for " + svComp, SEVERE);
+		NQUtilAbort(@ERR_COMP_INCONSISTENT);
+	endif;
+	return nReturn;
+end;
+
+
+///////////////////////////////////////////////////////////
+//
+//	  Function: RetrieveIS
+//
+// Description: This function retrieves a certain component
+//				information with its English Name
+//
+///////////////////////////////////////////////////////////
+function RetrieveIS(svComponentNameEng)
+	STRING szString;
+	NUMBER i;
+begin
+	ListGetFirstString(glistComponentNameEng, szString);
+	if (StrFind(szString, svComponentNameEng) >= 0) then
+		gnThisComponent = 1;
+		return TRUE;
+	else
+		for i= 2 to ListCount(glistComponentNameEng)
+			ListGetNextString(glistComponentNameEng, szString);
+			if (StrFind(szString, svComponentNameEng) >= 0) then
+				gnThisComponent = i;
+				return TRUE;
+			endif;
+		endfor;
+	endif;
+	return FALSE;
+end;
+
+
+

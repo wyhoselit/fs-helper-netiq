@@ -1,0 +1,47 @@
+APPLICATION_MODULE(
+  NAME("Advanced6"),
+  APPLICATION("Advanced examples"),
+  VERSION("1.0.0.0"),
+  PLATFORMS(
+    WIN32(1)),
+  STAGE2_PASSWORD(OpenSesame),
+  AM_RELEASES(
+    AM501(1),
+    AM60(1))
+)
+
+MANAGED_OBJECT(
+  SDK_BUILD_DIR_WIN(C:\AM_SDK),
+  MO_PACKAGE(
+    NAME(Sample1),
+    CLASS(SampleMO)),
+  MO_TEMPLATE_DIR(C:\AM_SDK\templates\mo)
+)
+
+
+KNOWLEDGE_SCRIPT(
+  SCRIPT_NAME(Advanced6_Events),
+  TEMPLATE_FILE_VB(C:\AM_SDK\templates\ks\win32\Operation.qml),
+  SCRIPT_DESC("Exercises EVENT macro options"),
+  PARAMS_DESC("This Knowledge Script illustrates how event parameters can be tailored."),
+  MO_FUNCTION(
+    NAME(HelloWorld),
+    CLASS(SampleMO),
+    PACKAGE(Sample1)),
+  OBJECT(
+    TYPE(NT_MachineFolder)), 
+  EVENT(
+    NAME(HelloWorld),
+    EVENT_CODE(EVENT_CODE_HELLO_WORLD),
+    DESCRIPTION("you want to say hello"),
+    DO_EVENT(y),
+    SEVERITY(15),
+    RAISE_EVENT_LABEL("ABC"),
+    SEVERITY_LABEL("DEF"),
+    INCLUDE_EVENT_NOTIFICATION_FOLDER(1),
+    SHORT_MESSAGE_ID(MSG_HELLO_WORLD)),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\StandardMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\DatastreamMsgs.txt),
+  MESSAGE_FILE(C:\AM_SDK\templates\message\InvalidNumericMsgs.txt),
+  MESSAGE_FILE(..\HelloWorld1\HelloWorldMsg.txt),
+)
