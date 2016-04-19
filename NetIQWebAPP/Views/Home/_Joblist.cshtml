@@ -1,0 +1,120 @@
+﻿@model NetIQWebAPP.ViewModels.ViewJobList
+
+@section CSS{
+    @Content.CSS("themes/blitzer/jquery-ui-1.8.21.custom.css", Url)
+}
+
+<div class="MainEvent">
+<fieldset>
+@Request["mid"]: @Request["startDate"]: @Request["endDate"]: @Request["Severity"]
+
+</fieldset>
+<table width ="100%" id = "joblist">
+    <tr>
+        <th>
+            監控項目
+        </th>
+        <th>
+            監控狀態
+        </th>
+        <th>事件數目</th>
+        <th>
+            未處理
+        </th>
+        <th>
+            處理中
+        </th>
+        <th>
+            已結案
+        </th>
+    </tr>
+
+@foreach (var item in Model.Jobs)
+{
+    var thisEventNum = Model.getEventCount(item.KSName, null);
+
+    var thisClass = (thisEventNum > 0) ? "ks "+ Model.getTopStatus(item.KSName).SeverityName : "AllPass";
+    
+    
+    <tr class="@thisClass">
+        <td><span class="ui-icon ui-icon-folder-collapsed"></span>
+            @Html.DisplayFor(modelItem => item.KSName)
+        </td>
+        <td>
+            @((item.Status & 0x1) > 0 ? "Running" : "Not Running")
+        </td>
+        <td>
+            @thisEventNum
+        </td>
+        
+        <td>
+            @Model.getEventCount(item.KSName, 0)
+        </td>
+        <td>
+            @Model.getEventCount(item.KSName, 1)
+        </td>
+        <td>
+            @Model.getEventCount(item.KSName, 2)
+        </td>
+    </tr>
+    <tr id = "@item.KSName" style= "display: none">
+        <td colspan="6">
+
+    @if (Model.getEventCount(item.KSName, null) > 0)
+    {
+        var i = 0;
+        <table width=100% id="eventlist">
+            <tr>
+                <td class="Head">No.</td>
+                <td class="Head">事件ID</td>
+                <td class="Head">事件狀態</td>
+                <td class="Head">Severity</td>
+                <td class="Head">發生時間</td>
+                <td class="Head">處理時間</td>
+                <td class="Head">最後發生時間</td>
+                <td class="Head">Comment</td>
+            </tr>
+            @foreach (var e in Model.getEvent(item.KSName))
+            {
+                i++;
+                
+                <tr>
+                    <td > @i </td>
+                    <td > @e.EventID </td>
+                    <td>@e.StatusName</td>
+                    <td class = "@e.SeverityName" > @e.SeverityName </td>
+                    <td> @( (e.FirstOccurTime.HasValue) ? e.FirstOccurTime.Value.ToLocalTime().ToString("yy/MM/dd HH:mm") : "")</td>
+                    <td> @(e.AckTime.HasValue ? e.AckTime.Value.ToLocalTime().ToString("yy/MM/dd HH:mm") : "") </td>
+                    <td> @(e.LastOccurTime.HasValue ? e.LastOccurTime.Value.ToLocalTime().ToString("yy/MM/dd HH:mm") : "") </td>
+                    <td> @e.Comment</td>
+                </tr>
+                <tr>
+                     <td colspan = "8" class="serviceBg">@e.EventMsg </td>
+                </tr>
+            }
+        </table>         
+   
+    }       
+     </td>
+    </tr>
+}
+
+</table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        //$("#joblist tr:odd").addClass("odd");
+        //$("#joblist tr:not(.odd)").hide();
+        //$("#joblist tr:first-child").show();
+
+        $("#joblist tr.ks").click(function (event) {
+            id = $(this).attr('id');
+            //loadJob(id);
+            $(this).next("tr").toggle("slow"); //.toggle();
+            $(this).find(".ui-icon").toggleClass("ui-icon-folder-open");
+        });
+        //$("#report").jExpand();
+    });
+
+</script>

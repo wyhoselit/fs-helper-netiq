@@ -1,0 +1,156 @@
+﻿@model NetIQWebAPP.ViewModels.ViewServerList
+
+@{
+    ViewBag.Title = "ServerList";
+}
+@section CSS{
+    @Content.CSS("themes/blitzer/jquery-ui-1.8.21.custom.css",Url )
+}
+
+<fieldset class="Title">
+<h2> @Html.ActionLink("NetIQ Poral", "Index", "Home",new {rootid = Request["rootid"], startDate = Request["startDate"], endDate = Request["endDate"] },Request.HttpMethod) >> @ViewBag.groupName ( @Model.getEventMachine()/@Model.Servers.Count() ) 
+    <span class="@Request["severity"]">@((String.IsNullOrEmpty(Request["severity"])) ? "" : " : " + Request["severity"])</span>
+    @((Request["eventonly"] == "1")?": 事件電腦":"")
+    </h2>
+@Request["startDate"] ~ @Request["endDate"]  
+
+</fieldset>
+@using (@Html.BeginForm() ){
+<input name="rootid" type="hidden" value="@Request["rootid"]" />
+<input name="severity" type="hidden" value="@Request["severity"]" />
+<input name="startDate" type="hidden" value="@Request["startDate"]" />
+<input name="endDate" type="hidden" value="@Request["endDate"]" />
+}
+
+
+<div id = "error" class="error"></div>
+
+<div class="MainEvent">
+<table border="0" width="100%" id="ServerList" class="tablesortable">
+    <tr>
+        <th class="header">
+            電腦名稱
+        </th>
+        <th class="header">
+            工作數目
+        </th>
+        <th class="header">
+            事件數目
+        </th>
+        <th class="header">
+            未處理
+        </th>
+        <th class="header">
+            處理中
+        </th>
+        <th class="header">
+            已結案
+        </th>
+    </tr>
+
+@foreach (var item in Model.Servers.OrderByDescending(s => s.EventCount))
+{
+@*    @Html.Partial("_MachineState", item);
+*@
+    var thisEventNum = item.EventCount; //Model.getEventCount(item.MachObjID);
+    var thisClass = (thisEventNum > 0) ? Model.getTopStatus(item.MachObjID,null).SeverityName : "AllPass";
+    
+    if ((Request["eventonly"] == "1" && thisEventNum > 0)
+            || (Request["eventonly"] == "0" || Request["eventonly"] == null)
+        )
+    {
+        <tr id="@(item.MachObjID)"  class="@thisClass">
+            <td id="machine_@(item.MachObjID)"  class="@thisClass">
+            <span class="ui-icon ui-icon-folder-collapsed"></span> @item.Name
+           </td>
+            <td  class="@thisClass" align="right" id="Job_@(item.MachObjID)">@item.JobCount</td>
+            <td  class="@thisClass" align="right" id="All_@(item.MachObjID)" >@thisEventNum</td>
+            
+            <td  class="@thisClass" align="right" id="EventOpen_@(item.MachObjID)"><font color="@Model.getTopStatus(item.MachObjID,0).Color">@Model.getEventOpen(item.MachObjID)</font></td>
+            <td  class="@thisClass" align="right" id="EventAck_@(item.MachObjID)"><font color="@Model.getTopStatus(item.MachObjID,1).Color">@Model.getEventACK(item.MachObjID)</font></td>
+            <td  class="@thisClass" align="right" id="EventColsed_@(item.MachObjID)"><font color="@Model.getTopStatus(item.MachObjID,2).Color">@Model.getEventClosed(item.MachObjID)</font></td>
+        </tr>   
+        <tr style="display:none">
+            <td colspan="6">  <span class="loading" align="right">@Html.Image("~/Content/images/loading.gif", "Loading..", Url)</span>
+                  <div id="machineDetail_@(item.MachObjID)" class="MachineDetail" > 
+                  </div>
+            </td>
+        </tr>
+    }
+
+
+}
+
+</table>
+
+
+</div>
+
+
+
+@section scripts{
+@Content.Script("Libs/jquery-ui-1.8.21.custom.min.js", Url)
+@Content.Script("webapp.js", Url)
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#ServerList tr:odd").addClass("odd");
+        $("#ServerList tr:not(.odd)").hide();
+        $("#ServerList tr:first-child").show();
+
+        $("#ServerList tr.odd").click(function (event) {
+            id = $(this).attr('id');
+            loadJob(id);
+            $(this).next("tr").slideToggle("slow"); //.toggle();
+            $(this).find(".ui-icon").toggleClass("ui-icon-folder-open");
+        });
+        //$("#report").jExpand();
+    });
+
+
+    function loadJob(id) {
+        var rootid = $('input[name=rootid]').val();
+        var startdate = $('input[name=startDate]').val();
+        var enddate = $('input[name=endDate]').val();
+
+        var severity = $('input[name=severity]').val();
+        $('.loading').ajaxStart(function () {
+            $(this).show();
+        });
+
+        //alert($('input[name=startDate]').val());
+        $('#machineDetail_' + id).load(
+            GetPath('Home/JobList?mid=' + id + '&severity=' + severity + '&startdate=' + startdate + '&enddate=' + enddate)
+            , function (response, status, xhr) {
+                //debug(response);
+                if (status == "error") {
+                    var msg = "Error on get Job Lists: ";
+
+
+                    $("#error").html(msg + "<BR/>" + xhr.status + " " + xhr.statusText);
+                    $("#error").dialog({
+                        height: 140,
+                        modal: true
+                    });
+
+                    $("#machineDetail_" + id).html(msg + "<BR/>" + xhr.statusText);
+                }
+                $("#machineDetail_" + id).html(response);
+                $('.loading').hide();
+            });
+
+       $('.loading').ajaxStop(function () {
+            $(this).hide();
+            //$('#log').hide();
+        });
+
+
+
+    }
+
+
+
+</script>
+
+}
+

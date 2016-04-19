@@ -1,0 +1,91 @@
+﻿@*     
+@{
+    ViewBag.Title = "NetIQ Events Portal";
+}
+
+    
+    
+@*
+@using (Ajax.BeginForm("EventState", "Home", new AjaxOptions
+{ 
+        HttpMethod= "Get",
+        InsertionMode = InsertionMode.Replace,
+        UpdateTargetId = "EventState"
+    }))
+{*@
+
+@using (@Html.BeginForm(null, null, FormMethod.Get, new { id = "DateFilter" }))
+{
+        
+            var startDate = (Request["startDate"] == null) ? DateTime.Today.ToString("yyyy/MM/dd") : Request["startDate"].Replace("-","/");
+            var endDate = (Request["endDate"] == null) ? DateTime.Today.ToString("yyyy/MM/dd") : Request["endDate"].Replace("-", "/");
+            
+            
+           
+   <fieldset>
+        <div id = "date-slider"></div>
+
+        <div id="FilterType">
+
+        <input type="radio" name="FilterType" id="FilterMonth" value="month" checked="@(Request["FilterType"] == "month" ? "checked": "")" /><label for="FilterMonth">月報</label>
+            <span id="selectMonthView">
+            @Html.DropDownList("Monthyear", new SelectList(ViewBag.Yearslist))
+            @Html.DropDownList("Monthmonth", new SelectList(ViewBag.Monthslist))
+            </span>
+
+        <input type="radio" name="FilterType" id="FilterWeek" value="weekno"  checked="@(Request["FilterType"] == "weekno" ? "checked": "")"/><label for="FilterWeek">週報</label>
+        <span id= "selectWeekView">
+
+        @Html.TextBox("weekDate", @DateTime.Today.ToString("yyyy/MM/dd"), new { @class = "weekDate" })
+        </span>
+
+        <input type="radio" name="FilterType" id="FilterDate" value="date" checked="@(Request["FilterType"] == "weekno" || String.IsNullOrEmpty(Request["FilterType"]) ? "checked" : "")" /><label for="FilterDate">日報</label>
+        <span id="selectDateView">
+            @Html.TextBox("searchDate", @startDate)
+        </span>
+    
+        
+        @Html.Hidden("rootid", 1)
+
+        @Html.Hidden("startDate",  @startDate)
+        @Html.Hidden("endDate", @endDate)
+        @Html.Hidden("debug", @Request["debug"])
+        <button id="SearchFilter">Filter</button>
+        <span class="loading" align="right">@Html.Image("~/Content/images/loading.gif", "Loading..", Url)</span>
+        
+
+        </div>
+        
+        <div id="error" class="error"></div>
+        </fieldset>	 
+}
+
+<div id="EventState" align="center" class="MainEvent">
+@*    @Html.Partial("_EventState")*@
+    <p align="center">
+        <img src="@Url.Content("~/Content/images/loading.gif")" alt="Loading.."/> </p>
+</div>
+
+
+
+
+@section CSS{
+
+    @Content.CSS("themes/blitzer/jquery-ui-1.8.21.custom.css", Url)
+
+    @Content.CSS("JQRangeSilder/classic.css", Url)
+   
+}
+
+@section scripts{
+@Content.Script("Libs/jquery-ui-1.8.21.custom.min.js", Url)
+@Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url)
+@Content.Script("Libs/jquery.mousewheel.min.js", Url)
+@Content.Script("Libs/jQDateRangeSlider-min.js", Url)
+@Content.Script("webapp.js", Url)
+
+@Content.Script("script.home.index.js", Url)
+
+
+}
+
