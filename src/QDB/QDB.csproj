@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B0F4AB00-EFFC-47DA-B54A-A4C75BD66746}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>QDB</RootNamespace>
+    <AssemblyName>QDB</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Models\ActionBaseScript.cs" />
+    <Compile Include="Models\ActionHistory.cs" />
+    <Compile Include="Models\ActionParentProperty.cs" />
+    <Compile Include="Models\ActionTmpl.cs" />
+    <Compile Include="Models\Agent_IPAddress.cs" />
+    <Compile Include="Models\ArcAvgDailyData.cs" />
+    <Compile Include="Models\ArcAvgDailyDataHeader.cs" />
+    <Compile Include="Models\ArcAvgHourlyData.cs" />
+    <Compile Include="Models\ArcAvgHourlyDataHeader.cs" />
+    <Compile Include="Models\ArcAvgMonthlyData.cs" />
+    <Compile Include="Models\ArcAvgMonthlyDataHeader.cs" />
+    <Compile Include="Models\ArchiveData.cs" />
+    <Compile Include="Models\ArchiveDataHeader.cs" />
+    <Compile Include="Models\ArchiveDataPreserveLegend.cs" />
+    <Compile Include="Models\ArchiveDataPreserveList.cs" />
+    <Compile Include="Models\ArchiveEvent.cs" />
+    <Compile Include="Models\ArchiveEventDetail.cs" />
+    <Compile Include="Models\blob.cs" />
+    <Compile Include="Models\blobBACKUP.cs" />
+    <Compile Include="Models\CCSMV_ServerForTree.cs" />
+    <Compile Include="Models\CC_CacheManager.cs" />
+    <Compile Include="Models\CC_CMLastModFetchTime.cs" />
+    <Compile Include="Models\CC_CMMGLastRetrievalTimeProfile.cs" />
+    <Compile Include="Models\CC_CMMGLastRetrievalTime_Event.cs" />
+    <Compile Include="Models\CC_CMMGLastRetrievalTime_Job.cs" />
+    <Compile Include="Models\CC_CMMGLastRetrievalTime_ObjType.cs" />
+    <Compile Include="Models\CC_CMMGLastRetrievalTime_Server.cs" />
+    <Compile Include="Models\CC_CommandExecuted.cs" />
+    <Compile Include="Models\CC_FetchTrace.cs" />
+    <Compile Include="Models\CC_FetchTrace_Event.cs" />
+    <Compile Include="Models\CC_ManagementGroup.cs" />
+    <Compile Include="Models\CC_MGMember.cs" />
+    <Compile Include="Models\CC_MGServer.cs" />
+    <Compile Include="Models\CC_MonitoringPolicy.cs" />
+    <Compile Include="Models\CC_MPCCMPMapping.cs" />
+    <Compile Include="Models\CC_OCDeletedMGMember.cs" />
+    <Compile Include="Models\CC_OCMPToDelete.cs" />
+    <Compile Include="Models\CC_Parameter.cs" />
+    <Compile Include="Models\CC_RefreshTime.cs" />
+    <Compile Include="Models\CC_SGServerObject.cs" />
+    <Compile Include="Models\CC_SrvEventJobCount.cs" />
+    <Compile Include="Models\CC_TempTxtFiller.cs" />
+    <Compile Include="Models\CC_ViewCCSG_Modtime.cs" />
+    <Compile Include="Models\CC_ViewWithServerMembershipChange.cs" />
+    <Compile Include="Models\Component.cs" />
+    <Compile Include="Models\CustomActionSchedule.cs" />
+    <Compile Include="Models\C__KS.cs" />
+    <Compile Include="Models\C__KS_ObjectType.cs" />
+    <Compile Include="Models\C__VirtualKS.cs" />
+    <Compile Include="Models\C__VirtualKS_ObjectType.cs" />
+    <Compile Include="Models\DataHeader.cs" />
+    <Compile Include="Models\DataLogon.cs" />
+    <Compile Include="Models\DataSource.cs" />
+    <Compile Include="Models\Datum.cs" />
+    <Compile Include="Models\DeletedMachJob.cs" />
+    <Compile Include="Models\DeletedObject.cs" />
+    <Compile Include="Models\DiscoveryChecksum.cs" />
+    <Compile Include="Models\Event.cs" />
+    <Compile Include="Models\EventDetail.cs" />
+    <Compile Include="Models\EventDetailAction.cs" />
+    <Compile Include="Models\EventHistory.cs" />
+    <Compile Include="Models\EventLock.cs" />
+    <Compile Include="Models\EventTransition.cs" />
+    <Compile Include="Models\GlobalPref.cs" />
+    <Compile Include="Models\icon.cs" />
+    <Compile Include="Models\Job.cs" />
+    <Compile Include="Models\JobErrorCount.cs" />
+    <Compile Include="Models\JobHistory.cs" />
+    <Compile Include="Models\JobObject.cs" />
+    <Compile Include="Models\K.cs" />
+    <Compile Include="Models\KPW.cs" />
+    <Compile Include="Models\KSHistory.cs" />
+    <Compile Include="Models\KSScript.cs" />
+    <Compile Include="Models\KSStringDef.cs" />
+    <Compile Include="Models\KS_ObjectType.cs" />
+    <Compile Include="Models\licensekey.cs" />
+    <Compile Include="Models\licensemapping.cs" />
+    <Compile Include="Models\licensesql.cs" />
+    <Compile Include="Models\licensesum.cs" />
+    <Compile Include="Models\licensesumBundle.cs" />
+    <Compile Include="Models\Logon.cs" />
+    <Compile Include="Models\machineinfo.cs" />
+    <Compile Include="Models\MachineMntHistory.cs" />
+    <Compile Include="Models\Mapping\ActionBaseScriptMap.cs" />
+    <Compile Include="Models\Mapping\ActionHistoryMap.cs" />
+    <Compile Include="Models\Mapping\ActionParentPropertyMap.cs" />
+    <Compile Include="Models\Mapping\ActionTmplMap.cs" />
+    <Compile Include="Models\Mapping\Agent_IPAddressMap.cs" />
+    <Compile Include="Models\Mapping\ArcAvgDailyDataHeaderMap.cs" />
+    <Compile Include="Models\Mapping\ArcAvgDailyDataMap.cs" />
+    <Compile Include="Models\Mapping\ArcAvgHourlyDataHeaderMap.cs" />
+    <Compile Include="Models\Mapping\ArcAvgHourlyDataMap.cs" />
+    <Compile Include="Models\Mapping\ArcAvgMonthlyDataHeaderMap.cs" />
+    <Compile Include="Models\Mapping\ArcAvgMonthlyDataMap.cs" />
+    <Compile Include="Models\Mapping\ArchiveDataHeaderMap.cs" />
+    <Compile Include="Models\Mapping\ArchiveDataMap.cs" />
+    <Compile Include="Models\Mapping\ArchiveDataPreserveLegendMap.cs" />
+    <Compile Include="Models\Mapping\ArchiveDataPreserveListMap.cs" />
+    <Compile Include="Models\Mapping\ArchiveEventDetailMap.cs" />
+    <Compile Include="Models\Mapping\ArchiveEventMap.cs" />
+    <Compile Include="Models\Mapping\blobBACKUPMap.cs" />
+    <Compile Include="Models\Mapping\blobMap.cs" />
+    <Compile Include="Models\Mapping\CCSMV_ServerForTreeMap.cs" />
+    <Compile Include="Models\Mapping\CC_CacheManagerMap.cs" />
+    <Compile Include="Models\Mapping\CC_CMLastModFetchTimeMap.cs" />
+    <Compile Include="Models\Mapping\CC_CMMGLastRetrievalTimeProfileMap.cs" />
+    <Compile Include="Models\Mapping\CC_CMMGLastRetrievalTime_EventMap.cs" />
+    <Compile Include="Models\Mapping\CC_CMMGLastRetrievalTime_JobMap.cs" />
+    <Compile Include="Models\Mapping\CC_CMMGLastRetrievalTime_ObjTypeMap.cs" />
+    <Compile Include="Models\Mapping\CC_CMMGLastRetrievalTime_ServerMap.cs" />
+    <Compile Include="Models\Mapping\CC_CommandExecutedMap.cs" />
+    <Compile Include="Models\Mapping\CC_FetchTraceMap.cs" />
+    <Compile Include="Models\Mapping\CC_FetchTrace_EventMap.cs" />
+    <Compile Include="Models\Mapping\CC_ManagementGroupMap.cs" />
+    <Compile Include="Models\Mapping\CC_MGMemberMap.cs" />
+    <Compile Include="Models\Mapping\CC_MGServerMap.cs" />
+    <Compile Include="Models\Mapping\CC_MonitoringPolicyMap.cs" />
+    <Compile Include="Models\Mapping\CC_MPCCMPMappingMap.cs" />
+    <Compile Include="Models\Mapping\CC_OCDeletedMGMemberMap.cs" />
+    <Compile Include="Models\Mapping\CC_OCMPToDeleteMap.cs" />
+    <Compile Include="Models\Mapping\CC_ParameterMap.cs" />
+    <Compile Include="Models\Mapping\CC_RefreshTimeMap.cs" />
+    <Compile Include="Models\Mapping\CC_SGServerObjectMap.cs" />
+    <Compile Include="Models\Mapping\CC_SrvEventJobCountMap.cs" />
+    <Compile Include="Models\Mapping\CC_TempTxtFillerMap.cs" />
+    <Compile Include="Models\Mapping\CC_ViewCCSG_ModtimeMap.cs" />
+    <Compile Include="Models\Mapping\CC_ViewWithServerMembershipChangeMap.cs" />
+    <Compile Include="Models\Mapping\ComponentMap.cs" />
+    <Compile Include="Models\Mapping\CustomActionScheduleMap.cs" />
+    <Compile Include="Models\Mapping\C__KSMap.cs" />
+    <Compile Include="Models\Mapping\C__KS_ObjectTypeMap.cs" />
+    <Compile Include="Models\Mapping\C__VirtualKSMap.cs" />
+    <Compile Include="Models\Mapping\C__VirtualKS_ObjectTypeMap.cs" />
+    <Compile Include="Models\Mapping\DataHeaderMap.cs" />
+    <Compile Include="Models\Mapping\DataLogonMap.cs" />
+    <Compile Include="Models\Mapping\DataSourceMap.cs" />
+    <Compile Include="Models\Mapping\DatumMap.cs" />
+    <Compile Include="Models\Mapping\DeletedMachJobMap.cs" />
+    <Compile Include="Models\Mapping\DeletedObjectMap.cs" />
+    <Compile Include="Models\Mapping\DiscoveryChecksumMap.cs" />
+    <Compile Include="Models\Mapping\EventDetailActionMap.cs" />
+    <Compile Include="Models\Mapping\EventDetailMap.cs" />
+    <Compile Include="Models\Mapping\EventHistoryMap.cs" />
+    <Compile Include="Models\Mapping\EventLockMap.cs" />
+    <Compile Include="Models\Mapping\EventMap.cs" />
+    <Compile Include="Models\Mapping\EventTransitionMap.cs" />
+    <Compile Include="Models\Mapping\GlobalPrefMap.cs" />
+    <Compile Include="Models\Mapping\iconMap.cs" />
+    <Compile Include="Models\Mapping\JobErrorCountMap.cs" />
+    <Compile Include="Models\Mapping\JobHistoryMap.cs" />
+    <Compile Include="Models\Mapping\JobMap.cs" />
+    <Compile Include="Models\Mapping\JobObjectMap.cs" />
+    <Compile Include="Models\Mapping\KMap.cs" />
+    <Compile Include="Models\Mapping\KPWMap.cs" />
+    <Compile Include="Models\Mapping\KSHistoryMap.cs" />
+    <Compile Include="Models\Mapping\KSScriptMap.cs" />
+    <Compile Include="Models\Mapping\KSStringDefMap.cs" />
+    <Compile Include="Models\Mapping\KS_ObjectTypeMap.cs" />
+    <Compile Include="Models\Mapping\licensekeyMap.cs" />
+    <Compile Include="Models\Mapping\licensemappingMap.cs" />
+    <Compile Include="Models\Mapping\licensesqlMap.cs" />
+    <Compile Include="Models\Mapping\licensesumBundleMap.cs" />
+    <Compile Include="Models\Mapping\licensesumMap.cs" />
+    <Compile Include="Models\Mapping\LogonMap.cs" />
+    <Compile Include="Models\Mapping\machineinfoMap.cs" />
+    <Compile Include="Models\Mapping\MachineMntHistoryMap.cs" />
+    <Compile Include="Models\Mapping\MCVersLangMap.cs" />
+    <Compile Include="Models\Mapping\modtimeMap.cs" />
+    <Compile Include="Models\Mapping\MonitoringPolicyMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyEntityTypeMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyLastSyncMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyValueBinaryMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyValueDatetimeMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyValueFloatMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyValueIntMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyValueStringMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyValueTextMap.cs" />
+    <Compile Include="Models\Mapping\MPropertyValueTypeMap.cs" />
+    <Compile Include="Models\Mapping\MSDesignationMap.cs" />
+    <Compile Include="Models\Mapping\MSStatuMap.cs" />
+    <Compile Include="Models\Mapping\ndNewObjMap.cs" />
+    <Compile Include="Models\Mapping\ObjectMap.cs" />
+    <Compile Include="Models\Mapping\ObjectPropMap.cs" />
+    <Compile Include="Models\Mapping\ObjectType20Map.cs" />
+    <Compile Include="Models\Mapping\ObjectTypeMap.cs" />
+    <Compile Include="Models\Mapping\ParameterOverrideMap.cs" />
+    <Compile Include="Models\Mapping\ParentJobPropertyMap.cs" />
+    <Compile Include="Models\Mapping\ParentJobScriptMap.cs" />
+    <Compile Include="Models\Mapping\PortalJobSummaryMap.cs" />
+    <Compile Include="Models\Mapping\PortalMasterEventSummaryMap.cs" />
+    <Compile Include="Models\Mapping\PortalSeverityEventSummaryMap.cs" />
+    <Compile Include="Models\Mapping\PreferenceMap.cs" />
+    <Compile Include="Models\Mapping\PropMap.cs" />
+    <Compile Include="Models\Mapping\QDW_ArchiveDataMap.cs" />
+    <Compile Include="Models\Mapping\QDW_DTSTrackingMap.cs" />
+    <Compile Include="Models\Mapping\QDW_Map_TypeLeafLevelMap.cs" />
+    <Compile Include="Models\Mapping\QDW_Map_TypeObjectAppMap.cs" />
+    <Compile Include="Models\Mapping\QDW_ObjectMap.cs" />
+    <Compile Include="Models\Mapping\QDW_ObjectPropertyMap.cs" />
+    <Compile Include="Models\Mapping\QDW_ServerGroupTableMap.cs" />
+    <Compile Include="Models\Mapping\QDW_VKSObjectAppMap.cs" />
+    <Compile Include="Models\Mapping\QDW_VKSObjectTypeMap.cs" />
+    <Compile Include="Models\Mapping\QLogonoffHistoryMap.cs" />
+    <Compile Include="Models\Mapping\QueryMap.cs" />
+    <Compile Include="Models\Mapping\REMachineFactMap.cs" />
+    <Compile Include="Models\Mapping\rpInfoGroupMap.cs" />
+    <Compile Include="Models\Mapping\rpObjectDispNameMap.cs" />
+    <Compile Include="Models\Mapping\RuleMap.cs" />
+    <Compile Include="Models\Mapping\SExRightMap.cs" />
+    <Compile Include="Models\Mapping\SiteMap.cs" />
+    <Compile Include="Models\Mapping\SRoleKMap.cs" />
+    <Compile Include="Models\Mapping\SRoleMap.cs" />
+    <Compile Include="Models\Mapping\SRoleRightMap.cs" />
+    <Compile Include="Models\Mapping\SRoleViewMap.cs" />
+    <Compile Include="Models\Mapping\SspMap.cs" />
+    <Compile Include="Models\Mapping\StyleMap.cs" />
+    <Compile Include="Models\Mapping\SUserLookupMap.cs" />
+    <Compile Include="Models\Mapping\SUserMap.cs" />
+    <Compile Include="Models\Mapping\SUserRoleMap.cs" />
+    <Compile Include="Models\Mapping\TextPtMap.cs" />
+    <Compile Include="Models\Mapping\timezoneMap.cs" />
+    <Compile Include="Models\Mapping\tmpJobObjMap.cs" />
+    <Compile Include="Models\Mapping\tmpMatchingObjListMap.cs" />
+    <Compile Include="Models\Mapping\TmpObjMap.cs" />
+    <Compile Include="Models\Mapping\TmpSJIMap.cs" />
+    <Compile Include="Models\Mapping\tmp_actionsMap.cs" />
+    <Compile Include="Models\Mapping\tmp_MonitoringPolicyMap.cs" />
+    <Compile Include="Models\Mapping\tmp_rootmachMap.cs" />
+    <Compile Include="Models\Mapping\tmp_ViewHierarchyMap.cs" />
+    <Compile Include="Models\Mapping\tmp_WebAncestorGroupsMap.cs" />
+    <Compile Include="Models\Mapping\tmp_WebChildrenEventMap.cs" />
+    <Compile Include="Models\Mapping\tmp_WebChildrenJobMap.cs" />
+    <Compile Include="Models\Mapping\tmp_WebParentEvent2Map.cs" />
+    <Compile Include="Models\Mapping\tmp_WebParentEventMap.cs" />
+    <Compile Include="Models\Mapping\tmp_WebParentJob2Map.cs" />
+    <Compile Include="Models\Mapping\tmp_WebParentJobMap.cs" />
+    <Compile Include="Models\Mapping\VDailyAverageDataMap.cs" />
+    <Compile Include="Models\Mapping\vData2Map.cs" />
+    <Compile Include="Models\Mapping\vDataHeaderMap.cs" />
+    <Compile Include="Models\Mapping\vDataHeaderXMLMap.cs" />
+    <Compile Include="Models\Mapping\vDataMap.cs" />
+    <Compile Include="Models\Mapping\VersionMap.cs" />
+    <Compile Include="Models\Mapping\vEventMap.cs" />
+    <Compile Include="Models\Mapping\VHourlyAverageDataMap.cs" />
+    <Compile Include="Models\Mapping\ViewHierarchyMap.cs" />
+    <Compile Include="Models\Mapping\ViewMap.cs" />
+    <Compile Include="Models\Mapping\ViewServerObjectMap.cs" />
+    <Compile Include="Models\Mapping\VirtualJobMap.cs" />
+    <Compile Include="Models\Mapping\VirtualKMap.cs" />
+    <Compile Include="Models\Mapping\VMonthlyAverageDataMap.cs" />
+    <Compile Include="Models\Mapping\vtimezoneMap.cs" />
+    <Compile Include="Models\Mapping\vViewServerMap.cs" />
+    <Compile Include="Models\Mapping\vwVirtualKSReconciledMap.cs" />
+    <Compile Include="Models\Mapping\WebRunningJobForViewMap.cs" />
+    <Compile Include="Models\MCVersLang.cs" />
+    <Compile Include="Models\modtime.cs" />
+    <Compile Include="Models\MonitoringPolicy.cs" />
+    <Compile Include="Models\MProperty.cs" />
+    <Compile Include="Models\MPropertyEntityType.cs" />
+    <Compile Include="Models\MPropertyLastSync.cs" />
+    <Compile Include="Models\MPropertyValueBinary.cs" />
+    <Compile Include="Models\MPropertyValueDatetime.cs" />
+    <Compile Include="Models\MPropertyValueFloat.cs" />
+    <Compile Include="Models\MPropertyValueInt.cs" />
+    <Compile Include="Models\MPropertyValueString.cs" />
+    <Compile Include="Models\MPropertyValueText.cs" />
+    <Compile Include="Models\MPropertyValueType.cs" />
+    <Compile Include="Models\MSDesignation.cs" />
+    <Compile Include="Models\MSStatu.cs" />
+    <Compile Include="Models\ndNewObj.cs" />
+    <Compile Include="Models\QDBObject.cs" />
+    <Compile Include="Models\ObjectProp.cs" />
+    <Compile Include="Models\ObjectType.cs" />
+    <Compile Include="Models\ObjectType20.cs" />
+    <Compile Include="Models\ParameterOverride.cs" />
+    <Compile Include="Models\ParentJobProperty.cs" />
+    <Compile Include="Models\ParentJobScript.cs" />
+    <Compile Include="Models\PortalJobSummary.cs" />
+    <Compile Include="Models\PortalMasterEventSummary.cs" />
+    <Compile Include="Models\PortalSeverityEventSummary.cs" />
+    <Compile Include="Models\Preference.cs" />
+    <Compile Include="Models\Prop.cs" />
+    <Compile Include="Models\QDBContext.cs" />
+    <Compile Include="Models\QDW_ArchiveData.cs" />
+    <Compile Include="Models\QDW_DTSTracking.cs" />
+    <Compile Include="Models\QDW_Map_TypeLeafLevel.cs" />
+    <Compile Include="Models\QDW_Map_TypeObjectApp.cs" />
+    <Compile Include="Models\QDW_Object.cs" />
+    <Compile Include="Models\QDW_ObjectProperty.cs" />
+    <Compile Include="Models\QDW_ServerGroupTable.cs" />
+    <Compile Include="Models\QDW_VKSObjectApp.cs" />
+    <Compile Include="Models\QDW_VKSObjectType.cs" />
+    <Compile Include="Models\QLogonoffHistory.cs" />
+    <Compile Include="Models\Query.cs" />
+    <Compile Include="Models\REMachineFact.cs" />
+    <Compile Include="Models\rpInfoGroup.cs" />
+    <Compile Include="Models\rpObjectDispName.cs" />
+    <Compile Include="Models\Rule.cs" />
+    <Compile Include="Models\SExRight.cs" />
+    <Compile Include="Models\Site.cs" />
+    <Compile Include="Models\SRole.cs" />
+    <Compile Include="Models\SRoleK.cs" />
+    <Compile Include="Models\SRoleRight.cs" />
+    <Compile Include="Models\SRoleView.cs" />
+    <Compile Include="Models\Ssp.cs" />
+    <Compile Include="Models\Style.cs" />
+    <Compile Include="Models\SUser.cs" />
+    <Compile Include="Models\SUserLookup.cs" />
+    <Compile Include="Models\SUserRole.cs" />
+    <Compile Include="Models\TextPt.cs" />
+    <Compile Include="Models\timezone.cs" />
+    <Compile Include="Models\tmpJobObj.cs" />
+    <Compile Include="Models\tmpMatchingObjList.cs" />
+    <Compile Include="Models\TmpObj.cs" />
+    <Compile Include="Models\TmpSJI.cs" />
+    <Compile Include="Models\tmp_actions.cs" />
+    <Compile Include="Models\tmp_MonitoringPolicy.cs" />
+    <Compile Include="Models\tmp_rootmach.cs" />
+    <Compile Include="Models\tmp_ViewHierarchy.cs" />
+    <Compile Include="Models\tmp_WebAncestorGroups.cs" />
+    <Compile Include="Models\tmp_WebChildrenEvent.cs" />
+    <Compile Include="Models\tmp_WebChildrenJob.cs" />
+    <Compile Include="Models\tmp_WebParentEvent.cs" />
+    <Compile Include="Models\tmp_WebParentEvent2.cs" />
+    <Compile Include="Models\tmp_WebParentJob.cs" />
+    <Compile Include="Models\tmp_WebParentJob2.cs" />
+    <Compile Include="Models\VDailyAverageData.cs" />
+    <Compile Include="Models\vData.cs" />
+    <Compile Include="Models\vData2.cs" />
+    <Compile Include="Models\vDataHeader.cs" />
+    <Compile Include="Models\vDataHeaderXML.cs" />
+    <Compile Include="Models\Version.cs" />
+    <Compile Include="Models\vEvent.cs" />
+    <Compile Include="Models\VHourlyAverageData.cs" />
+    <Compile Include="Models\View.cs" />
+    <Compile Include="Models\ViewHierarchy.cs" />
+    <Compile Include="Models\ViewServerObject.cs" />
+    <Compile Include="Models\VirtualJob.cs" />
+    <Compile Include="Models\VirtualK.cs" />
+    <Compile Include="Models\VMonthlyAverageData.cs" />
+    <Compile Include="Models\vtimezone.cs" />
+    <Compile Include="Models\vViewServer.cs" />
+    <Compile Include="Models\vwVirtualKSReconciled.cs" />
+    <Compile Include="Models\WebRunningJobForView.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

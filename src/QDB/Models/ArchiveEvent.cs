@@ -1,0 +1,28 @@
+using System;
+using System.Collections.Generic;
+
+namespace QDB.Models
+{
+    public class ArchiveEvent
+    {
+        public int EventID { get; set; }
+        public Nullable<int> ParentEventID { get; set; }
+        public Nullable<int> JobID { get; set; }
+        public int MachineObjID { get; set; }
+        public string MachineName { get; set; }
+        public int Status { get; set; }
+        public int LastOccurTime { get; set; }
+        public Nullable<int> ObjID { get; set; }
+        public string KSName { get; set; }
+        public int Severity { get; set; }
+        public string EventMsg { get; set; }
+        public int Occurrence { get; set; }
+        public Nullable<int> IconID { get; set; }
+        public int ModificationTime { get; set; }
+        public Nullable<int> ChildComment { get; set; }
+        public int InsertTime { get; set; }
+        public int RootSrvObjID { get; set; }
+        public Nullable<double> Value { get; set; }
+        public Nullable<byte> QDW_Flag { get; set; }
+    }
+}
