@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <setParameter name="IIS Web Application Name" value="Default Web Site/NetIQWebAPP" />
+  <setParameter name="ApplicationServices-Web.config Connection String" value="data source=.\SQLEXPRESS;Integrated Security=SSPI;AttachDBFilename=|DataDirectory|aspnetdb.mdf;User Instance=true" />
+  <setParameter name="QDBEntities165-Web.config Connection String" value="metadata=res://*/Models.NetIQDB.csdl|res://*/Models.NetIQDB.ssdl|res://*/Models.NetIQDB.msl;provider=System.Data.SqlClient;provider connection string=&quot;data source=10.2.58.165;initial catalog=QDBDemo;persist security info=True;user id=sa;password=sa;multipleactiveresultsets=True;App=EntityFramework&quot;" />
+  <setParameter name="QDBEntities-Web.config Connection String" value="metadata=res://*/Models.NetIQDB.csdl|res://*/Models.NetIQDB.ssdl|res://*/Models.NetIQDB.msl;provider=System.Data.SqlClient;provider connection string=&quot;data source=.\SQLEXPRESS;Integrated Security=SSPI;initial catalog=QDB;persist security info=True;multipleactiveresultsets=True;App=EntityFramework&quot;" />
+</parameters>
