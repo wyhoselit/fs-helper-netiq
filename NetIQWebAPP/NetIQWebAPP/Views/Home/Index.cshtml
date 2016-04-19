@@ -1,39 +1,29 @@
-﻿@model IEnumerable<NetIQWebAPP.ViewModels.TopGroup>
-
-@{
-    ViewBag.Title = "Home Page";
+﻿@{
+    ViewBag.Title = "Facility Server Management System";
 }
 
-<h2>@ViewBag.Message</h2>
+@Html.Partial("_filterDate")
 
-<table border="0" cellpadding="0" cellspacing="0">
-    <tr>
-        <td>
-        </td>
-@foreach (var item in Model)
-{
-   <td> @item.Name (@item.Machines.Count)</td> 
+<div id="EventState" align="center" class="MainEvent">
+    <p align="center">
+        <img src="@Url.Content("~/Content/images/loading.gif")" alt="Loading.."/>
+    </p>
+</div>
+@section CSS{
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
 }
+@section scripts{
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url)
+    
+    @Content.Script("Libs/jquery.blockUI.js", Url)
+    
+    
+    @Content.Script("webapp.js", Url)
+    @Content.Script("script.home.index.js", Url)
 
-<td>Total</td>
-<td>Fail Rate</td>
-
-    </tr>
-    <tr>
-        <td>
-        Serve
-        </td>
-@foreach (var item in Model)
-{
-   <td> @item.Machines.Count
-    </td> 
+    
+    <script language="javascript" type="text/javascript">
+        var firstday = "@ViewBag.firstDay"
+    </script>
 }
-    </tr>
-
-
-
-</table>
-
-
-
-

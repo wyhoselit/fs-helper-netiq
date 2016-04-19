@@ -1,0 +1,284 @@
+﻿@model IEnumerable<TSMC.ViewModels.ViewRole>
+@{
+    ViewBag.Title = "FSMS - Role Management";
+}
+
+<h2>Role Management</h2>
+
+<div id="RolePanel">
+    <table border="0" width="100%" class="display" id="rolelist">
+        <thead>
+        <tr>
+            <th class="header">roleid</th>
+            <th class="header">角色名稱</th>
+            <th class="header">根目錄</th>
+            <th class="header">啟用</th>
+            <th class="header"></th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+        <tfoot>
+            <tr><th colspan="5"><button type="button" id="btnAddNewRole" value="Ok" onclick="loadRootOptions()">Add new Role...</button> 
+        </th></tr>
+        </tfoot>
+
+    </table>
+        
+</div>
+<div id="processing_message" style="display:none" title="Processing">Please wait while your request is being processed...</div>
+
+
+
+        <form id="formAddNewRole" action="#" title="Add new Role">
+            <label id="lblAddError" class="error"></label>
+            <br />
+            <label for="RoleName">Role Name</label><input type="text" name="RoleName" id="RoleName" class="required" rel="1" />
+            <br />
+            <label for="rootid">rootid</label><select name="rootid" id="rootid" rel="2" ></select>
+
+            <br />
+        <input type="hidden" name="active" value="true" rel="3" />
+        <input type="hidden" name="RoleId" rel="0" />
+        </form>
+
+        <div id="DeptList">
+			<div id = "deptable"></div>
+		</div>
+
+@section onLineScripts{
+    function loadRootOptions() {
+        
+            var options = getRootOptions();
+            var name, select, option;
+
+            // Get the raw DOM object for the select box
+            select = document.getElementById('rootid');
+
+            // Clear the old options
+            select.options.length = 0;
+           $.each( options, function(key,value)
+                {
+                    select.options.add(new Option(value, key) );
+                });
+    }
+    
+    function getRootOptions()
+    {
+       var url = '@Url.Action("GetRootIdOptions")';
+       var options = {};
+
+            $.ajax({
+                url: url,
+                dataType: "json", contentType: "application/json; charset=utf-8",
+                type: "POST",
+                async: false,
+                success: function (data) {
+                    if (data.Result != 'OK') {
+                        self._showError(data.Message);
+                        return;
+                    }
+                    
+                    //Get options from incoming data
+                    for (var i = 0; i < data.Options.length; i++) {
+                        options[data.Options[i].Value] = data.Options[i].DisplayText;
+                    }
+
+                },
+                error: function () {
+                    var errMessage = self._formatString(self.options.messages.cannotLoadOptionsFor, fieldName);
+                    self._showError(errMessage);
+                }
+            });
+
+            return options;
+    }
+
+    	//load TSMCDept
+		function loadTSMCDept(roleid){
+				$.ajax({
+			url: '@Url.Action("TSMCDEPT")',
+			data: { 
+					roleid: roleid
+						},
+			success:function(data){
+				// successful request; do something with the data
+					 
+					$('#deptable').html(data);
+						var oTableDept;
+
+					oTableDept =  $('#TSMCDeptTable').dataTable(
+					{
+					    "bJQueryUI": true,
+					    "sDom": 'lfrtip',
+					    "bProcessing": true,
+					    "bPaginate": false,
+					    "bInfo": false,
+					    "aoColumnDefs": [ 
+							    { "sWidth": "180px", "aTargets": [1] }
+						    ],
+                        "aoColumns": [
+                                    null,
+                                    { "sSortDataType": "dom-checkbox" }
+                                ]
+					}
+					);
+                    $('#deptable').dialog({ 
+								height: 530 ,
+								width: 900,
+                                bgiframe: true
+								});
+                    $('#deptable').height(530);
+						$('#deptable').dialog(
+                                'option', 
+                                'title', 
+                                'Add Role Member');
+
+			},
+			error:function(){
+			// failed request; give feedback to user
+			
+			}
+		});
+
+			
+		}
+}
+
+@section onReady{
+
+   $(':checkbox').live('click', function () {
+        var roleid = $(this).attr('roleid');
+        var deptid = $(this).attr('deptid');
+        var empid = $(this).attr('empid');
+        var ischeck = $(this).is(':checked');
+//        console.log("click :" +roleid +":" + deptid +":" + empid +":" + ischeck);
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("MemberUpdate")',
+            data: {
+                roleid: roleid,
+                deptid: deptid,
+                empid: empid,
+                ischeck: ischeck
+            },
+            dataType: "json",
+            success: function (data) {
+                // successful request; do something with the data
+                if (!data.Status) {
+                    var tag = $("<div></div>");
+                    errmsg = "<span class = 'error'> " + data.Message + "</span>" + "<span>" + data.ExceptionMessage + "</span>";
+
+                    tag.html(errmsg).dialog({ modal: true }).dialog('open');
+                    window.log(data.Message);
+                }
+            },
+            error: function () {
+                // failed request; give feedback to user
+            }
+        });
+    });
+
+
+//http://jquery-datatables-editable.googlecode.com/svn/trunk/custom-editors.html
+
+var roleTable = $('#rolelist').dataTable({
+                "bServerSide": true,
+                "sAjaxSource": "Role/Rolelist",
+                "bProcessing": false,
+		        "bJQueryUI": true,
+		        "bPaginate": false,
+		        "bUseRendered": true,
+                "bScrollCollapse": true,
+                "bInfo": false,
+			    "bSort": true,
+		        "sDom": '<"H"fr>tC<"F"ip>',
+		        "sScrollY": "300px",
+               "aoColumns": [
+                                         {
+                                            "sName": "roleid",
+                                            "bSearchable": false,
+                                            "bSortable": false,
+                                            "bVisible": false
+                                            },
+                                        { "sName": "RoleName"},
+                                        { "sName": "rootid" },
+                                        { "sName": "active" },
+                                        { 
+                                            "sDefaultContent": "",
+                                            "bSearchable": false,
+                                            "bSortable": false,
+                                            "fnRender": function (oObj) {
+                                                return '<button onclick=\"loadTSMCDept('+ oObj.aData[0] +')\">成員</button>';
+                                            }
+                                        }
+                                    ]
+
+    }).makeEditable({
+                     sUpdateURL: '@Url.Action("UpdateData")',
+                    sAddURL: '@Url.Action("AddData")',
+                    sAddNewRowFormId: "formAddNewRole",
+                    sAddNewRowButtonId: "btnAddNewRole",
+                    
+                    "aoColumns": [
+                    {
+                        //Empty object is used default editable settings
+                        submit: "OK"  
+                    },
+                    {
+                       data: GetRootList(),  
+                        type: "select",  
+                        submit: "OK"  
+                    }
+                    ,
+                    {
+                        type: 'select', 
+                        submit: "OK"  ,
+                        data: "{'1':'啟用','0':'停用'}"
+                    }
+                    ,null
+
+                ]
+
+                });;
+    
+
+    function GetRootList() {  
+    $.post(  '@Url.Action("GetRootList")', 
+            function (data) {  
+//            console.log(data);
+                GetRootList = validateJSON(data);  
+            },  
+           "json"
+        );  
+        return GetRootList;  
+    }  
+  
+    function validateJSON(x) {  
+    //http://www.appelsiini.net/projects/jeditable
+        var orig = JSON.stringify(x);  
+        orig = orig.replace(/\",\"/g,"\":\"")
+        orig = orig.replace(/\],\[/g,",")
+        orig = orig.replace("[[","{")
+        orig = orig.replace("]]","}")
+        return orig;  
+    }  
+
+}
+@section CSS{
+    @*@Content.CSS("DataTable/demo_table.css", Url)*@
+    @Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+    @Content.CSS("DataTable/demo_table_jui.css", Url)
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+}
+
+@section scripts{
+    @Content.Script("webapp.js", Url)
+    @Content.Script("Libs/jquery.dataTables.min.js", Url)
+    @Content.Script("Libs/jquery.jeditable.js", Url)
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.validate.js", Url)
+    @Content.Script("Libs/jquery.dataTables.editable.js", Url)
+    @Content.Script("Libs/jquery.jeditable.checkbox.js", Url)
+   
+}

@@ -1,0 +1,156 @@
+﻿@model NetIQWebAPP.Models.ViewServerList
+
+@{
+	ViewBag.Title = "FSMS - Joblist";
+	Layout = "~/Views/Shared/_EmptyLayout.cshtml";
+}
+@section CSS{
+    @Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+    @Content.CSS("DataTable/demo_table_jui.css", Url)
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+    }
+<div class="MainEvent" >
+<table width ="100%" id = "joblist" class = "display">
+	<thead>
+
+	<tr>
+	<th></th>
+		<th>
+			監控項目
+		</th>
+		<th>
+			監控狀態
+		</th>
+		<th>事件數目</th>
+		<th>
+			未處理
+		</th>
+		<th>
+			處理中
+		</th>
+		<th>
+			已結案
+		</th>
+	</tr>
+	</thead>
+	<tbody>
+@foreach (var item in Model.Jobs)
+{
+	var thisEventNum = Model.getEventCount(item.KSName,null, null);
+
+	var thisClass = (thisEventNum > 0) ? "ks " + Model.getKSTopStatus(item.KSName, null, null).SeverityName + " clickable" : "AllPass";
+	var defaultimg = (thisEventNum > 0) ? Url.Content("~/Content/DataTable/images/details_open.png") : Url.Content("~/Content/DataTable/images/details_close.png");
+
+	<tr class="@thisClass">
+	<td>
+	<img  src="@defaultimg" alt="expand/collapse" rel="@item.JobID" kpname="@item.KSName"/>
+	</td>
+		<td class="@thisClass"> @Html.DisplayFor(modelItem => item.KSName)
+		</td>
+		<td class="@thisClass">
+			@((item.Status & 0x1) > 0 ? "執行中" : "已停止")
+		</td>
+		<td class="@thisClass">
+			@thisEventNum
+		</td>
+
+		<td class="@thisClass">
+		   <font color="@Model.getKSTopStatus(item.KSName,null , 0).Color">  @Model.getEventCount(item.KSName,null, 0) </font>
+		</td>
+		<td class="@thisClass">
+		   <font color="@Model.getKSTopStatus(item.KSName,null , 1).Color"> @Model.getEventCount(item.KSName,null, 1) </font>
+		</td>
+		<td class="@thisClass">
+		   <font color="@Model.getKSTopStatus(item.KSName,null, 2).Color"> @Model.getEventCount(item.KSName,null, 2) </font>
+		</td>
+	</tr>
+}
+	</tbody>
+</table>
+</div>
+@section scripts{
+	@Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+	@Content.Script("Libs/jquery.dataTables.min.js", Url)
+	@Content.Script("Libs/FixedHeader.min.js", Url)
+	@Content.Script("webapp.js", Url)
+}
+
+@section onReady{
+	function callIframe(id ,url, callback) { 
+
+		$($('#loadjob_'+id )).append('<iframe id="job_' + id +'" frameborder="0" width="100%" height="210"></iframe>');
+
+		$('iframe#job_'+id).log("iframe").attr('src', url);
+		$('iframe#job_'+id).load(function()
+		{
+			callback(this);
+		});
+	}
+
+	var oTable;
+	var anOpen = [];
+
+				$('#joblist tbody tr.clickable').live( 'click', function () {
+					if ( $(this).hasClass( 'details' ) ) {
+						return;
+					}
+					var nTr = this;
+					var i = $.inArray( nTr, anOpen );
+					if ( i === -1 ) {
+
+						var rootid = "@Request["rootid"]";
+						var startdate = "@Request["startDate"]";
+						var enddate = "@Request["endDate"]";
+						var severity = "@Request["severity"]";
+						var mid = @Request["mid"];
+						var jobid = $('img', this).attr("rel");
+						var kpname = $('img', this).attr("kpname");
+						$('img', this).log("Image: ");
+
+						var url = GetPath("Home/EventList") + "&rootid=" + rootid + "&mid=" + mid + "&jobid=" + jobid +"&kpname=" + kpname + "&severity=" + severity + "&startdate=" + startdate + "&enddate="+ enddate;
+
+						$('img', this).attr( 'src', "@Url.Content("~/Content/DataTable/images/details_close.png")" );
+
+						var nDetailsRow = oTable.fnOpen( nTr,$('<div class="innerDetails"><div id = "loadjob_'+ jobid +'" class="insideLoading"></div></div>') , 'details' );
+						callIframe(jobid, url, function(){
+								$('#loadjob_'+jobid).removeClass('insideLoading');
+						} );
+						
+						anOpen.push( nTr );
+					}
+					else {
+						$('img', this).attr( 'src',  "@Url.Content("~/Content/DataTable/images/details_open.png")" );
+							oTable.fnClose( nTr );
+							anOpen.splice( i, 1 );
+						}
+				} );
+                
+					oTable = $('#joblist').dataTable({
+                            "sScrollY": "300px",
+		                    "bJQueryUI": true,
+		                    "bLengthChange": false,
+		                    "bFilter": false,
+		                    "bPaginate": false,
+		                    "bInfo": false,
+		                    "bAutoWidth": false,
+		                    "aaSorting": [[ 3, "desc" ]],
+		                    "aoColumns": [
+						                        {
+							                    "mDataProp": null,
+							                    "sClass": "control center",
+							                    "bSortable": false,
+							                    "bSearchable": false
+						                    },
+			                    null,
+			                    null,
+			                    null,
+			                    null,
+			                    null,
+			                    null
+		                    ]
+	                    }
+	                    );
+                        
+                        $(".datatables_wrapper .ui-toolbar").hide();
+                        
+}

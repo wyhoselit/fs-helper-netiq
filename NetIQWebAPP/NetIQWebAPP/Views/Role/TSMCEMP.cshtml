@@ -1,0 +1,11 @@
+﻿@model IEnumerable<TSMC.ViewModels.ViewMembers>
+
+
+<div class="">
+<ul>
+@foreach (var item in Model)
+{
+    <li><input type="checkbox" roleid="@ViewBag.RoleID" deptid="@ViewBag.DeptID" empid="@item.employee.EMPLID" id="@item.employee.EMPLID" @( item.roleMember.EMPLID != null ? (item.roleMember.active ? "checked" : "") : "")  /><label for="@item.employee.EMPLID">@Html.DisplayFor(modelItem => item.employee.NAME)</label>　　</li>
+}
+</ul>
+</div>

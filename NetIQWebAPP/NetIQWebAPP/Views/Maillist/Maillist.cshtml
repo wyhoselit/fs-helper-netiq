@@ -1,0 +1,140 @@
+﻿@model IEnumerable<TSMC.ViewModels.ViewMaillist>
+@{
+    ViewBag.Title = "FSMS - Maillist";
+    Layout = "~/Views/Shared/_EmptyLayout.cshtml";
+}
+<table width="100%" id="Maillist" class="display">
+    <thead>
+        <tr>
+            <th>
+                部門
+            </th>
+            <th>
+                員工
+            </th>
+            <th>
+                啟用
+            </th>
+            <th>
+                訂閱
+            </th>
+            <th>
+                管理者
+            </th>
+            <th>
+                信箱
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            if (item.employee.EMPLID == null)
+            {
+                var id = item.department.DEPTID;
+
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.department.TW_CHINESE_DESCR)
+                </td>
+                <td>
+                    <部門訂閱>
+                </td>
+                <td>
+                    <label for="DEPTActive_@(id)">
+                        啟用</label>
+                    <input type="checkbox" id="DEPTActive_@(id)" ref="@id" @( item.maillist.active ? "checked" : "")  />
+                </td>
+                <td>
+                    <div id="checkMail">
+                        <label for="DEPTDailyReport_@(id)">
+                            日報</label>
+                        <input type="checkbox" id="DEPTDailyReport_@(id)" ref="@id" @( item.maillist.DailyReport ? "checked" : "")  /><br />
+                        <label for="DEPTWeeklyReport_@(id)">
+                            週報</label>
+                        <input type="checkbox" id="DEPTWeeklyReport_@(id)" ref="@id" @( item.maillist.WeeklyReport ? "checked" : "")  /><br />
+                        <label for="DEPTMonthlyReport_@(id)">
+                            月報</label>
+                        <input type="checkbox" id="DEPTMonthlyReport_@(id)" ref="@id" @( item.maillist.MonthlyReport ? "checked" : "")  />
+                    </div>
+                </td>
+                <td>
+                </td>
+                <td>
+                </td>
+            </tr>
+            }
+            else
+            {
+                var id = item.employee.EMPLID;
+
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.department.TW_CHINESE_DESCR)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.employee.NAME)
+                </td>
+                <td>
+                    <label for="Active_@(id)">
+                        啟用</label>
+                    <input type="checkbox" id="Active_@(id)" ref="@id" @( item.maillist.active ? "checked" : "")  />
+                </td>
+                <td>
+                    <div id="checkMail">
+                        <label for="DailyReport_@(id)">
+                            日報</label>
+                        <input type="checkbox" id="DailyReport_@(id)" ref="@id" @( item.maillist.DailyReport ? "checked" : "")  /><br />
+                        <label for="WeeklyReport_@(id)">
+                            週報</label>
+                        <input type="checkbox" id="WeeklyReport_@(id)" ref="@id" @( item.maillist.WeeklyReport ? "checked" : "")  /><br />
+                        <label for="MonthlyReport_@(id)">
+                            月報</label>
+                        <input type="checkbox" id="MonthlyReport_@(id)" ref="@id" @( item.maillist.MonthlyReport ? "checked" : "")  />
+                    </div>
+                </td>
+                <td>
+                    <label for="isAdmin_@(id)">
+                        Adm</label>
+                    <input type="checkbox" id="isAdmin_@(id)" ref="@id" @( item.maillist.IsManager ? "checked" : "") />
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.employee.TW_EMAIL_ADDRESS)
+                </td>
+            </tr>
+            }
+        }
+    </tbody>
+</table>
+@section CSS{
+    @Content.CSS("themes/flick/jquery-ui-1.8.22.custom.css", Url)
+    @Content.CSS("DataTable/jquery.dataTables_themeroller.css", Url)
+    @Content.CSS("DataTable/demo_table_jui.css", Url)
+}
+@section scripts{
+    @Content.Script("Libs/jquery-ui-1.8.22.custom.min.js", Url)
+    @Content.Script("Libs/jquery.unobtrusive-ajax.min.js", Url)
+    @Content.Script("Libs/jquery.dataTables.min.js", Url)
+    <script type="text/javascript">
+        var updateMaillistUrl = '@Url.Action("UpdateMaillist")'
+    </script>
+    @Content.Script("script.mailling.js", Url)
+}
+@section onReady{
+    var oTable;
+			 oTable =  $('#Maillist').dataTable({
+		        "bJQueryUI": true,
+                "bInfo": false,
+			   "bSort": true,
+                "aoColumns": [
+                                    null,
+                                    null,
+                                    { "sSortDataType": "dom-checkbox" },
+                                    null,
+                                   null,
+                                    null
+                                ]
+
+              });  
+
+}

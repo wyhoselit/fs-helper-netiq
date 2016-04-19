@@ -1,0 +1,20 @@
+﻿@model IEnumerable<SelectListItem>
+
+<div>
+選取角色: <select onchange="ChangeRole(this.value)">
+    @foreach (var item in Model)
+    {
+        
+            <option value="@item.Value" @(item.Selected ? "selected": "") >@item.Text</option>
+        
+    }
+</select>
+
+
+</div>
+<script language=javascript>
+    function ChangeRole(roleid) {
+        alert(roleid);
+        loadEventState();
+    }
+</script>

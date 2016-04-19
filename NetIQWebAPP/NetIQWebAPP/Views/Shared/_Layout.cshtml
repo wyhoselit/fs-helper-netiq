@@ -1,33 +1,83 @@
-﻿<!DOCTYPE html>
-<html>
+﻿<html class=main>
 <head>
     <meta charset="utf-8" />
     <title>@ViewBag.Title</title>
-    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" type="text/css" />
-    <script src="@Url.Content("~/Scripts/jquery-1.5.1.min.js")" type="text/javascript"></script>
-    <script src="@Url.Content("~/Scripts/modernizr-1.7.min.js")" type="text/javascript"></script>
+    @Content.CSS("Site.css", Url)
+    @Content.CSS("style.css", Url)
+    @RenderSection("CSS", false)
 </head>
-<body>
+@{
+    var rd = ViewContext.RouteData;
+}
+<body class="body">
     <div class="page">
-        <header>
-            <div id="title">
-                <h1>My MVC Application</h1>
-            </div>
+        <!-- Prompt IE 6 users to install Chrome Frame. Remove this if you support IE 6.
+       chromium.org/developers/how-tos/chrome-frame-getting-started -->
+        <div class="headerbanner header">&nbsp;
+        </div>
+        
+        <div class="mainmenu">
             <div id="logindisplay">
-                Welcome <strong>@User.Identity.Name</strong>!
+            @Html.Action("TSMCUser","Maillist")
             </div>
-            <nav>
+            
+            <div class="menunav">
                 <ul id="menu">
-                    <li>@Html.ActionLink("Home", "Index", "Home")</li>
-                    <li>@Html.ActionLink("About", "About", "Home")</li>
+                    <li class="@((rd.GetRequiredString("controller") == "Home") ? "Menuselected" : "")">  @Html.ActionLink("Home", "Index", "Home")</li>
+                    <li class="@((rd.GetRequiredString("action") == "Index" && rd.GetRequiredString("controller") == "Maillist") ? "Menuselected" : "")">@Html.ActionLink("Maillist", "Index", "Maillist")</li>
+		            @if ( ViewBag.isAdmin)
+                    {
+                    <li class="@((rd.GetRequiredString("action") == "Index" && rd.GetRequiredString("controller") == "Role") ? "Menuselected" : "")">@Html.ActionLink("Setting", "Index", "Role")</li>
+                    }
+             <li><a href="@Href("~/Docs/FSMS說明.pdf")">Help</a></li>
                 </ul>
-            </nav>
-        </header>
-        <section id="main">
+            </div>
+        </div>
+
+        <div id="main">
             @RenderBody()
-        </section>
-        <footer>
-        </footer>
+        </div>
+        <div id="footer">
+        @Html.Partial("_contact")
+         </div>
+        <div class="copyright">
+            Copyright&copy; @DateTime.Now.Year 台灣積體電路製造股份有限公司 著作權所有
+        </div>
     </div>
+    <div id="error" class="error" style="display: none;">
+    </div>
+    <div id="loading" style="display: none;" class="loading">&nbsp;
+    </div>
+    <div id="ajax-panel" style="display: none;">
+    </div>
+    <div id="log" class="Log" style="display: none">
+    </div>
+    @Content.Script("Libs/jquery-1.7.2.min.js", Url)
+    @RenderSection("Scripts", false)
+    @Content.Script("Libs/jquery.log.js", Url)
+    @Content.Script("Libs/modernizr-2.5.3.min.js", Url)
+    <script language="javascript" type="text/javascript">
+        var fullPath = '@Url.Action("", null, null, Request.Url.Scheme)';
+    </script>
+    <!--[if lt IE 8]>
+@Content.Script("Libs/json2.js", Url)
+ <![endif]-->
+    <!-- scripts concatenated and minified via build script -->
+    @Content.Script("plugins.js", Url)
+    @Content.Script("script.js", Url)
+    <!-- end scripts -->
+    <script language="javascript" type="text/javascript" charset="utf-8">
+        $(document).ready(function () {
+            if($(window).width() < 1000 )
+            {
+                window.resizeTo( window.screen.availWidth,window.screen.availHeight);
+                window.moveTo(0,0);
+            }
+            @RenderSection("onReady", false)
+            });
+            
+            @RenderSection("onLineScripts", false)
+    </script>
+
 </body>
 </html>
