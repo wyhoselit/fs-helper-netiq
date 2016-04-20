@@ -1,4 +1,4 @@
- <PROLOGUE>
+<PROLOGUE>
 <![CDATA[
 
 ]]>
@@ -8,7 +8,7 @@
 <KSID>
   <Type>Regular</Type>
   <Name>Snmp_SyncGet_Volumes_Space_Mounted</Name>
-  <Desc>Retrieves rows from an SNMP Table using the specified ODE/OID's.</Desc>
+  <Desc>Get Cpu Utilization from Netware</Desc>
   <Version>
     <AppManID>7.0.0.0</AppManID>
     <KSVerID>1.1</KSVerID>
@@ -49,9 +49,61 @@
 <Parameter>
   <Desc>Specify ODE/OID's to retrieve. Descriptive ODE/OID's are reported only for reference and are not processed. Each Data ODE/OID from each table row collects its own data stream. A list of Table Indices can restrict the walk to specific portions of a Table. Select desired math conversions to perform on the retrieved Data Values, and Comparisons/Thresholds to be checked. By default this KS retrieves the status of all interfaces on a device.</Desc>
   <Param name="FDR_PARAMS">
-    <Desc>Get Table Parameters</Desc>
+    <Desc>Parameter Setting</Desc>
     <ReqInput>0</ReqInput>
     <Folder>2</Folder>
+    <NoQuote>0</NoQuote>
+  </Param>
+  <Param name="PRM_TotalSeverity">
+    <Desc>Total CPU Utilization Severity</Desc>
+    <Type>Integer</Type>
+    <Min>1</Min>
+    <Max>40</Max>
+    <Value>10</Value>
+    <Unit>Severity</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_PARAMS</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+  </Param>
+  <Param name="PRM_TOTALCPU_THRESHOLD">
+    <Desc>Total Cpu Threshold</Desc>
+    <Type>Integer</Type>
+    <Min>1</Min>
+    <Max>100</Max>
+    <Value>80</Value>
+    <Unit>%</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_PARAMS</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+  </Param>
+  <Param name="PRM_SingleSeverity">
+    <Desc>Single CPU Severity</Desc>
+    <Type>Integer</Type>
+    <Min>1</Min>
+    <Max>40</Max>
+    <Value>25</Value>
+    <Unit>Severity</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_PARAMS</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+  </Param>
+  <Param name="PRM_SINGLECPU_THRESHOLD">
+    <Desc>Single CPU Threshold</Desc>
+    <Type>Integer</Type>
+    <Min>1</Min>
+    <Max>100</Max>
+    <Value>98</Value>
+    <Unit>%</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_PARAMS</Parent>
+    <Folder>0</Folder>
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="FDR_EventNotification">
@@ -152,7 +204,7 @@
   <Script language="VBScript">
 <![CDATA['##################################
 '#	Script Version: 	1.0.0
-'#	Script Date:		2004-12-01
+'#	Script Date:		2008-12-18
 '##################################
 
 
@@ -166,17 +218,6 @@ Dim gobjMessageTemplates
 
 Dim gstrCurrentObjectName
 
-'# Minimum MO Version String
-'#
-Const gstrNQ_MINIMUM_MO_VERSION = "1.1"
-
-'# Required SNMP Device Object Prefix
-Const gstrNQ_MINIMUM_OBJECT_VERSION = "1.1"
-Const gstrNQ_REQUIRED_DEVICE_PREFIX = "SNMP:"
-
-'#
-'# Constants for the _thresholdTest property of datastreams
-'#
 Const gintNQ_THRESHOLD_GREATER_THAN          = 0
 Const gintNQ_THRESHOLD_GREATER_THAN_OR_EQUAL = 1
 Const gintNQ_THRESHOLD_LESS_THAN             = 2
@@ -306,46 +347,41 @@ End Sub
 '##############################################################################
 Sub DoMainProcessing(ByRef objMO)
 
-  '#
-  '# Check to make sure the MO has been installed and
-  '#     create the MO
-  '#
-  If (CreateMO(objMO)) Then
+    '#
+    '# Check to make sure the MO has been installed and
+    '#     create the MO
+    '#
+    If (CreateMO(objMO)) Then
 
-      objMO.Initialize
+        objMO.Initialize
 
-      objMO.SetNQExtPointer(NQExt)
-      objMO.SetTraceSections gintSNMPSectionTraceBit
+        objMO.SetNQExtPointer(NQExt)
+        objMO.SetTraceSections gintSNMPSectionTraceBit
 
-      If (VersionCheckMO(objMO)) Then
-          If (VersionCheckObject(objMO, SNMP_PROXY_AGENT_WIN)) Then
+        '#
+        '# Tell the MO about the properties for this KS
+        '#
+        SetProperties objMO
+    
+        '#
+        '# Validate the parameters for the KS
+        '#
+        If (AreScriptParametersValid(objMO)) Then
 
-              '#
-              '# Tell the MO about the properties for this KS
-              '#
-              SetProperties objMO
-  
-              '#
-              '# Validate the parameters for the KS
-              '#
-              If (AreScriptParametersValid(objMO)) Then
-
-                  '# 
-                  '# Collect data and create events
-                  '#
-                  CollectDataAndHandleResults objMO
-              End If
-          End If
-      End If
-  
-      '#
-      '# Delete the MO
-      '#
-      Set objMO = Nothing
-
-  Else
-      HandleCreateMOError
-  End If
+            '# 
+            '# Collect data and create events
+            '#
+            CollectDataAndHandleResults objMO
+        End If
+    
+        '#
+        '# Delete the MO
+        '#
+        Set objMO = Nothing
+        
+    Else
+        HandleCreateMOError
+    End If
 
 End Sub
 
@@ -391,80 +427,6 @@ Function CreateMO(ByRef objMO)
         End If
         
     End If
-
-End Function
-
-'##############################################################################
-'#
-'# VersionCheckMO
-'#
-'##############################################################################
-Function VersionCheckMO(ByRef objMO)
-
-  Dim strMoVersion
-
-  '#
-  '# Assume the MO is the correct version
-  '#
-  VersionCheckMO = true
-  
-  '#
-  '# Get the MO Version
-  '#
-  strMoVersion = objMO.GetMOVersion
-
-  '#
-  '# Check that the version is high enough
-  '#
-  If (StrComp(strMoVersion, gstrNQ_MINIMUM_MO_VERSION, _
-                            vbTextcompare) <= 0) Then
-      VersionCheckMO = false
-      HandleVersionCheckMOError objMO, strMoVersion, gstrNQ_MINIMUM_MO_VERSION
-  End If
-
-End Function
-
-
-'##############################################################################
-'#
-'# VersionCheckObject
-'#
-'##############################################################################
-Function VersionCheckObject(ByRef objMO, objNames)
-
-  '#
-  '# Assume the Object is correct version
-  '#
-  VersionCheckObject = true
-
-  '#
-  '# SNMP Device objects after 1.0 start with "SNMP:" as the prefix
-  '#
-  Dim objList
-  Dim objName
-  Dim objError
-  
-  objError = ""
-  objList = Split(objNames, gstrObjectTypeDelimiter, -1)
-  For I = 0 To UBound(objList)
-      objName = Trim(objList(I))
-      If (Len(objName) > 0) Then
-          If (InStr(1, objName, gstrNQ_REQUIRED_DEVICE_PREFIX, _
-                    vbTextCompare) <> 1) Then
-              If (Len(objError) = 0) Then
-                  objError = objName
-              Else
-                  objError = objError & ", " & objName 
-              End If
-          End If
-     End If
-  Next
-  
-  If (Len(objError) > 0) Then
-      VersionCheckObject = false
-      HandleVersionCheckObjectError objMO, objError, _
-                                           gstrNQ_MINIMUM_OBJECT_VERSION
-  End If
 
 End Function
 
@@ -516,7 +478,6 @@ Sub SetDatastreamProperties(ByRef objMO)
     '# since the MO is expecting these labels.
     '#
 
-	Dim I
     Dim objDatastreamProperties
     Set objDatastreamProperties = NewDictionaryObject()
     
@@ -616,9 +577,7 @@ Sub SetDatastreamProperties(ByRef objMO)
 
     Dim oidList
     Dim dsName
-	Dim oidStr
-  oidStr  = Replace(PRM_OIDDataList, " ", gstrObjectTypeDelimiter)
-  oidList = Split(oidStr, gstrObjectTypeDelimiter, -1)
+    oidList = Split(PRM_OIDDataList, gstrObjectTypeDelimiter, -1)
     For I = 0 To UBound(oidList)
         dsName = oidList(I)
         If Len(dsName) > 0 Then
@@ -1272,7 +1231,15 @@ Sub CollectDataAndHandleResults(ByRef objMO)
     Dim formatMsgArgs(2)
     Dim strLegend
     Dim strDataDetails
-
+	Dim total
+	Dim numcpu
+	Dim Totalusage
+	Dim TotalThread
+	
+	Totalusage = 0 
+	TotalThread = 0 
+	total = 0 'reset
+	numcpu = 0
     boolMoreTreeViewObjects = objMO.MoveToFirstTreeViewObject()
 						
 						
@@ -1282,10 +1249,6 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 
         gstrCurrentObjectName = objMO.GetCurrentTreeViewObjectName()
         
-        formatMsgArgs(0) = GetMachineName(gstrCurrentObjectName)
-		formatMsgArgs(1) = "CPU utilization"
-		formatMsgArgs(2) = "%"                                       
-		strLegend        = FormatMessage("MSG_DATASTREAM_LEGEND", formatMsgArgs)
 
         Set objResults = CreateObject("QSnmpMOa.NQTreeViewObjectResults")
         
@@ -1315,17 +1278,32 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 				If strDatastreamName = ".1.3.6.1.2.1.25.3.3.1.2" Then
 					'CPU Utilization
 					oCPUUtilization.Add i, value
+					total = total + value
+					numcpu = numcpu +1
 					
 				Elseif strDatastreamName = ".1.3.6.1.4.1.23.2.27.3.16.1.7" Then
 					'Runnting Threads
 					oCPUThreads.Add i, value
-					
+					TotalThread = TotalThread+ value
 				Else
 					NQEXT.MSActions 25, "OID doesn't match: " & strDatastreamName, AKPID, resname, ""
 				End If
 			Next
+
+			If  oCPUUtilization(i) > PRM_SINGLECPU_THRESHOLD Then
+				NQEXT.MSActions PRM_SingleSeverity, GetMachineName(gstrCurrentObjectName) & " CPU("& i &") Utilization reaches threshold" , _
+				AKPID, resname, "CPU" & i &" ("& oCPUUtilization(i) & " %) above threshold(" & PRM_SINGLECPU_THRESHOLD & " %)."
+			End If
+			
+        formatMsgArgs(0) = GetMachineName(gstrCurrentObjectName)
+		formatMsgArgs(1) = "CPU("& i &") utilization"
+		formatMsgArgs(2) = "%"                                       
+		strLegend        = FormatMessage("MSG_DATASTREAM_LEGEND", formatMsgArgs)
+
 			
 			If PRM_OIDData = "y" Then
+
+
 				formatMsgArgs(0) = "CPU utilization: " & oCPUUtilization(i) & " %"  & vbLf & "Running threads: " & oCPUThreads(i)
 				strDataDetails   = FormatMessage("MSG_DATASTREAM_DETAILS", formatMsgArgs)
 				
@@ -1340,10 +1318,44 @@ Sub CollectDataAndHandleResults(ByRef objMO)
             Set objDynamicResults = Nothing
 
         Next
+        
+
+        	
         Set objResults = Nothing
         
         boolMoreTreeViewObjects = objMO.MoveToNextTreeViewObject()
     Wend
+
+				TotalUsage = total/numcpu
+				If  TotalUsage > PRM_TOTALCPU_THRESHOLD Then
+					NQEXT.MSActions PRM_TotalSeverity, GetMachineName(gstrCurrentObjectName) & " Total CPU Utilization reaches threshold" , _
+					AKPID, resname, "Total CPU ("& TotalUsage & " %) above threshold(" & PRM_TOTALCPU_THRESHOLD & " %)."
+				End If
+				
+   		If PRM_OIDData = "y" Then
+        formatMsgArgs(0) = GetMachineName(gstrCurrentObjectName)
+		formatMsgArgs(1) = "Total CPU utilization"
+		formatMsgArgs(2) = "%"                                       
+		strtotalLegend        = FormatMessage("MSG_DATASTREAM_LEGEND", formatMsgArgs)
+
+
+
+				
+
+				
+				
+				formatMsgArgs(0) = "Total CPU utilization: "& TotalUsage & " %"  & vbLf& "Running threads: " & TotalThread
+				strDataDetails   = FormatMessage("MSG_DATASTREAM_DETAILS", formatMsgArgs)
+				
+				Set objNqwrap = objMO.GetNQExtWrapper()
+	    		'create one datapoints for all NLMs without considering threshold
+	       		objNqwrap.CreateData "Total CPU ", strtotalLegend, _
+	            "", gstrCurrentObjectName, TotalUsage , _
+	            strDataDetails, 0
+	            Set objNqwrap = Nothing
+        	End If
+        	
+ 
 End Sub
 
 '##############################################################################
@@ -1378,6 +1390,8 @@ Function GetMachineName(Byval ObjectName)
 	Else
 		strNew = ObjectName
 	End If
+	strNew = Replace(strNew, "SNMP:","")
+	strNew = Replace(strNew, "No Name ","")
 	GetMachineName = strNew
 End Function
 
@@ -1644,61 +1658,6 @@ Sub HandleInvalidScriptParams(ByRef objMO, strInvalidParams)
     Set objNqwrap = Nothing
                        
 End Sub
-
-
-'##############################################################################
-'#
-'# HandleVersionCheckMOError
-'#
-'##############################################################################
-Sub HandleVersionCheckMOError(ByRef objMO, actualVersion, requiredVersion)
-
-  Dim formatMsgArgs(1)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = actualVersion
-  formatMsgArgs(1) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_VERSION_CHECK_FAILED", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
-'##############################################################################
-'#
-'# HandleVersionCheckObjectError
-'#
-'##############################################################################
-Sub HandleVersionCheckObjectError(ByRef objMO, objName, requiredVersion)
-
-  Dim formatMsgArgs(2)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = objName
-  formatMsgArgs(1) = requiredVersion
-  formatMsgArgs(2) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_SNMP_OBJECT_VERSION_MISMATCH", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
 
 
 '##############################################################################

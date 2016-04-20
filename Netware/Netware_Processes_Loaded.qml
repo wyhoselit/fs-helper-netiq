@@ -224,7 +224,7 @@
   <Script language="VBScript">
 <![CDATA['##################################
 '#	Script Version: 	1.0.0
-'#	Script Date:		2004-12-03
+'#	Script Date:		2008-12-18
 '##################################
 
 
@@ -1377,9 +1377,23 @@ Sub CreateDatastream(objMO, oEventDatas)
 				If PatternExists(oEventDatas, Trim(Patterns(i))) Then
 					oRunning.Add i, Trim(Patterns(i))
 					strDetailData = strDetailData & Patterns(i) & ": loaded" & vbLf
+					
+					If PRM_OIDData = "y" Then
+						objNqwrap.CreateData "Updown NLMs" & Patterns(i), GetMachineName(gstrCurrentObjectName) & " NLM Updown: " & Patterns(i), _
+						"", gstrCurrentObjectName, 100, _
+						"", 0
+					End If
+		
 				Else
 					oNotRunning.Add i, Trim(Patterns(i))
 					strDetailData = strDetailData & Patterns(i) & ": not loaded" & vbLf
+					
+					If PRM_OIDData = "y" Then
+						objNqwrap.CreateData "Updown NLMs" & Patterns(i), GetMachineName(gstrCurrentObjectName) & " NLM Updown: " & Patterns(i), _
+						"", gstrCurrentObjectName, 0, _
+						"", 0
+					End If
+		
 				End If
 			Next
 			strDetailData = strDetailData & "-------------------" & vbLf
@@ -1390,7 +1404,7 @@ Sub CreateDatastream(objMO, oEventDatas)
 			For Each strRun In oRunning.Items
 				strRunning = strRunning &  strRun &  vbLf
 			Next
-			NQEXT.MSActions PRM_RunningSeverity, "Found running processes" , _
+			NQEXT.MSActions PRM_RunningSeverity, GetMachineName(gstrCurrentObjectName) &" Found running processes" , _
 			AKPID, resname, strRunning
 		End If
 
@@ -1399,7 +1413,7 @@ Sub CreateDatastream(objMO, oEventDatas)
 			For Each strNotRun In oNotRunning.Items
 				strNotRunning = strNotRunning &  strNotRun &  vbLf
 			Next
-			NQEXT.MSActions PRM_NotRunningSeverity, "Found not running processes" , _
+			NQEXT.MSActions PRM_NotRunningSeverity, GetMachineName(gstrCurrentObjectName) & " Found not running processes" , _
 			AKPID, resname, strNotRunning
 		End If
 	
@@ -1469,6 +1483,9 @@ Function GetMachineName(Byval ObjectName)
 	Else
 		strNew = ObjectName
 	End If
+	strNew = Replace(strNew, "SNMP:","")
+	strNew = Replace(strNew, "No Name ","")
+	
 	GetMachineName = strNew
 End Function
 
@@ -1735,61 +1752,6 @@ Sub HandleInvalidScriptParams(ByRef objMO, strInvalidParams)
     Set objNqwrap = Nothing
                        
 End Sub
-
-
-'##############################################################################
-'#
-'# HandleVersionCheckMOError
-'#
-'##############################################################################
-Sub HandleVersionCheckMOError(ByRef objMO, actualVersion, requiredVersion)
-
-  Dim formatMsgArgs(1)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = actualVersion
-  formatMsgArgs(1) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_VERSION_CHECK_FAILED", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
-'##############################################################################
-'#
-'# HandleVersionCheckObjectError
-'#
-'##############################################################################
-Sub HandleVersionCheckObjectError(ByRef objMO, objName, requiredVersion)
-
-  Dim formatMsgArgs(2)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = objName
-  formatMsgArgs(1) = requiredVersion
-  formatMsgArgs(2) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_SNMP_OBJECT_VERSION_MISMATCH", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
 
 
 '##############################################################################

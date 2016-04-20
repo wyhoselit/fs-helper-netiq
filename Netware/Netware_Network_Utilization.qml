@@ -10,8 +10,8 @@
   <Name>Snmp_SyncGet_Network_Utilization</Name>
   <Desc>Retrieves percentage incomming and outgoing network utilization. Each datapoint shows the average utilization to the last datapoint not the current utilization. So all traffic will be considered regardless of which interval you choose.</Desc>
   <Version>
-    <AppManID>7.0.0.0</AppManID>
-    <KSVerID>1.1</KSVerID>
+    <AppManID>6.0.0.0</AppManID>
+    <KSVerID>1.3</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
   <AdminOnly>0</AdminOnly>
@@ -31,8 +31,8 @@
   <Default type="interval" runmode="sched">
     <Interval>
       <Hour>0</Hour>
-      <Minute>0</Minute>
-      <Second>30</Second>
+      <Minute>5</Minute>
+      <Second>0</Second>
     </Interval>
   </Default>
   <Allowed>
@@ -216,7 +216,7 @@
   <Script language="VBScript">
 <![CDATA['##################################
 '#	Script Version: 	1.0.0
-'#	Script Date:		2004-12-07
+'#	Script Date:		2008-12-18
 '##################################
 
 
@@ -229,17 +229,6 @@
 Dim gobjMessageTemplates
 Dim gstrCurrentObjectName
 
-'# Minimum MO Version String
-'#
-Const gstrNQ_MINIMUM_MO_VERSION = "1.1"
-
-'# Required SNMP Device Object Prefix
-Const gstrNQ_MINIMUM_OBJECT_VERSION = "1.1"
-Const gstrNQ_REQUIRED_DEVICE_PREFIX = "SNMP:"
-
-'#
-'# Constants for the _thresholdTest property of datastreams
-'#
 Const gintNQ_THRESHOLD_GREATER_THAN          = 0
 Const gintNQ_THRESHOLD_GREATER_THAN_OR_EQUAL = 1
 Const gintNQ_THRESHOLD_LESS_THAN             = 2
@@ -288,7 +277,7 @@ Dim oMachineOutOctets
 '# Constants instead of removed properties
 '#
 Const PRM_OIDIndexList				= ".1.3.6.1.2.1.2.2.1.1" 'ifIndex
-Const PRM_OIDDataList				= ".1.3.6.1.2.1.2.2.1.5,.1.3.6.1.2.1.2.2.1.10,.1.3.6.1.2.1.2.2.1.16" 'ifSpeed; ifInOctets; ifOutOctets
+Const PRM_OIDDataList				= ".1.3.6.1.2.1.2.2.1.5,.1.3.6.1.2.1.2.2.1.10,.1.3.6.1.2.1.2.2.1.16" 'ifSpeed; ifInOctets; ifOutOctets; ifDescr,.1.3.6.1.2.1.2.2.1.2
 Const PRM_OIDData					= "y"
 Const PRM_SeverityCheckViolation	= 5
 Const PRM_ResultUnits				= ""
@@ -370,9 +359,7 @@ End Sub
 Sub DoMainProcessing(ByRef objMO)
 Dim Interval 
 	Interval = 0
- 
-
-  If (CreateMO(objMO)) Then
+    If (CreateMO(objMO)) Then
 
 		'Interval = GetKPInterval()
 		'NQEXT.MSActions 25, "GetKPInterval: " & Interval, AKPID, resname, "" 
@@ -457,80 +444,6 @@ End Function
 
 '##############################################################################
 '#
-'# VersionCheckMO
-'#
-'##############################################################################
-Function VersionCheckMO(ByRef objMO)
-
-  Dim strMoVersion
-
-  '#
-  '# Assume the MO is the correct version
-  '#
-  VersionCheckMO = true
-  
-  '#
-  '# Get the MO Version
-  '#
-  strMoVersion = objMO.GetMOVersion
-
-  '#
-  '# Check that the version is high enough
-  '#
-  If (StrComp(strMoVersion, gstrNQ_MINIMUM_MO_VERSION, _
-                            vbTextcompare) <= 0) Then
-      VersionCheckMO = false
-      HandleVersionCheckMOError objMO, strMoVersion, gstrNQ_MINIMUM_MO_VERSION
-  End If
-
-End Function
-
-
-'##############################################################################
-'#
-'# VersionCheckObject
-'#
-'##############################################################################
-Function VersionCheckObject(ByRef objMO, objNames)
-
-  '#
-  '# Assume the Object is correct version
-  '#
-  VersionCheckObject = true
-
-  '#
-  '# SNMP Device objects after 1.0 start with "SNMP:" as the prefix
-  '#
-  Dim objList
-  Dim objName
-  Dim objError
-  
-  objError = ""
-  objList = Split(objNames, gstrObjectTypeDelimiter, -1)
-  For I = 0 To UBound(objList)
-      objName = Trim(objList(I))
-      If (Len(objName) > 0) Then
-          If (InStr(1, objName, gstrNQ_REQUIRED_DEVICE_PREFIX, _
-                    vbTextCompare) <> 1) Then
-              If (Len(objError) = 0) Then
-                  objError = objName
-              Else
-                  objError = objError & ", " & objName 
-              End If
-          End If
-     End If
-  Next
-  
-  If (Len(objError) > 0) Then
-      VersionCheckObject = false
-      HandleVersionCheckObjectError objMO, objError, _
-                                           gstrNQ_MINIMUM_OBJECT_VERSION
-  End If
-
-End Function
-
-'##############################################################################
-'#
 '# SetProperties
 '#
 '##############################################################################
@@ -576,7 +489,6 @@ Sub SetDatastreamProperties(ByRef objMO)
     '# since the MO is expecting these labels.
     '#
 
-	Dim I
     Dim objDatastreamProperties
     Set objDatastreamProperties = NewDictionaryObject()
     
@@ -676,10 +588,7 @@ Sub SetDatastreamProperties(ByRef objMO)
 
     Dim oidList
     Dim dsName
-	Dim oidStr
-  oidStr  = Replace(PRM_OIDDataList, " ", gstrObjectTypeDelimiter)
-  oidList = Split(oidStr, gstrObjectTypeDelimiter, -1)
-
+    oidList = Split(PRM_OIDDataList, gstrObjectTypeDelimiter, -1)
     For I = 0 To UBound(oidList)
         dsName = oidList(I)
         If Len(dsName) > 0 Then
@@ -1333,7 +1242,7 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 	Dim oDELTAInOctets
 	Dim oDELTAOutOctets
 	Dim oSpeed
-	
+	Dim oName
 	Dim iInUtilization
 	Dim iOutUtlization
     Dim formatMsgArgs(2)
@@ -1346,7 +1255,7 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 		Set oDELTAInOctets = NewDictionaryObject()
 	 	Set oDELTAOutOctets = NewDictionaryObject()
 	 	Set oSpeed = NewDictionaryObject()
-	
+		Set oName = NewDictionaryObject()
         gstrCurrentObjectName = objMO.GetCurrentTreeViewObjectName()
 
         Set objResults = CreateObject("QSnmpMOa.NQTreeViewObjectResults")
@@ -1376,10 +1285,13 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 				
 				If strDatastreamName = ".1.3.6.1.2.1.2.2.1.5" Then
 					'ifSpeed
-					If value = 0 Then value = 1 End If
-					
 					oSpeed.Add i, value
+						
+				'Elseif strDatastreamName = ".1.3.6.1.2.1.2.2.1.2" Then
+					'ifDescr
+					'oName.Add i, GetName(objDynamicResults.GetDatastreamProperty(strDatastreamName, "_printedValue"))
 					
+					'NQEXT.MSActions 20, strDatastreamName, AKPID, resname, GetName(objDynamicResults.GetDatastreamProperty(strDatastreamName, "_printedValue"))
 				Elseif strDatastreamName = ".1.3.6.1.2.1.2.2.1.10" Then
 					'ifInOctets
 					If boolFirstRunning Then
@@ -1407,11 +1319,11 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 			
 			If PRM_OIDData = "y" Then
 				formatMsgArgs(0) = GetMachineName(gstrCurrentObjectName)
-	        	formatMsgArgs(1) = "Incoming"
+	        	formatMsgArgs(1) = "Network card [" & i & "] Incoming"
 	        	formatMsgArgs(2) = "%"
 	        	strLegend        = FormatMessage("MSG_DATASTREAM_LEGEND", formatMsgArgs)
 	        	
-	        	formatMsgArgs(0) = "Incomming raw value: " & oDELTAInOctets(i) & " Octets"
+	        	formatMsgArgs(0) = " Incomming raw value: " & oDELTAInOctets(i) & " Octets"
 	        	strDataDetails   = FormatMessage("MSG_DATASTREAM_DETAILS", formatMsgArgs)
 				
 				Set objNqwrap = objMO.GetNQExtWrapper()
@@ -1426,16 +1338,22 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 				
 				iInUtilization = ((oDELTAInOctets(i) * 8 * 100) / (NQExt.GetKPInterval() * oSpeed(i)))
 				iOutUtilization = ((oDELTAOutOctets(i) * 8 * 100) / (NQExt.GetKPInterval() * oSpeed(i)))
+				If(iInUtilization <0) Then 
+					iInUtilization = 0
+				End If
 				
+				If(iOutUtilization < 0) Then
+					iOutUtilization = 0
+				End If
 				
 				'create events if neccessary
 				If PRM_EventIncomming = "y" And iInUtilization > PRM_IncommingThreshold Then
-					NQEXT.MSActions PRM_IncommingSeverity, "Incomming traffic reaches threshold" , _
-					AKPID, resname, "Incomming traffic(" & iInUtilization & " %) above threshold(" & PRM_IncommingThreshold & " %)."
+					NQEXT.MSActions PRM_IncommingSeverity,GetMachineName(gstrCurrentObjectName) & " Card  [" & i & "] Incomming traffic reaches threshold" , _
+					AKPID, resname, " Incomming traffic(" & iInUtilization & " %) above threshold(" & PRM_IncommingThreshold & " %)."
 				End If
 				
 				If PRM_EventOutgoing = "y" And iOutUtilization > PRM_OutgoingThreshold Then
-					NQEXT.MSActions PRM_OutgoingSeverity, "Outgoing traffic reaches threshold" , _
+					NQEXT.MSActions PRM_OutgoingSeverity, GetMachineName(gstrCurrentObjectName) & " Card  [" & i & "] Outgoing traffic reaches threshold" , _
 					AKPID, resname, "Outgoing traffic(" & iOutUtilization & " %) above threshold(" & PRM_OutgoingThreshold & " %)."
 				End If
 				
@@ -1444,7 +1362,7 @@ Sub CollectDataAndHandleResults(ByRef objMO)
 	            strDataDetails, 0
 	            
 	            formatMsgArgs(0) = GetMachineName(gstrCurrentObjectName)
-	        	formatMsgArgs(1) = "Outgoing"
+	        	formatMsgArgs(1) = "Network card [" & i & "] Outgoing"
 	        	formatMsgArgs(2) = "%"
 	        	strLegend        = FormatMessage("MSG_DATASTREAM_LEGEND", formatMsgArgs)
 	        	
@@ -1466,7 +1384,7 @@ Sub CollectDataAndHandleResults(ByRef objMO)
         Set oDELTAInOctets = Nothing
 	 	Set oDELTAOutOctets = Nothing
 	 	Set oSpeed = Nothing
-        
+        Set oName = Nothing 
         boolMoreTreeViewObjects = objMO.MoveToNextTreeViewObject()
     Wend    
 End Sub
@@ -1503,6 +1421,8 @@ Function GetMachineName(Byval ObjectName)
 	Else
 		strNew = ObjectName
 	End If
+	strNew = Replace(strNew, "SNMP:","")
+	strNew = Replace(strNew, "No Name ","")
 	GetMachineName = strNew
 End Function
 
@@ -1772,60 +1692,6 @@ End Sub
 
 '##############################################################################
 '#
-
-'##############################################################################
-'#
-'# HandleVersionCheckMOError
-'#
-'##############################################################################
-Sub HandleVersionCheckMOError(ByRef objMO, actualVersion, requiredVersion)
-
-  Dim formatMsgArgs(1)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = actualVersion
-  formatMsgArgs(1) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_VERSION_CHECK_FAILED", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
-'##############################################################################
-'#
-'# HandleVersionCheckObjectError
-'#
-'##############################################################################
-Sub HandleVersionCheckObjectError(ByRef objMO, objName, requiredVersion)
-
-  Dim formatMsgArgs(2)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = objName
-  formatMsgArgs(1) = requiredVersion
-  formatMsgArgs(2) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_SNMP_OBJECT_VERSION_MISMATCH", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
 '# HandleRunTimeError
 '#
 '##############################################################################

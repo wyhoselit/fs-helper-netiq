@@ -67,7 +67,7 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="PRM_EventSnmpSuccess">
-    <Desc>Raise event if SNMP operation succeeds?</Desc>
+    <Desc>Create event if Snmp Success?</Desc>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
@@ -79,7 +79,7 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="PRM_SeveritySnmpSuccess">
-    <Desc>Event severity when SNMP operation succeeds</Desc>
+    <Desc>Severity - Snmp Success</Desc>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
@@ -92,7 +92,7 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="PRM_EventSnmpNoResponse">
-    <Desc>Raise event if SNMP timeout exceeded?</Desc>
+    <Desc>Create event if Snmp Timeout?</Desc>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
@@ -104,7 +104,7 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="PRM_SeveritySnmpNoResponse">
-    <Desc>Event severity when SNMP timeout exceeded</Desc>
+    <Desc>Severity - Snmp Timeout</Desc>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
@@ -117,7 +117,7 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="PRM_EventSnmpError">
-    <Desc>Raise event if SNMP Response error received?</Desc>
+    <Desc>Create event if Snmp Response Error?</Desc>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
@@ -129,7 +129,7 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="PRM_SeveritySnmpError">
-    <Desc>Event severity when SNMP Response error received</Desc>
+    <Desc>Severity - Snmp Response Error</Desc>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
@@ -169,7 +169,7 @@
   <Script language="VBScript">
 <![CDATA['##################################
 '#	Script Version: 	1.0.0
-'#	Script Date:		2004-12-06
+'#	Script Date:		2008-12-18
 '##################################
 
 
@@ -182,17 +182,6 @@
 Dim gobjMessageTemplates
 Dim gstrCurrentObjectName
 
-'# Minimum MO Version String
-'#
-Const gstrNQ_MINIMUM_MO_VERSION = "1.1"
-
-'# Required SNMP Device Object Prefix
-Const gstrNQ_MINIMUM_OBJECT_VERSION = "1.1"
-Const gstrNQ_REQUIRED_DEVICE_PREFIX = "SNMP:"
-
-'#
-'# Constants for the _thresholdTest property of datastreams
-'#
 Const gintNQ_THRESHOLD_GREATER_THAN          = 0
 Const gintNQ_THRESHOLD_GREATER_THAN_OR_EQUAL = 1
 Const gintNQ_THRESHOLD_LESS_THAN             = 2
@@ -318,46 +307,41 @@ End Sub
 '##############################################################################
 Sub DoMainProcessing(ByRef objMO)
 
-  '#
-  '# Check to make sure the MO has been installed and
-  '#     create the MO
-  '#
-  If (CreateMO(objMO)) Then
+    '#
+    '# Check to make sure the MO has been installed and
+    '#     create the MO
+    '#
+    If (CreateMO(objMO)) Then
 
-      objMO.Initialize
+        objMO.Initialize
 
-      objMO.SetNQExtPointer(NQExt)
-      objMO.SetTraceSections gintSNMPSectionTraceBit
+        objMO.SetNQExtPointer(NQExt)
+        objMO.SetTraceSections gintSNMPSectionTraceBit
 
-      If (VersionCheckMO(objMO)) Then
-          If (VersionCheckObject(objMO, SNMP_PROXY_AGENT_WIN)) Then
+        '#
+        '# Tell the MO about the properties for this KS
+        '#
+        SetProperties objMO
+    
+        '#
+        '# Validate the parameters for the KS
+        '#
+        If (AreScriptParametersValid(objMO)) Then
 
-              '#
-              '# Tell the MO about the properties for this KS
-              '#
-              SetProperties objMO
-  
-              '#
-              '# Validate the parameters for the KS
-              '#
-              If (AreScriptParametersValid(objMO)) Then
-
-                  '# 
-                  '# Collect data and create events
-                  '#
-                  CollectDataAndHandleResults objMO
-              End If
-          End If
-      End If
-  
-      '#
-      '# Delete the MO
-      '#
-      Set objMO = Nothing
-
-  Else
-      HandleCreateMOError
-  End If
+            '# 
+            '# Collect data and create events
+            '#
+            CollectDataAndHandleResults objMO
+        End If
+    
+        '#
+        '# Delete the MO
+        '#
+        Set objMO = Nothing
+        
+    Else
+        HandleCreateMOError
+    End If
 
 End Sub
 
@@ -370,6 +354,7 @@ End Sub
 Function CreateMO(ByRef objMO)
 
     Dim strMoVersion
+
     '#
     '# Assume the MO dll is present and can be instantiated
     '#
@@ -402,80 +387,6 @@ Function CreateMO(ByRef objMO)
         End If
         
     End If
-
-End Function
-
-'##############################################################################
-'#
-'# VersionCheckMO
-'#
-'##############################################################################
-Function VersionCheckMO(ByRef objMO)
-
-  Dim strMoVersion
-
-  '#
-  '# Assume the MO is the correct version
-  '#
-  VersionCheckMO = true
-  
-  '#
-  '# Get the MO Version
-  '#
-  strMoVersion = objMO.GetMOVersion
-
-  '#
-  '# Check that the version is high enough
-  '#
-  If (StrComp(strMoVersion, gstrNQ_MINIMUM_MO_VERSION, _
-                            vbTextcompare) <= 0) Then
-      VersionCheckMO = false
-      HandleVersionCheckMOError objMO, strMoVersion, gstrNQ_MINIMUM_MO_VERSION
-  End If
-
-End Function
-
-
-'##############################################################################
-'#
-'# VersionCheckObject
-'#
-'##############################################################################
-Function VersionCheckObject(ByRef objMO, objNames)
-
-  '#
-  '# Assume the Object is correct version
-  '#
-  VersionCheckObject = true
-
-  '#
-  '# SNMP Device objects after 1.0 start with "SNMP:" as the prefix
-  '#
-  Dim objList
-  Dim objName
-  Dim objError
-  
-  objError = ""
-  objList = Split(objNames, gstrObjectTypeDelimiter, -1)
-  For I = 0 To UBound(objList)
-      objName = Trim(objList(I))
-      If (Len(objName) > 0) Then
-          If (InStr(1, objName, gstrNQ_REQUIRED_DEVICE_PREFIX, _
-                    vbTextCompare) <> 1) Then
-              If (Len(objError) = 0) Then
-                  objError = objName
-              Else
-                  objError = objError & ", " & objName 
-              End If
-          End If
-     End If
-  Next
-  
-  If (Len(objError) > 0) Then
-      VersionCheckObject = false
-      HandleVersionCheckObjectError objMO, objError, _
-                                           gstrNQ_MINIMUM_OBJECT_VERSION
-  End If
 
 End Function
 
@@ -527,7 +438,6 @@ Sub SetDatastreamProperties(ByRef objMO)
     '# since the MO is expecting these labels.
     '#
 
-	Dim I
     Dim objDatastreamProperties
     Set objDatastreamProperties = NewDictionaryObject()
     
@@ -627,9 +537,7 @@ Sub SetDatastreamProperties(ByRef objMO)
 
     Dim oidList
     Dim dsName
-	Dim oidStr
-  oidStr  = Replace(PRM_OIDList, " ", gstrObjectTypeDelimiter)
-  oidList = Split(oidStr, gstrObjectTypeDelimiter, -1)
+    oidList = Split(PRM_OIDList, gstrObjectTypeDelimiter, -1)
     For I = 0 To UBound(oidList)
         dsName = oidList(I)
         If Len(dsName) > 0 Then
@@ -713,10 +621,6 @@ Sub SetObjectDetails(ByRef objMO)
     Set objObjDetails = Nothing
 
 End Sub
-
-
-
-
 
 
 '##############################################################################
@@ -1043,6 +947,7 @@ Sub SetParameterProperties(ByRef objMO)
     End With
 
     objMO.SetProperty "_ksParameters", objParamDetails
+
     Set objParamDetails = Nothing
 
 End Sub
@@ -1095,7 +1000,6 @@ Sub SetMessageTemplates()
         .Add "MSG_SNMP_FAILURE_SHORT", "SNMP failure contacting %2 has occurred."
         .Add "MSG_SNMP_NORESPONSE_DETAIL", "Retrieval of %1 from %2 resulted in an SNMP timeout." & vbLf & "" & vbLf & "This can be caused by several issues:" & vbLf & "1. The device is down or is not running an SNMP agent." & vbLf & "2. Network congestion or packet loss has occurred on this request." & vbLf & "3. The SNMP community string supplied is incorrect."
         .Add "MSG_SNMP_NORESPONSE_SHORT", "SNMP timeout from %2 has occurred."
-      .Add "MSG_SNMP_OBJECT_VERSION_MISMATCH", "The SNMP Device Object(s) %1" & vbLf & "for which this KS was executed is not compatible" & vbLf & "with SNMP %2. Please use SNMP %3 Discovery to" & vbLf & "create compatible SNMP Device Objects for this KS."
         .Add "MSG_SNMP_SUCCESS_GETTABLE_DETAIL", "Retrieval of %1 from %2 has succeeded." & vbLf & "" & vbLf & "Table Indices: %3" & vbLf & "" & vbLf & "%4"
         .Add "MSG_SNMP_SUCCESS_GETTABLE_SHORT", "Successful retrieval from %2."
         .Add "MSG_SNMP_SUCCESS_GET_DETAIL", "Retrieval of %1 from %2 has succeeded." & vbLf & "" & vbLf & "%3"
@@ -1113,8 +1017,6 @@ Sub SetMessageTemplates()
         .Add "MSG_VALUE_NOT_INTEGER", "The value for the ""%1"" parameter (""%2"") must be an integer."
         .Add "MSG_VALUE_TOO_LARGE", "The largest value allowed for the ""%1"" parameter (""%2"") is %3."
         .Add "MSG_VALUE_TOO_SMALL", "The smallest value allowed for the ""%1"" parameter (""%2"") is %3."
-      .Add "MSG_VERSION_CHECK_FAILED", "The installed component version %1 is obsolete and not" & vbLf & "compatible with this KS. Please upgrade to version %2"
-
 
     End With
 
@@ -1246,57 +1148,25 @@ End Sub
 '#
 '##############################################################################
 Sub CollectDataAndHandleResults(ByRef objMO)
-
-
     Dim boolMoreTreeViewObjects
     Dim objResults
 
     boolMoreTreeViewObjects = objMO.MoveToFirstTreeViewObject()
 
-
-
-
     While (boolMoreTreeViewObjects) 
-
-
-
-
-
         gstrCurrentObjectName = objMO.GetCurrentTreeViewObjectName()
-
-
-
 
         Set objResults = CreateObject("QSnmpMOa.NQTreeViewObjectResults")
 
         objMO.SnmpSyncGet objResults 
-
-
-
-
-
-
-
-
         objMO.ValidateResults objResults
         
-
-
-
 
         If (StrComp(objResults.GetProperty("_eventCode"), EVENT_CODE_NO_EVENT, vbTextcompare) <> 0) Then
             If (objResults.GetProperty("_doEvent")) Then
 				HandleEventOnCurrentObject objMO, objResults
             End If
         End If
-
-
-
-
-
-
-
-
 
         If (objResults.GetProperty("_doDatastreams")) Then
             objMO.CalculateDeltaBetweenIterations objResults
@@ -1322,11 +1192,7 @@ Sub HandleResults(ByRef objMO, ByRef objResults)
     Dim strDatastreamName
     Dim i
 
-
     intNumDatastreams = objResults.GetNumberOfDatastreams()
-
-
-
 
     For i = 0 to (intNumDatastreams-1)
 
@@ -1346,30 +1212,18 @@ Sub HandleResults(ByRef objMO, ByRef objResults)
 End Sub
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 '##############################################################################
 '#
 '# HandleCreateData
 '#
 '##############################################################################
 Sub HandleCreateData(ByRef objMO, ByRef objResults, strDatastreamName)
-
     Dim formatMsgArgs(2)
     Dim strLegend
     Dim strDynamicLegend
     Dim strDataDetails
-    Dim objNqwrap 
+    Dim objNqwrap
+    
     Dim isobj
     Dim object
     Dim value
@@ -1378,10 +1232,10 @@ Sub HandleCreateData(ByRef objMO, ByRef objResults, strDatastreamName)
 
     If (objMO.GetDatastreamProperty(strDatastreamName, "_collectData")) Then
     
-        formatMsgArgs(0) = objMO.GetDatastreamProperty(strDatastreamName, "_legendPrefix")
-        formatMsgArgs(1) = objResults.GetDatastreamProperty(strDatastreamName, "_legendInstance")
-        formatMsgArgs(2) = objResults.GetDatastreamProperty(strDatastreamName, "_units")
-                                                            
+        formatMsgArgs(0) = GetMachineName(gstrCurrentObjectName)
+		formatMsgArgs(1) = "System Updtime"
+		formatMsgArgs(2) = "Days"  
+		                                                
         strLegend        = FormatMessage("MSG_DATASTREAM_LEGEND", formatMsgArgs)
         '# Need to add support for AC 2.0 once XML format is stable
         '# strDynamicLegend = BuildDynamicLegend(objMO, objResults, strDatastreamName)
@@ -1391,14 +1245,11 @@ Sub HandleCreateData(ByRef objMO, ByRef objResults, strDatastreamName)
                                                             
         strDataDetails   = FormatMessage("MSG_DATASTREAM_DETAILS", formatMsgArgs)
    
-
-
         Set objNqwrap = objMO.GetNQExtWrapper()
 
         '# Datastream value could be a simple type or an object;
         '# such as a Counter64 value. Need to handle both cases.
         isobj = objResults.GetDatastreamProperty(strDatastreamName, "_isObject")
-
         If isobj = True Then
             Set Object = objResults.GetDatastreamProperty(strDatastreamName, "_value")
             value = object.AsDouble
@@ -1454,15 +1305,11 @@ Function GetMachineName(Byval ObjectName)
 	Else
 		strNew = ObjectName
 	End If
+	strNew = Replace(strNew, "SNMP:","")
+	strNew = Replace(strNew, "No Name ","")
+	
 	GetMachineName = strNew
 End Function
-
-
-
-
-
-
-
 
 '##############################################################################
 '#
@@ -1472,6 +1319,7 @@ End Function
 Function BuildDynamicLegend(ByRef objMO, _
                             ByRef objResults, _
                             strDatastreamName)
+
     Dim strKSName
     Dim strACApplication
     Dim strACType
@@ -1724,64 +1572,10 @@ Sub HandleInvalidScriptParams(ByRef objMO, strInvalidParams)
                                         formatMsgArgs), _
                           10, _
                           1
+
     Set objNqwrap = Nothing
                        
 End Sub
-
-
-'##############################################################################
-'#
-'# HandleVersionCheckMOError
-'#
-'##############################################################################
-Sub HandleVersionCheckMOError(ByRef objMO, actualVersion, requiredVersion)
-
-  Dim formatMsgArgs(1)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = actualVersion
-  formatMsgArgs(1) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_VERSION_CHECK_FAILED", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
-'##############################################################################
-'#
-'# HandleVersionCheckObjectError
-'#
-'##############################################################################
-Sub HandleVersionCheckObjectError(ByRef objMO, objName, requiredVersion)
-
-  Dim formatMsgArgs(2)
-  Dim objNqwrap 
-
-  formatMsgArgs(0) = objName
-  formatMsgArgs(1) = requiredVersion
-  formatMsgArgs(2) = requiredVersion
-
-  Set objNqwrap = objMO.GetNQExtWrapper()
-
-  objNqWrap.AbortScript gstrCurrentObjectName, _
-                        FormatMessage("MSG_SNMP_OBJECT_VERSION_MISMATCH", _
-                                      formatMsgArgs), _
-                        10, _
-                        1
-
-  Set objNqwrap = Nothing
-
-End Sub
-
-
 
 
 '##############################################################################
@@ -1994,6 +1788,7 @@ End Function
 Function ArrayHasElements(ByRef arrTest())
 
     On Error Resume Next
+
     Dim boolHasElements
     Dim intUpperBound
 
