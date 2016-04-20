@@ -1,0 +1,42 @@
+devicename¡G .1.3.6.1.2.1.1.5.0
+aldevicename: .1.3.6.1.4.1.8837.4.1.1.1.0
+
+
+Interface Health
+
+Interface¡G .1.3.6.1.2.1.2.2.1.2.
+alInterface: .1.3.6.1.4.1.8837.4.1.2.1.2.1.1.1~5
+alInterfacestatus: .1.3.6.1.4.1.8837.4.1.2.1.2.1.3.1~5
+
+Admin status¡G .1.3.6.1.2.1.2.2.1.7.
+
+1¡Gup
+2¡Gdown
+3¡Gtesting
+other¡G unknown
+
+InterfaceUtil
+.1.3.6.1.2.1.2.2.1.8.
+inOctets¡G .1.3.6.1.2.1.2.2.1.10.
+alinoctets: .1.3.6.1.4.1.8837.4.1.2.1.2.1.5.1~5
+
+ifSpeed¡G .1.3.6.1.2.1.2.2.1.5.
+outOctets¡G.1.3.6.1.2.1.2.2.1.16.
+aloutOctets: .1.3.6.1.4.1.8837.4.1.2.1.2.1.6.
+
+operStatus¡G .1.3.6.1.2.1.2.2.1.8.
+interfacename¡G .1.3.6.1.2.1.2.2.1.2.
+alinterfacename: .1.3.6.1.4.1.8837.4.1.2.1.2.1.2.1~5
+
+uptime
+uptime¡G .1.3.6.1.2.1.1.3.0
+aluptime: .1.3.6.1.4.1.8837.4.1.3.1.0
+
+
+Interface¡G
+
+v2: .1.3.6.1.2.1.2.2.1.2.
+
+devicename¡G.1.3.6.1.4.1.8837.4.1.1.1.0
+v2:.1.3.6.1.2.1.1.5.0
+

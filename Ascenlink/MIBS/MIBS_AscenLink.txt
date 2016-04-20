@@ -1,0 +1,268 @@
+ASCENVISION-ASCENLINK-MIB
+DEFINITIONS ::= BEGIN
+
+--
+-- $Id: ASCENVISION-LINK.txt,v 1.2 2006/04/11 06:23:39 holderlin Exp $
+--
+
+
+
+IMPORTS
+	enterprises, TimeTicks, Counter32,
+
+	MODULE-IDENTITY, OBJECT-TYPE
+		FROM SNMPv2-SMI
+
+	DisplayString
+		FROM SNMPv2-TC;
+
+
+ascenvision OBJECT IDENTIFIER ::= { enterprises 8837 }
+
+link OBJECT IDENTIFIER ::= { ascenvision 4 }
+
+ascenlink MODULE-IDENTITY
+	LAST-UPDATED "200611081541Z"
+	ORGANIZATION
+		"AscenVision Technology Inc."
+	CONTACT-INFO
+		"AscenLink Supports E-mail: service@ascenvision.com"
+	DESCRIPTION
+		"AscenLink MIB defined for the management of the AscenLink.
+		See http://www.ascenvision.com/"
+
+	::= { link 1 }
+
+--
+--  General OID
+--
+
+system OBJECT IDENTIFIER ::= { ascenlink 1 }
+
+	sysDescr	OBJECT-TYPE
+	SYNTAX          DisplayString (SIZE (0..255))
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"Description of AscenLink."
+	::= { system 1 }
+
+	sysName		OBJECT-TYPE
+	SYNTAX          DisplayString (SIZE (0..255))
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"An administratively-assigned name for this managed
+		node.  By convention, this is the node's fully-qualified
+		domain name."
+	::= { system 2 }
+
+	sysVersion	OBJECT-TYPE
+	SYNTAX          DisplayString (SIZE (0..255))
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"Model/Version of this node."
+	::= { system 3 }
+
+	sysContact	OBJECT-TYPE
+	SYNTAX          DisplayString (SIZE (0..255))
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"The textual identification of the contact person for
+		this managed node, together with information on how
+		to contact this person."
+	::= { system 4 }
+
+	sysLocation	OBJECT-TYPE
+	SYNTAX          DisplayString (SIZE (0..255))
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"The physical location of this node."
+	::= { system 5 }
+
+	sysServices	OBJECT-TYPE
+	SYNTAX		INTEGER (0..127)
+	ACCESS		read-only
+	STATUS		current
+	DESCRIPTION
+		"A value which indicates the set of services that this
+		entity may potentially offer. It is defined in RFC 1907."
+	::= { system 6 }
+
+	sysHAMode	OBJECT-TYPE
+	SYNTAX	INTEGER {
+		unsupported(0),
+		supported(1)
+	}
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"A value which indicates whether this node supports high
+		availibility operating mode or not."
+	::= { system 7 }
+
+	sysSerialNumber	OBJECT-TYPE
+	SYNTAX          DisplayString (SIZE (0..255))
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"The serial number of this node."
+	::= { system 8 }
+
+--
+-- Network Group OID
+--
+
+network OBJECT IDENTIFIER ::= { ascenlink 2 }
+
+	wanLink OBJECT IDENTIFIER ::= { network 1 }
+
+		wanNumber	OBJECT-TYPE 
+		SYNTAX		INTEGER (0..127)
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION
+			"The number of WAN links (regardless of their current
+			state) supported on this system."
+		::= { wanLink 1 }
+
+		wanTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE OF WanEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION
+			"A list of WAN link entries.  The number of entries is
+			given by the value of wanNumber."
+		::= { wanLink 2 }
+
+		wanEntry	OBJECT-TYPE
+		SYNTAX		WanEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION
+			"An entry containing management information applicable to a
+			particular WAN link."
+		INDEX		{ wanIndex }
+		::= { wanTable 1 }
+ 
+		wanEntry ::=
+		SEQUENCE {
+			wanIndex                INTEGER,
+			wanDescr                DisplayString,
+			wanStatus               INTEGER,
+			wanIP			IpAddress,
+			wanInOctets		Counter32,
+			wanOutOctets		Counter32,
+			wanHealthReq		INTEGER,
+			wanHealthRep		INTEGER
+		}
+
+		wanIndex	OBJECT-TYPE
+			SYNTAX		INTEGER (0..127)
+			MAX-ACCESS	read-only
+			STATUS		current
+			DESCRIPTION
+				"A unique value, greater than zero, for each WAN
+				link."
+		::= { wanEntry 1 }
+
+		wanDescr	OBJECT-TYPE
+		SYNTAX		DisplayString (SIZE (0..255))
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION
+			"A textual string containing information about the 
+			WAN link."
+		::= { wanEntry 2 }
+
+		wanStatus OBJECT-TYPE
+		SYNTAX	INTEGER {
+			OK(1),
+			failed(2),
+			disabled(3),
+			backup(4),
+			unkown(5)
+			}
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION
+			"The state of the WAN link."
+		::= { wanEntry 3 }
+
+		wanIP		OBJECT-TYPE
+		SYNTAX		IpAddress
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION
+			"An IP address of the WAN link."
+		::= { wanEntry 4 }
+
+		wanInOctets	OBJECT-TYPE
+		SYNTAX		Counter32
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION 
+			"The total number of octets received on the WAN link."
+		::= { wanEntry 5 }
+
+		wanOutOctets	OBJECT-TYPE
+		SYNTAX		Counter32
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION
+			"The total number of octets transmitted out of the
+			WAN link."
+		::= { wanEntry 6 }
+
+		wanHealthReq	OBJECT-TYPE
+		SYNTAX		INTEGER  (0..127)
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION
+			"The total number of detections attempted on the WAN
+			link."
+		::= { wanEntry 7 }
+
+		wanHealthRep	OBJECT-TYPE
+		SYNTAX		INTEGER  (0..127)
+		MAX-ACCESS	read-only
+		STATUS		current
+		DESCRIPTION
+			"The total number of detection responses received on
+			the WAN link."
+		::= { wanEntry 8 }
+
+currentStatus OBJECT IDENTIFIER ::= { ascenlink 3 }
+
+	upTime		OBJECT-TYPE
+	SYNTAX		TimeTicks
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"The time (in hundredths of a second) since the system was last
+		re-initialized."
+	::= { currentStatus 1 }
+
+	connections	OBJECT-TYPE
+	SYNTAX		INTEGER  (0..127)
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"The number of connections in the system's table."
+	::= { currentStatus 2 }
+
+	cpuLoad		OBJECT-TYPE
+	SYNTAX		INTEGER (0..127)
+	MAX-ACCESS	read-only
+	STATUS		current
+	DESCRIPTION
+		"The CPU load (in percentage) of the system."
+	::= { currentStatus 3 }
+
+--End of AscenGate MIB
+--
+ 
+END
