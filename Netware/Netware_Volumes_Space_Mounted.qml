@@ -1196,6 +1196,7 @@ End Sub
 '#
 '##############################################################################
 Sub CollectDataAndHandleResults(ByRef objMO)
+On Error Resume Next
     Dim boolMoreTreeViewObjects
     Dim objResults
     Dim intNumDynamicResults
