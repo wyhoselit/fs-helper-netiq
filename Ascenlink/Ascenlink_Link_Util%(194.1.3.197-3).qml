@@ -7,11 +7,11 @@
 
 <KSID>
   <Type>Regular</Type>
-  <Name>Ascenlink_Link_Util_bits[163.29.204.253-1]</Name>
+  <Name>Ascenlink_Link_Util%(194.1.3.197-3)</Name>
   <Desc>Monitors links on a single network device.</Desc>
   <Version>
     <AppManID>7.0.0.0</AppManID>
-    <KSVerID>1.5</KSVerID>
+    <KSVerID>1.3</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
   <AdminOnly>0</AdminOnly>
@@ -62,8 +62,8 @@
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>128</Size>
-    <Value>163.29.204.253</Value>
-    <ReqInput>0</ReqInput>
+    <Value>194.1.3.197</Value>
+    <ReqInput>1</ReqInput>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
   </Param>
@@ -82,8 +82,20 @@
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>100</Size>
-    <Value>1</Value>
+    <Value>2</Value>
     <ReqInput>0</ReqInput>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+  </Param>
+  <Param name="Bandwidth">
+    <Desc>Bandwidth in MBytes</Desc>
+    <Type>Integer</Type>
+    <Min>1</Min>
+    <Max>1000000000</Max>
+    <Value>10</Value>
+    <Unit>MBytes</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
   </Param>
@@ -125,7 +137,7 @@
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Value>y</Value>
+    <Value>n</Value>
     <ReqInput>1</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>PRM_FOLDER_UTIL</Parent>
@@ -237,6 +249,7 @@
     <Value>80</Value>
     <Unit>Percent</Unit>
     <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
     <Parent>PRM_FOLDER_UTIL</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
@@ -249,12 +262,13 @@
     <Value>10</Value>
     <Unit>Severity</Unit>
     <ReqInput>0</ReqInput>
+    <I_Type>I_HIDDEN()</I_Type>
     <Parent>PRM_FOLDER_UTIL</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="PRM_COLLECT_BYTES">
-    <Desc>Collect data for bits sent/received? (y/n)</Desc>
+    <Desc>Collect data for bytes sent/received? (y/n)</Desc>
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>1</Size>
@@ -478,45 +492,51 @@ Sub Main()
 		Dim AdminvalueType As string
 		Dim adminStatus As Variant
 		Dim ret2			As Long
-		ret = SnmpOperation(".1.3.6.1.2.1.1.5.0",valueType, value)
+		Dim maxBandwidth As Long
+		'Dim ifSpeed As Long
+		'ret = SnmpOperation(".1.3.6.1.4.1.8837.4.1.1.1.0",valueType, value)
+		'devName = value
+		'If ret <> 0 Then
+	'		errorOut = FALSE 
+	'		GoTo OUT
+	'	End If 
 		devName = Agent
-		If ret <> 0 Then
-			errorOut = FALSE 
-			GoTo OUT
-		End If 
 		
-	objectID = "NETWORKDEVICE = " & devName
+	objectID = "Unix_MachineFolder = " & devName
 	
 	'For I = 1 To ItemCount(Interfaces, ",")
 		'ifaceNumber = Item$(Interfaces, I,, ",")
 		ifaceNumber = Interfaces
-		ret = SnmpOperation(".1.3.6.1.2.1.2.2.1.10." & ifaceNumber , valueType, value)
+		ret = SnmpOperation(".1.3.6.1.4.1.8837.4.1.2.1.2.1.5." & ifaceNumber , valueType, value)
 		If ret <> 0 Then
 			errorOut = FALSE 
 			GoTo OUT
 		End If 
 		inOctets = value
-		ret = SnmpOperation(".1.3.6.1.2.1.2.2.1.5." & ifaceNumber , valueType, value)
-		ifSpeed = value
-		If ret <> 0 Then
-			errorOut = FALSE 
-			GoTo OUT
-		End If 
-		ret = SnmpOperation(".1.3.6.1.2.1.2.2.1.16." & ifaceNumber , valueType, value)
+		
+		'ret = SnmpOperation(".1.3.6.1.2.1.2.2.1.5." & ifaceNumber , valueType, value)
+		'ifSpeed = value
+		'If ret <> 0 Then
+		'	errorOut = FALSE 
+		'	GoTo OUT
+		'End If 
+		'ifSpeed = Bandwidth * 8 *1024*1024
+		
+		ret = SnmpOperation(".1.3.6.1.4.1.8837.4.1.2.1.2.1.6." & ifaceNumber , valueType, value)
 		If ret <> 0 Then
 			errorOut = FALSE 
 			GoTo OUT
 		End If 
 		outOctets = value
 		
-		ret = SnmpOperation(".1.3.6.1.2.1.2.2.1.8." & ifaceNumber , valueType, value)
+		ret = SnmpOperation(".1.3.6.1.4.1.8837.4.1.2.1.2.1.3." & ifaceNumber , valueType, value)
 		operStatus = value
 		If ret <> 0 Then
 			errorOut = FALSE 
 			GoTo OUT
 		End If 
 		
-		ret = SnmpOperation(".1.3.6.1.2.1.2.2.1.2." & ifaceNumber , valueType, value)
+		ret = SnmpOperation(".1.3.6.1.4.1.8837.4.1.2.1.2.1.2." & ifaceNumber , valueType, value)
 		ifaceName = value
 		If ret <> 0 Then
 			errorOut = FALSE 
@@ -525,29 +545,26 @@ Sub Main()
 		
 
 		
-		maxBandwidth = ifSpeed 
-		inBits = (inOctets - lastinOctets  ) 
-		outBits = ( outOctets -lastOutOctets)  
-		totalBits = inBits + outBits
-
-               threshold = PRM_THRESHOLD_BANDWIDTH        
-                       
+		maxBandwidth =Bandwidth * 1048576
+		inBytes = (inOctets - lastinOctets  ) /8
+		outBytes = ( outOctets -lastOutOctets) /8 
+		totalBytes = inBytes + outBytes
 		
 		timeElapsed = DateDiff("s", lastRun, currentRun)
-          inBitsRate = 0
-          outBitsRate = 0
-          totalBitsRate = 0
-          maxBitsRate = 0
+          inBytesRate = 0
+          outBytesRate = 0
+          totalBytesRate = 0
+          maxBytesRate = 0
          
           If timeElapsed <> 0 Then
 
-              inBitsRate = inBits / timeElapsed
+              inBytesRate = inBytes / timeElapsed
 
-              outBitsRate = outBits / timeElapsed
+              outBytesRate = outBytes / timeElapsed
 
-              totalBitsRate = totalBits / timeElapsed
+              totalBytesRate = totalBytes / timeElapsed
 
-             ' maxBitsRate = maxBits / timeElapsed
+              'maxBytesRate = maxBytes / timeElapsed
 
           End If
           bandwidthUtil = 0
@@ -556,41 +573,16 @@ Sub Main()
           
           If maxBandwidth > 0 Then
 
-              inUtil = (inBitsRate / maxBandwidth) * 100
-              outUtil = (outBitsRate / maxBandwidth) * 100
-              bandwidthUtil = (totalBitsRate / maxBandwidth) * 100
+              inUtil = (inBytesRate / maxBandwidth) * 100
+              outUtil = (outBytesRate / maxBandwidth) * 100
+              bandwidthUtil = (totalBytesRate / maxBandwidth) * 100
           End If
 
-			inUtil8 = (inBitsRate *8*100 /maxBandwidth )
-			outUtil8 = (outBitsRate *8*100/maxBandwidth )
-                      eventMsg = "Debug [" & devName & " - " & ifaceName & "]"
-
-                      detailMsg = "Bandwidth utilization exceeded threshold." & ebCrLf & _
-                          "Bandwidth utilization of " & Format$(bandwidthUtil,"0.00") & "% exceeded threshold of " & threshold & "%." & ebCrLf & ebCrLf & _
-                          "Device: " & devName & ebCrLf & _
-                          "link: " & ifaceName & ebCrLf & _
-                          "Interface index: " & ifaceNumber & ebCrLf & _
-                          "Bandwidth utilization: " & Format$(bandwidthUtil, "0.00") & "%" & ebCrLf & _
-                          "    Inbound: " & inUtil &"%" & ebCrLf & _
-                          "    Outbound: " & outUtil &"%" & ebCrLf & _
-                          "    Inbound8: " & inUtil8 &"%" & ebCrLf & _
-                          "    Outbound8: " & outUtil8 &"%" & ebCrLf & _
-                          "    Inbit: " & inBits & ebCrLf & _
-                          "    Outbit: " & outBits & ebCrLf & _
-                          "    timeElapsed: " & timeElapsed  & ebCrLf & _
-                          "Bandwidth utilization threshold: " & threshold & "%" & ebCrLf & _
-                          "Bits received: " & Format$(inBits, "0") & " (" & Format$(inBitsRate, "0.00") & " Bits/sec)" & ebCrLf & _
-                          "Bits sent: " & Format$(outBits, "0") & " (" & Format$(outBitsRate, "0.00") & " Bits/sec)"
-
-                       'MSActions PRM_SEV_BANDWIDTH, eventMsg, AKPID, objectID, detailMsg
-                       MyCreateEvent PRM_SEV_BANDWIDTH, eventMsg, detailMsg , objectID,0 
-
-
-          If (operStatus = 1) Then
+          If (operStatus = 1 Or operStatus = 5) Then
                
 	          If iterCount <> 1 Then 
    
-                 If (bandwidthUtil > PRM_THRESHOLD_BANDWIDTH And inBits >= 0 And  outBits >= 0) Then
+                 If (bandwidthUtil > PRM_THRESHOLD_BANDWIDTH) Then
 
                       eventMsg = "Bandwidth utilization exceeded threshold [" & devName & " - " & ifaceName & "]"
 
@@ -603,8 +595,8 @@ Sub Main()
                           "    Inbound: " & Format$(inUtil, "0.00") & "%" & ebCrLf & _
                           "    Outbound: " & Format$(outUtil, "0.00") & "%" & ebCrLf & _
                           "Bandwidth utilization threshold: " & threshold & "%" & ebCrLf & _
-                          "Bits received: " & Format$(inBits, "0") & " (" & Format$(inBitsRate, "0.00") & " Bits/sec)" & ebCrLf & _
-                          "Bits sent: " & Format$(outBits, "0") & " (" & Format$(outBitsRate, "0.00") & " Bits/sec)"
+                          "Bytes received: " & Format$(inBytes, "0") & " (" & Format$(inBytesRate, "0.00") & " bytes/sec)" & ebCrLf & _
+                          "Bytes sent: " & Format$(outBytes, "0") & " (" & Format$(outBytesRate, "0.00") & " bytes/sec)"
 
                        'MSActions PRM_SEV_BANDWIDTH, eventMsg, AKPID, objectID, detailMsg
                        MyCreateEvent PRM_SEV_BANDWIDTH, eventMsg, detailMsg , objectID,0 
@@ -614,9 +606,8 @@ Sub Main()
                   Dim legend
                   Dim dynaLegend
 
-                  If (PRM_COLLECT_BANDWIDTH  = "y" And bandwidthUtil >= 0 ) Then
-
-                      streamID = Agent & "::lanlink::" & ifaceNumber & "::bandwidthutil"
+                  If (PRM_COLLECT_BANDWIDTH  = "y") Then
+                      streamID = Agent & "::link::" & ifaceNumber & "::bandwidthutil"
                       legend = "Bandwidth utilization [" & devName & " - " & ifaceName & "] (%)"
                       dynaLegend = legend
 
@@ -624,31 +615,31 @@ Sub Main()
 
                   End If
 
-                  If (PRM_COLLECT_BYTES = "y" And inBitsRate >= 0 And  outBitsRate >= 0 ) Then
+                  If (PRM_COLLECT_BYTES = "y") Then
 
-                      streamID = Agent & "::lanlink::" & ifaceNumber & "::Bitssent"
-                      legend = "Bits sent [" & devName & " - " & ifaceName & "] (Bits/sec)"
+                      streamID = Agent & "::link::" & ifaceNumber & "::bytessent"
+                      legend = "Bytes sent [" & devName & " - " & ifaceName & "] (bytes/sec)"
                       dynaLegend = legend
 
-                      CreateData streamID, legend, dynaLegend, objectID, outBitsRate, "", 0
+                      CreateData streamID, legend, dynaLegend, objectID, outBytesRate, "", 0
 
-                      streamID = Agent & "::lanlink::" & ifaceNumber & "::Bitsreceived"
-                      legend = "Bits received [" & devName & " - " & ifaceName & "] (Bits/sec)"
+                      streamID = Agent & "::link::" & ifaceNumber & "::bytesreceived"
+                      legend = "Bytes received [" & devName & " - " & ifaceName & "] (bytes/sec)"
                       dynaLegend = legend
 
-                      CreateData streamID, legend, dynaLegend, objectID, inBitsRate, "", 0
+                      CreateData streamID, legend, dynaLegend, objectID, inBytesRate, "", 0
 
                   End If
 
-                  If (PRM_COLLECT_INOUT = "y" And inUtil >= 0 And  outUtil >= 0) Then
+                  If (PRM_COLLECT_INOUT = "y") Then
 
-                      streamID = Agent & "::lanlink::" & ifaceNumber & "::inbandwidth"
+                      streamID = Agent & "::link::" & ifaceNumber & "::inbandwidth"
                       legend = "Bandwidth inbound utilization [" & devName & " - " & ifaceName & "] (%)"
                       dynaLegend = legend
 
                       CreateData streamID, legend, dynaLegend, objectID, inUtil, "", 0
 
-                      streamID = Agent & "::lanlink::" & ifaceNumber & "::outbandwidth"
+                      streamID = Agent & "::link::" & ifaceNumber & "::outbandwidth"
                       legend = "Bandwidth outbound utilization [" & devName & " - " & ifaceName & "] (%)"
                       dynaLegend = legend
 
@@ -658,20 +649,20 @@ Sub Main()
 
               End If
 
-          ElseIf (operStatus = 5) Then ' link dormant
+          'ElseIf (operStatus = 5) Then ' link dormant
 
-              If (iterCount = 2) Then
+         '     If (iterCount = 2) Then
 
-                  eventMsg = "Link dormant [" & devName & " - " & ifaceName & "]"
+          '        eventMsg = "Link dormant [" & devName & " - " & ifaceName & "]"
 
-                  detailMsg = "Link dormant." & ebCrLf & ebCrLf & _
-                      "Device: " & devName & ebCrLf & _
-                      "Link: " & ifaceName & ebCrLf & _
-                      "Interface index: " & ifaceNumber
+           '       detailMsg = "Link dormant." & ebCrLf & ebCrLf & _
+           '           "Device: " & devName & ebCrLf & _
+          '            "Link: " & ifaceName & ebCrLf & _
+          '            "Interface index: " & ifaceNumber
 
-					MyCreateEvent PRM_SEV, eventMsg, detailMsg , objectID,0 
+			'		MyCreateEvent PRM_SEV, eventMsg, detailMsg , objectID,0 
 					
-              End If
+          '    End If
 
           Else ' link not operational
 
