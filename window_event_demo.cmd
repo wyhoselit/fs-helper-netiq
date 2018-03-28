@@ -1,0 +1,15 @@
+eventcreate /Id 1000 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 1000 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 1000 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 900 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 900 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 900 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 901 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 902 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 902 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 903 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 903 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 903 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 1000 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 1000 /D "window EventLog sperate demo test" /T Information /L Application
+eventcreate /Id 1000 /D "window EventLog sperate demo test" /T Information /L Application
