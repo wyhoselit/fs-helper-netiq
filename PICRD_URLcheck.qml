@@ -1,9 +1,16 @@
+<PROLOGUE>
+<![CDATA[
+
+]]>
+</PROLOGUE>
+
+
 <KSID>
   <Type>Regular</Type>
   <Name>PICRD_URLcheck</Name>
   <Desc>Check website return code, return content and performance</Desc>
   <Version>
-    <AppManID>9.18.4.10</AppManID>
+    <AppManID>9.18.329.1</AppManID>
     <KSVerID>1.10</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -12,7 +19,6 @@
   <DataSrcID>0</DataSrcID>
   <Platform>-1</Platform>
   <OptionExplicit>0</OptionExplicit>
-  <OriginKSName></OriginKSName>
 </KSID>
 
 <ObjType fullpath="0" dropfolderlist="0" styleversion="3">
@@ -445,7 +451,7 @@
 
 <ScriptDef>
   <Script language="VBScript">
-<![CDATA[' Ver: 9.18.4.10 by slowhand
+<![CDATA[' Ver: 9.18.329.1 by slowhand
 'Last modify by Neo.
 'ver: 9.18.3.6
 
