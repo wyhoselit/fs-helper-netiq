@@ -8,9 +8,9 @@
 <KSID>
   <Type>Action</Type>
   <Name>PIC-Action_SysLogSender</Name>
-  <Desc>Runs a syslog command. (v9.18.329.1)</Desc>
+  <Desc>Runs a syslog command. (v9.18.329.9)</Desc>
   <Version>
-    <AppManID>9.18.329.1</AppManID>
+    <AppManID>9.18.329.9</AppManID>
     <KSVerID>1.5</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -40,7 +40,7 @@
 <DataSrc></DataSrc>
 
 <Parameter>
-  <Desc><![CDATA[Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (NH ver: 9.12.20.2r => sh ver:  v9.18.329.1)]]></Desc>
+  <Desc><![CDATA[Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (NH ver: 9.12.20.2r => sh ver:  v9.18.329.9)]]></Desc>
   <Param name="FDR_EventNotification">
     <Desc>Event Notification</Desc>
     <ReqInput>0</ReqInput>
@@ -49,16 +49,18 @@
   </Param>
   <Param name="PRM_SeverityFail">
     <Desc>Event severity -- Action failure</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
-    <Value>35</Value>
+    <Value>10</Value>
     <Unit>Severity</Unit>
     <ReqInput>1</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_EventNotification</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_SeverityConfiguration">
     <Desc>Severity Configuration</Desc>
@@ -161,11 +163,15 @@
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>8000</Size>
-    <Value>$Time$ | $Severity$ | $MachineName$ | $KSName$ | (AppManager-Lab) ($ShortMsg$)</Value>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>$Time$ | $Severity$ | $MachineName$ | $KSName$ |(AppManager) ($JobID$) ($EventID$) ($ShortMsg$)</Value>
     <ReqInput>1</ReqInput>
+    <I_Type></I_Type>
     <Parent>nFDR_SysLog</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Action">
     <Desc>Action</Desc>
@@ -252,7 +258,7 @@
 '### 
 '### Filename:  PICAction_SysLogSender.qml
 '### Branch:    9.x
-'### Version: 	v9.12.30.10
+'### Version: 	v9.18.329.9
 '### 
 '### Modified date: 2018/03 by Slowhand
 '### multi sysLog server
@@ -924,7 +930,7 @@ Function SendSysLog(command, retry)
                                   command & vbCrLf & vbCrLf & _
                                   "Error Message:" & vbCrLf & _
                                   stdout, PRM_SeverityFail, "AKP_NULL", ""
-                  DoEvent "y", "Action completed with errors", "", 40, "AKP_COMPLETE", ""
+                  'DoEvent "y", "Action completed with errors: "& stdout, "", 40, "AKP_COMPLETE", ""
               
       
          	logString = logString & "("& retry &")" &  " Error: " & stdout
@@ -932,7 +938,7 @@ Function SendSysLog(command, retry)
               SendSysLog = False
   	 Else
   		    'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
-          	DoEvent "y", cstrQuo & command & cstrQuo & " completed successfully", "", 40, "AKP_COMPLETE", ""
+          	'DoEvent "y", cstrQuo & command & cstrQuo & " completed successfully", "", 40, "AKP_COMPLETE", ""
             logString = logString & "("& retry &")" & "Success" 
             SaveLog logString
             
@@ -1002,14 +1008,15 @@ Sub Main()
 			   
 			  
 			sysServers = Split(nPRM_sysServer ,",")
+			actionDetail = ""
+			success = 0
 			
 			For i=0 To Ubound(sysServers)
 				sIP = ""
 				sPor = "514"
 				sPro = "TCP"
 				
-				DoEvent 	"y", "Action for " & sysServers(i),"", 30, "AKP_COMPLETE", ""
-				
+				isSent = False
 				
 				serverArray = Split( sysServers(i) , ":")
 				serverArrayBound = UBound(serverArray)
@@ -1042,23 +1049,37 @@ Sub Main()
 				  For r = 0 To PRM_Retry
 				  
 				  	If( SendSysLog(command, r) ) Then
-				  	'Default Dealy 1s
+				  	'Default Delay 1s
+				  		isSent = True
 					  	Delay 1
 				  		 Exit For
 				  	End If
-				  	
 				  	Delay PRM_Delay
 				  Next
 			   End If
+			   
+			   If isSent = True Then
+			   
+				  	success = success + 1
+				  	actionDetail = actionDetail & sysServers(i) & "[OK];"&Vbcrlf
+				Else
+					actionDetail = actionDetail & sysServers(i) & "[Err];"&Vbcrlf
+				End If
+
 			Next
       Else
               NQTrace "Main: Initialization failed - message is: " & strInitializeMessage
-              DoEvent "y", strInitializeMessage, "", 40, "AKP_COMPLETE", ""
+              'DoEvent "y", strInitializeMessage, "", 40, "AKP_COMPLETE", ""
       End If
 
       'N: message test
      'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
-      
+       total = Ubound(sysServers)+1
+       If success = total Then
+		   DoEvent 	"y", "Sent to [" & success & "/" & total & "]" ,"", 40, "AKP_COMPLETE", ""
+	   Else
+		   DoEvent 	"y", "Sent to [" & success & "/" & total & "]" & actionDetail ,"", 40, "AKP_COMPLETE", ""	   
+	   End If				
       NQTrace "Main: Exit"
 End Sub
 ]]>
