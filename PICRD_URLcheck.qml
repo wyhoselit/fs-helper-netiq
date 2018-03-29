@@ -1,17 +1,10 @@
-<PROLOGUE>
-<![CDATA[
-
-]]>
-</PROLOGUE>
-
-
 <KSID>
   <Type>Regular</Type>
   <Name>PICRD_URLcheck</Name>
   <Desc>Check website return code, return content and performance</Desc>
   <Version>
     <AppManID>9.18.4.10</AppManID>
-    <KSVerID>1.9</KSVerID>
+    <KSVerID>1.10</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
   <AdminOnly>0</AdminOnly>
@@ -19,6 +12,7 @@
   <DataSrcID>0</DataSrcID>
   <Platform>-1</Platform>
   <OptionExplicit>0</OptionExplicit>
+  <OriginKSName></OriginKSName>
 </KSID>
 
 <ObjType fullpath="0" dropfolderlist="0" styleversion="3">
@@ -398,33 +392,25 @@
   </Param>
   <Param name="PRM_MatchDataValue">
     <Desc>If [Match] return Code/String Set Data Value</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>100</Max>
     <Value>100</Value>
-    <Unit></Unit>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_Data</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_NotMatchDataValue">
     <Desc>If [Not Match] return Code/String, set data value </Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>0</Max>
     <Value>0</Value>
-    <Unit></Unit>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_Data</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_ExecutionSeverity">
     <Desc>Severity For Execution time limit, 0 for not Create Event</Desc>

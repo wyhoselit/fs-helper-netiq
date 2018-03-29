@@ -1,8 +1,8 @@
 
 
 SELECT j.KSName
-		,Parms = [dbo].[FsGetParametersString](t.TextField)
-		,[dbo].Split( [dbo].[FsGetParametersString](t.TextField),';')
+		,Parms = [dbo].[FsGetParametersString](t.TextField,'PRM_')
+		--,[dbo].Split( [dbo].[FsGetParametersString](t.TextField),';')
 		, j.JobID
 		, ModifiedAt = DATEADD(second,j.ModificationTime, CAST('1970-01-01 08:00:00' AS datetime)) 
 		, LastRunAt = DATEADD(second,j.LastRunTime, CAST('1970-01-01 08:00:00' AS datetime))

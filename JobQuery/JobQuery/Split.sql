@@ -1,3 +1,11 @@
+/**
+
+SELECT * FROM [dbo].[Split] ('dljf;wer;sdjfkl;xvsd;',';')
+GO
+
+
+**/
+
 CREATE FUNCTION Split (
       @InputString                  VARCHAR(8000),
       @Delimiter                    VARCHAR(50)

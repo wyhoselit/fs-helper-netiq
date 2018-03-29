@@ -25,7 +25,8 @@ GO
 CREATE FUNCTION FsGetParametersString 
 (
 	-- Add the parameters for the function here
-	@xmlstring nvarchar(max) 
+	@xmlstring nvarchar(max) ,
+	@filter nvarchar(max)
 )
 RETURNS nvarchar(max)
 AS
@@ -43,10 +44,11 @@ set @xml = @xmlstring
 
 DECLARE @result nvarchar(max)
 SET @result = ''
-select @result = @result + Tab.Col.value('(Desc)[1]','nvarchar(1000)') +N'='+ Tab.Col.value('(Value)[1]','nvarchar(1000)') +N';\n<BR>'
+select @result = @result + Tab.Col.value('@name[1]','nvarchar(1000)') +N'('+ Tab.Col.value('(Desc)[1]','nvarchar(1000)') +N')='+ Tab.Col.value('(Value)[1]','nvarchar(1000)') +N';\n<BR>'
 from
     @xml.nodes('/Parameter/Param') Tab(Col)
-	where  Tab.Col.value('(Value)[1]','nvarchar(1000)') is not null
+	where Tab.Col.value('(Value)[1]','nvarchar(1000)') is not null
+		and Tab.Col.value('@name[1]','nvarchar(1000)') like CONCAT('%',@filter,'%')
 
 
 	-- Return the result of the function
