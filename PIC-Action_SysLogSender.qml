@@ -8,10 +8,10 @@
 <KSID>
   <Type>Action</Type>
   <Name>PIC-Action_SysLogSender</Name>
-  <Desc>Runs a syslog command. (v9.12.30.12)</Desc>
+  <Desc>Runs a syslog command. (v9.18.329.1)</Desc>
   <Version>
-    <AppManID>9.12.30.12</AppManID>
-    <KSVerID>1.4</KSVerID>
+    <AppManID>9.18.329.1</AppManID>
+    <KSVerID>1.5</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
   <AdminOnly>0</AdminOnly>
@@ -40,7 +40,7 @@
 <DataSrc></DataSrc>
 
 <Parameter>
-  <Desc><![CDATA[Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (NH ver: 9.12.20.2r => sh ver:  v9.12.30.12)]]></Desc>
+  <Desc><![CDATA[Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (NH ver: 9.12.20.2r => sh ver:  v9.18.329.1)]]></Desc>
   <Param name="FDR_EventNotification">
     <Desc>Event Notification</Desc>
     <ReqInput>0</ReqInput>
@@ -115,15 +115,11 @@
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>5000</Size>
-    <Range></Range>
-    <Unit></Unit>
     <Value>tcp://localhost:514,tcp://localhost:515,udp://ph89n009:514,tcp://ph89n009.piclab.com:514,tcp://NAServer:514,udp://NAServer:514</Value>
     <ReqInput>1</ReqInput>
-    <I_Type></I_Type>
     <Parent>nFDR_SysLog</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="nPRM_sysProtocol">
     <Desc>Syslog server protocol type? (TCP / UDP)</Desc>
@@ -902,7 +898,7 @@ Function SaveLog(message)
 	End If
 End Function
 
-Function SendSysLog(command)
+Function SendSysLog(command, retry)
     
 'KSname: KPName
 'JobID: JobID
@@ -931,13 +927,13 @@ Function SendSysLog(command)
                   DoEvent "y", "Action completed with errors", "", 40, "AKP_COMPLETE", ""
               
       
-         	logString = logString & " Error: " & stdout
+         	logString = logString & "("& retry &")" &  " Error: " & stdout
 			SaveLog logString
               SendSysLog = False
   	 Else
-  
+  		    'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
           	DoEvent "y", cstrQuo & command & cstrQuo & " completed successfully", "", 40, "AKP_COMPLETE", ""
-            logString = logString & "Success" 
+            logString = logString & "("& retry &")" & "Success" 
             SaveLog logString
             
         	SendSysLog = True
@@ -1012,6 +1008,9 @@ Sub Main()
 				sPor = "514"
 				sPro = "TCP"
 				
+				DoEvent 	"y", "Action for " & sysServers(i),"", 30, "AKP_COMPLETE", ""
+				
+				
 				serverArray = Split( sysServers(i) , ":")
 				serverArrayBound = UBound(serverArray)
 				Select Case serverArrayBound
@@ -1042,7 +1041,7 @@ Sub Main()
 				      			
 				  For r = 0 To PRM_Retry
 				  
-				  	If( SendSysLog(command) ) Then
+				  	If( SendSysLog(command, r) ) Then
 				  	'Default Dealy 1s
 					  	Delay 1
 				  		 Exit For
@@ -1058,7 +1057,7 @@ Sub Main()
       End If
 
       'N: message test
-      DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
+     'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
       
       NQTrace "Main: Exit"
 End Sub
