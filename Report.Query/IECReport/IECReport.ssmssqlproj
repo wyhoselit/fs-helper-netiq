@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="IECReport">
+  <Items>
+    <LogicalFolder Name="連接" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="VM89N010:PICLAB\slowhand_huang">
+          <Created>2018-04-09T16:17:14.0210446+08:00</Created>
+          <Type>SQL</Type>
+          <Server>VM89N010</Server>
+          <UserName />
+          <Authentication>Windows 驗證</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="查詢" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="last-row-per-group.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:VM89N010:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>VM89N010</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>last-row-per-group.sql</FullPath>
+        </FileNode>
+        <FileNode Name="MainReport.Dev.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:VM89N010:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>VM89N010</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>MainReport.Dev.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="其他" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>
