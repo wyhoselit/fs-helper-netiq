@@ -1,3 +1,8 @@
+SELECT current_timestamp, CAST(current_timestamp AS DATE)
+
+select DATEDIFF(second, '1970/01/01 00:00:00', '2017/01/01') AS unix_timestamp, DATEADD(second,DATEDIFF(second, '1970/01/01 00:00:00', '2017/01/01'), CAST('1970-01-01 08:00:00' AS datetime)) 
+
+
 --https://sqlsunday.com/2016/04/11/last-row-per-group/
 --CREATE TABLE #dense (
 DECLARE @dense TABLE (

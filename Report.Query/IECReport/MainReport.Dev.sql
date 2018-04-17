@@ -1,7 +1,13 @@
 
-declare @yearfilter int;
-set @yearfilter = 2018
+declare @fromdate nvarchar(100);
+declare @todate nvarchar(100)
+set @fromdate = '2017/03/01'
+set @todate = '2018/03/01'
 
+declare @fromunix bigint, @tounix bigint
+
+set @fromunix =  DATEDIFF(second, '1970/01/01 00:00:00', @fromdate)
+set @tounix = DATEDIFF(second, '1970/01/01 00:00:00', @todate)
 
 Declare @Report Table
 (
@@ -20,72 +26,79 @@ select
 	,DBName = SUBSTRING(legend, 1,CHARINDEX(' : ', Legend))
 	,TableName = SUBSTRING(legend, CHARINDEX('tablespace ', Legend)+11,CHARINDEX('(Database', Legend)-CHARINDEX('tablespace ', Legend)-12)
 	,legend
-	,Value
+	,AvgValue
 	,MinValue 
 	,MaxValue 
-	,thisyear = YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
-	,thismonth= Month(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) 
-	,DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)) as Time
+	,thisyear = YEAR(Time)
+	,thismonth= Month(Time) 
+	,Time
 	, ROW_NUMBER() OVER (
 				PARTITION BY 
 					machinename, legend
-					,YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
-					, Month(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) 
+					,YEAR(Time)
+					, Month(Time) 
 				ORDER BY Time DESC
 				) 'RowRank'
 	 from 
 	(
-		select dh.MachineName,dh.Legend, d.Value,MinValue =d.Value,MaxValue = d.Value, d.Time
+		select dh.MachineName,dh.Legend, avgValue = avg(d.Value),MinValue = min(d.Value),MaxValue = max(d.Value), [Time]= max(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
 			 from DataHeader dh
 				inner join data d on d.DataID = dh.DataID
-						and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
+						and time between @fromunix and @tounix
+						--and YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
 				where 
 					 (
 						dh.legend like '%used space in tablespace%Database%' or 
 						dh.legend like '%total space in tablespace%Database%'
 					) 
+				Group by dh.MachineName,Legend, CAST(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)) AS DATE)
 		UNION ALL
-		select dh.MachineName,dh.Legend, d.Value,MinValue =d.Value,MaxValue = d.Value, d.Time
+		select dh.MachineName,dh.Legend,  avgValue = avg(d.Value),MinValue = min(d.Value),MaxValue = max(d.Value), [Time]= max(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
 			 from ArchiveDataHeader dh
 				inner join ArchiveData d on d.DataID = dh.DataID
-						and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
+						and time between @fromunix and @tounix
+						--and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
 				where 
 					 (
 						dh.legend like '%used space in tablespace%Database%' or 
 						dh.legend like '%total space in tablespace%Database%'
 					) 
-					
+				Group by dh.MachineName,Legend, CAST(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)) AS DATE)
 		UNION ALL
-		select dh.MachineName,dh.Legend, Value = d.AvgValue,d.MinValue, d.MaxValue, d.Time
+		select dh.MachineName,dh.Legend, AvgValue =avg(d.AvgValue),MinValue= min(d.MinValue),maxValue= max(d.MaxValue),  [Time]= max(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
 			 from ArcAvgHourlyDataHeader dh
 				inner join ArcAvgDailyData d on d.DataID = dh.DataID
-						and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
+						and time between @fromunix and @tounix
+						--and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
 				where 
 					 (
 						dh.legend like '%used space in tablespace%Database%' or 
 						dh.legend like '%total space in tablespace%Database%'
 					) 
+				Group by dh.MachineName,Legend, CAST(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)) AS DATE)
 					
 		UNION ALL
-		select dh.MachineName,dh.Legend, Value = d.AvgValue,d.MinValue, d.MaxValue, d.Time
+		select dh.MachineName,dh.Legend, AvgValue =avg(d.AvgValue),MinValue= min(d.MinValue),maxValue= max(d.MaxValue),  [Time]= max(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
 			 from ArcAvgDailyDataHeader dh
 				inner join ArcAvgDailyData d on d.DataID = dh.DataID
-						and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
+					and time between @fromunix and @tounix
+						-- and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
 				where 
 					 (
 						dh.legend like '%used space in tablespace%Database%' or 
 						dh.legend like '%total space in tablespace%Database%'
 					) 	
-		UNION ALL
-		select dh.MachineName,dh.Legend, Value = d.AvgValue,d.MinValue, d.MaxValue, d.Time
-			 from ArcAvgMonthlyDataHeader dh
-				inner join ArcAvgMonthlyData d on d.DataID = dh.DataID
-						and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
-				where 
-					 (
-						dh.legend like '%used space in tablespace%Database%' or 
-						dh.legend like '%total space in tablespace%Database%'
-					) 
+				Group by dh.MachineName,Legend
+--		UNION ALL
+--		select dh.MachineName,dh.Legend, Value = d.AvgValue,d.MinValue, d.MaxValue, d.Time
+--			 from ArcAvgMonthlyDataHeader dh
+--				inner join ArcAvgMonthlyData d on d.DataID = dh.DataID
+--						and  YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
+--				where 
+--					 (
+--						dh.legend like '%used space in tablespace%Database%' or 
+--						dh.legend like '%total space in tablespace%Database%'
+--					) 
 	) as AllData
 	) as Report
 	where RowRank =1
