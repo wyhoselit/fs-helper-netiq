@@ -1186,6 +1186,31 @@
       </DefaultValue>
       <Prompt>監測Threshold (%)</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Aggregation">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>max</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Value運算</Prompt>
+      <ValidValues>
+        <ParameterValues>
+          <ParameterValue>
+            <Value>avg</Value>
+            <Label>avg</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>max</Value>
+            <Label>max</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>min</Value>
+            <Label>min</Label>
+          </ParameterValue>
+        </ParameterValues>
+      </ValidValues>
+    </ReportParameter>
   </ReportParameters>
   <Language>en-US</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
