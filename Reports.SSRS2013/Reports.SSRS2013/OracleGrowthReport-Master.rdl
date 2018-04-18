@@ -1168,13 +1168,19 @@
     <ReportParameter Name="MachineName">
       <DataType>String</DataType>
       <DefaultValue>
-        <DataSetReference>
-          <DataSetName>MachineLIst</DataSetName>
-          <ValueField>MachineName</ValueField>
-        </DataSetReference>
+        <Values>
+          <Value>&lt;ALL&gt;</Value>
+        </Values>
       </DefaultValue>
       <AllowBlank>true</AllowBlank>
       <Prompt>HostName</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>MachineLIst</DataSetName>
+          <ValueField>MachineName</ValueField>
+          <LabelField>MachineName</LabelField>
+        </DataSetReference>
+      </ValidValues>
       <MultiValue>true</MultiValue>
     </ReportParameter>
     <ReportParameter Name="Threshold">
