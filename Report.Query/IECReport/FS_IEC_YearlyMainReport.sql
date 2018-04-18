@@ -29,6 +29,7 @@ BEGIN
 
 set nocount on
 
+SET LANGUAGE us_english;
 	-- comment: sp_password 
 	if @EndDate is null set @EndDate = GETDATE()
 
@@ -62,7 +63,8 @@ select
 		,TableName
 		,thisYear
 		,thisMonth
-		,GroupName = CONCAT(thisYear,'-',thisMonth)
+		--,GroupName = CONCAT(thisYear,'-', LEFT(DATENAME(month, max(time)),3) )
+		,GroupName = CONCAT(thisYear,'-', FORMAT( max(time),'MMM') )
 		,[PercentUsed] = ISNULL( avg( case when legend like '%: %% used space%' THEN AvgValue END) ,0)  
 		,[MBUsed] = ISNULL( avg(case when legend like '% : used space%MB' THEN AvgValue END)  ,0)  
 		,[TotalSizeMB] = ISNULL( avg(case when legend like '%total space%' THEN AvgValue END) ,0)  
