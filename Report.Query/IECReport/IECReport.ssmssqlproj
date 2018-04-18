@@ -31,6 +31,18 @@
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
+        <FileNode Name="FS_IEC_LegendList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_IEC_LegendList.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_IEC_ParseText2Table.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_IEC_ParseText2Table.sql</FullPath>
+        </FileNode>
         <FileNode Name="FS_IEC_YearlyDiffReport.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>

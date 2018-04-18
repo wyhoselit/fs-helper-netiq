@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SharedDataSet xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/shareddatasetdefinition">
+  <DataSet Name="">
+    <Query>
+      <DataSourceReference>QDB</DataSourceReference>
+      <CommandText>DECLARE @Report TABLE 
+(machinename nvarchar(255), DBName nvarchar(128), TableName nvarchar(128));
+ INSERT INTO @Report
+  EXEC [dbo].[FS_IEC_LegendList];
+
+select TableName ='[ALL]'
+UNION ALL
+SELECT          tablename
+  FROM              @Report
+  GROUP BY   tablename</CommandText>
+    </Query>
+    <Fields>
+      <Field Name="TableName">
+        <DataField>TableName</DataField>
+        <rd:TypeName>System.String</rd:TypeName>
+      </Field>
+    </Fields>
+  </DataSet>
+</SharedDataSet>
