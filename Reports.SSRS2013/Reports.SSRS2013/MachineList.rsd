@@ -6,7 +6,7 @@
       <CommandText>DECLARE @Report TABLE (machinename nvarchar(255), DBName nvarchar(128), TableName nvarchar(128)) INSERT INTO @Report
                                                                                                                                                                                                                                                                         EXEC [dbo].[FS_IEC_LegendList]
                                                                                                                                                                                                                                            SELECT          MachineName
-                                                                                                                                                                                                                                                                        = '&lt;ALL&gt;'
+                                                                                                                                                                                                                                                                        = '_ALL_'
 UNION ALL
 SELECT          machinename
 FROM              @Report

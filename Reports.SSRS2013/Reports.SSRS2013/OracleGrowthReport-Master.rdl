@@ -113,7 +113,7 @@
             </Paragraphs>
             <rd:DefaultName>textbox1</rd:DefaultName>
             <Height>0.36in</Height>
-            <Width>7in</Width>
+            <Width>11.41732in</Width>
             <Style>
               <PaddingLeft>2pt</PaddingLeft>
               <PaddingRight>2pt</PaddingRight>
@@ -1137,15 +1137,18 @@
             <Style />
           </Tablix>
         </ReportItems>
-        <Height>1.67042in</Height>
+        <Height>3.60787cm</Height>
         <Style />
       </Body>
-      <Width>7in</Width>
+      <Width>29cm</Width>
       <Page>
-        <LeftMargin>1in</LeftMargin>
-        <RightMargin>1in</RightMargin>
-        <TopMargin>1in</TopMargin>
-        <BottomMargin>1in</BottomMargin>
+        <PageHeight>21cm</PageHeight>
+        <PageWidth>29.7cm</PageWidth>
+        <LeftMargin>0.5cm</LeftMargin>
+        <RightMargin>0.5cm</RightMargin>
+        <TopMargin>0.5cm</TopMargin>
+        <BottomMargin>0.5cm</BottomMargin>
+        <ColumnSpacing>1.27cm</ColumnSpacing>
         <Style />
       </Page>
     </ReportSection>
@@ -1169,7 +1172,7 @@
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>&lt;ALL&gt;</Value>
+          <Value>_ALL_</Value>
         </Values>
       </DefaultValue>
       <AllowBlank>true</AllowBlank>
@@ -1220,6 +1223,6 @@
   </ReportParameters>
   <Language>en-US</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
-  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>5c52ff7a-bc11-449b-b3f9-16da98028d71</rd:ReportID>
 </Report>

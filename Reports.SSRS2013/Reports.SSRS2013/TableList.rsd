@@ -8,15 +8,15 @@
  INSERT INTO @Report
   EXEC [dbo].[FS_IEC_LegendList];
 
-select TableName ='[ALL]'
-UNION ALL
+--select TableName ='_ALL_'
+--UNION ALL
 SELECT          tablename
   FROM              @Report
   GROUP BY   tablename</CommandText>
     </Query>
     <Fields>
       <Field Name="TableName">
-        <DataField>TableName</DataField>
+        <DataField>tablename</DataField>
         <rd:TypeName>System.String</rd:TypeName>
       </Field>
     </Fields>
