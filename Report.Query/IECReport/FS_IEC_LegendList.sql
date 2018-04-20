@@ -37,13 +37,13 @@ select
 			,TableName = SUBSTRING(legend, CHARINDEX('tablespace ', Legend)+11,CHARINDEX('(Database', Legend)-CHARINDEX('tablespace ', Legend)-12)
 			 from 
 			(
-				select dh.MachineName,dh.Legend
-					 from DataHeader dh
-						where 
-							 (
-								dh.legend like '%used space in tablespace%Database%' 
-							) 
-				UNION ALL
+--				select dh.MachineName,dh.Legend
+--					 from DataHeader dh
+--						where 
+--							 (
+--								dh.legend like '%used space in tablespace%Database%' 
+--							) 
+--				UNION ALL
 				select dh.MachineName,dh.Legend
 					 from ArchiveDataHeader dh
 						where 
