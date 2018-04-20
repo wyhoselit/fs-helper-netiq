@@ -2172,7 +2172,7 @@
         </Values>
       </DefaultValue>
       <AllowBlank>true</AllowBlank>
-      <Prompt>TableName</Prompt>
+      <Prompt>未納入趨勢圖</Prompt>
       <ValidValues>
         <DataSetReference>
           <DataSetName>TableList</DataSetName>
