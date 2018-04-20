@@ -7,7 +7,7 @@ GO
 -- Date:		2018/4/20
 /*
 EXEC 	[dbo].[FS_IEC_YearlyMainReport]
-		@StartDate = '2017/8/1'
+		@StartDate = '2017/3/1'
 		,@EndDate = '2018/3/31'
 		,@MachineName = '[ALL]'
 */
@@ -90,18 +90,20 @@ select
 						) 'RowRank'
 			 from 
 			(
-				select dh.MachineName,dh.Legend, avgValue = avg(d.Value),MinValue = min(d.Value),MaxValue = max(d.Value), [Time]= max(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
-					 from DataHeader dh
-						inner join data d on d.DataID = dh.DataID
-								and time between @fromunix and @tounix
-								--and YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
-						where 
-							 (
-								dh.legend like '%used space in tablespace%Database%' 
-								or dh.legend like '%total space in tablespace%Database%'
-							) 
-						Group by dh.MachineName,Legend, CAST(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)) AS DATE)
-				UNION ALL
+-- Data: 2017/12/13~2018/03/13 15:52:28
+--ArchiveData: 2017/12/11 ~ 2018/03/13 15:52:28
+--				select dh.MachineName,dh.Legend, avgValue = avg(d.Value),MinValue = min(d.Value),MaxValue = max(d.Value), [Time]= max(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
+--					 from DataHeader dh
+--						inner join data d on d.DataID = dh.DataID
+--								and time between @fromunix and @tounix
+--								--and YEAR(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime))) = @yearfilter
+--						where 
+--							 (
+--								dh.legend like '%used space in tablespace%Database%' 
+--								or dh.legend like '%total space in tablespace%Database%'
+--							) 
+--						Group by dh.MachineName,Legend, CAST(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)) AS DATE)
+--				UNION ALL
 				select dh.MachineName,dh.Legend,  avgValue = avg(d.Value),MinValue = min(d.Value),MaxValue = max(d.Value), [Time]= max(DATEADD(second,Time, CAST('1970-01-01 08:00:00' AS datetime)))
 					 from ArchiveDataHeader dh
 						inner join ArchiveData d on d.DataID = dh.DataID
