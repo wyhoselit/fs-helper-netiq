@@ -10,7 +10,7 @@
   <Name>PICRD_URLcheck</Name>
   <Desc>Check website return code, return content and performance</Desc>
   <Version>
-    <AppManID>9.18.329.1</AppManID>
+    <AppManID>9.18.608.1</AppManID>
     <KSVerID>1.10</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -451,7 +451,8 @@
 
 <ScriptDef>
   <Script language="VBScript">
-<![CDATA[' Ver: 9.18.329.1 by slowhand
+<![CDATA[' Ver: 9.18.608.1 by slowhand : fixed execution time 
+' Ver: 9.18.329.1 by slowhand
 'Last modify by Neo.
 'ver: 9.18.3.6
 
