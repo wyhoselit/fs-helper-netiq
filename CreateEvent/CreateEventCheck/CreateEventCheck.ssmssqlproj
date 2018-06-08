@@ -3,30 +3,6 @@
   <Items>
     <LogicalFolder Name="連接" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="(local):PICLAB\slowhand_huang">
-          <Created>2018-03-20T11:33:39.6859084+08:00</Created>
-          <Type>SQL</Type>
-          <Server>(local)</Server>
-          <UserName />
-          <Authentication>Windows 驗證</Authentication>
-          <InitialDB>master</InitialDB>
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - 查詢</ApplicationName>
-        </ConnectionNode>
-        <ConnectionNode Name="172.16.89.9:PICLAB\slowhand_huang">
-          <Created>2018-03-20T11:21:36.8533449+08:00</Created>
-          <Type>SQL</Type>
-          <Server>172.16.89.9</Server>
-          <UserName />
-          <Authentication>Windows 驗證</Authentication>
-          <InitialDB />
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - 查詢</ApplicationName>
-        </ConnectionNode>
         <ConnectionNode Name="VM89N010:sa">
           <Created>2018-03-19T09:10:03.5826844+08:00</Created>
           <Type>SQL</Type>
@@ -39,7 +15,7 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName />
         </ConnectionNode>
-        <ConnectionNode Name="VM89N010:PICLAB\slowhand_huang">
+        <ConnectionNode Name="VM89N010:VM89N010\slowhand">
           <Created>2018-03-19T09:11:24.9284683+08:00</Created>
           <Type>SQL</Type>
           <Server>VM89N010</Server>
@@ -55,36 +31,6 @@
     </LogicalFolder>
     <LogicalFolder Name="查詢" Type="0" Sorted="true">
       <Items>
-        <FileNode Name="20.createEvent.00-23Count.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:172.16.89.9:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>172.16.89.9</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>20.createEvent.00-23Count.sql</FullPath>
-        </FileNode>
-        <FileNode Name="20.createEvent.CheckDetail.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>20.createEvent.CheckDetail.sql</FullPath>
-        </FileNode>
-        <FileNode Name="20.createEvent.Mod.00-23.10Min.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>20.createEvent.Mod.00-23.10Min.sql</FullPath>
-        </FileNode>
-        <FileNode Name="20.createEvent.Modification.00-23.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>20.createEvent.Modification.00-23.sql</FullPath>
-        </FileNode>
-        <FileNode Name="20.createEventTrace.00-23Count.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:172.16.89.9:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>172.16.89.9</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>20.createEventTrace.00-23Count.sql</FullPath>
-        </FileNode>
         <FileNode Name="751.0315.Query.diff.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:VM89N010:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>VM89N010</AssociatedConnSrvName>
@@ -109,47 +55,11 @@
           <AssociatedConnUserName />
           <FullPath>777.CreateEvent.CheckDetail.sql</FullPath>
         </FileNode>
-        <FileNode Name="779.createEvent.00-23Count.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:172.16.89.9:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>172.16.89.9</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>779.createEvent.00-23Count.sql</FullPath>
-        </FileNode>
         <FileNode Name="779.CreateEvent.CHeckDetail.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:VM89N010:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>VM89N010</AssociatedConnSrvName>
           <AssociatedConnUserName />
           <FullPath>779.CreateEvent.CHeckDetail.sql</FullPath>
-        </FileNode>
-        <FileNode Name="CreateEventRPCCheck.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>CreateEventRPCCheck.sql</FullPath>
-        </FileNode>
-        <FileNode Name="createEventRPCCheckCompleted.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>createEventRPCCheckCompleted.sql</FullPath>
-        </FileNode>
-        <FileNode Name="LockDetail.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>LockDetail.sql</FullPath>
-        </FileNode>
-        <FileNode Name="RPCCountHourly.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>RPCCountHourly.sql</FullPath>
-        </FileNode>
-        <FileNode Name="SQLQuery1.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>SQLQuery1.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>

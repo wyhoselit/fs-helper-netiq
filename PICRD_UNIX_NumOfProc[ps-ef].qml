@@ -1,3 +1,10 @@
+<PROLOGUE>
+<![CDATA[
+
+]]>
+</PROLOGUE>
+
+
 <KSID>
   <Type>Regular</Type>
   <Name>PICRD_UNIX_NumOfProc[ps-ef]</Name>
@@ -12,7 +19,6 @@
   <DataSrcID>0</DataSrcID>
   <Platform>-1</Platform>
   <OptionExplicit>0</OptionExplicit>
-  <OriginKSName></OriginKSName>
 </KSID>
 
 <ObjType fullpath="0" dropfolderlist="0" styleversion="3">
@@ -291,7 +297,7 @@ while (defined($line = <F>)) {
 		}
 		if ($excluded == 0) {
 		if($FilterProcess){
-			if($comm =~ /$FilterProcess/i ){
+			if($comm =~ /$FilterProcess/ ){
 		
 				$cnt++;
 				if ($comm eq "") {
