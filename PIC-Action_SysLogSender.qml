@@ -8,10 +8,10 @@
 <KSID>
   <Type>Action</Type>
   <Name>PIC-Action_SysLogSender</Name>
-  <Desc>Runs a syslog command. (v9.18.329.9)</Desc>
+  <Desc>Runs a syslog command. (v9.12.30.5)</Desc>
   <Version>
-    <AppManID>9.18.329.9</AppManID>
-    <KSVerID>1.5</KSVerID>
+    <AppManID>9.12.30.5</AppManID>
+    <KSVerID>1.3</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
   <AdminOnly>0</AdminOnly>
@@ -40,7 +40,7 @@
 <DataSrc></DataSrc>
 
 <Parameter>
-  <Desc><![CDATA[Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (NH ver: 9.12.20.2r => sh ver:  v9.18.329.9)]]></Desc>
+  <Desc>Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (NH ver: 9.12.20.2r)</Desc>
   <Param name="FDR_EventNotification">
     <Desc>Event Notification</Desc>
     <ReqInput>0</ReqInput>
@@ -52,7 +52,7 @@
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
-    <Value>10</Value>
+    <Value>35</Value>
     <Unit>Severity</Unit>
     <ReqInput>1</ReqInput>
     <I_Type>I_SPIN</I_Type>
@@ -115,35 +115,45 @@
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>5000</Size>
-    <Value>tcp://localhost:514,tcp://localhost:515,udp://ph89n009:514,tcp://ph89n009.piclab.com:514,tcp://NAServer:514,udp://NAServer:514</Value>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>udp://172.16.89.10:514,tcp://foreshow:514</Value>
     <ReqInput>1</ReqInput>
+    <I_Type></I_Type>
     <Parent>nFDR_SysLog</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="nPRM_sysProtocol">
     <Desc>Syslog server protocol type? (TCP / UDP)</Desc>
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>3</Size>
+    <Range></Range>
+    <Unit></Unit>
     <Value>UDP</Value>
     <ReqInput>1</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>nFDR_SysLog</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="nPRM_sysPort">
     <Desc>Syslog server port number? (1 ~ 65535)</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>65535</Max>
     <Value>514</Value>
+    <Unit></Unit>
     <ReqInput>1</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>nFDR_SysLog</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="nPRM_sysPrior">
     <Desc>syslog message priority? </Desc>
@@ -161,7 +171,7 @@
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>8000</Size>
-    <Value>$Time$ | $Severity$ | $MachineName$ | $KSName$ |(AppManager) ($JobID$) ($EventID$) ($ShortMsg$)</Value>
+    <Value>$Time$ | $Severity$ | $MachineName$ | $KSName$ | (AppManager-Lab) ($ShortMsg$)</Value>
     <ReqInput>1</ReqInput>
     <Parent>nFDR_SysLog</Parent>
     <Folder>0</Folder>
@@ -188,6 +198,7 @@
   </Param>
   <Param name="PRM_NormalExitCode">
     <Desc>Normal/Expected exit code</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Value>0</Value>
     <Unit>Exit Code</Unit>
@@ -196,46 +207,63 @@
     <Parent>FDR_Action</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Log">
     <Desc>Log Setting</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent></Parent>
     <Folder>2</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_LogFolder">
     <Desc>Log Folder </Desc>
-    <Value>C:\temp\Action_SyslogLog</Value>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_FOLDER_SELECT</I_Type>
     <Parent>FDR_Log</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_Retry">
     <Desc>Retry when command Fail</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>10</Max>
-    <Value>3</Value>
+    <Value>1</Value>
+    <Unit></Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_Action</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_Delay">
     <Desc>Wait Between send command</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>60</Max>
-    <Value>2</Value>
+    <Value>1</Value>
     <Unit>sec</Unit>
     <ReqInput>1</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_Action</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
 </Parameter>
 
@@ -252,7 +280,7 @@
 '### 
 '### Filename:  PICAction_SysLogSender.qml
 '### Branch:    9.x
-'### Version: 	v9.18.329.9
+'### Version: 	9.12.20.2r
 '### 
 '### Modified date: 2018/03 by Slowhand
 '### multi sysLog server
@@ -829,8 +857,7 @@ End Function
 Function Console(strCmd)
 'https://gist.github.com/simply-coded/a06d1adc4c6c96e1282bcb9be6e55ed7
 '@description: Run command prompt command and get its output.
-'@author: Jeremy England ( SimplyCoded ) 
-'SaveLog "Console:" & strCmd   
+'@author: Jeremy England ( SimplyCoded )    
   Dim Wss, Cmd, Return, Output
   Set Wss = CreateObject("WScript.Shell")
   Set Cmd = Wss.Exec("cmd.exe")
@@ -838,46 +865,28 @@ Function Console(strCmd)
   Cmd.StdIn.Close
   While InStr(Cmd.StdOut.ReadLine, ">" & strCmd) = 0 : Wend
   Do : Output = Cmd.StdOut.ReadLine
-    If Cmd.StdOut.AtEndOfStream Then 
-		Exit Do 
-    Else 
-		If len(Output)> 0 Then 
-			Output = Output & ";"  
-		End If
-		Return = Return & Output  '& vbLf
-	End If
+    If Cmd.StdOut.AtEndOfStream Then Exit Do _
+    Else Return = Return & Output & vbLf
   Loop
- ' SaveLog "Return:[" & Return &"]" 
-  Console = Return 'Trimlinebreak(Return)
+  Console = Return
 End Function
-
-Function Trimlinebreak(str)
- If Len(str) <> 0 Then
-        If Right(str, 2) = vbCrLf Or Right(str, 2) = vbNewLine Then 
-            str = Left(str, Len(str) - 2)
-        End If
-		If Right(str, 1) = vbLf or Right(str, 1) = vbCr Then 
-			str = Left(str, Len(str) - 1)
-		End If
- End If
-	Trimlinebreak = str
- End Function
-	
-
 
 Sub Delay( seconds )
 	Dim wshShell, strCmd
 	Set wshShell = CreateObject( "WScript.Shell" )
-
-'SaveLog "Delay:" & seconds   
-
 	strCmd = wshShell.ExpandEnvironmentStrings( "%COMSPEC% /C (TIMEOUT.EXE /T " & seconds & " /NOBREAK)" )
 	wshShell.Run strCmd, 0, 1
 	Set wshShell = Nothing
 End Sub
 
-Function SaveLog(message)
+Function SendSysLog(command)
+    
+'KSname: KPName
+'JobID: JobID
+'Cmd: strCommand
+	
 
+		Set objFSO=CreateObject("Scripting.FileSystemObject")
 	If(Len(PRM_LogFolder) >0) Then
 		
 		logFilename = PRM_LogFolder & "\" _
@@ -885,59 +894,50 @@ Function SaveLog(message)
 						& "_" & JobID _
 						& "_" & Year(Now()) & Right("00" & Month(Now()),2) & Right("00" & Day(Now()),2) _
 						& ".log"
-	'	 DoEvent "y", "logFilename: "& logFileName , "", 40, "AKP_COMPLETE", ""
-		 
-		Set objFSO=CreateObject("Scripting.FileSystemObject")
-	
-	'https://msdn.microsoft.com/en-us/library/314cz14s(v=vs.84).aspx
-		Const ForReading = 1, ForWriting = 2, ForAppending = 8
-		Const TristateUseDefault = -2, TristateTrue = -1, TristateFalse = 0
-		    Set objFile = objFSO.OpenTextFile(logFilename, ForAppending,True,TristateTrue)
-		objFile.Write message & Vbcrlf
-		objFile.Close   
+		 DoEvent "y", "logFilename: "& logFileName , "", 40, "AKP_COMPLETE", ""
 	End If
-End Function
-
-Function SendSysLog(command, retry)
-    
-'KSname: KPName
-'JobID: JobID
-'Cmd: strCommand
-	
-
 
 	CurrentDate = Year(Now()) &"-"& Right("00" & Month(Now()),2) &"-"& Right("00" & Day(Now()),2)
 	CurrentTime = CurrentDate & " "& Right("00" & Hour(Now()), 2) &":"& Right("00" &Minute(Now()),2) &":"& Right("00" & Second(Now()),2) 
 	
+'https://msdn.microsoft.com/en-us/library/314cz14s(v=vs.84).aspx
+	Const ForReading = 1, ForWriting = 2, ForAppending = 8
+	Const TristateUseDefault = -2, TristateTrue = -1, TristateFalse = 0
+	
 	logString = CurrentTime _
       				& " ^^KS: "& KPName _
-      				& " ^^Cmd: "&  command _
+      				& " ^^Cmd: "&  strCommand _
       				& " ^^ Result: "
       				
+    Set objFile = fs.OpenTextFile(logFilename, ForAppending,True,TristateTrue)
 
- 	stdout = Console(command)
-	'SaveLog "["& stdout &"] Len: " & Len(stdout)
+ 	stdout = Console(strCommand)
 	
-	 If Len(stdout) > 0  Then
+	 If Len(stdout) > 0 Then
+          
+          	If(Len(PRM_LogFolder) >0) Then
+             	logString = logString & " Error: " & stdout & vbCrlf
+				objFile.Write logString
+			End If
 			
                   DoEvent "y", "Action Failure: Failed to execute syslog command", "Command: " & vbCrlf & _
-                                  command & vbCrLf & vbCrLf & _
+                                  strCommand & vbCrLf & vbCrLf & _
                                   "Error Message:" & vbCrLf & _
                                   stdout, PRM_SeverityFail, "AKP_NULL", ""
-                  'DoEvent "y", "Action completed with errors: "& stdout, "", 40, "AKP_COMPLETE", ""
-              
-      
-         	logString = logString & "("& retry &")" &  " Error: " & stdout
-			SaveLog logString
+                  DoEvent "y", "Action completed with errors", "", 40, "AKP_COMPLETE", ""
+                  
               SendSysLog = False
   	 Else
-  		    'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
-          	'DoEvent "y", cstrQuo & command & cstrQuo & " completed successfully", "", 40, "AKP_COMPLETE", ""
-            logString = logString & "("& retry &")" & "Success" 
-            SaveLog logString
-            
+  
+          	If(Len(PRM_LogFolder) >0) Then
+             	logString = logString & "Success" & vbCrlf
+				objFile.Write logString
+			End If
+            DoEvent "y", cstrQuo & strCommand & cstrQuo & " completed successfully", "", 40, "AKP_COMPLETE", ""
         	SendSysLog = True
-     End If    
+     End If
+
+		objFile.Close       
 End Function
 
 Sub Main()
@@ -1002,15 +1002,11 @@ Sub Main()
 			   
 			  
 			sysServers = Split(nPRM_sysServer ,",")
-			actionDetail = ""
-			success = 0
 			
 			For i=0 To Ubound(sysServers)
 				sIP = ""
 				sPor = "514"
 				sPro = "TCP"
-				
-				isSent = False
 				
 				serverArray = Split( sysServers(i) , ":")
 				serverArrayBound = UBound(serverArray)
@@ -1032,7 +1028,7 @@ Sub Main()
 						sPor = serverArray(2)
 				End Select
 				If ( Len(sIP) > 0 ) Then
-				  command =	"FSsyslogClient.exe " & cstrQuo & _ 
+				  strCommand =	"FSsyslogClient.exe " & cstrQuo & _ 
 	      						"1"	& cstrQuo & " " & cstrQuo & _ 
 				      			sIP		& cstrQuo & " " & cstrQuo & _ 
 				      			sPor		& cstrQuo & " " & cstrQuo & _ 
@@ -1042,38 +1038,22 @@ Sub Main()
 				      			
 				  For r = 0 To PRM_Retry
 				  
-				  	If( SendSysLog(command, r) ) Then
-				  	'Default Delay 1s
-				  		isSent = True
-					  	Delay 1
+				  	If( SendSysLog(strCommand) ) Then
 				  		 Exit For
 				  	End If
+				  	
 				  	Delay PRM_Delay
 				  Next
 			   End If
-			   
-			   If isSent = True Then
-			   
-				  	success = success + 1
-				  	actionDetail = actionDetail & sysServers(i) & "[OK];"&Vbcrlf
-				Else
-					actionDetail = actionDetail & sysServers(i) & "[Err];"&Vbcrlf
-				End If
-
 			Next
       Else
               NQTrace "Main: Initialization failed - message is: " & strInitializeMessage
-              'DoEvent "y", strInitializeMessage, "", 40, "AKP_COMPLETE", ""
+              DoEvent "y", strInitializeMessage, "", 40, "AKP_COMPLETE", ""
       End If
 
       'N: message test
-     'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
-       total = Ubound(sysServers)+1
-       If success = total Then
-		   DoEvent 	"y", "Sent to [" & success & "/" & total & "]" ,"", 40, "AKP_COMPLETE", ""
-	   Else
-		   DoEvent 	"y", "Sent to [" & success & "/" & total & "]" & actionDetail ,"", 40, "AKP_COMPLETE", ""	   
-	   End If				
+      DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
+      
       NQTrace "Main: Exit"
 End Sub
 ]]>

@@ -594,7 +594,7 @@ Sub Main
 			'https://stackoverflow.com/questions/11879612/qtp-checking-if-an-array-of-strings-contains-a-value
 			If(DO_EVENT = "y") And ( MTN_EVENT = "y" Or isMaintenance = False ) Then
 			
-				If CInt(PRM_ExecutionSeverity) > 0 And CLng(thisexecution) > CLng(PRM_ExecutionTime) Then
+				If CInt(PRM_ExecutionSeverity) > 0 And thisexecution > PRM_ExecutionTime Then
 					MyCreateEvent PRM_ExecutionSeverity,thistitle & " exection Time: > TH " & PRM_ExecutionTime & "s",thisdetail,strobj
 					'" & thisexecution & "s
 				End If

@@ -1,39 +1,24 @@
-str = Trimlinebreak(vbCrLf)
+wscript.echo  0.5 & "=" & CLng(0.5)
+wscript.echo  0.51 & "=" & CLng(0.51)
+wscript.echo  0.6 & "="& CLng(0.6)
+wscript.echo  0.7 & "="& CLng(0.7)
+wscript.echo  0.8 & "="& CLng(0.8)
+wscript.echo  0.9 & "="& CLng(0.9)
+wscript.echo  0.89 & "="& CLng(0.89)
 
-wscript.echo "[" & str & "] len:" & len(str)
-
-str = Trimlinebreak(" " &vbCrLf)
-
-wscript.echo "[" & str & "] len:" & len(str)
-
-
-
-
-Function Trimlinebreak(str)
- If Len(str) <> 0 Then
-        If Right(str, 2) = vbCrLf Or Right(str, 2) = vbNewLine Then 
-            str = Left(str, Len(str) - 2)
-        End If
-		If Right(str, 1) = vbLf or Right(str, 1) = vbCr Then 
-			str = Left(str, Len(str) - 1)
-		End If
- End If
-	Trimlinebreak = str
- End Function
-	
-
-
-
+		StartTime = Timer()
+		Delay 1
+		
+		EndTime = Timer()
+		thisexecution = EndTime - Int(StartTime)
+		thisexec_ms = Int(thisexecution *1000)
+		
+		wscript.echo thisexec_ms  & " ms"
+		wscript.echo thisexecution  & "s"
+		wscript.echo StartTime & " int: " & Int(StartTime)
+		wscript.echo EndTime
 
 Wscript.quit
-
-str = vbCrLf
-wscript.echo "[" & str & "] len:" & len(str)
-
- If Right(str, 1) = vbLf or Right(str, 1) = vbCr Then str = Left(str, Len(str) - 1) 
-
-wscript.echo "[" & str & "] len:" & len(str)
-
 
 For ascii = 65 To 90
   For i = 1 To 5
@@ -49,6 +34,7 @@ Next
 
 
 
+Wscript.quit
 
 Wscript.echo WScript.Version
 OpenTextFileTest
