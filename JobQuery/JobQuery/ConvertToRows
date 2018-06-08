@@ -1,3 +1,9 @@
+
+--https://www.sqlshack.com/multiple-options-to-transposing-rows-into-columns/
+--http://www.sqlteam.com/article/dynamic-cross-tabs-pivot-tables
+--https://www.red-gate.com/simple-talk/sql/t-sql-programming/creating-cross-tab-queries-and-pivot-tables-in-sql/
+--https://www.red-gate.com/simple-talk/sql/t-sql-programming/switching-rows-and-columns-in-sql/
+
 --https://stackoverflow.com/questions/15745042/efficiently-convert-rows-to-columns-in-sql-server
 select Firstname, Amount, PostalCode, LastName, AccountNumber
 from

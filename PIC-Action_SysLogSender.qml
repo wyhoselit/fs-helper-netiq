@@ -49,7 +49,6 @@
   </Param>
   <Param name="PRM_SeverityFail">
     <Desc>Event severity -- Action failure</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
@@ -60,7 +59,6 @@
     <Parent>FDR_EventNotification</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_SeverityConfiguration">
     <Desc>Severity Configuration</Desc>
@@ -163,15 +161,11 @@
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>8000</Size>
-    <Range></Range>
-    <Unit></Unit>
     <Value>$Time$ | $Severity$ | $MachineName$ | $KSName$ |(AppManager) ($JobID$) ($EventID$) ($ShortMsg$)</Value>
     <ReqInput>1</ReqInput>
-    <I_Type></I_Type>
     <Parent>nFDR_SysLog</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Action">
     <Desc>Action</Desc>

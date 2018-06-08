@@ -77,7 +77,6 @@
   </Param>
   <Param name="TH_PROCS">
     <Desc>Total processes threshold </Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>9999</Max>
@@ -85,10 +84,8 @@
     <Unit>#</Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
-    <Parent></Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_Operator">
     <Desc>Comparison Operator for threshold</Desc>
