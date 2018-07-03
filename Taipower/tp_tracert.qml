@@ -10,8 +10,8 @@
   <Name>tp_tracert</Name>
   <Desc>Check ip available and utility using tracert</Desc>
   <Version>
-    <AppManID>9.18.703.001</AppManID>
-    <KSVerID>1.2</KSVerID>
+    <AppManID>9.18.703.006</AppManID>
+    <KSVerID>1.3</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
   <AdminOnly>0</AdminOnly>
@@ -66,7 +66,6 @@
   </Param>
   <Param name="PRM_ResponseTime">
     <Desc>Threshold for Response Time Event</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>99999</Max>
@@ -77,7 +76,6 @@
     <Parent>FDR_Monitoring</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Event">
     <Desc>Event Setting</Desc>
@@ -87,7 +85,6 @@
   </Param>
   <Param name="Severity_NotResponse">
     <Desc>Severity for not response, 0 for not create Event.</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>40</Max>
@@ -98,11 +95,9 @@
     <Parent>FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Severity_ResponseTime">
     <Desc>Event Severity level for response time exceed response time threshold. 0 for not create event.</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>40</Max>
@@ -113,7 +108,6 @@
     <Parent>FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="AKPID">
     <Desc>Action Taken</Desc>
@@ -265,24 +259,56 @@ Function TraceResult(host)
 	lines = split(cmdstdout, vbCrlf)
 	availmsg = ""
 	For Each orgline In lines
-
+		On Error Resume Next
 		line = replace(orgline,"<","")
 	
 		If(objRegEx.Test(line)) Then
+		
+			
+		
 			' Wscript.Echo "line match:" & line
 			hop = objRegEx.Replace(line,"$1")
 			'	Wscript.Echo "Result $1:" & hop
+			responsetime = objRegEx.Replace(line,"$5")
 			
-			responsetime =CDbl( objRegEx.Replace(line,"$5"))
+			'  shortmsg = "responsetime debug: [" & responsetime &"]"
+			'  detailmsg = line
+			'	MyCreateEvent 40, shortmsg, detailmsg ,strobj
+				
+			currentip =  Trim( objRegEx.Replace (line,"$13") )
 			
+			If responsetime = "*" Or responsetime = "" Or len(responsetime) = 0 Then
+				responsetime = -1
+				availmsg = availmsg & vbCrlf &  orgline
+				If (Severity_ResponseTime > 0 ) Then
+					shortmsg = "["& host &"] Gateway ("& currentip &") trace time over threshold"
+					detailmsg = "["& host &"] Gateway ("& currentip &") trace time is "& responsetime &" > threshold "& PRM_ResponseTime &"ms" & vbCrlf _
+								& orgline  
+					MyCreateEvent Severity_ResponseTime, shortmsg, detailmsg ,strobj
+								 
+				End If
+				avail = 0
+			Else
+				responsetime =CDbl( responsetime )
+				avail = 100
+			End If
+			
+			If Err.Number <> 0 Then
+			  shortmsg = "responsetime error: " & line
+			  detailmsg = Err.Description
+				'MyCreateEvent 40, shortmsg, detailmsg ,strobj
+			  Err.Clear
+			  'responsetime = objRegEx.Replace(line,"$5")
+			End If
+
 			'Wscript.Echo "Result $5:" & responsetime
 			'If(Len(responsetime) > 0 ) Then		
-			If(responsetime >= 0) Then 
-				avail = 100
+			'If(responsetime >= 0) Then 
+			'	avail = 100
 			'	End if
-			else
-				avail = 0
-			End If
+			'else
+			'	avail = 0
+			'End If
 			responseunit = objRegEx.Replace(line,"$6")
 			
 			'	Wscript.Echo "Result $6:" & responseunit
@@ -293,7 +319,6 @@ Function TraceResult(host)
 			'Wscript.Echo "Result $12:" & other
 			other = other & vbCrlf & "other $13: " & objRegEx.Replace (line,"$13")
 			
-			currentip =  Trim( objRegEx.Replace (line,"$13") )
 			
 			'Wscript.Echo "Result $13:" & other
 			
@@ -307,16 +332,17 @@ Function TraceResult(host)
 			'Severity_ResponseTime 
 			'MyCreateEvent 40, "line match ", detail ,strobj
 			
+			
 			If (Severity_ResponseTime > 0 And responsetime > PRM_ResponseTime) Then
 				shortmsg = "["& host &"] Gateway ("& currentip &") trace time over threshold"
-				detailmsg = "["& host &"] Gateway ("& currentip &") trace time is "& responsetime &"ms > threshold "& PRM_ResponseTime &"ms" & vbCrlf _
+				detailmsg = "["& host &"] Gateway ("& currentip &") trace time is "& responsetime & responseunit &" > threshold "& PRM_ResponseTime &"ms" & vbCrlf _
 							& orgline  
 				MyCreateEvent Severity_ResponseTime, shortmsg, detailmsg ,strobj
 							 
 			End If
 			
 			'DO_Data
-			If (DO_Data = "y" ) Then
+			If (DO_Data = "y" And responsetime <> -1 ) Then
 					legend = "("& hop &") ["& host &"] trace time for " & currentip & "^^" & responseunit
 					thisdetail = orgline
 					MyCreateData  hop & host & currentip , legend, responsetime, thisdetail, strobj
@@ -365,7 +391,8 @@ Function TraceResult(host)
 		'Severity_NotResponse
 		If ( Severity_NotResponse > 0 And avail <=  0 ) Then
 			shortmsg = "Trace to "& host &" failed"
-			detailmsg = availmsg & vbCrlf _ 
+			detailmsg = "avail = " & avail & vbCrlf _ 
+						& availmsg & vbCrlf _ 
 						& "--------------------------------" & vbCrlf _
 						& cmdstdout
 			
