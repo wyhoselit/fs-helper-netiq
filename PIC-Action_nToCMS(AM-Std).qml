@@ -8,9 +8,9 @@
 <KSID>
   <Type>Action</Type>
   <Name>PIC-Action_nToCMS(AM-Std)</Name>
-  <Desc>Runs a syslog command. (v9.18.703.1)</Desc>
+  <Desc>Runs a syslog command. (v9.18.703.2)</Desc>
   <Version>
-    <AppManID>9.18.703.1</AppManID>
+    <AppManID>9.18.703.2</AppManID>
     <KSVerID>1.9</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -40,7 +40,7 @@
 <DataSrc></DataSrc>
 
 <Parameter>
-  <Desc>Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (SH ver:  v9.18.703.1)</Desc>
+  <Desc>Runs a syslog command (no user input is allowed). You can include arguments in the syslog string. (SH ver:  v9.18.703.2)</Desc>
   <Param name="FDR_EventNotification">
     <Desc>Event Notification</Desc>
     <ReqInput>0</ReqInput>
@@ -251,10 +251,11 @@
 '### 
 '### Filename:  PICAction_SysLogSender.qml
 '### Branch:    9.x
-'### Version: 	v9.18.703.1
+'### Version: 	v9.18.703.2
 '### 
 '### Modified date: 2018/07 by Slowhand
 '### Fix 732 Error Log File lock to write
+'### Fix MC encountered script exception [Line: 908]'UBound'
 '### Modified date: 2018/03 by Slowhand
 '### multi sysLog server
 '### add Log Message KSname+JobID_date.log
@@ -1090,22 +1091,45 @@ Sub Main()
 				End If
 
 			Next
+			
+			
+	      'N: message test
+	     'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
+	     On Error Resume Next
+	     
+	       total = Ubound(sysServers)+1
+	       
+	       If Err.Number <> 0 Then
+				  shortmsg = "sysServers Error " & nPRM_sysServer
+				  detailmsg = Err.Description & vbCrlf & _
+				  			  "Ubound(sysServers) " & vbCrlf & _
+				  			  "--------------------------------------"  & vbCrlf & _
+				  			   Ubound(sysServers)
+				  			   
+					'MyCreateEvent 40, shortmsg, detailmsg ,strobj
+					DoEvent 	"y", shortmsg  , detailmsg, 40, "AKP_COMPLETE", ""
+					
+				  Err.Clear
+				  'responsetime = objRegEx.Replace(line,"$5")
+				  total = 1
+			End If
+					
+					
+	       If success = total Then
+	
+			   DoEvent 	"y", "Sent to [" & success & "/" & total & "] completed." ,"", 40, "AKP_COMPLETE", ""
+		   Else
+			   DoEvent 	"y", "Sent to [" & success & "/" & total & "] completed. " & actionDetail ,"", 40, "AKP_COMPLETE", ""	   
+		   End If			
+		   If len(logMessage) > 0 Then
+		   		SaveLog logMessage
+		   End If
+		   
       Else
               NQTrace "Main: Initialization failed - message is: " & strInitializeMessage
               'DoEvent "y", strInitializeMessage, "", 40, "AKP_COMPLETE", ""
       End If
 
-      'N: message test
-     'DoEvent 	"y", strCommand,"", 30, "AKP_COMPLETE", ""
-       total = Ubound(sysServers)+1
-       If success = total Then
-		   DoEvent 	"y", "Sent to [" & success & "/" & total & "] completed." ,"", 40, "AKP_COMPLETE", ""
-	   Else
-		   DoEvent 	"y", "Sent to [" & success & "/" & total & "] completed. " & actionDetail ,"", 40, "AKP_COMPLETE", ""	   
-	   End If			
-	   If len(logMessage) > 0 Then
-	   		SaveLog logMessage
-	   End If
 	   
       NQTrace "Main: Exit"
 End Sub

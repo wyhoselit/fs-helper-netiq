@@ -1,3 +1,31 @@
+sysServers = Split(nPRM_sysServer ,",")
+total = Ubound(sysServers)+1
+
+wscript.echo  nPRM_sysServer & "=" & Ubound(sysServers) & "total :" & total
+
+
+
+nPRM_sysServer = ""
+sysServers = Split(nPRM_sysServer ,",")
+total = Ubound(sysServers)+1
+
+wscript.echo  nPRM_sysServer & "=" & Ubound(sysServers) & "total :" & total
+
+
+
+nPRM_sysServer = "sysserver"
+sysServers = Split(nPRM_sysServer ,",")
+total = Ubound(sysServers)+1
+
+wscript.echo  nPRM_sysServer & "=" & Ubound(sysServers) & "total :" & total
+
+nPRM_sysServer = "sysserver,server2"
+sysServers = Split(nPRM_sysServer ,",")
+wscript.echo  nPRM_sysServer & "=" & Ubound(sysServers) & "total :" & total
+
+Wscript.quit
+
+
 wscript.echo  0.5 & "=" & CLng(0.5)
 wscript.echo  0.51 & "=" & CLng(0.51)
 wscript.echo  0.6 & "="& CLng(0.6)
