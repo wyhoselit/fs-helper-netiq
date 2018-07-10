@@ -1,0 +1,20 @@
+eventcreate /Id 1000 /D "window EventLog Error demo test" /T Error /L Application
+eventcreate /Id 1000 /D "window EventLog Warning demo test" /T Warning /L Application
+eventcreate /Id 900 /D "window EventLog Information demo test" /T Information /L Application
+eventcreate /Id 900 /D "window EventLog Error demo test" /T Error /L Application
+eventcreate /Id 900 /D "window EventLog Warning demo test" /T Warning /L Application
+eventcreate /Id 901 /D "window EventLog Information demo test" /T Information /L Application
+eventcreate /Id 902 /D "window EventLog Error demo test" /T Error /L Application
+eventcreate /Id 902 /D "window EventLog Warning demo test" /T Warning /L Application
+eventcreate /Id 903 /D "window EventLog Information demo test" /T Information /L Application
+eventcreate /Id 903 /D "window EventLog Error demo test" /T Error /L Application
+eventcreate /Id 903 /D "window EventLog Information demo test" /T Information /L Application
+eventcreate /Id 1000 /D "window EventLog Information demo test" /T Information /L Application
+eventcreate /Id 1000 /D "window EventLog Error demo test" /T Error /L Application
+eventcreate /Id 1000 /D "window EventLog Warning demo test" /T Warning /L Application
+eventcreate /Id 500 /D "window EventLog Error demo test" /T Error /L Application
+eventcreate /Id 500 /D "window EventLog Warning demo test" /T Warning /L Application
+eventcreate /Id 501 /D "window EventLog Information demo test" /T Information /L Application
+eventcreate /Id 502 /D "window EventLog Error demo test" /T Error /L Application
+eventcreate /Id 505 /D "window EventLog Error demo test" /T Error /L Application
+

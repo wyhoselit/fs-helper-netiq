@@ -213,15 +213,11 @@
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>2048</Size>
-    <Range></Range>
-    <Unit></Unit>
     <Value>c:\snstest.exe</Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_Action</Parent>
     <Folder>1</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
 </Parameter>
 

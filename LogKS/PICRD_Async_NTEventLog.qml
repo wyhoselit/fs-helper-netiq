@@ -8,9 +8,9 @@
 <KSID>
   <Type>Regular</Type>
   <Name>Async_NTEventLog</Name>
-  <Desc>Monitors the Windows Event Log for entries as they occur.</Desc>
+  <Desc>Monitors the Windows Event Log for entries as they occur. format Logs|Types|Events|Category|Computer|Sources|User|Description|Keywords|CaseSensitive(y/n)</Desc>
   <Version>
-    <AppManID>8.1.82.0</AppManID>
+    <AppManID>9.18.710.036</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -68,15 +68,19 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="Logs">
-    <Desc>Event logs to filter (comma-separated)</Desc>
+    <Desc>Event logs to filter (comma-separated) ex: Application,Security</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>1024</Size>
-    <Value>Application</Value>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_EVENTFILTERS">
     <Desc>Filters</Desc>
@@ -247,13 +251,28 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="Event_Filter_File">
-    <Desc>Full path to file with Filter Setting</Desc>
+    <Desc>Full path to file with Filter Setting(C:\EventFilter.txt) format: Logs|Types|Events|Category|Computer|Sources|User|Description|Keywords|CaseSensitive(y/n)</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>9000</Size>
     <Range></Range>
     <Unit></Unit>
     <Value></Value>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_FILE_SELECT()</I_Type>
+    <Parent>FDR_EVENTS</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="RPM_Delim">
+    <Desc>Filter Seperate With</Desc>
+    <Delim>,</Delim>
+    <Type>String</Type>
+    <Size>1</Size>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>|</Value>
     <ReqInput>0</ReqInput>
     <I_Type></I_Type>
     <Parent>FDR_EVENTS</Parent>
@@ -379,6 +398,21 @@
     <NoQuote>0</NoQuote>
     <OldParameter></OldParameter>
   </Param>
+  <Param name="cintTraceLevel">
+    <Desc>Set to 1 for global ks tracing to the mctrace.log</Desc>
+    <Delim></Delim>
+    <Type>Integer</Type>
+    <Min>0</Min>
+    <Max>1</Max>
+    <Value>0</Value>
+    <Unit></Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_CHECKBOX(Yes,1,0)</I_Type>
+    <Parent>FDR_EVENTS</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
   <Param name="FDR_DATA">
     <Desc>Data Collection</Desc>
     <Delim></Delim>
@@ -447,12 +481,13 @@
 '### Please do not remove the following comments.
 '### Version string added by setQMLVersion.exe during build process.
 '### Copyright (c) 2016 NetIQ Corporation. All rights reserved.
-'### VERSION: 8.1.82.0
+'### VERSION: 9.18.710.037
+'### Edit by slowhand
 
 
 
 ' Script constants
-Const cintTraceLevel = 0         ' Set to 1 for global ks tracing to the mctrace.log
+' Const cintTraceLevel = 1         ' Set to 1 for global ks tracing to the mctrace.log
 const cstrMOVerInterfaceChange = "8.1.50.0"
 Const AM_INSTALL_PATH_32 = "HKEY_LOCAL_MACHINE\SOFTWARE\NetIQ\AppManager\4.0\InstallPath"
 Const AM_INSTALL_PATH_64 = "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\NetIQ\AppManager\4.0\InstallPath"
@@ -462,18 +497,30 @@ Const AM_INSTALL_PATH_64 = "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\NetIQ\AppMan
 Private gstrResourceName
 Private glngJobID
 Private gstrMaintenanceIniFile
-Private gobjNtEvents
 Private gstrAsyncMOVersion
 Private gbLegacyAsyncVer
 
+
+' File I/O Constants
+Const ForReading = 1
+Const ForWriting = 2
+Const ForAppending = 8
+Private settingList
+Private eventMsgShort
+
+
+Private strEventMsg
+Private strDetailMsg
+Private strErrorMessage
+      
 
 ' Turn on QTrace debugging on KS level
 Sub NQTrace(strMessage)
   If cintTraceLevel > 0 Then
       If Len(strMessage) < 150 Then
-              NQExt.QTrace "Async_NTEventLog - " & strMessage & "                                          "
+              NQExt.QTrace "FSRD_Async_NTEventLog - " & strMessage & "                               "
       Else
-              NQExt.QTrace "Async_NTEventLog - " & strMessage & "                 "
+              NQExt.QTrace "FSRD_Async_NTEventLog - " & strMessage & "       "
       End If
   End If
 End Sub
@@ -613,7 +660,7 @@ Function GetNQInstallPath()
       GetNQInstallPath = amInstPath
 
       ' Load WSH for registry read
-      On Error Resume Next 'OK
+      'On Error Resume Next 'OK
       Set objWSH = CreateObject("WScript.Shell")
       If Err.Number <> 0 Or objWSH Is Nothing Then
               eventMsgShort = "Error while creating Windows Script Host Shell object"
@@ -651,9 +698,114 @@ End Function
 
 
 
-Function StartAsyncMonitor()
-	'Event_Filter_File
+'###############################################
+'# NAME: AddFormSetting
+'#
+'# DESCRIPTION:
+'#
+'# RETURN VALUE:
+'###############################################
+Function AddFormSetting()
+	Dim sFormSetting
+	Dim strTypesToMonitor
+     
+	sFormSetting = ""
+	If Len(Logs) > 0 Then 
+		sFormSetting = Logs
+	Else
+		Exit Function	' no Logs.	
+	End If
 	
+      ' Set the filters to be used based on the job configuration
+      strTypesToMonitor = ""
+      If TypeCritical <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "CRITICAL,"
+      End If
+      If TypeError <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "ERROR,"
+      End If
+      If TypeInformation <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "INFORMATION,"
+      End If
+      If TypeWarning <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "WARNING,"
+      End If
+      If TypeSuccessAudit <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "AUDIT_SUCCESS,"
+      End If
+      If TypeFailureAudit <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "AUDIT_FAILURE,"
+      End If
+
+      If strTypesToMonitor <> "" Then
+	      sFormSetting = sFormSetting & "|" & strTypesToMonitor
+	  Else
+	      sFormSetting = sFormSetting & "|"
+      End If
+
+      If Events <> "" Then
+	      sFormSetting = sFormSetting & "|" & Events
+	  Else
+	      sFormSetting = sFormSetting & "|"
+      End If
+      If Category <> "" Then
+	      sFormSetting = sFormSetting & "|" & Category
+	  Else
+	      sFormSetting = sFormSetting & "|"
+      End If
+      If Computer <> "" Then
+	      sFormSetting = sFormSetting & "|" & Computer
+	  Else
+	      sFormSetting = sFormSetting & "|"
+      End If
+      If Sources <> "" Then
+	      sFormSetting = sFormSetting & "|" & Sources
+	  Else
+	      sFormSetting = sFormSetting & "|"
+      End If
+      If User <> "" Then	
+      		sFormSetting = sFormSetting & "|" & User
+	  Else
+	      sFormSetting = sFormSetting & "|"
+      End If
+
+      If Description <> "" Then
+	      sFormSetting = sFormSetting & "|" & Description
+	  Else
+	      sFormSetting = sFormSetting & "|"
+      End If
+		
+	  sFormSetting = sFormSetting & "|" & CaseSensitive
+	      
+      ' New filter type in WinOS 8.1
+      If gbLegacyAsyncVer = False Then
+              If Keywords <> "" Then
+			      sFormSetting = sFormSetting & "|" & Keywords
+			  Else
+			      sFormSetting = sFormSetting & "|"
+              End If
+      End If
+          
+	If sFormSetting <> "" Then
+    	AddSettingToList(sFormSetting)
+    	'wscript.echo "SettingFromFile : settingList" & settingList
+	End If
+              
+End Function
+
+
+
+
+'###############################################
+'# NAME: Async_EventLog
+'#
+'# DESCRIPTION:
+'#
+'# RETURN VALUE:
+'###############################################
+
+Function Async_EventLog(ByRef gobjNtEvents, ByRef configString)
+
 	
       ' Defined for legacy Async MO functionality
       Dim sError
@@ -678,503 +830,493 @@ Function StartAsyncMonitor()
       Dim EventDate
       Dim EventTime
       Dim FormattedEventCreationTime
-      Dim strEventMsg
-      Dim strDetailMsg
-      Dim strErrorMessage
+      'Dim strEventMsg
+      'Dim strDetailMsg
+      'Dim strErrorMessage
       Dim lngRetCode
+      
+      Async_EventLog = True
+      lngRetCode  = 0
+ ' ENG204036/229120 - Async_EventLog KS does not respect maintenance mode
+      ' WaitForObjectEx function is a callback function which is defined in qAxscpeng script engine wrapper
+      ' which comes out when maintenance mode is revoked and return 2.
+     eventMsgShort = "Async_EventLog: Calling WaitForObjectEx() " & configString
+	 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
 
-      NQTrace "StartAsyncMonitor: Enter"
-      StartAsyncMonitor = True
-      lngRetCode = 0
+	   NQTrace "Async_EventLog: Calling agent callback WaitForObjectEx()"
+      lngRetCode = NQEXT.WaitForObjectEx(hEvent, 0)
 
-
-      ' Load the NTEvents interface from the Async MO
-      On Error Resume Next
-      NQTrace "StartAsyncMonitor: Loading legacy async MO qasynca4.dll"
-      Set gobjNtEvents = CreateObject("NetIQAgent.NtEvents")
-      If (Err.Number <> 0) Then
-              NQExt.AbortScript "", "ERROR - Unable to load the Asynchronous managed object (qAsynca4.dll) installed by AppManager for Microsoft Windows."
-              Exit Function
-      End If
-      On Error GoTo 0
-
-
-      ' Set the filters to be used based on the job configuration
-      strTypesToMonitor = ""
-      If TypeCritical <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "CRITICAL,"
-      End If
-      If TypeError <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "ERROR,"
-      End If
-      If TypeInformation <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "INFORMATION,"
-      End If
-      If TypeWarning <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "WARNING,"
-      End If
-      If TypeSuccessAudit <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "AUDIT_SUCCESS,"
-      End If
-      If TypeFailureAudit <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "AUDIT_FAILURE,"
+      NQTrace "Async_EventLog: Agent callback returned lngRetCode [error if not 1 or 2] = " & CStr(lngRetCode)
+      If lngRetCode <> 1 Then
+              If lngRetCode = 0 Then
+                      ' Timeout on wait event in agent
+                      NQTrace "Async_EventLog: Exiting and restarting iteration after receiving 0 (WAIT_TIMEOUT) return code from agent"
+                      Exit Function
+              ElseIf lngRetCode = -1 Then
+                      ' Job stop detected - return False so another loop does not begin
+                      NQTrace "Async_EventLog: Exiting iteration after receiving -1 return code [job stopping]"
+                       eventMsgShort = "Async_EventLog:  Exiting iteration after receiving -1 return code [job stopping] " & configString
+					 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
+                      Async_EventLog = False
+                      Exit Function
+              ElseIf lngRetCode <> 2 Then   
+                      NQTrace "Async_EventLog: Exiting iteration after receiving WaitForObject error: " & CStr(lngRetCode)
+                      Exit Function
+              End If
       End If
 
-      NQTrace "StartAsyncMonitor: Setting filters for events in legacy async MO"
-      If strTypesToMonitor <> "" Then
-              lError = gobjNtEvents.SetFilter("TYPES", strTypesToMonitor, sError)
-      End If
 
-      If Events <> "" Then
-              lError = gobjNtEvents.SetFilter("EVENTIDS", Events, sError)
-      End If
-      If Category <> "" Then
-              lError = gobjNtEvents.SetFilter("CATEGORIES", Category, sError)
-      End If
-      If Computer <> "" Then
-              lError = gobjNtEvents.SetFilter("COMPUTERS", Computer, sError)
-      End If
-      If Sources <> "" Then
-              lError = gobjNtEvents.SetFilter("SOURCES", Sources, sError)
-      End If
-      If User <> "" Then
-              lError = gobjNtEvents.SetFilter("USERS", User, sError)
-      End If
-
-      If Description <> "" Then
-              lError = gobjNtEvents.SetFilter("MESSAGE", Description, sError)
-      End If
-
-      If CaseSensitive = "n" Then
-              lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "FALSE", sError)
+      ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
+      ' If return is 2 means just now it cameback from maintenance mode
+      If lngRetCode = 2 Then
+              WasMaintMode = 1
       Else
-              lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "TRUE", sError)
-      End If
+              lCount = gobjNtEvents.Count
+             eventMsgShort = "Async_EventLog:Iterating through "& CStr(lCount)  & configString
+			 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
 
-      ' New filter type in WinOS 8.1
-      If gbLegacyAsyncVer = False Then
-              If Keywords <> "" Then
-                      lError = gobjNtEvents.SetFilter("KEYWORDS", Keywords, sError)
-              End If
-      End If
-
-      ' Always call SetFilter for the LOGS parameter - if empty, it will
-      ' allow monitoring all logs, but the logs monitored will only be those
-      ' that can be queried via the registry as the number of custom event logs is immense, 
-      ' causing performance issues
-      lError = gobjNtEvents.SetFilter("LOGS", Logs, sError)
-      strEventMsg = "Error occurred setting one or more event filters."
-		If (CStr(sError) <> "") Then
-              NQExt.CreateEvent PRM_SEVERR, strEventMsg, AKPID, gstrResourceName, 0.0, CStr(sError), "NetIQ AppManager : ASYNC", 0, 0 
-		End If
-
-
-      ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode (MaintenanceModeInfo.ini is file which
-      '   is created by agent with MaintEndTime after maintenanace mode is over (ENG188707)
-      gstrMaintenanceIniFile = GetNQInstallPath() & "\Temp" & "\MaintenanceModeInfo.ini"   
-
-      NQTrace "StartAsyncMonitor: Calling GetEvent() in Async managed object"
-      hEvent = gobjNtEvents.GetEvent()
-      NQTrace "StartAsyncMonitor: GetEvent() has returned from Async managed object with wait event"
-
-      While True
-              ' ENG204036/229120 - Async_EventLog KS does not respect maintenance mode
-              ' WaitForObjectEx function is a callback function which is defined in qAxscpeng script engine wrapper
-              ' which comes out when maintenance mode is revoked and return 2.
-              NQTrace "StartAsyncMonitor: Calling agent callback WaitForObjectEx()"
-              lngRetCode = NQEXT.WaitForObjectEx(hEvent, 0)
-
-              NQTrace "StartAsyncMonitor: Agent callback returned lngRetCode [error if not 1 or 2] = " & CStr(lngRetCode)
-              If lngRetCode <> 1 Then
-                      If lngRetCode = 0 Then
-                              ' Timeout on wait event in agent
-                              NQTrace "StartAsyncMonitor: Exiting and restarting iteration after receiving 0 (WAIT_TIMEOUT) return code from agent"
-                              Exit Function
-                      ElseIf lngRetCode = -1 Then
-                              ' Job stop detected - return False so another loop does not begin
-                              NQTrace "StartAsyncMonitor: Exiting iteration after receiving -1 return code [job stopping]"
-                              StartAsyncMonitor = False
-                              Exit Function
-                      ElseIf lngRetCode <> 2 Then   
-                              NQTrace "StartAsyncMonitor: Exiting iteration after receiving WaitForObject error: " & CStr(lngRetCode)
-                              Exit Function
-                      End If
-              End If
-
+              NQTrace "Async_EventLog: Iterating through " & CStr(lCount) & " events returned."
 
               ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
-              ' If return is 2 means just now it cameback from maintenance mode
-              If lngRetCode = 2 Then
-                      WasMaintMode = 1
+              ' if earlier it was in maintenance mode then take the event log data which is 
+              ' getting generated after maintenance mode and process it
+              If DO_MMDATA = "n" And WasMaintMode = 1 Then
+                      startCount = lCount
               Else
-                      lCount = gobjNtEvents.Count
-                      NQTrace "StartAsyncMonitor: Iterating through " & CStr(lCount) & " events returned."
-
-                      ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
-                      ' if earlier it was in maintenance mode then take the event log data which is 
-                      ' getting generated after maintenance mode and process it
-                      If DO_MMDATA = "n" And WasMaintMode = 1 Then
-                              startCount = lCount
-                      Else
-                              startCount = 1          
-                      End If
-
-                      If startCount > 0 Then
-                              Dim j
-                              For j = startCount To lCount
-                                      Set objNtEvent = gobjNtEvents.Item(j)
-                                      'ENG204036 - Async_EventLog KS doesn't respect maintenance mode
-                                      'Fetch MaintEndTime time from MaintenanceModeInfo.ini file which is getting created 
-                                      'inside AppManager Temp folder, when maintenance mode is revoked
-                                      MaintenanceOverTime = nqGetPrivateProfileString("MaintenanceTime", "MaintEndTime", gstrMaintenanceIniFile, "None")
-                                      'If it is None then assume there was no maintenance mode in past
-                                      If ( MaintenanceOverTime <> "None" ) Then
-                                          ' ENG234468- AM Agent allows Events for System Down while in Maintenance Mode, post reboot
-                                          ' Commented below line because milli second difference can be done using KS code 
-                                          ' itself no need to call NQEXT.nqDiffDateFromString extension function and putting load on CPU by extra process.
-
-                                          ' ENG316749: Events are not getting found and retrieved due to difference in date formats between locales for US and UK
-                                          MaintenanceOverTimeSplit  = Split(MaintenanceOverTime, ":")
-                                          CreationTimeStringSplit  = Split(objNtEvent.CreationTimeString, ":") 
-
-                                          MaintenanceDate = dateserial(MaintenanceOverTimeSplit(0), MaintenanceOverTimeSplit(1), MaintenanceOverTimeSplit(2))
-                                          MaintenanceTime = timeserial(MaintenanceOverTimeSplit(3), MaintenanceOverTimeSplit(4), MaintenanceOverTimeSplit(5))
-                                          FormattedMaintenanceOverTime = MaintenanceDate + MaintenanceTime 
-                   
-                                          EventDate = dateserial(CreationTimeStringSplit(0), CreationTimeStringSplit(1), CreationTimeStringSplit(2))
-                                          EventTime= timeserial(CreationTimeStringSplit(3), CreationTimeStringSplit(4), CreationTimeStringSplit(5))
-                                          FormattedEventCreationTime = EventDate + EventTime
-
-                                          SecDiff = DateDiff("s", FormattedMaintenanceOverTime, FormattedEventCreationTime)
-
-                                          ' Get the millisecond difference and add to tempval
-                                          SecDiff = SecDiff +  ( (CInt( CreationTimeStringSplit(6) ) / 1000) - (CInt( MaintenanceOverTimeSplit(6) ) / 1000) )
-                                          
-                                      Else
-                                          SecDiff = 1
-                                      End If
-                                      
-                                      ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode
-                                      ' If SecDiff is greater or equal than zero means event log has been created after maintenanace mode time
-                                      ' Then Display those event log information otherwise ignore it                           
-                                      If (SecDiff >= 0) Then
-                                              If gbLegacyAsyncVer = False Then
-                                                      ' Use Keywords field in detail
-                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
-                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
-                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
-                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
-                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
-                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
-                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
-                                                          PadString("Keywords: ", 15)  & objNtEvent.Keywords & vbCrLf & _
-                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
-                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
-                                               Else
-                                                      ' Old Async MO - do not use Keywords field
-                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
-                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
-                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
-                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
-                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
-                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
-                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
-                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
-                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
-                                               End If
-
-                                          EvtMatchSource = objNtEvent.SourceName & objNtEvent.EventCode
-                                          legend = "Source Name: " & objNtEvent.SourceName & " - " & objNtEvent.EventCode
-                                          If DO_DATA = "y"  Then
-                                              NQEXT.DynaCollectData EvtMatchSource, legend, "", NT_MachineFolder, 1, strDetailMsg, 0
-                                          End If
-                                          strEventMsg = objNtEvent.SourceName & " - " & objNtEvent.EventCode
-                                          If DO_EVENT = "y"  Then
-                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), strEventMsg, AKPID, _
-                                                  gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
-                                          End If
-                                      End If
-
-                                      Set objNtEvent = Nothing
-                              Next
-                      End If
-
-                      WasMaintMode = 0
+                      startCount = 1          
               End If
 
-              NQTrace "StartAsyncMonitor: Calling ResetEvent() to reset the wait event"
-              gobjNtEvents.ResetEvent sError
-              NQTrace "StartAsyncMonitor: ResetEvent() returned sError = " & sError
-      Wend
+              If startCount > 0 Then
+                      Dim j
+                      For j = startCount To lCount
+                              Set objNtEvent = gobjNtEvents.Item(j)
+                              'ENG204036 - Async_EventLog KS doesn't respect maintenance mode
+                              'Fetch MaintEndTime time from MaintenanceModeInfo.ini file which is getting created 
+                              'inside AppManager Temp folder, when maintenance mode is revoked
+                              MaintenanceOverTime = nqGetPrivateProfileString("MaintenanceTime", "MaintEndTime", gstrMaintenanceIniFile, "None")
+                              'If it is None then assume there was no maintenance mode in past
+                              If ( MaintenanceOverTime <> "None" ) Then
+                                  ' ENG234468- AM Agent allows Events for System Down while in Maintenance Mode, post reboot
+                                  ' Commented below line because milli second difference can be done using KS code 
+                                  ' itself no need to call NQEXT.nqDiffDateFromString extension function and putting load on CPU by extra process.
 
-      Set gobjNtEvents = Nothing
-      NQTrace "StartAsyncMonitor: Exit"
+                                  ' ENG316749: Events are not getting found and retrieved due to difference in date formats between locales for US and UK
+                                  MaintenanceOverTimeSplit  = Split(MaintenanceOverTime, ":")
+                                  CreationTimeStringSplit  = Split(objNtEvent.CreationTimeString, ":") 
+
+                                  MaintenanceDate = dateserial(MaintenanceOverTimeSplit(0), MaintenanceOverTimeSplit(1), MaintenanceOverTimeSplit(2))
+                                  MaintenanceTime = timeserial(MaintenanceOverTimeSplit(3), MaintenanceOverTimeSplit(4), MaintenanceOverTimeSplit(5))
+                                  FormattedMaintenanceOverTime = MaintenanceDate + MaintenanceTime 
+           
+                                  EventDate = dateserial(CreationTimeStringSplit(0), CreationTimeStringSplit(1), CreationTimeStringSplit(2))
+                                  EventTime= timeserial(CreationTimeStringSplit(3), CreationTimeStringSplit(4), CreationTimeStringSplit(5))
+                                  FormattedEventCreationTime = EventDate + EventTime
+
+                                  SecDiff = DateDiff("s", FormattedMaintenanceOverTime, FormattedEventCreationTime)
+
+                                  ' Get the millisecond difference and add to tempval
+                                  SecDiff = SecDiff +  ( (CInt( CreationTimeStringSplit(6) ) / 1000) - (CInt( MaintenanceOverTimeSplit(6) ) / 1000) )
+                                  
+                              Else
+                                  SecDiff = 1
+                              End If
+                              
+                              ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode
+                              ' If SecDiff is greater or equal than zero means event log has been created after maintenanace mode time
+                              ' Then Display those event log information otherwise ignore it                           
+                              If (SecDiff >= 0) Then
+                                      If gbLegacyAsyncVer = False Then
+                                              ' Use Keywords field in detail
+                                              strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
+                                                  PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
+                                                  PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
+                                                  PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
+                                                  PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
+                                                  PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
+                                                  PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
+                                                  PadString("Keywords: ", 15)  & objNtEvent.Keywords & vbCrLf & _
+                                                  PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
+                                                  "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
+                                       Else
+                                              ' Old Async MO - do not use Keywords field
+                                              strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
+                                                  PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
+                                                  PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
+                                                  PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
+                                                  PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
+                                                  PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
+                                                  PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
+                                                  PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
+                                                  "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
+                                       End If
+
+                                  EvtMatchSource = objNtEvent.SourceName & objNtEvent.EventCode
+                                  legend = "Source Name: " & objNtEvent.SourceName & " - " & objNtEvent.EventCode
+                                  If DO_DATA = "y"  Then
+                                      NQEXT.DynaCollectData EvtMatchSource, legend, "", NT_MachineFolder, 1, strDetailMsg, 0
+                                  End If
+                                  strEventMsg = objNtEvent.SourceName & " - " & objNtEvent.EventCode
+                                  If DO_EVENT = "y"  Then
+                                  	strDetailMsg = strDetailMsg & vbCrlf & "StartAsyncMonitorFile: " & configString
+                                  
+                                      NQEXT.CreateEvent MapSeverity(objNtEvent.Type),  strEventMsg, AKPID, _
+                                          gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
+                                  End If
+                              End If
+
+                              Set objNtEvent = Nothing
+                      Next
+              End If
+
+              WasMaintMode = 0
+      End If
+	  eventMsgShort = "Async_EventLog:Calling ResetEvent() " & configString
+	  NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
+
+      NQTrace "Async_EventLog: Calling ResetEvent() to reset the wait event"
+      gobjNtEvents.ResetEvent sError
+      NQTrace "Async_EventLog: ResetEvent() returned sError = " & sError
+
+      eventMsgShort = "Async_EventLog:Calling ResetEvent() sError = " & sError & configString
+			 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
+	 
 
 End Function
 
 
+Function GetgobjNtEvents(ByRef gobjNtEvents, configString)
 
-
-Function StartAsyncMonitorFile(configString)
-	'Event_Filter_File
-	
-	
       ' Defined for legacy Async MO functionality
       Dim sError
       Dim lError
       Dim lCount
       Dim hEvent
+      
+      GetgobjNtEvents = True
+      
+	If(Len(configString) = 0 ) Then 
+		GetgobjNtEvents = False
+		Exit Function
+	End If
 
-      ' Defined for function scope regardless of MO used
-      Dim objNtEvent
-      Dim EvtMatchSource
-      Dim legend
-      Dim strTypesToMonitor
-      Dim WasMaintMode 
-      Dim startCount
-      Dim MaintenanceOverTime
-      Dim MaintenanceOverTimeSplit
-      Dim CreationTimeStringSplit
-      Dim SecDiff
-      Dim MaintenanceDate
-      Dim MaintenanceTime
-      Dim FormattedMaintenanceOverTime
-      Dim EventDate
-      Dim EventTime
-      Dim FormattedEventCreationTime
-      Dim strEventMsg
-      Dim strDetailMsg
-      Dim strErrorMessage
-      Dim lngRetCode
+	 eventMsgShort = "GetgobjNtEvents: " & configString
+	 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
+	              
+	              
+	Dim configArray
+  	Dim numConfig
+	Dim thisLogs,thisType, thisEvents,thisCategory,thisComputer,thisSources,thisUser,thisDescription,thisKeywords,thisCaseSensitive
+   
+    
+	configArray = Split(configString, RPM_Delim)
+    numConfig = UBound(configArray)
 
-      NQTrace "StartAsyncMonitor: Enter"
-      StartAsyncMonitor = True
-      lngRetCode = 0
+	
+	thisLogs = ""
+	If numConfig >= 0 Then
+	  thisLogs = configArray(0)
+	  'wscript.echo "GetgobjNtEvents: thisLog=" & thisLogs
+	End if
+	thisType = ""
+	If numConfig >= 1 Then
+	  thisType = configArray(1)
+	  'wscript.echo "GetgobjNtEvents: thisType=" & thisType
+	End if
+	thisEvents =""
+	If numConfig >= 2 Then
+	  thisEvents = configArray(2)
+	  'wscript.echo "GetgobjNtEvents: thisEvents=" & thisEvents
+	End if
+	thisCategory =""
+	If numConfig >= 3 Then
+	  thisCategory = configArray(3)
+	  'wscript.echo "GetgobjNtEvents: thisCategory=" & thisCategory
+	End if
+	thisComputer=""
+	If numConfig >= 4 Then
+	  thisComputer = configArray(4)
+	  'wscript.echo "GetgobjNtEvents: thisComputer=" & thisComputer
+	End if
+	thisSources =""
+	If numConfig >= 5 Then
+	  thisSources = configArray(5)
+	  'wscript.echo "GetgobjNtEvents: thisSources=" & thisSources
+	End if
+	thisUser =""
+	If numConfig >= 6 Then
+	  thisUser = configArray(6)
+	  'wscript.echo "GetgobjNtEvents: thisUser=" & thisUser
+	End if
+	thisDescription =""
+	If numConfig >= 7 Then
+	  thisDescription = configArray(7)
+	  'wscript.echo "GetgobjNtEvents: thisDescription=" & thisDescription
+	End if
+	thisKeywords =""
+	If numConfig >= 8 Then
+	  thisKeywords = configArray(8)
+	  'wscript.echo "GetgobjNtEvents: thisKeywords=" & thisKeywords
+	End if
+	thisCaseSensitive = CaseSensitive
+	If numConfig >= 9 Then
+	  thisCaseSensitive = configArray(9)
+	  'wscript.echo "GetgobjNtEvents: thisCaseSensitive=" & thisCaseSensitive
+	End if
+	
+	NQTrace "GetgobjNtEvents: Setting filters for events in legacy async MO"
+	If thisType <> "" Then
+	      lError = gobjNtEvents.SetFilter("TYPES", thisType, sError)
+	End If
+	
+	If thisEvents <> "" Then
+	      lError = gobjNtEvents.SetFilter("EVENTIDS", thisEvents, sError)
+	End If
+	If thisCategory <> "" Then
+	      lError = gobjNtEvents.SetFilter("CATEGORIES", thisCategory, sError)
+	End If
+	If thisComputer <> "" Then
+	      lError = gobjNtEvents.SetFilter("COMPUTERS", thisComputer, sError)
+	End If
+	If thisSources <> "" Then
+	      lError = gobjNtEvents.SetFilter("SOURCES", thisSources, sError)
+	End If
+	If thisUser <> "" Then
+	      lError = gobjNtEvents.SetFilter("USERS", thisUser, sError)
+	End If
+	
+	If thisDescription <> "" Then
+	      lError = gobjNtEvents.SetFilter("MESSAGE", thisDescription, sError)
+	End If
+	
+	If thisCaseSensitive = "n" Then
+	      lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "FALSE", sError)
+	Else
+	      lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "TRUE", sError)
+	End If
+	
+	' New filter type in WinOS 8.1
+	If gbLegacyAsyncVer = False Then
+	      If thisKeywords <> "" Then
+	              lError = gobjNtEvents.SetFilter("KEYWORDS", thisKeywords, sError)
+	      End If
+	End If
+		
+	' Always call SetFilter for the LOGS parameter - if empty, it will
+	' allow monitoring all logs, but the logs monitored will only be those
+	' that can be queried via the registry as the number of custom event logs is immense, 
+	' causing performance issues
+	lError = gobjNtEvents.SetFilter("LOGS", thisLogs, sError)
+	strEventMsg = "Error occurred setting one or more event filters for " & configString
+	If (CStr(sError) <> "") Then
+		
+	    NQExt.CreateEvent PRM_SEVERR, strEventMsg, AKPID, gstrResourceName, 0.0, CStr(sError), "NetIQ AppManager : ASYNC", 0, 0 
+		GetgobjNtEvents = False
+	End If
 
 
-      ' Load the NTEvents interface from the Async MO
-      On Error Resume Next
-      NQTrace "StartAsyncMonitor: Loading legacy async MO qasynca4.dll"
-      Set gobjNtEvents = CreateObject("NetIQAgent.NtEvents")
-      If (Err.Number <> 0) Then
-              NQExt.AbortScript "", "ERROR - Unable to load the Asynchronous managed object (qAsynca4.dll) installed by AppManager for Microsoft Windows."
-              Exit Function
-      End If
-      On Error GoTo 0
+	 eventMsgShort = "GetgobjNtEvents: " & configString & " Setting gobjNtEvents"
+	 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
+	              
+	       
+End Function
 
 
-      ' Set the filters to be used based on the job configuration
-      strTypesToMonitor = ""
-      If TypeCritical <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "CRITICAL,"
-      End If
-      If TypeError <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "ERROR,"
-      End If
-      If TypeInformation <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "INFORMATION,"
-      End If
-      If TypeWarning <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "WARNING,"
-      End If
-      If TypeSuccessAudit <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "AUDIT_SUCCESS,"
-      End If
-      If TypeFailureAudit <> "n" Then
-              strTypesToMonitor = strTypesToMonitor & "AUDIT_FAILURE,"
-      End If
+'###############################################
+'# NAME: StartAsyncMonitorFile
+'#
+'# DESCRIPTION:
+'#
+'# RETURN VALUE:
+'###############################################
+Function StartAsyncMonitorFile()
 
-      NQTrace "StartAsyncMonitor: Setting filters for events in legacy async MO"
-      If strTypesToMonitor <> "" Then
-              lError = gobjNtEvents.SetFilter("TYPES", strTypesToMonitor, sError)
-      End If
-
-      If Events <> "" Then
-              lError = gobjNtEvents.SetFilter("EVENTIDS", Events, sError)
-      End If
-      If Category <> "" Then
-              lError = gobjNtEvents.SetFilter("CATEGORIES", Category, sError)
-      End If
-      If Computer <> "" Then
-              lError = gobjNtEvents.SetFilter("COMPUTERS", Computer, sError)
-      End If
-      If Sources <> "" Then
-              lError = gobjNtEvents.SetFilter("SOURCES", Sources, sError)
-      End If
-      If User <> "" Then
-              lError = gobjNtEvents.SetFilter("USERS", User, sError)
-      End If
-
-      If Description <> "" Then
-              lError = gobjNtEvents.SetFilter("MESSAGE", Description, sError)
-      End If
-
-      If CaseSensitive = "n" Then
-              lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "FALSE", sError)
-      Else
-              lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "TRUE", sError)
-      End If
-
-      ' New filter type in WinOS 8.1
-      If gbLegacyAsyncVer = False Then
-              If Keywords <> "" Then
-                      lError = gobjNtEvents.SetFilter("KEYWORDS", Keywords, sError)
-              End If
-      End If
-
-      ' Always call SetFilter for the LOGS parameter - if empty, it will
-      ' allow monitoring all logs, but the logs monitored will only be those
-      ' that can be queried via the registry as the number of custom event logs is immense, 
-      ' causing performance issues
-      lError = gobjNtEvents.SetFilter("LOGS", Logs, sError)
-      strEventMsg = "Error occurred setting one or more event filters."
-		If (CStr(sError) <> "") Then
-              NQExt.CreateEvent PRM_SEVERR, strEventMsg, AKPID, gstrResourceName, 0.0, CStr(sError), "NetIQ AppManager : ASYNC", 0, 0 
-		End If
+	Dim gobjNtEvents
+	'Event_Filter_File
+	
+	              
+      NQTrace "StartAsyncMonitorFile: Enter " 
+      StartAsyncMonitorFile = True
 
 
       ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode (MaintenanceModeInfo.ini is file which
       '   is created by agent with MaintEndTime after maintenanace mode is over (ENG188707)
       gstrMaintenanceIniFile = GetNQInstallPath() & "\Temp" & "\MaintenanceModeInfo.ini"   
 
-      NQTrace "StartAsyncMonitor: Calling GetEvent() in Async managed object"
-      hEvent = gobjNtEvents.GetEvent()
-      NQTrace "StartAsyncMonitor: GetEvent() has returned from Async managed object with wait event"
 
-      While True
-              ' ENG204036/229120 - Async_EventLog KS does not respect maintenance mode
-              ' WaitForObjectEx function is a callback function which is defined in qAxscpeng script engine wrapper
-              ' which comes out when maintenance mode is revoked and return 2.
-              NQTrace "StartAsyncMonitor: Calling agent callback WaitForObjectEx()"
-              lngRetCode = NQEXT.WaitForObjectEx(hEvent, 0)
+      ' Load the NTEvents interface from the Async MO
+      'On Error Resume Next
+      eventMsgShort = "StartAsyncMonitorFile:  Loading legacy async MO  " & configString
+					 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf  & "--------" & vbCrlf & settingList, "", 0, 0
+				
+      Dim allConfig, thisConfig
 
-              NQTrace "StartAsyncMonitor: Agent callback returned lngRetCode [error if not 1 or 2] = " & CStr(lngRetCode)
-              If lngRetCode <> 1 Then
-                      If lngRetCode = 0 Then
-                              ' Timeout on wait event in agent
-                              NQTrace "StartAsyncMonitor: Exiting and restarting iteration after receiving 0 (WAIT_TIMEOUT) return code from agent"
-                              Exit Function
-                      ElseIf lngRetCode = -1 Then
-                              ' Job stop detected - return False so another loop does not begin
-                              NQTrace "StartAsyncMonitor: Exiting iteration after receiving -1 return code [job stopping]"
-                              StartAsyncMonitor = False
-                              Exit Function
-                      ElseIf lngRetCode <> 2 Then   
-                              NQTrace "StartAsyncMonitor: Exiting iteration after receiving WaitForObject error: " & CStr(lngRetCode)
-                              Exit Function
-                      End If
-              End If
+		allConfig = Split(settingList, vbCrlf)
 
-
-              ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
-              ' If return is 2 means just now it cameback from maintenance mode
-              If lngRetCode = 2 Then
-                      WasMaintMode = 1
-              Else
-                      lCount = gobjNtEvents.Count
-                      NQTrace "StartAsyncMonitor: Iterating through " & CStr(lCount) & " events returned."
-
-                      ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
-                      ' if earlier it was in maintenance mode then take the event log data which is 
-                      ' getting generated after maintenance mode and process it
-                      If DO_MMDATA = "n" And WasMaintMode = 1 Then
-                              startCount = lCount
-                      Else
-                              startCount = 1          
-                      End If
-
-                      If startCount > 0 Then
-                              Dim j
-                              For j = startCount To lCount
-                                      Set objNtEvent = gobjNtEvents.Item(j)
-                                      'ENG204036 - Async_EventLog KS doesn't respect maintenance mode
-                                      'Fetch MaintEndTime time from MaintenanceModeInfo.ini file which is getting created 
-                                      'inside AppManager Temp folder, when maintenance mode is revoked
-                                      MaintenanceOverTime = nqGetPrivateProfileString("MaintenanceTime", "MaintEndTime", gstrMaintenanceIniFile, "None")
-                                      'If it is None then assume there was no maintenance mode in past
-                                      If ( MaintenanceOverTime <> "None" ) Then
-                                          ' ENG234468- AM Agent allows Events for System Down while in Maintenance Mode, post reboot
-                                          ' Commented below line because milli second difference can be done using KS code 
-                                          ' itself no need to call NQEXT.nqDiffDateFromString extension function and putting load on CPU by extra process.
-
-                                          ' ENG316749: Events are not getting found and retrieved due to difference in date formats between locales for US and UK
-                                          MaintenanceOverTimeSplit  = Split(MaintenanceOverTime, ":")
-                                          CreationTimeStringSplit  = Split(objNtEvent.CreationTimeString, ":") 
-
-                                          MaintenanceDate = dateserial(MaintenanceOverTimeSplit(0), MaintenanceOverTimeSplit(1), MaintenanceOverTimeSplit(2))
-                                          MaintenanceTime = timeserial(MaintenanceOverTimeSplit(3), MaintenanceOverTimeSplit(4), MaintenanceOverTimeSplit(5))
-                                          FormattedMaintenanceOverTime = MaintenanceDate + MaintenanceTime 
-                   
-                                          EventDate = dateserial(CreationTimeStringSplit(0), CreationTimeStringSplit(1), CreationTimeStringSplit(2))
-                                          EventTime= timeserial(CreationTimeStringSplit(3), CreationTimeStringSplit(4), CreationTimeStringSplit(5))
-                                          FormattedEventCreationTime = EventDate + EventTime
-
-                                          SecDiff = DateDiff("s", FormattedMaintenanceOverTime, FormattedEventCreationTime)
-
-                                          ' Get the millisecond difference and add to tempval
-                                          SecDiff = SecDiff +  ( (CInt( CreationTimeStringSplit(6) ) / 1000) - (CInt( MaintenanceOverTimeSplit(6) ) / 1000) )
-                                          
-                                      Else
-                                          SecDiff = 1
-                                      End If
-                                      
-                                      ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode
-                                      ' If SecDiff is greater or equal than zero means event log has been created after maintenanace mode time
-                                      ' Then Display those event log information otherwise ignore it                           
-                                      If (SecDiff >= 0) Then
-                                              If gbLegacyAsyncVer = False Then
-                                                      ' Use Keywords field in detail
-                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
-                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
-                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
-                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
-                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
-                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
-                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
-                                                          PadString("Keywords: ", 15)  & objNtEvent.Keywords & vbCrLf & _
-                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
-                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
-                                               Else
-                                                      ' Old Async MO - do not use Keywords field
-                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
-                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
-                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
-                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
-                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
-                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
-                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
-                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
-                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
-                                               End If
-
-                                          EvtMatchSource = objNtEvent.SourceName & objNtEvent.EventCode
-                                          legend = "Source Name: " & objNtEvent.SourceName & " - " & objNtEvent.EventCode
-                                          If DO_DATA = "y"  Then
-                                              NQEXT.DynaCollectData EvtMatchSource, legend, "", NT_MachineFolder, 1, strDetailMsg, 0
-                                          End If
-                                          strEventMsg = objNtEvent.SourceName & " - " & objNtEvent.EventCode
-                                          If DO_EVENT = "y"  Then
-                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), strEventMsg, AKPID, _
-                                                  gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
-                                          End If
-                                      End If
-
-                                      Set objNtEvent = Nothing
-                              Next
-                      End If
-
-                      WasMaintMode = 0
-              End If
-
-              NQTrace "StartAsyncMonitor: Calling ResetEvent() to reset the wait event"
-              gobjNtEvents.ResetEvent sError
-              NQTrace "StartAsyncMonitor: ResetEvent() returned sError = " & sError
-      Wend
-
+	'While True
+		 For Each thisConfig In allConfig
+		      '   	 eventMsgShort = "StartAsyncMonitorFile: " & thisConfig
+		      '   	 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & settingList, "", 0, 0
+		       NQTrace "StartAsyncMonitorFile: Loading legacy async MO qasynca4.dll"
+           
+		      Set gobjNtEvents = CreateObject("NetIQAgent.NtEvents")
+		      If (Err.Number <> 0) Then
+		              NQExt.AbortScript "", "ERROR - Unable to load the Asynchronous managed object (qAsynca4.dll) installed by AppManager for Microsoft Windows."
+		              Exit Function
+		      End If
+		      On Error GoTo 0	 
+			  If len(trim(thisConfig)) > 0 Then
+				  
+				  If GetgobjNtEvents(gobjNtEvents, thisConfig) Then
+				   
+					     
+					eventMsgShort = "StartAsyncMonitorFile: Calling GetEvent() " & configString
+					 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf  & "--------" & vbCrlf & settingList, "", 0, 0
+				
+				      NQTrace "StartAsyncMonitorFile: Calling GetEvent() in Async managed object"
+				      hEvent = gobjNtEvents.GetEvent()
+				      NQTrace "StartAsyncMonitorFile: GetEvent() has returned from Async managed object with wait event"
+				  	If (Err.Number <> 0) Then
+				  	
+				        NQTrace "StartAsyncMonitorFile: ErrNo="& Err.Number & vbCrlf & Err.Description
+						eventMsgShort = "StartAsyncMonitorFile: Err " & configString
+				        NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & "No="& Err.Number & vbCrlf & Err.Description & "--------" & vbCrlf & settingList, "", 0, 0
+				
+				  	End If
+				  
+				             'call 
+				            StartAsyncMonitorFile = Async_EventLog(gobjNtEvents, thisConfig )
+				             
+				  Else
+				
+				     eventMsgShort = "StartAsyncMonitorFile: GetgobjNtEvents Return false " & thisConfig
+					 NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf  & "--------" & vbCrlf & settingList, "", 0, 0
+				        
+				  End If
+			  End If
+		      
+		 Next
+	   
+		
+ 
       Set gobjNtEvents = Nothing
-      NQTrace "StartAsyncMonitor: Exit"
+      
+	'Wend
+	
+	eventMsgShort = "StartAsyncMonitorFile: Exit"
+	NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort & vbCrlf & "--------" & vbCrlf & settingList, "", 0, 0
 
+	NQTrace "StartAsyncMonitorFile: Exit"
 End Function
+
+
+
+
+
+
+
+'###############################################
+'# NAME: SettingFromFile
+'#
+'# DESCRIPTION:
+'#
+'# RETURN VALUE:
+'###############################################
+Sub SettingFromFile()
+  NQExt.QTrace "SettingFromFile"
+  'wscript.echo "SettingFromFile"
+    'On Error Resume Next
+    
+    	If (Len(Event_Filter_File) = 0 ) Then Exit Sub
+    	
+      Dim oFS, oText, sLine, bContinue,RET_ERROR,gRetVal,gErrorMsg,eventMsgShort,gstrResourceName
+      bContinue = True
+      Set oFS = CreateObject("Scripting.FileSystemObject")
+      If (Err.Number <> 0) Then
+          bContinue = False
+          gRetVal = RET_ERROR
+          gErrorMsg = "Error: CreateObject Scripting.FileSystemObject. ErrNo="& Err.Number & vbCrLf & Err.Description
+          NQExt.QTrace "SettingFromFile: oFS " & gErrorMsg
+       	  eventMsgShort = "SettingFromFile: Error in oFS"
+          NQExt.CreateEvent PRM_SEVERR, eventMsgShort, AKPID, gstrResourceName, 0.0, gErrorMsg, "", 0, 0
+                  
+                      
+          'wscript.echo "SettingFromFile : " & gErrorMsg
+      End If
+      If (bContinue = True) Then
+          bContinue = oFS.FileExists(Event_Filter_File)
+          If (Err.Number <> 0 Or bContinue = False) Then
+              bContinue = False
+              gRetVal = RET_ERROR
+              gErrorMsg = "The file that you specified ( " & Event_Filter_File & " ) does not exist or does not have proper access permissions."
+              NQExt.QTrace "SettingFromFile: FileExists:" & gErrorMsg
+	              'wscript.echo "SettingFromFile : " & gErrorMsg
+	       	  eventMsgShort = "SettingFromFile: Error in FileExists"
+	          NQExt.CreateEvent PRM_SEVERR, eventMsgShort, AKPID, gstrResourceName, 0.0, gErrorMsg, "", 0, 0
+          End If
+          'wscript.echo "SettingFromFile : FileExists "
+      End If
+      If (bContinue = True) Then
+        'wscript.echo "SettingFromFile : OpenTextFile"
+          Set oText = oFS.OpenTextFile(Event_Filter_File, ForReading)
+          If ((Err.Number <> 0) Or (oText Is Nothing)) Then
+              bContinue = False
+              gRetVal = RET_ERROR
+              gErrorMsg = "Error: Could not open file (" & Event_Filter_File & "). ErrNo=" & Err.Number & vbCrLf & Err.Description
+              NQExt.QTrace "SettingFromFile : OpenTextFile: " & gErrorMsg
+              'wscript.echo "SettingFromFile : OpenTextFile" & gErrorMsg
+       	  eventMsgShort = "SettingFromFile: Error in OpenTextFile"
+          NQExt.CreateEvent PRM_SEVERR, eventMsgShort, AKPID, gstrResourceName, 0.0, gErrorMsg, "", 0, 0
+          End If
+      End If
+
+      If (bContinue = True) Then
+          While oText.AtEndOfStream = False
+              sLine = oText.ReadLine
+              If sLine <> "" Then
+                AddSettingToList sLine
+                'wscript.echo "SettingFromFile : settingList" & settingList
+              End If
+          Wend
+          oText.Close
+          Set oText = Nothing
+      End If
+      Set oFS = Nothing
+      Err.Clear
+      'wscript.echo "SettingFromFile : end " & settingList
+End Sub 'SettingFromFile
+
+'###############################################
+'# NAME: AddSettingToList
+'#
+'# DESCRIPTION:
+'#
+'# RETURN VALUE:
+'###############################################
+Sub AddSettingToList(currentSetting)
+    'On Error Resume Next
+    'wscript.echo "AddSettingToList: Start"
+      
+    currentSetting = trim(currentSetting)
+    'eventMsgShort = "AddSettingToList: add- " & currentSetting
+    'NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort, "", 0, 0
+	 
+	 
+    'wscript.echo "AddSettingToList: " & currentSetting
+    If Instr( 1, currentSetting, "#") = 1 or len(currentSetting) = 0 then
+      'wscript.echo "AddSettingToList: ignore => " & currentSetting
+      Exit sub
+    End If
+    'wscript.echo "AddSettingToList: Match line"
+    settingList = settingList & currentSetting & vbCrLf
+    NQExt.QTrace "AddSettingToList: current settingList " & settingList
+    'wscript.echo "AddSettingToList: settingList " & settingList
+    
+    'eventMsgShort = "AddSettingToList: " & currentSetting
+    'NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort, "", 0, 0
+	              
+	              
+  Err.Clear
+End Sub 'AddSettingToList
 
 
 Sub Main()
@@ -1183,9 +1325,15 @@ Sub Main()
 
       glngJobID = NQExt.GetJobID()
 
+     
       NQTrace "Main: Enter for job ID = " & CStr(glngJobID)
       gstrResourceName = "NT_MachineFolder = " & NT_MachineFolder
-
+	
+	eventMsgShort =   "Main: Start"
+	NQExt.CreateEvent 40, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort, "", 0, 0
+          
+          
+          
       gstrAsyncMOVersion = ""
       NQExt.MCVersion "qasynca4.dll", gstrAsyncMOVersion
       NQTrace "Main: qAsynca4.dll version is " & gstrAsyncMOVersion
@@ -1195,29 +1343,312 @@ Sub Main()
       Else
               gbLegacyAsyncVer = False
       End If
-
+      
+    'Add Form Setting
+    AddFormSetting
+	'GetAllSetting
+	SettingFromFile
+	
+	 eventMsgShort =   "Main: Start Exit Sub"
+	NQExt.CreateEvent PRM_SEVERR, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort, "", 0, 0
+                  
+   
+      Exit Sub            
+	
 
       ' Start Async monitoring - if a wait event handle becomes invalid due to the Async MO thread encountering an error,'
       ' we will restart the iteration by instantiating everything again
       bRestartIteration = True
-      While bRestartIteration = True
+      Do While bRestartIteration = True
               NQTrace "Main: Calling StartAsyncMonitor()"
-              Set gobjNtEvents = Nothing
-
-              bRestartIteration = StartAsyncMonitor()
+              
+              bRestartIteration = StartAsyncMonitorFile()
               If bRestartIteration = True Then
-                    NQTrace "Main: StartAsyncMonitor() returned TRUE - async monitoring will be restarted"
-              Else
-                    NQTrace "Main: StartAsyncMonitor() returned TRUE - the job will exit"
+                    NQTrace "Main: StartAsyncMonitor() returned " & bRestartIteration & "  - async monitoring will be restarted"
+              Else 
+                    NQTrace "Main: StartAsyncMonitor() returned " & bRestartIteration & " - the job will Exit"
+		       	  eventMsgShort =   "Main: StartAsyncMonitor() returned " & bRestartIteration & "  - the job will exit"
+		          NQExt.CreateEvent PRM_SEVERR, eventMsgShort, AKPID, gstrResourceName, 0.0, eventMsgShort, "", 0, 0
+                   Exit Do
               End If
+	 Loop              
 
-      Wend
 
-      Set gobjNtEvents = Nothing
+      'Set gobjNtEvents = Nothing
 
       NQTrace "Main: Exit"
 
 End Sub
+
+
+
+
+
+
+Function StartAsyncMonitorSample()
+	'Event_Filter_File
+	
+	
+      ' Defined for legacy Async MO functionality
+      Dim sError
+      Dim lError
+      Dim lCount
+      Dim hEvent
+
+      ' Defined for function scope regardless of MO used
+      Dim objNtEvent
+      Dim EvtMatchSource
+      Dim legend
+      Dim strTypesToMonitor
+      Dim WasMaintMode 
+      Dim startCount
+      Dim MaintenanceOverTime
+      Dim MaintenanceOverTimeSplit
+      Dim CreationTimeStringSplit
+      Dim SecDiff
+      Dim MaintenanceDate
+      Dim MaintenanceTime
+      Dim FormattedMaintenanceOverTime
+      Dim EventDate
+      Dim EventTime
+      Dim FormattedEventCreationTime
+      Dim strEventMsg
+      Dim strDetailMsg
+      Dim strErrorMessage
+      Dim lngRetCode
+	  
+	Dim gobjNtEvents
+
+		
+      NQTrace "StartAsyncMonitor: Enter"
+      StartAsyncMonitor = True
+      lngRetCode = 0
+
+		If (len(Logs) = 0 ) Then Exit Function
+
+      ' Load the NTEvents interface from the Async MO
+      'On Error Resume Next
+      NQTrace "StartAsyncMonitor: Loading legacy async MO qasynca4.dll"
+      Set gobjNtEvents = CreateObject("NetIQAgent.NtEvents")
+      If (Err.Number <> 0) Then
+              NQExt.AbortScript "", "ERROR - Unable to load the Asynchronous managed object (qAsynca4.dll) installed by AppManager for Microsoft Windows."
+              Exit Function
+      End If
+      On Error GoTo 0
+
+
+      ' Set the filters to be used based on the job configuration
+      strTypesToMonitor = ""
+      If TypeCritical <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "CRITICAL,"
+      End If
+      If TypeError <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "ERROR,"
+      End If
+      If TypeInformation <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "INFORMATION,"
+      End If
+      If TypeWarning <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "WARNING,"
+      End If
+      If TypeSuccessAudit <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "AUDIT_SUCCESS,"
+      End If
+      If TypeFailureAudit <> "n" Then
+              strTypesToMonitor = strTypesToMonitor & "AUDIT_FAILURE,"
+      End If
+
+      NQTrace "StartAsyncMonitor: Setting filters for events in legacy async MO"
+      If strTypesToMonitor <> "" Then
+              lError = gobjNtEvents.SetFilter("TYPES", strTypesToMonitor, sError)
+      End If
+
+      If Events <> "" Then
+              lError = gobjNtEvents.SetFilter("EVENTIDS", Events, sError)
+      End If
+      If Category <> "" Then
+              lError = gobjNtEvents.SetFilter("CATEGORIES", Category, sError)
+      End If
+      If Computer <> "" Then
+              lError = gobjNtEvents.SetFilter("COMPUTERS", Computer, sError)
+      End If
+      If Sources <> "" Then
+              lError = gobjNtEvents.SetFilter("SOURCES", Sources, sError)
+      End If
+      If User <> "" Then
+              lError = gobjNtEvents.SetFilter("USERS", User, sError)
+      End If
+
+      If Description <> "" Then
+              lError = gobjNtEvents.SetFilter("MESSAGE", Description, sError)
+      End If
+
+      If CaseSensitive = "n" Then
+              lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "FALSE", sError)
+      Else
+              lError = gobjNtEvents.SetFilter("CASE SENSITIVE", "TRUE", sError)
+      End If
+
+      ' New filter type in WinOS 8.1
+      If gbLegacyAsyncVer = False Then
+              If Keywords <> "" Then
+                      lError = gobjNtEvents.SetFilter("KEYWORDS", Keywords, sError)
+              End If
+      End If
+
+      ' Always call SetFilter for the LOGS parameter - if empty, it will
+      ' allow monitoring all logs, but the logs monitored will only be those
+      ' that can be queried via the registry as the number of custom event logs is immense, 
+      ' causing performance issues
+      lError = gobjNtEvents.SetFilter("LOGS", Logs, sError)
+      strEventMsg = "Error occurred setting one or more event filters."
+		If (CStr(sError) <> "") Then
+              NQExt.CreateEvent PRM_SEVERR, strEventMsg, AKPID, gstrResourceName, 0.0, CStr(sError), "NetIQ AppManager : ASYNC", 0, 0 
+		End If
+
+
+      ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode (MaintenanceModeInfo.ini is file which
+      '   is created by agent with MaintEndTime after maintenanace mode is over (ENG188707)
+      gstrMaintenanceIniFile = GetNQInstallPath() & "\Temp" & "\MaintenanceModeInfo.ini"   
+
+      NQTrace "StartAsyncMonitor: Calling GetEvent() in Async managed object"
+      hEvent = gobjNtEvents.GetEvent()
+      NQTrace "StartAsyncMonitor: GetEvent() has returned from Async managed object with wait event"
+
+      While True
+              ' ENG204036/229120 - Async_EventLog KS does not respect maintenance mode
+              ' WaitForObjectEx function is a callback function which is defined in qAxscpeng script engine wrapper
+              ' which comes out when maintenance mode is revoked and return 2.
+              NQTrace "StartAsyncMonitor: Calling agent callback WaitForObjectEx()"
+              lngRetCode = NQEXT.WaitForObjectEx(hEvent, 0)
+
+              NQTrace "StartAsyncMonitor: Agent callback returned lngRetCode [error if not 1 or 2] = " & CStr(lngRetCode)
+              If lngRetCode <> 1 Then
+                      If lngRetCode = 0 Then
+                              ' Timeout on wait event in agent
+                              NQTrace "StartAsyncMonitor: Exiting and restarting iteration after receiving 0 (WAIT_TIMEOUT) return code from agent"
+                              Exit Function
+                      ElseIf lngRetCode = -1 Then
+                              ' Job stop detected - return False so another loop does not begin
+                              NQTrace "StartAsyncMonitor: Exiting iteration after receiving -1 return code [job stopping]"
+                              StartAsyncMonitor = False
+                              Exit Function
+                      ElseIf lngRetCode <> 2 Then   
+                              NQTrace "StartAsyncMonitor: Exiting iteration after receiving WaitForObject error: " & CStr(lngRetCode)
+                              Exit Function
+                      End If
+              End If
+
+
+              ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
+              ' If return is 2 means just now it cameback from maintenance mode
+              If lngRetCode = 2 Then
+                      WasMaintMode = 1
+              Else
+                      lCount = gobjNtEvents.Count
+                      NQTrace "StartAsyncMonitor: Iterating through " & CStr(lCount) & " events returned."
+
+                      ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
+                      ' if earlier it was in maintenance mode then take the event log data which is 
+                      ' getting generated after maintenance mode and process it
+                      If DO_MMDATA = "n" And WasMaintMode = 1 Then
+                              startCount = lCount
+                      Else
+                              startCount = 1          
+                      End If
+
+                      If startCount > 0 Then
+                              Dim j
+                              For j = startCount To lCount
+                                      Set objNtEvent = gobjNtEvents.Item(j)
+                                      'ENG204036 - Async_EventLog KS doesn't respect maintenance mode
+                                      'Fetch MaintEndTime time from MaintenanceModeInfo.ini file which is getting created 
+                                      'inside AppManager Temp folder, when maintenance mode is revoked
+                                      MaintenanceOverTime = nqGetPrivateProfileString("MaintenanceTime", "MaintEndTime", gstrMaintenanceIniFile, "None")
+                                      'If it is None then assume there was no maintenance mode in past
+                                      If ( MaintenanceOverTime <> "None" ) Then
+                                          ' ENG234468- AM Agent allows Events for System Down while in Maintenance Mode, post reboot
+                                          ' Commented below line because milli second difference can be done using KS code 
+                                          ' itself no need to call NQEXT.nqDiffDateFromString extension function and putting load on CPU by extra process.
+
+                                          ' ENG316749: Events are not getting found and retrieved due to difference in date formats between locales for US and UK
+                                          MaintenanceOverTimeSplit  = Split(MaintenanceOverTime, ":")
+                                          CreationTimeStringSplit  = Split(objNtEvent.CreationTimeString, ":") 
+
+                                          MaintenanceDate = dateserial(MaintenanceOverTimeSplit(0), MaintenanceOverTimeSplit(1), MaintenanceOverTimeSplit(2))
+                                          MaintenanceTime = timeserial(MaintenanceOverTimeSplit(3), MaintenanceOverTimeSplit(4), MaintenanceOverTimeSplit(5))
+                                          FormattedMaintenanceOverTime = MaintenanceDate + MaintenanceTime 
+                   
+                                          EventDate = dateserial(CreationTimeStringSplit(0), CreationTimeStringSplit(1), CreationTimeStringSplit(2))
+                                          EventTime= timeserial(CreationTimeStringSplit(3), CreationTimeStringSplit(4), CreationTimeStringSplit(5))
+                                          FormattedEventCreationTime = EventDate + EventTime
+
+                                          SecDiff = DateDiff("s", FormattedMaintenanceOverTime, FormattedEventCreationTime)
+
+                                          ' Get the millisecond difference and add to tempval
+                                          SecDiff = SecDiff +  ( (CInt( CreationTimeStringSplit(6) ) / 1000) - (CInt( MaintenanceOverTimeSplit(6) ) / 1000) )
+                                          
+                                      Else
+                                          SecDiff = 1
+                                      End If
+                                      
+                                      ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode
+                                      ' If SecDiff is greater or equal than zero means event log has been created after maintenanace mode time
+                                      ' Then Display those event log information otherwise ignore it                           
+                                      If (SecDiff >= 0) Then
+                                              If gbLegacyAsyncVer = False Then
+                                                      ' Use Keywords field in detail
+                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
+                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
+                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
+                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
+                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
+                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
+                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
+                                                          PadString("Keywords: ", 15)  & objNtEvent.Keywords & vbCrLf & _
+                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
+                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
+                                               Else
+                                                      ' Old Async MO - do not use Keywords field
+                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
+                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
+                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
+                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
+                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
+                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
+                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
+                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
+                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
+                                               End If
+
+                                          EvtMatchSource = objNtEvent.SourceName & objNtEvent.EventCode
+                                          legend = "Source Name: " & objNtEvent.SourceName & " - " & objNtEvent.EventCode
+                                          If DO_DATA = "y"  Then
+                                              NQEXT.DynaCollectData EvtMatchSource, legend, "", NT_MachineFolder, 1, strDetailMsg, 0
+                                          End If
+                                          strEventMsg = objNtEvent.SourceName & " - " & objNtEvent.EventCode
+                                          If DO_EVENT = "y"  Then
+                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), strEventMsg, AKPID, _
+                                                  gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
+                                          End If
+                                      End If
+
+                                      Set objNtEvent = Nothing
+                              Next
+                      End If
+
+                      WasMaintMode = 0
+              End If
+
+              NQTrace "StartAsyncMonitor: Calling ResetEvent() to reset the wait event"
+              gobjNtEvents.ResetEvent sError
+              NQTrace "StartAsyncMonitor: ResetEvent() returned sError = " & sError
+      Wend
+
+      Set gobjNtEvents = Nothing
+      NQTrace "StartAsyncMonitor: Exit"
+
+End Function
 ]]>
 </Script>
 </ScriptDef>

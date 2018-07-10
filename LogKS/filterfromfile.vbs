@@ -16,7 +16,7 @@ Const ForAppending = 8
 Const Delim = "|"
 Dim settingList
 Dim Event_Filter_File
-Event_Filter_File = "EventFilter.txt"
+Event_Filter_File = "\c:\EventFilter.txt"
 
 'GetAllSetting
 SettingFromFile
@@ -45,7 +45,7 @@ Sub StartAsyncMonitorFile(configString)
   Dim configArray
   Dim numConfig
   Dim thisLogs,thisType, thisEvents,thisCategory,thisComputer,thisSources,thisUser,thisDescription,thisKeywords,thisCaseSensitive
-  ''  On Error Resume Next
+    On Error Resume Next
     if(Len(configString) = 0 ) Then Exit sub
     wscript.echo "StartAsyncMonitorFile: " & configString
     configArray = Split(configString, "|")
@@ -175,15 +175,15 @@ Sub SettingFromFile()
   'NQExt.QTrace "SettingFromFile"
   'wscript.echo "SettingFromFile"
     On Error Resume Next
-      Dim oFS, oText, sLine
+      Dim oFS, oText, sLine, bContinue,RET_ERROR,gRetVal,gErrorMsg
       bContinue = True
       Set oFS = CreateObject("Scripting.FileSystemObject")
       If (Err.Number <> 0) Then
           bContinue = False
           gRetVal = RET_ERROR
           gErrorMsg = "Error: CreateObject Scripting.FileSystemObject. ErrNo="& Err.Number & vbCrLf & Err.Description
-          NQExt.QTrace "SettingFromFile: oFS " & gErrorMsg
-          'wscript.echo "SettingFromFile : " & gErrorMsg
+          'NQExt.QTrace "SettingFromFile: oFS " & gErrorMsg
+          wscript.echo "SettingFromFile : " & gErrorMsg
       End If
       If (bContinue = True) Then
           bContinue = oFS.FileExists(Event_Filter_File)
@@ -191,29 +191,34 @@ Sub SettingFromFile()
               bContinue = False
               gRetVal = RET_ERROR
               gErrorMsg = "The file that you specified ( " & Event_Filter_File & " ) does not exist or does not have proper access permissions."
-              NQExt.QTrace "SettingFromFile: FileExists:" & gErrorMsg
-              'wscript.echo "SettingFromFile : " & gErrorMsg
+              'NQExt.QTrace "SettingFromFile: FileExists:" & gErrorMsg
+              wscript.echo "SettingFromFile : " & gErrorMsg
           End If
-          'wscript.echo "SettingFromFile : FileExists "
+              
+			  wscript.echo "SettingFromFile : FileExists " & Event_Filter_File & Err.Number  & bContinue
       End If
+	  
       If (bContinue = True) Then
-        wscript.echo "SettingFromFile : OpenTextFile"
+        wscript.echo "SettingFromFile : OpenTextFile" & Event_Filter_File
           Set oText = oFS.OpenTextFile(Event_Filter_File, ForReading)
           If ((Err.Number <> 0) Or (oText Is Nothing)) Then
               bContinue = False
               gRetVal = RET_ERROR
               gErrorMsg = "Error: Could not open file (" & Event_Filter_File & "). ErrNo=" & Err.Number & vbCrLf & Err.Description
-              NQExt.QTrace "SettingFromFile : OpenTextFile: " & gErrorMsg
+              'NQExt.QTrace "SettingFromFile : OpenTextFile: " & gErrorMsg
               'wscript.echo "SettingFromFile : OpenTextFile" & gErrorMsg
           End If
+		  wscript.echo "SettingFromFile : OpenTextFile ok"
       End If
 
       If (bContinue = True) Then
+		  wscript.echo "SettingFromFile : oText.AtEndOfStream " & oText.AtEndOfStream
           While oText.AtEndOfStream = False
+		  wscript.echo "SettingFromFile : oText.ReadLine" & oText.ReadLine
               sLine = oText.ReadLine
               If sLine <> "" Then
                 AddSettingToList sLine
-                'wscript.echo "SettingFromFile : settingList" & settingList
+                wscript.echo "SettingFromFile : settingList" & settingList
               End If
           Wend
           oText.Close
