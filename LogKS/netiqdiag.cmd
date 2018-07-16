@@ -1,0 +1,1 @@
+NetIQDiag.exe -c
