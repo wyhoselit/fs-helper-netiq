@@ -3,7 +3,7 @@
   <Name>Async_NTEventLog</Name>
   <Desc>Monitors the Windows Event Log for entries as they occur.</Desc>
   <Version>
-    <AppManID>8.1.82.0</AppManID>
+    <AppManID>8.1.139.0</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -68,6 +68,19 @@
     <Size>1024</Size>
     <Value>Application</Value>
     <ReqInput>0</ReqInput>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+  </Param>
+  <Param name="IgnoreMaintModeMatches">
+    <Desc>Ignore event log matches occurring during agent maintenance mode?</Desc>
+    <Delim>,</Delim>
+    <Type>String</Type>
+    <Size>1</Size>
+    <Range>yn</Range>
+    <Value>y</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
@@ -276,7 +289,7 @@
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
-    <Value>5</Value>
+    <Value>10</Value>
     <Unit>Severity</Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
@@ -315,7 +328,7 @@
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
-    <Value>5</Value>
+    <Value>10</Value>
     <Unit>Severity</Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
@@ -354,18 +367,6 @@
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
   </Param>
-  <Param name="DO_MMDATA">
-    <Desc>Collect data during maintenance mode?</Desc>
-    <Type>String</Type>
-    <Size>1</Size>
-    <Range>yn</Range>
-    <Value>n</Value>
-    <ReqInput>0</ReqInput>
-    <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
-    <Parent>FDR_DATA</Parent>
-    <Folder>0</Folder>
-    <NoQuote>0</NoQuote>
-  </Param>
   <Param name="AKPID">
     <Desc>Action taken</Desc>
     <Value>AKP_NULL</Value>
@@ -384,16 +385,16 @@
 <![CDATA[
 '### Please do not remove the following comments.
 '### Version string added by setQMLVersion.exe during build process.
-'### Copyright (c) 2016 NetIQ Corporation. All rights reserved.
-'### VERSION: 8.1.82.0
+'### Copyright (c) 2017 NetIQ Corporation. All rights reserved.
+'### VERSION: 8.1.139.0
 
 
 
 ' Script constants
 Const cintTraceLevel = 0         ' Set to 1 for global ks tracing to the mctrace.log
 const cstrMOVerInterfaceChange = "8.1.50.0"
-Const AM_INSTALL_PATH_32 = "HKEY_LOCAL_MACHINE\SOFTWARE\NetIQ\AppManager\4.0\InstallPath"
-Const AM_INSTALL_PATH_64 = "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\NetIQ\AppManager\4.0\InstallPath"
+Const NQ_INSTALL_PATH_32 = "HKEY_LOCAL_MACHINE\SOFTWARE\NetIQ\InstallPath"
+Const NQ_INSTALL_PATH_64 = "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\NetIQ\InstallPath"
 
 
 ' Script global variables
@@ -420,9 +421,13 @@ End Sub
 
 ' ENG204036/ENG229120: Async_EventLog KS doesn't respect maintenance mode from ini file
 Function nqGetPrivateProfileString(Section, Item, Inifile, DefaultValue)
+
       Dim FileLine
       Dim File
       Dim FileSystemObject
+      Dim startPoint
+
+      NQTrace "nqGetPrivateProfileString: Enter"
       
       nqGetPrivateProfileString = ""
       Set FileSystemObject = CreateObject("Scripting.FileSystemObject")
@@ -434,6 +439,7 @@ Function nqGetPrivateProfileString(Section, Item, Inifile, DefaultValue)
               Set File = FileSystemObject.OpenTextFile( Inifile, 1, False)
               Do While File.AtEndOfStream = False
                       FileLine = File.ReadLine
+                      NQTrace "nqGetPrivateProfileString: Line from maintenancemode.ini = " & Chr(34) & FileLine & Chr(34)
                       
                       If FileLine = "[" & Section & "]" Then
                               FileLine = File.ReadLine
@@ -459,8 +465,11 @@ Function nqGetPrivateProfileString(Section, Item, Inifile, DefaultValue)
       End If
       Set FileSystemObject = Nothing
       If nqGetPrivateProfileString = "" Then
+              NQTrace "nqGetPrivateProfileString: Maintenance end time not found in .ini file, so using default"
               nqGetPrivateProfileString = DefaultValue
       End If
+
+      NQTrace "nqGetPrivateProfileString: Exit"
 End Function
 
 
@@ -563,11 +572,11 @@ Function GetNQInstallPath()
       End If
 
       ' Get the NetIQ install location of AppManager on 32-bit Windows
-      amInstPath = objWSH.RegRead(AM_INSTALL_PATH_32)
+      amInstPath = objWSH.RegRead(NQ_INSTALL_PATH_32)
       If Err.number <> 0 Or amInstPath = "" Then
               ' Try location on 64-bit Windows
               NQTrace "GetNQInstallPath: Unable to get InstallPath reg value in 32-bit reg location/trying location for a 64-bit computer - Err.Desc = " & Err.Description
-              amInstPath = objWSH.RegRead(AM_INSTALL_PATH_64)
+              amInstPath = objWSH.RegRead(NQ_INSTALL_PATH_64)
               If Err.number <> 0 Or amInstPath = "" Then
                       NQTrace "GetNQInstallPath: Unable to get NetIQ InstallPath reg value on 64-bit Windows - Err.Desc = " & Err.Description
                       eventMsgShort = "Error - unable to retrieve AppManager installation path"
@@ -603,14 +612,13 @@ Function StartAsyncMonitor()
       Dim legend
       Dim strTypesToMonitor
       Dim WasMaintMode 
-      Dim startCount
-      Dim MaintenanceOverTime
-      Dim MaintenanceOverTimeSplit
+      Dim LastMaintenanceEndTime
+      Dim LastMaintenanceEndTimeFields
       Dim CreationTimeStringSplit
       Dim SecDiff
       Dim MaintenanceDate
       Dim MaintenanceTime
-      Dim FormattedMaintenanceOverTime
+      Dim FormattedLastMaintenanceTime
       Dim EventDate
       Dim EventTime
       Dim FormattedEventCreationTime
@@ -618,10 +626,14 @@ Function StartAsyncMonitor()
       Dim strDetailMsg
       Dim strErrorMessage
       Dim lngRetCode
+      Dim j
+      Dim varEmptyVariant
 
       NQTrace "StartAsyncMonitor: Enter"
       StartAsyncMonitor = True
       lngRetCode = 0
+      WasMaintMode = 0
+      varEmptyVariant = Empty
 
 
       ' Load the NTEvents interface from the Async MO
@@ -720,8 +732,13 @@ Function StartAsyncMonitor()
               NQTrace "StartAsyncMonitor: Calling agent callback WaitForObjectEx()"
               lngRetCode = NQEXT.WaitForObjectEx(hEvent, 0)
 
-              NQTrace "StartAsyncMonitor: Agent callback returned lngRetCode [error if not 1 or 2] = " & CStr(lngRetCode)
-              If lngRetCode <> 1 Then
+              If lngRetCode = 1 Then
+                      NQTrace "StartAsyncMonitor: Agent callback returned exit code 1 - normal timeout occurred on wait event"
+              ElseIf lngRetCode = 2 Then
+                      NQTrace "StartAsyncMonitor: Agent callback returned exit code 2 - agent is coming out of maintenance mode"
+                      WasMaintMode = 1
+              Else
+                      NQTrace "StartAsyncMonitor: Agent callback returned lngRetCode = " & CStr(lngRetCode)
                       If lngRetCode = 0 Then
                               ' Timeout on wait event in agent
                               NQTrace "StartAsyncMonitor: Exiting and restarting iteration after receiving 0 (WAIT_TIMEOUT) return code from agent"
@@ -737,110 +754,119 @@ Function StartAsyncMonitor()
                       End If
               End If
 
+              ' Get count of new events found since last check from KS
+              lCount = gobjNtEvents.Count
+              NQTrace "StartAsyncMonitor: ----- There are " & CStr(lCount) & " new event matches. [WasMaintMode = " & CStr(WasMaintMode) & "] -----"
 
               ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
-              ' If return is 2 means just now it cameback from maintenance mode
-              If lngRetCode = 2 Then
-                      WasMaintMode = 1
-              Else
-                      lCount = gobjNtEvents.Count
-                      NQTrace "StartAsyncMonitor: Iterating through " & CStr(lCount) & " events returned."
+              ' if earlier it was in maintenance mode then take the event log data which is 
+              ' getting generated after maintenance mode and process it
+              ''If ((WasMaintMode = 1) And (IgnoreMaintModeMatches = "y")) Then
+              ''        NQTrace "StartAsyncMonitor: Agent just came out of maintenance, and user not looking at events during that time period, so skipping any new events found"
+              ''        lCount = 0
+              ''End If
 
-                      ' ENG204036/229120 - Async_EventLog KS doesn't respect maintenance mode
-                      ' if earlier it was in maintenance mode then take the event log data which is 
-                      ' getting generated after maintenance mode and process it
-                      If DO_MMDATA = "n" And WasMaintMode = 1 Then
-                              startCount = lCount
+              If (lCount >= 1) Then
+
+                      ' At least one new event match
+                      ' Get end of last maintenance period time so it can be compared to the time of events below
+                      LastMaintenanceEndTime = nqGetPrivateProfileString("MaintenanceTime", "MaintEndTime", gstrMaintenanceIniFile, "None")
+                      LastMaintenanceEndTime = CStr(LastMaintenanceEndTime)
+                      NQTrace "StartAsyncMonitor: LastMaintenanceEndTime = " & CStr(LastMaintenanceEndTime)
+
+                      If (LastMaintenanceEndTime = "None") Then
+                              NQTrace "StartAsyncMonitor: Maintenance mode end time was not detected, so no need to take into consideration"
                       Else
-                              startCount = 1          
+                              LastMaintenanceEndTimeFields  = Split(LastMaintenanceEndTime, ":")
+                              MaintenanceDate = DateSerial(LastMaintenanceEndTimeFields(0), LastMaintenanceEndTimeFields(1), LastMaintenanceEndTimeFields(2))
+                              MaintenanceTime = timeserial(LastMaintenanceEndTimeFields(3), LastMaintenanceEndTimeFields(4), LastMaintenanceEndTimeFields(5))
+                              FormattedLastMaintenanceTime = MaintenanceDate + MaintenanceTime
+                              NQTrace "StartAsyncMonitor: FormattedLastMaintenanceEndTime = " & CStr(FormattedLastMaintenanceTime)
                       End If
 
-                      If startCount > 0 Then
-                              Dim j
-                              For j = startCount To lCount
-                                      Set objNtEvent = gobjNtEvents.Item(j)
-                                      'ENG204036 - Async_EventLog KS doesn't respect maintenance mode
-                                      'Fetch MaintEndTime time from MaintenanceModeInfo.ini file which is getting created 
-                                      'inside AppManager Temp folder, when maintenance mode is revoked
-                                      MaintenanceOverTime = nqGetPrivateProfileString("MaintenanceTime", "MaintEndTime", gstrMaintenanceIniFile, "None")
-                                      'If it is None then assume there was no maintenance mode in past
-                                      If ( MaintenanceOverTime <> "None" ) Then
-                                          ' ENG234468- AM Agent allows Events for System Down while in Maintenance Mode, post reboot
-                                          ' Commented below line because milli second difference can be done using KS code 
-                                          ' itself no need to call NQEXT.nqDiffDateFromString extension function and putting load on CPU by extra process.
+                      For j = 1 To lCount
 
-                                          ' ENG316749: Events are not getting found and retrieved due to difference in date formats between locales for US and UK
-                                          MaintenanceOverTimeSplit  = Split(MaintenanceOverTime, ":")
-                                          CreationTimeStringSplit  = Split(objNtEvent.CreationTimeString, ":") 
+                              NQTrace "StartAsyncMonitor: Processing new matching event at index " & CStr(j)
+                              Set objNtEvent = gobjNtEvents.Item(j)
 
-                                          MaintenanceDate = dateserial(MaintenanceOverTimeSplit(0), MaintenanceOverTimeSplit(1), MaintenanceOverTimeSplit(2))
-                                          MaintenanceTime = timeserial(MaintenanceOverTimeSplit(3), MaintenanceOverTimeSplit(4), MaintenanceOverTimeSplit(5))
-                                          FormattedMaintenanceOverTime = MaintenanceDate + MaintenanceTime 
-                   
-                                          EventDate = dateserial(CreationTimeStringSplit(0), CreationTimeStringSplit(1), CreationTimeStringSplit(2))
-                                          EventTime= timeserial(CreationTimeStringSplit(3), CreationTimeStringSplit(4), CreationTimeStringSplit(5))
-                                          FormattedEventCreationTime = EventDate + EventTime
+                              ' If it is None then assume there was no maintenance mode in past
+                              If ( (LastMaintenanceEndTime <> "None") And (IgnoreMaintModeMatches = "y") ) Then
+                                  NQTrace "StartAsyncMonitor: MaintenanceModeInfo.ini exists and user wishes to discard matching events created during maintenance"
 
-                                          SecDiff = DateDiff("s", FormattedMaintenanceOverTime, FormattedEventCreationTime)
+                                  ' Parse this event's creation time into individual parts and get difference,
+                                  ' in seconds, between event creation time and end of last maintenance time
+                                  CreationTimeStringSplit  = Split(objNtEvent.CreationTimeString, ":") 
+                                  EventDate = dateserial(CreationTimeStringSplit(0), CreationTimeStringSplit(1), CreationTimeStringSplit(2))
+                                  EventTime= timeserial(CreationTimeStringSplit(3), CreationTimeStringSplit(4), CreationTimeStringSplit(5))
+                                  FormattedEventCreationTime = EventDate + EventTime
+                                  SecDiff = DateDiff("s", FormattedLastMaintenanceTime, FormattedEventCreationTime)
 
-                                          ' Get the millisecond difference and add to tempval
-                                          SecDiff = SecDiff +  ( (CInt( CreationTimeStringSplit(6) ) / 1000) - (CInt( MaintenanceOverTimeSplit(6) ) / 1000) )
-                                          
+                                  ' Get the millisecond difference and add to tempval
+                                  SecDiff = SecDiff +  ( (CInt( CreationTimeStringSplit(6) ) / 1000) - (CInt( LastMaintenanceEndTimeFields(6) ) / 1000) )
+                                  
+                              Else
+                                  NQTrace "StartAsyncMonitor: Maintenance mode has not recently ended, or the user wants to include all matching events, regardless of maintenance mode going on"
+                                  SecDiff = 1
+                              End If
+                              
+                              ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode
+                              ' If SecDiff is greater or equal than zero means event log has been created after maintenanace mode time
+                              ' Then Display those event log information otherwise ignore it                           
+                              If (SecDiff >= 0) Then
+                                      NQTrace "StartAsyncMonitor: This matching event [event id: " & CStr(objNtEvent.EventCode) & "] will have events/data created - occurred after maintenance if that was taken into account"
+                                      If gbLegacyAsyncVer = False Then
+                                              ' Use Keywords field in detail
+                                              strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
+                                                  PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
+                                                  PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
+                                                  PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
+                                                  PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
+                                                  PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
+                                                  PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
+                                                  PadString("Keywords: ", 15)  & objNtEvent.Keywords & vbCrLf & _
+                                                  PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
+                                                  "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
                                       Else
-                                          SecDiff = 1
+                                              ' Old Async MO - do not use Keywords field
+                                              strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
+                                                  PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
+                                                  PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
+                                                  PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
+                                                  PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
+                                                  PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
+                                                  PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
+                                                  PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
+                                                  "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
                                       End If
-                                      
-                                      ' ENG204036 - Async_EventLog KS doesn't respect maintenance mode
-                                      ' If SecDiff is greater or equal than zero means event log has been created after maintenanace mode time
-                                      ' Then Display those event log information otherwise ignore it                           
-                                      If (SecDiff >= 0) Then
-                                              If gbLegacyAsyncVer = False Then
-                                                      ' Use Keywords field in detail
-                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
-                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
-                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
-                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
-                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
-                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
-                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
-                                                          PadString("Keywords: ", 15)  & objNtEvent.Keywords & vbCrLf & _
-                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
-                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
-                                               Else
-                                                      ' Old Async MO - do not use Keywords field
-                                                      strDetailMsg = PadString("Log: ", 15)  & objNtEvent.Logfile & vbCrLf & _
-                                                          PadString("Category: ", 15)  & objNtEvent.Category & vbCrLf & _
-                                                          PadString("Computer: ", 15)  & objNtEvent.ComputerName & vbCrLf & _
-                                                          PadString("User: ", 15)  & objNtEvent.UserName & vbCrLf & _
-                                                          PadString("Event: ", 15)  & objNtEvent.EventCode & vbCrLf & _
-                                                          PadString("Type: ", 15)  & objNtEvent.Type & vbCrLf & _
-                                                          PadString("Source: ",15)  & objNtEvent.SourceName & vbCrLf & _
-                                                          PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
-                                                          "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
-                                               End If
 
-                                          EvtMatchSource = objNtEvent.SourceName & objNtEvent.EventCode
-                                          legend = "Source Name: " & objNtEvent.SourceName & " - " & objNtEvent.EventCode
-                                          If DO_DATA = "y"  Then
+                                      EvtMatchSource = objNtEvent.SourceName & objNtEvent.EventCode
+                                      legend = "Source Name: " & objNtEvent.SourceName & " - " & objNtEvent.EventCode
+                                      If DO_DATA = "y"  Then
                                               NQEXT.DynaCollectData EvtMatchSource, legend, "", NT_MachineFolder, 1, strDetailMsg, 0
-                                          End If
-                                          strEventMsg = objNtEvent.SourceName & " - " & objNtEvent.EventCode
-                                          If DO_EVENT = "y"  Then
-                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), strEventMsg, AKPID, _
-                                                  gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
-                                          End If
                                       End If
 
-                                      Set objNtEvent = Nothing
-                              Next
-                      End If
+                                      strEventMsg = objNtEvent.SourceName & " - " & objNtEvent.EventCode
+                                      If DO_EVENT = "y"  Then
+                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), strEventMsg, AKPID, _
+                                                      gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
+                                      End If
 
-                      WasMaintMode = 0
+                              Else
+                                      NQTrace "StartAsyncMonitor: Skipping this event [event id: " & CStr(objNtEvent.EventCode) & "] from raising an event or datastream for it"
+                              End If
+
+                              Set objNtEvent = Nothing
+                      Next
+              Else
+                      NQTrace "StartAsyncMonitor: No new events to review"
               End If
 
-              NQTrace "StartAsyncMonitor: Calling ResetEvent() to reset the wait event"
-              gobjNtEvents.ResetEvent sError
-              NQTrace "StartAsyncMonitor: ResetEvent() returned sError = " & sError
+              WasMaintMode = 0
+
+              sError = varEmptyVariant
+              NQTrace "StartAsyncMonitor: Calling ResetEvent() to reset the wait event and clear event cache in MO"
+              lError = gobjNtEvents.ResetEvent(sError)
+              NQTrace "StartAsyncMonitor: ResetEvent() returned sError = " & CStr(sError)
       Wend
 
       Set gobjNtEvents = Nothing
