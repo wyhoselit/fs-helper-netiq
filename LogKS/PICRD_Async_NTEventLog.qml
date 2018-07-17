@@ -10,7 +10,7 @@
   <Name>Async_NTEventLog</Name>
   <Desc>Monitors the Windows Event Log for entries as they occur. Setting File Format: Logs|Types|Events|Category|Computer|Sources|User|Description|Keywords|CaseSensitive(y/n)</Desc>
   <Version>
-    <AppManID>9.18.716.105</AppManID>
+    <AppManID>9.18.717.110</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -69,48 +69,33 @@
   </Param>
   <Param name="Event_Filter_File">
     <Desc>Full path to file with Filter Setting(C:\EventFilter.txt) format: Logs|Types|Events|Category|Computer|Sources|User|Description|Keywords|CaseSensitive(y/n)</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>9000</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_FILE_SELECT()</I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="RPM_Delim">
     <Desc>Filter Seperate With</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
-    <Range></Range>
-    <Unit></Unit>
     <Value>|</Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Logs">
     <Desc>Event logs to filter (comma-separated) ex: Application,Security</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>1024</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="IgnoreMaintModeMatches">
     <Desc>Ignore event log matches occurring during agent maintenance mode?</Desc>
@@ -118,276 +103,211 @@
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_EVENTFILTERS">
     <Desc>Filters</Desc>
-    <Delim></Delim>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>2</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="CaseSensitive">
     <Desc>Use case-sensitivity for specified filter strings?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>n</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_EVENTTYPES">
     <Desc>Event Types</Desc>
-    <Delim></Delim>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>1</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="TypeCritical">
     <Desc>Filter critical events?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTTYPES</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="TypeError">
     <Desc>Filter error events?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTTYPES</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="TypeWarning">
     <Desc>Filter warning events?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTTYPES</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="TypeInformation">
     <Desc>Filter information events?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTTYPES</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="TypeSuccessAudit">
     <Desc>Filter success audit events?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTTYPES</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="TypeFailureAudit">
     <Desc>Filter failure audit events?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTTYPES</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Sources">
     <Desc>Event source filter</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>512</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Category">
     <Desc>Event category filter</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>512</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Events">
     <Desc>Event ID filter</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>512</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="User">
     <Desc>Event user filter</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>512</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Computer">
     <Desc>Event computer filter</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>512</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Keywords">
     <Desc>Event keywords filter</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>1024</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Description">
     <Desc>Event description filter</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>4096</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_EVENTFILTERS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_EVENTS">
     <Desc>Event Notification</Desc>
-    <Delim></Delim>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
-    <Parent></Parent>
     <Folder>2</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="DO_EVENT">
     <Desc>Raise event if log entries matching criteria are found?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
     <Range>yn</Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_EVENTS</Parent>
     <Folder>2</Folder>
+    <NoQuote>0</NoQuote>
+  </Param>
+  <Param name="PRM_shortMsg">
+    <Desc>short message for event</Desc>
+    <Delim></Delim>
+    <Type>String</Type>
+    <Size>500</Size>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>FDR_EVENTS</Parent>
+    <Folder>0</Folder>
     <NoQuote>0</NoQuote>
     <OldParameter></OldParameter>
   </Param>
@@ -549,7 +469,7 @@
 '### Please do not remove the following comments.
 '### Version string added by setQMLVersion.exe during build process.
 '### Copyright (c) 2017 NetIQ Corporation. All rights reserved.
-'### VERSION: 9.18.716.105
+'### VERSION: 9.18.717.110
 '### Edit by slowhand
 
 
@@ -872,6 +792,11 @@ Function AddFormSetting()
       'End If
           
 	  sFormSetting = sFormSetting & RPM_Delim & CaseSensitive
+	  
+	  If PRM_shortMsg <> "" Then
+	  	sFormSetting = sFormSetting & RPM_Delim & PRM_shortMsg
+      End If
+	  
 	If sFormSetting <> "" Then
     	AddSettingToList(sFormSetting)
     	NQTrace "AddFormSetting: Add sFormSetting "
@@ -1301,6 +1226,13 @@ Function StartAsyncMonitor()
               ''End If
 
               If (lCount >= 1) Then
+				Dim configArray, thisShortmsg
+				thisShortmsg = ""
+				configArray = Split(thisConfig, RPM_Delim)
+					If UBound(configArray) >= 10 Then
+					  thisShortmsg = configArray(10)
+					  NQTrace"StartAsyncMonitor: thisShortmsg=" & thisShortmsg
+					End if
 
                       ' At least one new event match
                       ' Get end of last maintenance period time so it can be compared to the time of events below
@@ -1372,7 +1304,7 @@ Function StartAsyncMonitor()
                                                   PadString("CreationTime: ",15)  & FormatDateTime(objNtEvent.CreationTime,0) & vbCrLf & _
                                                   "Description: " & vbCrLf & vbCrLf & objNtEvent.Message
                                       End If
-									  strDetailMsg = strDetailMsg & vbCrlf & "config: " & thisConfig
+									  strDetailMsg = thisShortmsg & vbCrlf & strDetailMsg & vbCrlf & "config: " & thisConfig
 									  
                                       EvtMatchSource = objNtEvent.SourceName & objNtEvent.EventCode
                                       legend = "Source Name: " & objNtEvent.SourceName & " - " & objNtEvent.EventCode
@@ -1382,8 +1314,16 @@ Function StartAsyncMonitor()
 
                                       strEventMsg = objNtEvent.SourceName & " - " & objNtEvent.EventCode
                                       If DO_EVENT = "y"  Then
-                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), strEventMsg, AKPID, _
+                                      	If thisShortmsg <> "" Then
+                                      	
+                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), thisShortmsg , AKPID, _
                                                       gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
+                                      	
+                                      	Else
+                                      	
+                                              NQEXT.CreateEvent MapSeverity(objNtEvent.Type), strEventMsg , AKPID, _
+                                                      gstrResourceName, 0.0, strDetailMsg, "NetIQ AppManager : ASYNC", 1002, 0
+                                      	End If
                                       End If
 
                               Else

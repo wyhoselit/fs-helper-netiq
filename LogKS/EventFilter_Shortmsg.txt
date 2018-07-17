@@ -1,0 +1,8 @@
+#Logs|Types(Level)|Events(ID)|Category|Computer|Sources|User|Description(message)|Keywords|CaseSensitive(y/n)|short message
+#sample
+#Application,Security|CRITICAL,ERROR,INFORMATION,WARNING,AUDIT_SUCCESS,AUDIT_FAILURE|
+#
+#Application|CRITICAL,ERROR,INFORMATION,WARNING,AUDIT_SUCCESS,AUDIT_FAILURE
+#Application|CRITICAL,ERROR,WARNING,AUDIT_SUCCESS,AUDIT_FAILURE
+Application||500,501,1000||||||||500,501,1000 Rule short message
+Application||900,901,902||||||||0304: SNP000待建序號總數超出限制範圍

@@ -1,10 +1,10 @@
-#Logs|Types(Level)|Events(ID)|Category|Computer|Sources|User|Description(message)|Keywords|CaseSensitive(y/n)
+#Logs|Types(Level)|Events(ID)|Category|Computer|Sources|User|Description(message)|Keywords|CaseSensitive(y/n)|short message
 #sample
 #Application,Security|CRITICAL,ERROR,INFORMATION,WARNING,AUDIT_SUCCESS,AUDIT_FAILURE|
 #
 #Application|CRITICAL,ERROR,INFORMATION,WARNING,AUDIT_SUCCESS,AUDIT_FAILURE
 #Application|CRITICAL,ERROR,WARNING,AUDIT_SUCCESS,AUDIT_FAILURE
-Security||||||||½]®Ö¥¢±Ñ,Failure|
+Security||||||||½]®Ö¥¢±Ñ,Failure||½]®Ö¥¢±Ñ
 Application|ERROR|1000
 Application||900,901,903
 Application||500,501
