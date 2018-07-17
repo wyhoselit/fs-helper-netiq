@@ -1,4 +1,4 @@
-#Logs|Types|Events|Category|Computer|Sources|User|Description|Keywords|CaseSensitive(y/n)
+#Logs|Types(Level)|Events(ID)|Category|Computer|Sources|User|Description(message)|Keywords|CaseSensitive(y/n)
 #sample
 #Application,Security|CRITICAL,ERROR,INFORMATION,WARNING,AUDIT_SUCCESS,AUDIT_FAILURE|
 #
