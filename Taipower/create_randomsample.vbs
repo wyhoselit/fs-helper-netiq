@@ -11,10 +11,10 @@ Dim strSafeTime : strSafeTime = Right("0" & Hour(Now), 2) & Right("0" & Minute(N
 Dim trafficlog : trafficlog = "traffic-log." & strSafeDate & strSafeTime & ".txt"
 Dim strLogFileName : strLogFileName = LogFolder & "\" & trafficlog
 
-wscript.echo "Date",strSafeDate, "Time", strSafeTime
-wscript.echo "Folder", LogFolder,exists, "trafficlog", trafficlog
+'wscript.echo "Date",strSafeDate, "Time", strSafeTime
+'wscript.echo "Folder", LogFolder,exists, "trafficlog", trafficlog
 
-wscript.echo "strLogFileName", strLogFileName
+'wscript.echo "strLogFileName", strLogFileName
 CreateLog(strLogFileName)
 
 Sub CreateLog(strLogFileName)
@@ -38,9 +38,9 @@ Sub CreateLog(strLogFileName)
    objTextFile.WriteLine(traffic)
    objTextFile.Close
    If Err Then
-     WScript.Echo "Error createlog:" & strLogFileName & " - " & Err.Description
+  ''   WScript.Echo "Error createlog:" & strLogFileName & " - " & Err.Description
    Else
-     WScript.Echo "createlog write :" & traffic
+  ''   WScript.Echo "createlog write :" & traffic
    End If
 
    On Error GoTo 0
