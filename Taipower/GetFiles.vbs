@@ -26,14 +26,14 @@ For Each oFile In goFS.GetFolder(Folder).Files
             WScript.Echo "Error deleting:" & Name & " - " & Err.Description
           Else
             WScript.Echo "Deleted:" & Name
-          End If
+          End If 'If Err Then'
 
 
           Set lstFile = oFile
 
-        End If
-      End If
-    End If
+        End If 'If lstFile.DateLastModified < oFile.DateLastModified Then'
+      End If 'If lstFile Is Nothing Then'
+    End If 'If Instr(oFile.Name , "traffic-log.") > 0 Then'
 
     On Error GoTo 0
 
