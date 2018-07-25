@@ -10,7 +10,7 @@
   <Name>UNIX_Syslog</Name>
   <Desc>Monitors the syslog file for the search strings you specify.</Desc>
   <Version>
-    <AppManID>9.18.0725.010</AppManID>
+    <AppManID>9.18.0725.011</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -56,15 +56,10 @@ Scans the syslog file for entries matching the include filter but not the exclud
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>800</Size>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>$EventSettings</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="$Severity">
     <Desc>Event severity level</Desc>
@@ -133,15 +128,10 @@ Scans the syslog file for entries matching the include filter but not the exclud
   <Param name="$Filter_include">
     <Desc>Base regular expression </Desc>
     <Delim>,</Delim>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>$IncludeFilterSettings</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_include_add">
     <Desc>Special regular expression</Desc>
@@ -216,7 +206,7 @@ Scans the syslog file for entries matching the include filter but not the exclud
     <Delim></Delim>
     <Range></Range>
     <Unit></Unit>
-    <Value>y</Value>
+    <Value>n</Value>
     <ReqInput>1</ReqInput>
     <I_Type>I_CHECKBOX(Yes,y,n)</I_Type>
     <Parent></Parent>
@@ -243,12 +233,12 @@ Scans the syslog file for entries matching the include filter but not the exclud
 ### Please do not remove the following comments.
 ### Version string added by setQMLVersion.exe during build process.
 ### Copyright (c) 2017 NetIQ Corporation. All rights reserved.
-### VERSION: 9.18.0725.010
+### VERSION: 9.18.0725.011
 ### Copyright (c) 1995 - 2010 NetIQ Corp. All rights reserved.
 ###
 ### Filename:  PICRD_UNIX_Syslog.qml
 ### Branch:    main
-### $Revision: #10 $
+### $Revision: #11 $
 ###
 ### Modify by slowhand @2018/07
 ### origin UNIX_Syslog
