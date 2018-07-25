@@ -1,0 +1,312 @@
+ D run()|(D) Telnet service port has been used.
+ U run()|(U) Telnet service port has been used.
+SUDA-201|SUDA-201, Message recoverying failed.
+SUDA-202|SUDA-202, Message recoverying failed.
+SUDA-203|SUDA-203, Message recoverying failed.
+SUDA-204|SUDA-204, Message recoverying failed.
+SUDA-205|SUDA-205, Loading business failed.
+SUDA-206|SUDA-206, Read business data from DB failed.
+SUDA-207|SUDA-207, Adding business failed.
+SUDA-208|SUDA-208, Wrong business type.
+SUDA-209|SUDA-209, Business executing failed.
+SUDA-210|SUDA-210, Business executing failed.
+SUDA-211|SUDA-211, Business revoverying failed.
+SUDA-212|SUDA-212, Business recoverying failed.
+SUDA-213|SUDA-213, Beging business recoverying failed.
+SUDA-214|SUDA-214, Business revoverying failed.
+SUDA-215|SUDA-215, Business revoverying failed.
+SUDA-216|SUDA-216, Business revoverying failed.
+SUDA-217|SUDA-217, Resending business failed.
+SUDA-218|SUDA-218, Resending business failed.
+SUDA-219|SUDA-219, Resending business failed.
+SUDA-220|SUDA-220, Message recoverying failed.
+SUDA-221|SUDA-221, Message recoverying failed.
+SUDA-222|SUDA-222, Message recoverying failed.
+SUDA-223|SUDA-223, Message recoverying failed.
+SUDA-224|SUDA-224, Updating ASGMT record to DB failed.
+SUDA-225|SUDA-225, Adding ASGMT record to DB failed.
+SUDA-226|SUDA-226, Updating DL record to DB failed.
+SUDA-227|SUDA-227, Adding DL record to DB failed.
+SUDA-228|SUDA-228, Wrong business format.
+SUDA-229|SUDA-229, Initial failed: Adding terminal folder monitor?
+SUDA-230|SUDA-230, Adding business folder failed.
+SUDA-231|SUDA-231, Removing business folder failed.
+SUDA-232|SUDA-232, Adding business failed.
+SUDA-233|SUDA-233, Adding business failed.
+SUDA-234|SUDA-234, Adding business failed.
+SUDA-235|SUDA-235, Adding business failed.
+SUDA-236|SUDA-236, Adding business failed.
+SUDA-237|SUDA-237, Removing business failed.
+SUDA-238|SUDA-238, Removing business failed.
+SUDA-239|SUDA-239, Adding terminal folder failed.
+SUDA-240|SUDA-240, Removing terminal folder failed.
+SUDA-241|SUDA-241, Adding terminal failed.
+SUDA-242|SUDA-242, Adding terminal failed.
+SUDA-243|SUDA-243, Adding terminal failed.
+SUDA-244|SUDA-244, Adding terminal failed.
+SUDA-245|SUDA-245, Adding terminal failed.
+SUDA-246|SUDA-246, Removing terminal failed.
+SUDA-247|SUDA-247, Removing terminal failed.
+SUDA-248|SUDA-248, Removing terminal failed.
+SUDA-249|SUDA-249, Adding DL business schedule failed.
+SUDA-250|SUDA-250, Updating DL record to DB failed.
+SUDA-251|SUDA-251, Can't find executer for the business type.
+SUDA-252|SUDA-252, Initial failed: synchronizing business list failed
+SUDA-253|SUDA-253, Initial failed: synchronizing terminal list failed
+SUDA-254|SUDA-254, Building business list failed.
+SUDA-255|SUDA-255, Building business list failed.
+SUDA-256|SUDA-256, Synchronizing business list failed.
+SUDA-257|SUDA-257, Building terminal list failed.
+SUDA-258|SUDA-258, Building terminal list failed.
+SUDA-259|SUDA-259, Synchronizing terminal list failed.
+SUDA-260|SUDA-260, Synchronizing terminal list failed.
+SUDA-261|SUDA-261, Backuping target file failed.
+SUDA-262|SUDA-262, Backuping error business failed.
+SUDA-263|SUDA-263, Backuping error business failed.
+SUDA-264|SUDA-264, Backuping confirmation file for message failed.
+SUDA-265|SUDA-265, Backuping error message failed.
+SUDA-266|SUDA-266, Wrong business format.
+SUDA-267|SUDA-267, Adding folder monitor failed.
+SUDA-268|SUDA-268, Adding folder monitor failed.
+SUDA-269|SUDA-269, Some folder monitor adding failed.
+SUDA-270|SUDA-270, Parsing confirmation file occurred I/O error.
+SUDA-271|SUDA-271, File monitor occurred overflow.
+SUDA-272|SUDA-272, Parsing confirmation file failed.
+SUDA-274|SUDA-274, Resending bucket file failed.
+SUDA-275|SUDA-275, Resending bucket file failed.
+SUDA-276|SUDA-276, Resending bucket file failed.
+SUDA-277|SUDA-277, Resending bucket file failed.
+SUDA-278|SUDA-278, Business recoverying failed.
+SUDA-279|SUDA-279, Business recoverying failed.
+SUDA-280|SUDA-280, Business recoverying failed.
+SUDA-281|SUDA-281, Business recoverying failed.
+SUDA-282|SUDA-282, Business recoverying failed.
+SUDA-283|SUDA-283, Business recoverying failed.
+SUDA-284|SUDA-284, Business recoverying failed.
+SUDA-285|SUDA-285, Business recoverying failed.
+SUDA-286|SUDA-286, Resending business failed.
+SUDA-287|SUDA-287, Resending business failed.
+SUDA-288|SUDA-288, Resending business failed.
+SUDA-289|SUDA-289, Message recoverying failed.
+SUDA-291|SUDA-291, Packaging batch files failed.
+SUDA-292|SUDA-292, Backuping bucket file failed.
+SUDA-293|SUDA-293, Backuping confirmation file for bucket file failed.
+SUDA-294|SUDA-294, Backuping bucket file occured I/O error.
+SUDA-295|SUDA-295, Backuping confirmation file for bucket file occured?
+SUDA-296|SUDA-296, Packaging batch files failed.
+SUDA-297|SUDA-297, Packaging batch files failed.
+SUDA-298|SUDA-298, Packaging batch files failed.
+SUDA-299|SUDA-299, Packaging batch files failed.
+SUDA-300|SUDA-300, Packaging batch files failed.
+SUDA-301|SUDA-301, Packaging batch files failed.
+SUDA-302|SUDA-302, Packaging batch files failed.
+SUDA-303|SUDA-303, Packaging batch files failed.
+SUDA-304|SUDA-304, Packaging batch files failed.
+SUDA-305|SUDA-305, ckaging batch files failed.
+SUDA-306|SUDA-306, Packaging batch files failed.
+SUDA-307|SUDA-307, Packaging batch files failed.
+SUDA-308|SUDA-308, Can't find executer for the business type.
+SUDA-309|SUDA-309, Backuping confirmation file for message failed.
+SUDA-310|SUDA-310, Can't find executer for the message type.
+SUDA-311|SUDA-311, Generating help description for shell command?
+SUDA-312|SUDA-312, Telnet service occurred I/O error.
+SUDA-313|SUDA-313, Removing job schedule failed.
+SUDA-314|SUDA-314, Adding job schedule failed.
+SUDA-315|SUDA-315, Modifying job schedule failed.
+SUDA-316|SUDA-316, Find triggers in group failed.
+SUDA-317|SUDA-317, Adding terminal failed.
+SUDA-318|SUDA-318, Adding terminal failed.
+SUDA-319|SUDA-319, Starting monitor terminal folders failed.
+SUDA-320|SUDA-320, (UL) Starting monitor business folder failed.
+SUDA-321|SUDA-321, Removing business operation failed.
+SUDA-322|SUDA-322, Synchronizing business error. (Wrong business name?
+SUDA-323|SUDA-323, Synchronizing business error. (Wrong business type?
+SUDA-324|SUDA-324, Synchronizing terminals error. (Wrong terminal id?
+SUDA-325|SUDA-325, Ineffective terminal id in business file.
+SUDA-326|SUDA-326, Assigned an ineffective terminal id in DL ASGMT?
+SUDA-327|SUDA-327, Recovering business failed. (Losing confirmation?
+SUDA-328|SUDA-328, Getting job status from db failed.
+SUDA-329|SUDA-329, Miss business inspection process failed (DB Error)
+SUDA-330|SUDA-330, Miss business inspection failed (Wrong Business?
+SUDA-331|SUDA-331, Miss business inspection failed (Getting job?
+SUDA-332|SUDA-332, Adding auto-inspection process schedule failed
+SUDA-333|SUDA-333, Pausing schedule trigger failed
+SUDA-334|SUDA-334, Pausing schedule trigger group failed
+SUDA-335|SUDA-335, Resuming schedule trigger failed
+SUDA-336|SUDA-336, Resuming schedule trigger group failed
+SUDA-337|SUDA-337, Removing redundant confirmation file of message?
+SUDA-399|SUDA-399, Quartz scheduler error
+SUDA-451|SUDA-451, Load TKB/MGT-beans-config.xml error
+SUDA-452|SUDA-452, Connect to TKB2G database refused
+SUDA-453|SUDA-453, Connect to MGT database refused
+SUDA-454|SUDA-454, Terminal update error
+SUDA-455|SUDA-455, File over time
+SUDA-456|SUDA-456, Parse upload file error
+SUDA-457|SUDA-457, upload file not exists
+SUDA-458|SUDA-458, upload message not exists
+SUDA-459|SUDA-459, Upload file fail
+SUDA-460|460, Backup bad file failed
+SUDA-461|461, UnzipDestPath does not exist
+SUDA-462|462, Unzip error
+SUDA-463|SUDA-463, Database cleaner property setting is incorrect
+SUDA-464|SUDA-464, Clearing aged records of database failed
+SUDA-465|SUDA-465, Loading sensitive folder cleaner property file?
+SUDA-466|SUDA-466, Attributes can not be null or empty
+SUDA-467|SUDA-467, The attribute 'Threshold' is incorrect
+SUDA-468|SUDA-468, Cleanning unknown file failed
+SUDA-470|SUDA-470, MGT server network error or no proftpd is found
+SUDA-471|SUDA-471, MGT server Proftpd is stopped
+SUDA-472|SUDA-472, FTP server network error or no proftpd is found
+SUDA-473|SUDA-473, FTP server Proftpd is stopped
+SUDA-550|SUDA-550, Starting file monitor failed.
+SUDA-551|SUDA-551, File monitor occurred overflow.
+SUDA-552|SUDA-552, Creating server socket failed.
+SUDA-554|SUDA-554, Server socket occurred I/O error when listening?
+SUDA-555|SUDA-555, Touching file occurred I/O error.
+SUDA-556|SUDA-556, Parsing filenotifyreceiver property file failed.
+SUDA-557|SUDA-557, Loading filenotifyreceiver property file failed.
+SUDA-558|SUDA-558, Parsing filenotifyreceiver property file failed.
+SUDA-559|SUDA-559, Setting content in Filenotifysenderinfo property?
+SUDA-560|SUDA-560, Loading filenotifysenderinfo property file failed.
+SUDA-561|SUDA-561, Sending message to filenotifysender failed.
+SUDA-562|SUDA-562, Starting file monitor failed.
+SUDA-563|SUDA-563, Sending messages to filenotifyreceiver failed.
+SUDA-564|SUDA-564, Parsing filenotifysender property file failed.
+SUDA-565|SUDA-565, Loading filenotifysender property file failed.
+SUDA-566|SUDA-566, Can't identify message sent from?
+SUDA-200|SUDA-200, Removing duplicated business failed.
+SUDA-273|SUDA-273, Can't find duplicated business in database.
+tomcat-error|tomcat-error
+SUDA-338|338, Adding ap system to business failed
+SUDA-339|339, Removing ap system from business failed
+SUDA-340|340, Adding ap system to business failed
+SUDA-341|341, Removing ap system from business failed
+SUDA-342|342, Deleting redundant AP data in database failed
+SUDA-343|343, Deleting redundant ap folder failed
+SUDA-344|344, Adding ap system to business failed
+SUDA-345|345, Business recoverying failed.
+SUDA-346|346, Removing bucket file failed.
+SUDA-913|913, Loading database cleaner property file failed
+SUDA-914|914, Database cleaner property setting is incorrect
+SUDA-915|915, Database cleaner property setting is incorrect
+SUDA-916|916, Database cleaner property setting is incorrect
+SUDA-917|917, Clearing aged records of database failed
+SUDA-918|918, Loading sensitive folder cleaner property file failed
+SUDA-919|919, Attributes can not be null or empty
+SUDA-920|920, The attribute Threshold is incorrect
+SUDA-921|921, Cleanning unknown file failed
+SUDA-567|567, File max reached
+SUDA-475|475, Syushin File processing timeout
+SUDA-568|568, /BACKUP iNode usage alarm
+Creating DB connection failed|Creating DB connection failed
+\[BMS-BMS]: DB Connect Failed|DB Connect Failed
+HTTP Connect Failed|HTTP Connect Failed
+CTL Connect Failed|CTL Connect Failed
+Data Length Not Compatible|Data Length Not Compatible
+Unzip File Not Found|Unzip File Not Found
+Get Ftp File Error|Get Ftp File Error
+FILEOK Not Found|FILEOK Not Found
+DB Timeout|DB Timeout
+HTTP Connect Timeout|HTTP Connect Timeout
+FTP Connect Timeout|FTP Connect Timeout
+CTL Connect Timeout|CTL Connect Timeout
+BMS Process Error|BMS Process Error
+BMS Return NG|BMS Processing errors(BMS Return NG)
+Adapter|Adapter Error
+Data Invaild_SAP_GL_ACCNT_BALANCE|SAP_GL_ACCNT_BALANCE Data Invaild
+Data Invaild_SAP_GL_ACCNT_MASTER|SAP_GL_ACCNT_MASTER Data Invaild
+Data Invaild_SAP_INTERFACE|SAP_INTERFACE Data Invaild
+Data Invaild_SAP_INTERFACE Receive|SAP_INTERFACE Receive Data Invaild
+Data Invaild_SAP_NP_DETAIL|SAP_NP_DETAIL Data Invaild
+Data Invaild_SAP_NR_BANK_MASTER|SAP_NR_BANK_MASTER Data Invaild
+Data Invaild_SAP_SI2_INVOICE_SCOPE|SAP_SI2_INVOICE_SCOPE Data Invaild
+Data Invaild_SAP_SYS_COMP|SAP_SYS_COMP Data Invaild
+Data Invaild_SAP_TELE_TRANS_HISTORY|SAP_TELE_TRANS_HISTORY Data Invaild
+Data Invaild_SAP_UNIT_MST|SAP_UNIT_MST Data Invaild
+Data Invaild_SI2_DECLARE_DTL|SI2_DECLARE_DTL Data Invaild
+Data Invaild_STORE_M|STORE_M Data Invaild
+Data Invaild_STORE_STOCK_MONTH|STORE_STOCK_MONTH Data Invaild
+Data Invaild_VENDOR|VENDOR Data Invaild
+Database Error_SAP_GL_ACCNT_BALANCE|SAP_GL_ACCNT_BALANCE Database Error
+Database Error_SAP_GL_ACCNT_MASTER|SAP_GL_ACCNT_MASTER Database Error
+Database Error_SAP_INTERFACE|SAP_INTERFACE Database Error
+Database Error_SAP_INTERFACE Receive|SAP_INTERFACE Receive Database Error
+Database Error_SAP_NP_DETAIL|SAP_NP_DETAIL Database Error
+Database Error_SAP_NR_BANK_MASTER|SAP_NR_BANK_MASTER Database Error
+Database Error_SAP_SI2_INVOICE_SCOPE|SAP_SI2_INVOICE_SCOPE Database Error
+Database Error_SAP_SYS_COMP|SAP_SYS_COMP Database Error
+Database Error_SAP_TELE_TRANS_HISTORY|SAP_TELE_TRANS_HISTORY DatabaseError
+Database Error_SAP_UNIT_MST|SAP_UNIT_MST Database Error
+Database Error_SI2_DECLARE_DTL|SI2_DECLARE_DTL Database Error
+Database Error_STORE_M|STORE_M Database Error
+Database Error_STORE_STOCK_MONTH|STORE_STOCK_MONTH Database Error
+Database Error_VENDOR|VENDOR Database Error
+SAP Adapter connection fail|Adapter Connection fail
+SAP Adapter startup fail|SAP Adapter startup fail
+System Error_SAP_GL_ACCNT_BALANCE|SAP_GL_ACCNT_BALANCE System Error
+System Error_SAP_GL_ACCNT_MASTER|SAP_GL_ACCNT_MASTER System Error
+System Error_SAP_INTERFACE|SAP_INTERFACE System Error
+System Error_SAP_INTERFACE Receive|SAP_INTERFACE Receive System Error
+System Error_SAP_NP_DETAIL|SAP_NP_DETAIL System Error
+System Error_SAP_NR_BANK_MASTER|SAP_NR_BANK_MASTER System Error
+System Error_SAP_SI2_INVOICE_SCOPE|SAP_SI2_INVOICE_SCOPE System Error
+System Error_SAP_SYS_COMP|SAP_SYS_COMP System Error
+System Error_SAP_TELE_TRANS_HISTORY|SAP_TELE_TRANS_HISTORY System Error
+System Error_SAP_UNIT_MST|SAP_UNIT_MST System Error
+System Error_SI2_DECLARE_DTL|SI2_DECLARE_DTL System Error
+System Error_STORE_M|STORE_M System Error
+System Error_STORE_STOCK_MONTH|STORE_STOCK_MONTH System Error
+System Error_VENDOR|VENDOR System Error
+TIBCO to SAP STORE_M Data Error_STORE_M|STORE_M TIBCO to SAP STORE_M Data Error
+TIBCO to SAP VENDOR Data Error_VENDOR|VENDOR TIBCO to SAP VENDOR DataError
+Timeout_SAP_GL_ACCNT_BALANCE|SAP_GL_ACCNT_BALANCE Timeout
+Timeout_SAP_GL_ACCNT_MASTER|SAP_GL_ACCNT_MASTER Timeout
+Timeout_SAP_INTERFACE|SAP_INTERFACE Timeout
+Timeout_SAP_INTERFACE Receive|SAP_INTERFACE Receive Timeout
+Timeout_SAP_NP_DETAIL|SAP_NP_DETAIL Timeout
+Timeout_SAP_NR_BANK_MASTER|SAP_NR_BANK_MASTER Timeout
+Timeout_SAP_SI2_INVOICE_SCOPE|SAP_SI2_INVOICE_SCOPE Timeout
+Timeout_SAP_SYS_COMP|SAP_SYS_COMP Timeout
+Timeout_SAP_TELE_TRANS_HISTORY|SAP_TELE_TRANS_HISTORY Timeout
+Timeout_SAP_UNIT_MST|SAP_UNIT_MST Timeout
+Timeout_SI2_DECLARE_DTL|SI2_DECLARE_DTL Timeout
+Timeout_STORE_M|STORE_M Timeout
+Timeout_STORE_STOCK_MONTH|STORE_STOCK_MONTH Timeout
+Timeout_VENDOR|VENDOR Timeout
+Truncate Database Error_SAP_GL_ACCNT_BALANCE|SAP_GL_ACCNT_BALANCE Truncate Database Error
+Truncate Database Error_SAP_GL_ACCNT_MASTER|SAP_GL_ACCNT_MASTER Truncate Database Error
+Truncate Database Error_SAP_INTERFACE|SAP_INTERFACE Truncate DatabaseError
+Truncate Database Error_SAP_INTERFACE Receive|SAP_INTERFACE Receive Truncate Database Error
+Truncate Database Error_SAP_NP_DETAIL|SAP_NP_DETAIL Truncate DatabaseError
+Truncate Database Error_SAP_NR_BANK_MASTER|SAP_NR_BANK_MASTER Truncate Database Error
+Truncate Database Error_SAP_SI2_INVOICE_SCOPE|SAP_SI2_INVOICE_SCOPE Truncate Database Error
+Truncate Database Error_SAP_SYS_COMP|SAP_SYS_COMP Truncate Database Error
+Truncate Database Error_SAP_TELE_TRANS_HISTORY|SAP_TELE_TRANS_HISTORYTruncate Database Error
+Truncate Database Error_SAP_UNIT_MST|SAP_UNIT_MST Truncate Database Error
+Truncate Database Error_SI2_DECLARE_DTL|SI2_DECLARE_DTL Truncate Database Error
+Truncate Database Error_STORE_M|STORE_M Truncate Database Error
+Truncate Database Error_STORE_STOCK_MONTH|STORE_STOCK_MONTH Truncate Database Error
+Truncate Database Error_VENDOR|VENDOR Truncate Database Error
+Truncate Database Error|Truncate Database Error
+Create TRANSOK Error|Create TRANSOK Error
+Parse Data Error|Parse Data Error
+Database Error|Database Error
+Delete Temp Files Error|Delete Temp Files Error
+Ftp2Local Error|Ftp2Local Error
+Put TRANSOK Error|Put TRANSOK Error
+Unzip Error|Unzip Error
+XML-RPC Format Error|XML-RPC Format Error
+System Error|System Error
+RV Connect Fail|RV Connect Fail
+RV Reply Error|RV Reply Error
+BMS Set Variable Error|BMS Set Variable Error
+AES Set Variable Error|AES Set Variable Error
+SOAP Message Error|SOAP Message Error
+Update CTL Table Error|Update CTL Table Error
+IGTC DB Error|IGTC DB Error
+SAPAdapter|SAPAdapter Error
+Store Procedure Executed|Store Procedure Executed
+DelayAlert-Check|DelayAlert Check
+Connect Failed_|Connect Failed
+Call SOA Failed|Call SOA Failed
+\[BMS-AES]: DB Connect Failed|DB Connect Failed
