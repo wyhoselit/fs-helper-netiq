@@ -1,0 +1,96 @@
+
+CREATE PROCEDURE FileGroup_Monitor_free
+	@db varchar(30), 
+	@threshold decimal,
+	@eventID varchar(30), -- 傳給CMS需要的EventID
+	@hostID varchar(30), -- 傳給CMS需要的HostID
+	@event decimal -- 0=Log, 1=Event
+AS
+
+BEGIN
+	
+	DECLARE @dbName nvarchar(128);	 -- 取得DatabaseName
+	SET @dbName = (SELECT DB_NAME());
+
+	DECLARE @fileGroupName nvarchar(20);
+	DECLARE @freeSpace decimal; -- 當前FileGroup剩餘空間
+	DECLARE @message nvarchar(500) = CHAR(10); -- 寫入Eventlog的關鍵字
+	DECLARE @spaceUsedTotal decimal; -- FileGroup使用MB加總
+	DECLARE @fileMaxSizeTotal decimal;	 -- FileGroup總MB加總
+	DECLARE @datetime nvarchar(30);
+
+	DECLARE my_cursor CURSOR LOCAL STATIC READ_ONLY FORWARD_ONLY
+	FOR
+	SELECT [name] FROM sys.filegroups; -- 取得FileGroup名稱
+
+	OPEN my_cursor -- 開啟游標
+
+	-- 抓取資料並指定給 @filegroupName
+	FETCH NEXT FROM my_cursor INTO @filegroupName
+
+	-- 如果還有下一個FileGroup就跑迴圈
+	WHILE @@FETCH_STATUS = 0
+		BEGIN
+			SELECT 
+				@spaceUsedTotal = CONVERT(decimal(18,2),(SUM(d.[SpaceUsed]))),
+				@fileMaxSizeTotal = CONVERT(decimal(18,2),SUM(d.[file_max_size]))
+			FROM
+			(
+				SELECT 
+					c.[SpaceUsed],
+					CASE 
+						WHEN c.[growth] = 0 THEN c.[file_size]			   -- 沒有自動成長，[file_size]=>[file_max_size]
+						WHEN c.[file_max_size] IS NULL THEN c.[file_size]  -- 有自動成長/無上限，[file_size]=>[file_max_size] 
+						ELSE c.[file_max_size]							   -- 有自動成長/有上限，[file_max_size]=>[file_max_size]
+					END AS [file_max_size]
+				FROM
+				(
+					SELECT 
+						FG.[name] AS [filegroup],
+						DF.[size]/128 AS [file_size],
+						(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) /128) AS [SpaceUsed],
+						CASE DF.[max_size] WHEN -1 -- 判斷自動成長上限
+							THEN NULL -- 自動成長無上限或沒有設定自動成長
+							ELSE DF.[max_size]/128 END AS [file_max_size],  -- 自動成長有上限
+						[growth]
+					FROM sys.database_files AS DF
+					RIGHT JOIN sys.filegroups AS FG ON DF.[data_space_id]=FG.[data_space_id]
+					WHERE FG.name=@fileGroupName
+				) c
+			) d
+
+			-- 計算FileGroup剩餘空間
+			SET @freeSpace = @fileMaxSizeTotal - @spaceUsedTotal;
+			SELECT @datetime = convert(varchar, getdate(), 120)
+
+			-- 判斷FileGroup剩餘空間是否小於警戒值
+			IF @freeSpace <= @threshold
+				BEGIN
+					SET @message = 'Database [' + @dbName + '] FileGroup Usage Overload [' + @filegroupName + '] Free Space ' + CONVERT(varchar,@freeSpace) + ' MB';
+					IF @event = 1 -- 寫入Event字串
+						PRINT @eventID + '|' + @hostID + '|' + @datetime + '|' + @message + '|';
+					ELSE -- 寫入Log字串
+						PRINT @datetime + ' ' + @message;
+				END
+			ELSE
+				BEGIN
+					SET @message = 'Database [' + @dbName + '] FileGroup Usage [' + @filegroupName +'] Free Space ' + CONVERT(varchar,@freeSpace) + ' MB';
+					IF @event = 0 -- 寫入Log字串
+						PRINT @datetime + ' ' + @message;
+				END
+
+			 -- 抓下一筆
+			FETCH NEXT FROM my_cursor INTO @fileGroupName;
+		END
+
+		-- 將訊息寫入事件檢視器，必須要有master的db_owner權限
+		--EXEC XP_LOGEVENT 50010, @message, informational;
+		
+		PRINT 'Gather Time: ' + @datetime;
+	
+	CLOSE my_cursor;
+	DEALLOCATE my_cursor;
+
+END
+
+GO
