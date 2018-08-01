@@ -5,10 +5,7 @@ use warnings;
 my @free = `free`;
 # The chomp deletes the newlines in the array elements.
 chomp @free;
-# Hash Variables
 
-my %Buffer;
-my %Swap;
 my ($memTotal, $memUsed,$memFree, $memShared,$memCache,$memAvail);
 my ($bufferTotal, $bufferUsed, $bufferFree);
 my ($swapTotal, $swapUsed, $swapFree);
