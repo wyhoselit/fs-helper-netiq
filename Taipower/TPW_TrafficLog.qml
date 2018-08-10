@@ -10,7 +10,7 @@
   <Name>TPW_TrafficLog</Name>
   <Desc>Get Traffic Log FIle data</Desc>
   <Version>
-    <AppManID>9.18.0719.037</AppManID>
+    <AppManID>9.18.0810.040</AppManID>
     <KSVerID>1.5</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -90,7 +90,6 @@
   </Param>
   <Param name="PRM_BandwidthMB">
     <Desc>Threshold for Bandwidth usage (MB)</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>99999</Max>
@@ -101,11 +100,9 @@
     <Parent>FDR_Monitoring</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_Utilization">
     <Desc>Threshold for Utilization</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>99999</Max>
@@ -116,7 +113,6 @@
     <Parent>FDR_Monitoring</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Event">
     <Desc>Event Setting</Desc>
@@ -165,18 +161,15 @@
   </Param>
   <Param name="PRM_TraceLevel">
     <Desc>Tracing Level: Set to 1 for global ks tracing to the mctrace.log, 2 for Event and mctrace.log</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>2</Max>
     <Value>0</Value>
-    <Unit></Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_Events</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Data">
     <Desc>Data Collection Setting</Desc>
@@ -213,7 +206,7 @@
 <ScriptDef>
   <Script language="VBScript">
 <![CDATA[
-Dim version : version = "9.18.719.037"
+Dim version : version = "9.18.0810.040"
 '### Edit by slowhand
 
 Private glngJobID
@@ -438,8 +431,16 @@ Function GetTrafficFile()
 	End If 'If total > 0 & bandwidth >= 0 Then
 	
 	If Not isChecked  Then
-		NQTrace "GetTrafficFile: Rename file to " &  lstFile.Path&".collected"
-	  goFS.MoveFile lstFile.Path , lstFile.Path&".collected"
+	
+		Dim date: date = Replace( FormatDateTime( lstFile.DateLastModified ,vbShortdate) ,"/","") & "_"
+ 		Dim time: time = Replace(FormatDateTime(lstFile.DateLastModified,vbShorttime), ":", "") & "_"
+
+		Dim mvname: mvname =  lstFile.Path & "_" & date & time & ".collected"
+		NQTrace "GetTrafficFile: Rename file to " &  mvname
+		If goFs.FileExists(mvname) Then
+			goFs.DeleteFile mvname
+		End If
+	  goFS.MoveFile lstFile.Path , mvname
 	End If
 	
 '4.  Legend: Traffic log status
