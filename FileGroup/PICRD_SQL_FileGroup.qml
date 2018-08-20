@@ -10,7 +10,7 @@
   <Name>PICRD_SQL_FileGroup</Name>
   <Desc>SQL File Group Monitor</Desc>
   <Version>
-    <AppManID>9.18.820.009</AppManID>
+    <AppManID>9.18.820.011</AppManID>
     <KSVerID>1.0</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -153,7 +153,7 @@ Function GetFileGroup(sqlserver, sqldatabase)
 	
 	Dim sqlconnectionstring
 	sqlconnectionstring = "Driver={SQL Server};Server="& sqlserver &";database="& sqldatabase &";uid="& PRM_Username &";pwd=" & PRM_Password
-
+	NQTrace "sqlconnectionstring: " & sqlconnectionstring
 
 	query = "select DF.*, FG.*,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.name as DFname, FG.name as FileGroup from sys.database_files AS DF RIGHT JOIN sys.filegroups AS FG ON DF.[data_space_id]=FG.[data_space_id]"
 	NQTrace "query: " & query
@@ -191,8 +191,12 @@ Function GetFileGroup(sqlserver, sqldatabase)
 			  thisData.Add  "is_percent_growth",  CStr(Recordset("is_percent_growth"))
 			  thisData.Add  "physical_name",  CStr(Recordset("physical_name"))
 			  thisData.Add  "FileGroup",  CStr(Recordset("FileGroup"))
+			  
+			  NQTrace "FileGroup Add " & CStr(Recordset("FileGroup"))
+			  
+			  
 			  'https://gist.github.com/simply-coded/feb68898fad5b900116b479035ab7f05
-			if not fileGroupList.contains(CStr(Recordset("FileGroup"))) then
+			If Not fileGroupList.contains(CStr(Recordset("FileGroup"))) Then
 			  ' wscript.echo "fileGroupList.Add : ",  thisKey
 			  Dim thisGroup
 
@@ -215,8 +219,10 @@ Function GetFileGroup(sqlserver, sqldatabase)
 	Set Recordset=nothing
 	Connection.Close
 	Set Connection=nothing
+	
+	NQTrace "GetFileGroup: fileGroupList.Count: " & fileGroupList.Count
 
-	GetFileGroup = fileGroupList
+	Set GetFileGroup =  fileGroupList
 	
 End Function
 
@@ -229,7 +235,7 @@ Function CheckFileGroup()
 '		NQTrace "PRM_Username: "& PRM_Username
 '		NQTrace "PRM_Password: "& PRM_Password
 '		NQTrace "PRM_PasswdHE: "& PRM_PasswdHE
-	Dim fileGroupList
+
  
       NQTrace "SQLT_DatabaseF: " & SQLT_DatabaseF
 'SQLT_DatabaseF: SQL Server:VM89N010:Databases:170
@@ -248,10 +254,14 @@ Function CheckFileGroup()
 		Dim objArray : objArray = Split (databaseObj, ":")
 		Dim thisServer: thisServer = objArray(1)
 		Dim thisDb: thisDb = objArray(3)
+		Dim fileGroupList
 		
 		NQTrace "thisServer: " & thisServer & "; thisDb: " & thisDb
+		Set fileGroupList = GetFileGroup( thisServer,thisDb)
 		
-	Next
+		
+		Set fileGroupList = Nothing 'Reset
+	Next 'For Each databaseObj In dblist
 
 End Function 'Function CheckFileGroup
 
