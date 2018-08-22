@@ -240,7 +240,7 @@ For i = 0 To fileGroupList.Count - 1
   Next
   wscript.echo fileGroup, "(file_size加總MB)" , totalFileSizeMB
   wscript.echo fileGroup, "(spaceUsed加總MB)" , totalSpaceUsedMB
-  wscript.echo fileGroup, "Usage Percent" ,  totalSpaceUsedMB / totalSpaceUsedMB ,"%"
+  wscript.echo fileGroup, "Usage Percent" ,  totalSpaceUsedMB / totalFileSizeMB ,"%"
 
   Set DriveSpace = nothing
 

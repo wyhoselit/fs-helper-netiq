@@ -10,7 +10,7 @@
   <Name>PICRD_SQL_FileGroup</Name>
   <Desc>SQL File Group Monitor</Desc>
   <Version>
-    <AppManID>9.18.820.011</AppManID>
+    <AppManID>9.18.822.036</AppManID>
     <KSVerID>1.0</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -22,7 +22,6 @@
 </KSID>
 
 <ObjType fullpath="1" dropfolderlist="0" delim="~" styleversion="3">
-  <Type name="SQLT_DatabaseF"></Type>
   <Type name="SQLT_DatabaseObj"></Type>
 </ObjType>
 
@@ -76,24 +75,76 @@
     <Folder>2</Folder>
     <NoQuote>0</NoQuote>
   </Param>
+  <Param name="PRM_Threshold">
+    <Desc>Threshold Setting format: FileGroup,usagePercent,freeMb;</Desc>
+    <Delim>;</Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>Primary,80,200;Log,99,10</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="Sev_UsagePercent">
+    <Desc>Severity for Usage Percent exceed threshold</Desc>
+    <Delim></Delim>
+    <Type>Integer</Type>
+    <Min>0</Min>
+    <Max>40</Max>
+    <Value>5</Value>
+    <Unit>Severity</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="Sev_FreeMb">
+    <Desc>Severity for Free Mb exceed threshold</Desc>
+    <Delim></Delim>
+    <Type>Integer</Type>
+    <Min>0</Min>
+    <Max>40</Max>
+    <Value>20</Value>
+    <Unit>Seveirty</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
   <Param name="cintTraceLevel">
     <Desc>Tracing Level: Set to 1 for global ks tracing to the mctrace.log, 2 for Event and mctrace.log</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>2</Max>
     <Value>1</Value>
+    <Unit></Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_EVENTS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="AKPID">
     <Desc>Action taken</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>AKP_NULL</Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent></Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
 </Parameter>
 
@@ -119,12 +170,17 @@ Private eventMsgShort
 Private strEventMsg
 Private strDetailMsg
 Private strErrorMessage
-      
+Private ThresholdList
 
+' Global script variables
+Private objNT ' Object
 
 
 ' Turn on QTrace debugging on KS level
 Sub NQTrace(strMessage)
+	Dim  gstrResourceName
+      gstrResourceName = "NT_MachineFolder = " & NT_MachineFolder
+      
   If cintTraceLevel > 0 Then
               NQExt.QTrace "PICRD_SQL_FileGroup - " & strMessage 
      If cintTraceLevel > 1 Then 
@@ -153,10 +209,10 @@ Function GetFileGroup(sqlserver, sqldatabase)
 	
 	Dim sqlconnectionstring
 	sqlconnectionstring = "Driver={SQL Server};Server="& sqlserver &";database="& sqldatabase &";uid="& PRM_Username &";pwd=" & PRM_Password
-	NQTrace "sqlconnectionstring: " & sqlconnectionstring
+	'NQTrace "sqlconnectionstring: " & sqlconnectionstring
 
 	query = "select DF.*, FG.*,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.name as DFname, FG.name as FileGroup from sys.database_files AS DF RIGHT JOIN sys.filegroups AS FG ON DF.[data_space_id]=FG.[data_space_id]"
-	NQTrace "query: " & query
+	'NQTrace "query: " & query
 
 
 	'Todo: check error and retry
@@ -183,7 +239,7 @@ Function GetFileGroup(sqlserver, sqldatabase)
 
 			  ' Creates a list.
 			  Set thisData = CreateObject("System.Collections.SortedList")
-			  thisData.Add "DFName", CStr(Recordset("DFname"))
+			  thisData.Add "DFname", CStr(Recordset("DFname"))
 			  thisData.Add "size", CDbl(Recordset("size"))
 			  thisData.Add "SpaceUsed", CDbl(Recordset("SpaceUsed"))
 			  thisData.Add "max_size", CDbl(Recordset("max_size"))
@@ -191,6 +247,7 @@ Function GetFileGroup(sqlserver, sqldatabase)
 			  thisData.Add  "is_percent_growth",  CStr(Recordset("is_percent_growth"))
 			  thisData.Add  "physical_name",  CStr(Recordset("physical_name"))
 			  thisData.Add  "FileGroup",  CStr(Recordset("FileGroup"))
+			  thisData.Add "Server", sqlserver
 			  
 			  NQTrace "FileGroup Add " & CStr(Recordset("FileGroup"))
 			  
@@ -224,8 +281,217 @@ Function GetFileGroup(sqlserver, sqldatabase)
 
 	Set GetFileGroup =  fileGroupList
 	
-End Function
+End Function ' GetFileGroup
 
+Function GetDisk(thisDrive)
+	Dim varTotal
+      Dim varFree
+
+      NQTrace "GetDisk: Calling LDiskSpaceEx() with drive letter = " & thisDrive
+      bOK = objNT.Disk.LDiskSpaceEx(thisDrive, varTotal, varFree)
+      NQTrace "GetDisk: LDiskSpaceEx returned bOK = " & CStr(bOK) & ", Err.Number = " & Err.Number & ", Err.Desc = " & Err.Description
+      
+      dblTotal = CDbl(varTotal)
+      dblFree = CDbl(varFree)
+
+	  NQTrace "GetDisk: Return Total:" & varTotal & "bytes, Free: " & varFree &"bytes"
+     
+      ' Convert values from MO from Bytes to MegaBytes
+      dblMBTotal = dblTotal / (1024.0 * 1024.0)
+      'dblMBTotal = FormatNumber(dblMBTotal, 2)
+
+      dblMBFree = dblFree / (1024.0 * 1024.0)
+      'dblMBFree = FormatNumber(dblMBFree, 2)
+	  NQTrace "GetDisk: Return Total:" & dblMBTotal & "MB, Free: " & dblMBFree &"MB"
+
+	GetDisk = dblMBFree
+End Function ' GetDisk
+
+
+Function GetPartitionFreeSpace(server, thisDrive)
+
+	  Dim objWMIService, colItems, freespace
+	  
+	freespace = 0
+	NQTrace "GetPartitionFreeSpace: server=[" & server &"] thisDrive=[" & thisDrive &"]"
+	
+    Set objWMIService = GetObject("winmgmts:\\" & server & "\root\CIMV2")
+    Set colItems = objWMIService.ExecQuery( _
+        "SELECT * FROM Win32_LogicalDisk where DeviceID='" & thisDrive  &"'",,48)
+' FreeSpace
+' Data type: uint64
+' Access type: Read-only
+' Qualifiers: units ("bytes")
+' Space, in bytes, available on the logical disk.
+' This property is inherited from CIM_LogicalDisk.
+' For more information about using uint64 values in scripts, see Scripting in WMI.
+
+        For Each objItem In colItems
+        NQTrace objItem.VolumeName & " freespace: " & objItem.FreeSpace
+
+            if len(objItem.VolumeName)>0 then
+            '
+            ' Wscript.Echo "-----------------------------------" & vbCrLf _
+            '       & "fileGroup:" & vbTab & fileGroup & vbCrLf _
+            '       & "VolumeName:" & vbTab & objItem.VolumeName  & vbCrLf _
+            '       & "-----------------------------------" & vbCrLf _
+            '       & "FreeSpace:" & vbTab _
+            '       & FormatNumber((CDbl(objItem.FreeSpace)/1024/1024/1024))  & vbCrLf _
+            '       & "Size:" & vbTab & vbTab _
+            '       & FormatNumber((CDbl(objItem.Size)/1024/1024/1024))  & vbCrLf _
+            '       & "Occupied Space:" & vbTab _
+            '       & FormatNumber((CDbl(objItem.Size - objItem.FreeSpace)/1024/1024/1024))
+ 			
+        NQTrace objItem.VolumeName & " get freespace: " & objItem.FreeSpace
+ 				freespace = CDbl(objItem.FreeSpace)/1024/1024
+                ' wscript.echo fileGroup, "DriveSpace.Count", DriveSpace.Count
+             End If 'if len(objItem.VolumeName)>0 then
+          Next 'For Each objItem in colItems
+       NQTrace thisDrive & " Freespace " & freespace
+       GetPartitionFreeSpace = freespace
+         
+End Function 'GetPartitionFreeSpace
+
+Function FileGroupCalc(databaseObj)
+	Dim strEventMsg
+	
+	Dim i, j
+		'databaseObj:SQL Server:VM89N010:Databases:QDB:177
+	Dim objArray : objArray = Split (databaseObj, ":")
+	Dim thisServer: thisServer = objArray(1)
+	Dim thisDb: thisDb = objArray(3)
+	Dim thisObjId: thisObjId = objArray(4)
+	
+	Dim fileGroupList
+	
+	NQTrace "thisServer: " & thisServer & "; thisDb: " & thisDb
+	Set fileGroupList = GetFileGroup(thisServer,thisDb)
+	
+	For i = 0 To fileGroupList.Count - 1
+	strEventMsg = ""
+	  Dim fileGroup: fileGroup= fileGroupList.GetKey(i)
+	  Dim thisPartitionList, thisPartition
+	  'wscript.echo "=========================="
+	  NQTrace "fileGroup:" & fileGroup & " Start"
+	  NQTrace "=========================="
+	  'wscript.echo "---------------------------"
+	  Dim totalSpaceUsedMB, totalFileSizeMB
+	  totalSpaceUsedMB = 0.0
+	  totalFileSizeMB = 0.0
+
+	  Dim DriveSpace
+	  Dim fso
+	  Set fso = CreateObject("Scripting.FileSystemObject")
+	  
+	  ' Creates a list.
+	  Set DriveSpace = CreateObject("System.Collections.SortedList")
+	
+	  For j = 0 To fileGroupList.Item(fileGroup).Count - 1
+		
+		  Dim thisUsed : thisUsed = CDbl(fileGroupList.Item(fileGroup)(j)("SpaceUsed")/128.0)
+		  Dim thisTotal : thisTotal = 0
+		  
+	      totalSpaceUsedMB = totalSpaceUsedMB + thisUsed
+	
+	      If fileGroupList.Item(fileGroup)(j)("max_size") = -1 and fileGroupList.Item(fileGroup)(j)("growth") = 0 then
+	        NQTrace fileGroup & " is fixed (file_max_size=NULL, growth=0)  "
+	        thisTotal =  (fileGroupList.Item(fileGroup)(j)("size")/128.0)
+	      End If 'If fileGroupList.Item(fileGroup)(j)("max_size") = -1
+	      If fileGroupList.Item(fileGroup)(j)("max_size") > 0  and fileGroupList.Item(fileGroup)(j)("growth") > 0 then
+	        NQTrace fileGroup & "Auto Growth with max size (file_max_size>0, growth>0)  "
+	       thisTotal = (fileGroupList.Item(fileGroup)(j)("max_size")/128.0)
+	      End If 'If fileGroupList.Item(fileGroup)(j)("max_size") > 0 
+		      
+	      totalFileSizeMB = CDbl(totalFileSizeMB) + thisTotal
+ 		  strEventMsg = strEventMsg & fileGroupList.Item(fileGroup)(j)("DFname") &": " & thisUsed &" MB Used;"	
+
+	        
+	      If fileGroupList.Item(fileGroup)(j)("max_size") = -1  and fileGroupList.Item(fileGroup)(j)("growth") > 0 then
+	        NQTrace fileGroup & "Auto Growth with unlimit (file_max_size=NULL?growth>0) Partition Get Partition"
+	        
+	        Dim thisDrive: thisDrive = fso.GetDriveName(fileGroupList.Item(fileGroup)(j)("physical_name"))
+	        
+	        
+	        If Not DriveSpace.contains(thisDrive) Then
+				Dim thisDisk 
+				thisDisk = GetDisk(thisDrive)
+				strEventMsg = strEventMsg & thisDrive & " Free "& thisDisk & "MB;" & vbCrlf
+						
+		        DriveSpace.Add thisDrive ,thisDisk 
+	
+	         End If 'if not DriveSpace.contains(thisDrive) then
+		  Else
+		  		
+				strEventMsg = strEventMsg &  thisTotal &" MB Max;" & vbCrlf
+	      End If
+
+	        			  
+
+	  Next
+	
+	  ' wscript.echo fileGroup, "(file_size??)before" , totalFileSizeMB
+	
+	  NQTrace fileGroup & " DriveSpace.Count = " & DriveSpace.Count
+	  For d = 0 To DriveSpace.Count - 1
+	    NQTrace fileGroup & "Drive: " & DriveSpace.GetKey(d) & DriveSpace.GetByIndex(d)
+	    totalFileSizeMB = totalFileSizeMB + DriveSpace.GetByIndex(d)
+	  Next ' For d = 0 To DriveSpace.Count
+
+	  NQTrace fileGroup &  "(file_size TotalMB): " & totalFileSizeMB
+	  NQTrace fileGroup & " (spaceUsed TotalMB): " & totalSpaceUsedMB
+	  Dim usagePercent : usagePercent = (totalSpaceUsedMB / totalFileSizeMB ) * 100
+	  Dim freeMB : freeMB = totalFileSizeMB -  totalSpaceUsedMB  
+
+	  NQTrace fileGroup & " Usage Percent: " &  usagePercent & "%"
+	  NQTrace fileGroup & " Free MB: " &  freeMB & "MB"
+	'If PRM_DOEVENT = "y" And PRM_EVENT_INDIVIDUAL = "y" Then
+	Dim resname 
+	resname = "SQLT_DatabaseObj = #" & thisObjId & ":" & databaseObj
+       	
+      Dim detailmsg
+      detailmsg = "Database: " & thisDb & " FileGroup: " & fileGroup & vbCrlf  _
+      				& "==========================" & vbCrlf _
+      				& "Total File size: " & totalFileSizeMB &" MB" & vbCrlf _
+      				& "Total Space Used: " & totalSpaceUsedMB &" MB" & vbCrlf _
+      				& "Usage Percent: " & usagePercent &" %" & vbCrlf _
+      				& "Free MB: " & freeMB &" MB" & vbCrlf 
+      NQTrace "ThresholdList.contains(fileGroup): " & ThresholdList.contains(UCase(fileGroup)) 
+      NQtrace "ThresholdList.item(fileGroup)(0): " & ThresholdList.item(UCase(fileGroup))(0) 
+      NQtrace "ThresholdList.item(fileGroup)(1): " & ThresholdList.item(UCase(fileGroup))(1) 
+      
+      Dim thisDetail
+      ' 	If ThresholdList.contains(fileGroup)  Then
+       		
+       		
+      ' 		If Sev_UsagePercent > 0 And ThresholdList.Item(fileGroup)(0) > -1 And usagePercent >= ThresholdList.Item(fileGroup)(0) Then
+			  ' User wants separate events for each disk
+			  thisDetail = fileGroup & " usage Percent: "& usagePercent &" >= " & ThresholdList.Item(fileGroup)(0)  & vbCrlf & detailmsg & vbCrlf & strEventMsg
+			  DoEvent Sev_UsagePercent, thisDb & " FileGroup [" & fileGroup & "] Usage Percent has exceeded thresholds.", resname, thisDetail, True
+       		
+       '		End If
+       	
+       '		If Sev_FreeMb > 0 And ThresholdList.Item(fileGroup)(1) > -1 And freeMB <= ThresholdList.Item(fileGroup)(1)  Then
+
+			  thisDetail = fileGroup & " free MB: "& freeMB &" <= " & ThresholdList.Item(fileGroup)(1)  & vbCrlf & detailmsg & vbCrlf & strEventMsg
+			  DoEvent Sev_FreeMb, thisDb & " FileGroup [" & fileGroup & "] Free MB has exceeded thresholds.", resname, thisDetail, True
+       		
+'       		End If
+       		
+'       	End If
+	'End If
+              
+	
+	  Set DriveSpace = nothing
+	
+	  NQTrace fileGroup & " End"
+	  NQTrace "=========================="
+	Next 'For i = 0 To fileGroupList
+	
+	set fileGroupList = Nothing
+	set fso = nothing
+
+
+End Function ' FileGroupCalc
 
 
 Function CheckFileGroup()
@@ -237,7 +503,7 @@ Function CheckFileGroup()
 '		NQTrace "PRM_PasswdHE: "& PRM_PasswdHE
 
  
-      NQTrace "SQLT_DatabaseF: " & SQLT_DatabaseF
+      'NQTrace "SQLT_DatabaseF: " & SQLT_DatabaseF
 'SQLT_DatabaseF: SQL Server:VM89N010:Databases:170
 'resname = "SQLT_Server = SQL Server:" & strSQLServer
 	
@@ -249,22 +515,77 @@ Function CheckFileGroup()
 	'Set fileGroupList = GetFileGroup(sqlserver, sqldatabase)
 	Dim dblist : dblist = Split (SQLT_DatabaseObj, "~")
 	For Each databaseObj In dblist
-		NQTrace "databaseObj:" & databaseObj 
-		'databaseObj:SQL Server:VM89N010:Databases:QDB:177
-		Dim objArray : objArray = Split (databaseObj, ":")
-		Dim thisServer: thisServer = objArray(1)
-		Dim thisDb: thisDb = objArray(3)
-		Dim fileGroupList
-		
-		NQTrace "thisServer: " & thisServer & "; thisDb: " & thisDb
-		Set fileGroupList = GetFileGroup( thisServer,thisDb)
-		
+		NQTrace "databaseObj: " & databaseObj 
+
+		'Calc and create event data..
+		FileGroupCalc(databaseObj)
 		
 		Set fileGroupList = Nothing 'Reset
+		
 	Next 'For Each databaseObj In dblist
 
 End Function 'Function CheckFileGroup
 
+' Wrapper for NQExt.CreateEvent callback
+Sub DoEvent(ByVal lngSev, ByVal strShort, ByVal strRes, Byval strLong, ByVal bAction)
+
+      Dim strAction
+
+      NQTrace "DoEvent: Enter - short msg = " & strShort
+      NQTrace "strRes = " & strRes 
+      If bAction Then
+          strAction = AKPID
+      Else
+          strAction = "AKP_NULL"
+      End If
+      
+      NQExt.CreateEvent lngSev, strShort, strAction, strRes, 0, strLong, "", 0, lngFile, lngDelete
+      NQTrace "DoEvent: Exit"
+
+End Sub
+
+Function ThresholdSetting()
+'Primary,80,200;Log,99,10
+'Set fileGroupList = GetFileGroup(sqlserver, sqldatabase)
+
+	' Creates a list.
+	Set ThresholdList = CreateObject("System.Collections.SortedList")
+
+	Dim threshold : threshold = Split (PRM_Threshold, ";")
+
+	Dim tData(2)
+		
+	For Each t In threshold
+		NQTrace "t: " & t 
+		Dim objArray : objArray = Split (t, ",")
+		
+    	numConfig = UBound(objArray)
+      	If numConfig >= 1 Then
+      	
+      		tData(0) = CDbl(objArray(1))
+		Else
+			tData(0) = -1	
+      	End If
+      	If numConfig >= 2 Then
+      		tData(1) = CDbl(objArray(2))
+      	Else
+      		tData(1) = -1
+      	End If
+      	
+    	Dim thisFileGroup 
+		If numConfig >= 0 Then
+			thisFileGroup = trim( objArray(0))
+		End If
+		If len(thisFileGroup) > 0 And Not ThresholdList.contains(thisFileGroup) Then
+			NQTrace "Thresold for Filegroup: " & thisFileGroup
+			ThresholdList.Add UCase(thisFileGroup), tData
+		End If
+		Erase tData
+		
+	Next 'For Each databaseObj In dblist
+
+
+End Function ' ThresholdSetting
 
 
 Sub Main
@@ -273,11 +594,21 @@ Sub Main
 	
       glngJobID = NQExt.GetJobID()
 
+	Set objNT = CreateObject("NetIQAgent.NT")
+      If Err.Number <> 0 Then
+              'DoEvent PRM_KSERR, "Unable to load NetIQAgent.NT COM interface", gstrDiskFolderResource, "Error with COM interface - check AppManager for Windows installation:" & _
+              '    vbLf & Err.Description, False
+              NQTrace "Main: Unable to load WinOS COM interface, so exiting with event"
+              Exit Sub
+      End If
+
+
 '      NQTrace "Main: Enter for job ID = " & CStr(glngJobID)
      		
 		'label = "sql$" & g_objs(I).ServName
 		'RetVal = GetContextEx ("label", label, "sub-label", UserName, "val1", passwd)
 
+	ThresholdSetting()
 	CheckFileGroup()
 		
 			
@@ -295,7 +626,8 @@ Sub Main
 '													    gstrColumnName, 0, PRM_SQLScript, varErrorCode, varErrorMessage)
 		
 		
-
+      Set objNT = Nothing
+	  Set ThresholdList = Nothing
 '	NQTrace "Main End"
 
 End Sub
