@@ -10,7 +10,7 @@
   <Name>PICRD_SQL_FileGroup</Name>
   <Desc>SQL File Group Monitor</Desc>
   <Version>
-    <AppManID>9.18.822.042</AppManID>
+    <AppManID>9.18.823.053</AppManID>
     <KSVerID>1.0</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -75,8 +75,64 @@
     <Folder>2</Folder>
     <NoQuote>0</NoQuote>
   </Param>
+  <Param name="Sev_UsagePercent">
+    <Desc>Severity for Usage Percent exceed threshold</Desc>
+    <Delim></Delim>
+    <Type>Integer</Type>
+    <Min>0</Min>
+    <Max>40</Max>
+    <Value>5</Value>
+    <Unit>Severity</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="PRM_All_UsagePercent">
+    <Desc><![CDATA[All FileGroup Usage Percent threshold, <0 not monitoring]]></Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>79.2</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="Sev_FreeMb">
+    <Desc>Severity for Free Mb exceed threshold</Desc>
+    <Delim></Delim>
+    <Type>Integer</Type>
+    <Min>0</Min>
+    <Max>40</Max>
+    <Value>20</Value>
+    <Unit>Seveirty</Unit>
+    <ReqInput>0</ReqInput>
+    <I_Type>I_SPIN</I_Type>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="PRM_All_FreeMB">
+    <Desc><![CDATA[All FileGroup Free MB Thresold; <0 Not Monitoring]]></Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>200.2</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>FDR_MONITOR</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
   <Param name="PRM_Threshold">
-    <Desc>Threshold Setting format: FileGroup,usagePercent,freeMb;</Desc>
+    <Desc>Individual Threshold Setting format: FileGroup,usagePercent,freeMb;</Desc>
     <Delim>~</Delim>
     <Range></Range>
     <Unit></Unit>
@@ -88,43 +144,35 @@
     <NoQuote>0</NoQuote>
     <OldParameter></OldParameter>
   </Param>
-  <Param name="Sev_UsagePercent">
-    <Desc>Severity for Usage Percent exceed threshold</Desc>
+  <Param name="Sev_Monitor_Issue">
+    <Desc>Severity for Monitoring Issue; 0 for not Create Event</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>40</Max>
-    <Value>5</Value>
+    <Value>35</Value>
     <Unit>Severity</Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-  </Param>
-  <Param name="Sev_FreeMb">
-    <Desc>Severity for Free Mb exceed threshold</Desc>
-    <Type>Integer</Type>
-    <Min>0</Min>
-    <Max>40</Max>
-    <Value>20</Value>
-    <Unit>Seveirty</Unit>
-    <ReqInput>0</ReqInput>
-    <I_Type>I_SPIN</I_Type>
-    <Parent>FDR_MONITOR</Parent>
-    <Folder>0</Folder>
-    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="cintTraceLevel">
     <Desc>Tracing Level: Set to 1 for global ks tracing to the mctrace.log, 2 for Event and mctrace.log</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>2</Max>
     <Value>1</Value>
+    <Unit></Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_EVENTS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Data">
     <Desc>Collect Data Setting</Desc>
@@ -384,6 +432,7 @@ Function FileGroupCalc(databaseObj)
 	Dim thisObjId: thisObjId = objArray(4)
 	
 	Dim fileGroupList
+	Dim allFileGroup
 	
 	NQTrace "thisServer: " & thisServer & "; thisDb: " & thisDb
 	Set fileGroupList = GetFileGroup(thisServer,thisDb)
@@ -391,6 +440,7 @@ Function FileGroupCalc(databaseObj)
 	For i = 0 To fileGroupList.Count - 1
 	strEventMsg = ""
 	  Dim fileGroup: fileGroup= fileGroupList.GetKey(i)
+	  allFileGroup = allFileGroup & fileGroup & ","
 	  Dim thisPartitionList, thisPartition
 	  'wscript.echo "=========================="
 	  NQTrace "fileGroup:" & fileGroup & " Start"
@@ -460,7 +510,7 @@ Function FileGroupCalc(databaseObj)
 
 	  NQTrace fileGroup &  "(file_size TotalMB): " & totalFileSizeMB
 	  NQTrace fileGroup & " (spaceUsed TotalMB): " & totalSpaceUsedMB
-	  Dim usagePercent : usagePercent = (totalSpaceUsedMB / totalFileSizeMB ) * 100
+	  Dim usagePercent : usagePercent = Round( (totalSpaceUsedMB / totalFileSizeMB ) * 100 , 8)
 	  Dim freeMB : freeMB = totalFileSizeMB -  totalSpaceUsedMB  
 
 	  NQTrace fileGroup & " Usage Percent: " &  usagePercent & "%"
@@ -478,30 +528,52 @@ Function FileGroupCalc(databaseObj)
       				& "Free MB: " & freeMB &" MB" & vbCrlf 
       NQTrace "ThresholdList.contains("& UCase(fileGroup) &"): " & ThresholdList.contains(UCase(fileGroup)) 
       
+      Dim thisUsageThreshold : thisUsageThreshold = -1
+      Dim thisFreeMBThreshold : thisFreeMBThreshold = -1
+      If(len( trim(PRM_All_UsagePercent) ) ) Then
+	      thisUsageThreshold = CDbl(PRM_All_UsagePercent)
+	  End If
+	  If (len( trim(PRM_All_FreeMB) ) ) Then
+	      thisFreeMBThreshold = CDbl(PRM_All_FreeMB)
+	  End If      
+       	If ThresholdList.contains(UCase(fileGroup) )  Then    
+   	      NQtrace "ThresholdList.item(fileGroup)(0): " & ThresholdList.item(UCase(fileGroup))(0) 
+	      NQtrace "ThresholdList.item(fileGroup)(1): " & ThresholdList.item(UCase(fileGroup))(1) 
+       	   thisUsageThreshold =  ThresholdList.Item(fileGroup)(0) 
+       	   thisFreeMBThreshold =  ThresholdList.Item(fileGroup)(1)
+       	   Dim thisSetting
+       	   thisSetting = Array(thisUsageThreshold,thisFreeMBThreshold,1 )
+       	   
+       		ThresholdList.Remove UCase(fileGroup)
+       		ThresholdList.Add UCase(fileGroup), thisSetting
+       	End If 'If ThresholdList.contains(UCase(fileGroup) ) 
       
-      
-      
-      	If ThresholdList.contains(UCase(fileGroup) )  Then
+      NQTrace "Sev_UsagePercent: " & Sev_UsagePercent
+      NQTrace "thisUsageThreshold("& typename(thisUsageThreshold) & "): " & thisUsageThreshold
+	  NQTrace "usagePercent("& typename(usagePercent) & "):" & usagePercent
+	  NQTrace "usagePercent >= thisUsageThreshold = " & (usagePercent >= thisUsageThreshold)
 	      Dim thisDetail
        		
-	      NQtrace "ThresholdList.item(fileGroup)(0): " & ThresholdList.item(UCase(fileGroup))(0) 
-	      NQtrace "ThresholdList.item(fileGroup)(1): " & ThresholdList.item(UCase(fileGroup))(1) 
-       		
-	 		If Sev_UsagePercent > 0 And ThresholdList.Item(fileGroup)(0) > -1 And usagePercent >= ThresholdList.Item(fileGroup)(0) Then
+	
+	 		If Sev_UsagePercent > 0 And thisUsageThreshold > -1 And usagePercent >= thisUsageThreshold Then
 			  
-			  thisDetail = fileGroup & " usage Percent: "& usagePercent &" >= " & ThresholdList.Item(fileGroup)(0)  & vbCrlf & detailmsg & vbCrlf & strEventMsg
+			  thisDetail = fileGroup & " usage Percent: "& usagePercent &" >= " & thisUsageThreshold  & vbCrlf & detailmsg & vbCrlf & strEventMsg
 			  DoEvent Sev_UsagePercent, thisDb & " FileGroup [" & fileGroup & "] Usage Percent has exceeded thresholds.", resname, thisDetail, True
        		
        		End If 'If Sev_UsagePercent > 0 
-       	
-       		If Sev_FreeMb > 0 And ThresholdList.Item(fileGroup)(1) > -1 And freeMB <= ThresholdList.Item(fileGroup)(1)  Then
 
-			  thisDetail = fileGroup & " free MB: "& freeMB &" <= " & ThresholdList.Item(fileGroup)(1)  & vbCrlf & detailmsg & vbCrlf & strEventMsg
+	  NQTrace "Sev_FreeMb: "& Sev_FreeMb
+      NQTrace "thisFreeMBThreshold: " & thisFreeMBThreshold
+	  NQTrace "freeMB: " & freeMB
+
+       	
+       		If Sev_FreeMb > 0 And thisFreeMBThreshold > -1 And freeMB <= thisFreeMBThreshold  Then
+
+			  thisDetail = fileGroup & " free MB: "& freeMB &" <= " & thisFreeMBThreshold  & vbCrlf & detailmsg & vbCrlf & strEventMsg
 			  DoEvent Sev_FreeMb, thisDb & " FileGroup [" & fileGroup & "] Free MB has exceeded thresholds.", resname, thisDetail, True
        		
        		End If 'If Sev_FreeMb > 0
        		
-       	End If 'If ThresholdList.contains(UCase(fileGroup) )
        	
 	
         If PRM_DODATA = "y" Then
@@ -526,6 +598,25 @@ Function FileGroupCalc(databaseObj)
 	  NQTrace fileGroup & " End"
 	  NQTrace "=========================="
 	Next 'For i = 0 To fileGroupList
+	
+	
+	Dim msgDetail
+	msgDetail = "Individual Threshold Setting: " & PRM_Threshold & vbCrlf _
+				& thisDb & " All fileGroup: " &  Join( Split(allFileGroup,",") ,";")
+	
+	For i = 0 To ThresholdList.Count - 1
+
+	  Dim tFileGroup: tFileGroup= ThresholdList.GetKey(i)
+	  Dim tValue : tValue = ThresholdList.GetByIndex(i)
+	  If tValue(2) < 1 Then
+	  
+	  	DoEvent Sev_Monitor_Issue, "FileGroup [" & tFileGroup & "] Not Found in " & thisDb &".", resname, tFileGroup &" not Found in db "& vbCrlf & msgDetail, True
+	  
+	  End If
+	  NQTrace "tFileGroup: " & tFileGroup
+	  NQTrace "tValue: " & Join(tValue, ",")
+	  
+    Next
 	
 	set fileGroupList = Nothing
 	set fso = nothing
@@ -609,24 +700,26 @@ Function ThresholdSetting()
 	NQTrace "ThresholdSetting: PRM_Threshold =" & PRM_Threshold
 	Dim threshold : threshold = Split (PRM_Threshold, ";")
 
-	Dim tData(2)
+	Dim tData(4)
 		
 	For Each t In threshold
 		NQTrace "t: " & t 
 		Dim objArray : objArray = Split (t, ",")
 		
     	numConfig = UBound(objArray)
-      	If numConfig >= 1 Then
+      	If numConfig >= 1 And len( trim(objArray(1)) ) > 0 Then
       	
       		tData(0) = CDbl(objArray(1))
 		Else
 			tData(0) = -1	
       	End If
-      	If numConfig >= 2 Then
+      	If numConfig >= 2 And len(trim(objArray(2))) > 0 Then
       		tData(1) = CDbl(objArray(2))
       	Else
       		tData(1) = -1
       	End If
+      	
+      	tData(2) = -1 'Found in DB? 
       	
     	Dim thisFileGroup 
 		If numConfig >= 0 Then
