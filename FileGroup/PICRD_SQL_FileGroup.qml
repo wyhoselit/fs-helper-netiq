@@ -77,7 +77,6 @@
   </Param>
   <Param name="Sev_UsagePercent">
     <Desc>Severity for Usage Percent exceed threshold</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>40</Max>
@@ -88,24 +87,17 @@
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_All_UsagePercent">
     <Desc><![CDATA[All FileGroup Usage Percent threshold, <0 not monitoring]]></Desc>
-    <Delim></Delim>
-    <Range></Range>
-    <Unit></Unit>
     <Value>79.2</Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Sev_FreeMb">
     <Desc>Severity for Free Mb exceed threshold</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>40</Max>
@@ -116,37 +108,26 @@
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_All_FreeMB">
     <Desc><![CDATA[All FileGroup Free MB Thresold; <0 Not Monitoring]]></Desc>
-    <Delim></Delim>
-    <Range></Range>
-    <Unit></Unit>
     <Value>200.2</Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_Threshold">
     <Desc>Individual Threshold Setting format: FileGroup,usagePercent,freeMb;</Desc>
     <Delim>~</Delim>
-    <Range></Range>
-    <Unit></Unit>
     <Value>Primary,80,200;Log,99,10</Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="Sev_Monitor_Issue">
     <Desc>Severity for Monitoring Issue; 0 for not Create Event</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>40</Max>
@@ -157,63 +138,42 @@
     <Parent>FDR_MONITOR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="cintTraceLevel">
     <Desc>Tracing Level: Set to 1 for global ks tracing to the mctrace.log, 2 for Event and mctrace.log</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>2</Max>
     <Value>1</Value>
-    <Unit></Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
     <Parent>FDR_EVENTS</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="FDR_Data">
     <Desc>Collect Data Setting</Desc>
-    <Delim></Delim>
-    <Range></Range>
-    <Unit></Unit>
-    <Value></Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
-    <Parent></Parent>
     <Folder>2</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="AKPID">
     <Desc>Action taken</Desc>
-    <Delim></Delim>
-    <Range></Range>
-    <Unit></Unit>
     <Value>AKP_NULL</Value>
     <ReqInput>0</ReqInput>
-    <I_Type></I_Type>
-    <Parent></Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
   <Param name="PRM_DODATA">
     <Desc>Collect Data ?</Desc>
-    <Delim></Delim>
     <Type>String</Type>
     <Size>1</Size>
-    <Range></Range>
-    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_CHECKBOX("Yes","y","n")</I_Type>
     <Parent>FDR_Data</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
 </Parameter>
 
@@ -280,7 +240,9 @@ Function GetFileGroup(sqlserver, sqldatabase)
 	sqlconnectionstring = "Driver={SQL Server};Server="& sqlserver &";database="& sqldatabase &";uid="& PRM_Username &";pwd=" & PRM_Password
 	'NQTrace "sqlconnectionstring: " & sqlconnectionstring
 
-	query = "select DF.*, FG.*,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.name as DFname, FG.name as FileGroup from sys.database_files AS DF RIGHT JOIN sys.filegroups AS FG ON DF.[data_space_id]=FG.[data_space_id]"
+	query = "select DF.name as DFname,DF.size,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.max_size,DF.growth,df.is_percent_growth,df.physical_name, FG.name as FileGroup from sys.database_files AS DF RIGHT JOIN sys.filegroups AS FG ON DF.[data_space_id]=FG.[data_space_id]"
+	
+	'query = "select DF.*, FG.*,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.name as DFname, FG.name as FileGroup from sys.database_files AS DF RIGHT JOIN sys.filegroups AS FG ON DF.[data_space_id]=FG.[data_space_id]"
 	'NQTrace "query: " & query
 
 
@@ -777,6 +739,7 @@ Sub Main
 		
       Set objNT = Nothing
 	  Set ThresholdList = Nothing
+	  
 '	NQTrace "Main End"
 
 End Sub

@@ -10,7 +10,7 @@
   <Name>SQL_NearMaxConnect</Name>
   <Desc>Monitors SQL Server opened connection usage.</Desc>
   <Version>
-    <AppManID>7.5.17.0</AppManID>
+    <AppManID>9.18.0827.091</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>1</NeedPWD>
@@ -108,18 +108,14 @@
   </Param>
   <Param name="cintTraceLevel">
     <Desc>TraceLevel</Desc>
-    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>2</Max>
     <Value>1</Value>
-    <Unit></Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
-    <Parent></Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
-    <OldParameter></OldParameter>
   </Param>
 </Parameter>
 
@@ -172,6 +168,7 @@ End Class
 Sub GetOSDetails(ByRef nOSMajor, _
                Byref nOSMinor)                 
            
+	NQTrace "GetOSDetails: Start"
     Dim strShortMsg 
     Dim strDetailMessage 
     Dim longmsg
@@ -208,12 +205,17 @@ Sub GetOSDetails(ByRef nOSMajor, _
                    
     ' Set values to return
     nOSMajor = CInt(OSMajorVer)
-    nOSMinor = CInt(OSMinorVer)  
+    nOSMinor = CInt(OSMinorVer) 
+    
+	NQTrace "GetOSDetails: nOSMajor: " & nOSMajor '6
+	NQTrace "GetOSDetails: nOSMinor: " & nOSMinor '3
+	 
     Set  objNT = Nothing                          
 End Sub
 
 Function UseClusterFailoverAPI()
 
+	NQTrace "UseClusterFailoverAPI: Start"
     Dim osmajorVer 
     Dim osminorVer 
     Dim strMOVersion 
@@ -234,6 +236,7 @@ Function UseClusterFailoverAPI()
                 NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName , 0, strDetailMessage, "", 0, False, False 
                 NQEXT.AbortScript ,,, vbFalse                                 
             Else
+				NQTrace "UseClusterFailoverAPI: True"
                 UseClusterFailoverAPI = True
             End If  
     End If                      
@@ -250,6 +253,7 @@ Function BuildDynamicLegend( _
   strFullPath, _
   strFullPathDelimiter)
 
+				NQTrace "BuildDynamicLegend: Start"
   Dim strDynamicLegendXML
   Dim strVersion
 
@@ -287,13 +291,18 @@ Sub ParseObj( _
   ObjIdNum)
 	Dim I
 
+
+	NQTrace "ParseObj: Start"
 	FullObj = SQLT_Server
+	
+	NQTrace "ParseObj: FullObj=" & FullObj 'SQL Server:VM89N010:165
 	
 	For I = 1 To g_objcnt
 		Set m_objStruct = new ObjStruct
 		Set g_objs(I) = m_objStruct
 		g_objs(I).FullObj = NQExt.Item(SQLT_Server, I, ",")
 		NQTrace "g_objs("& I &").FullObj: " & g_objs(I).FullObj
+		'SQL Server:VM89N010:165
 		g_objs(I).ServName = NQExt.Item(g_objs(I).FullObj, ServNum, ":")
 		NQTrace "g_objs("& I &").ServNum: " & g_objs(I).ServNum
 		g_objs(I).ObjName = NQExt.Item(g_objs(I).FullObj, ObjNum, ":")
@@ -307,12 +316,20 @@ Sub ParseObj( _
 End Sub
 
 Function IAmCluster()
+
+	NQTrace "IAmCluster: Start"
 	If g_blnUseFailoverAPI Then 
+	
+		NQTrace "IAmCluster:  SQL.IsClusterMachine " &  SQL.IsClusterMachine 'False
+	
 		IAmCluster = SQL.IsClusterMachine
 	Else 
 		Dim objDummy
 		On Error Resume Next
 		Set objDummy = CreateObject("MSCluster.Cluster")
+		
+		NQTrace "IAmCluster:  obj is present even in non cluster machine " 
+		
 		IAmCluster = Err.Number=0	'obj is present even in non cluster machine
 		Set objDummy = Nothing
 		Err.clear	
@@ -324,12 +341,14 @@ Function GetOwnerNode( _
   Byval objCluster,  _
   strGroup)
   
+		NQTrace "GetOwnerNode: Start" 
 	Dim objGroup
 	Dim strName
 	
 	On Error Resume Next
 	Set objGroup = objCluster.ResourceGroups.Item(strGroup).OwnerNode
 	strName = objGroup.Name
+	NQTrace "GetOwnerNode: " & GetOwnerNode
 	GetOwnerNode = strName
 	Set objGroup = Nothing
 	On Error goto 0
@@ -339,6 +358,7 @@ Sub GetVirtualServers( _
   Byval strMe, _
   byref strNodes)
   
+		NQTrace "GetVirtualServers: Start" 
 	Dim objCluster
 	Dim objGroup
 	Dim strGroup
@@ -358,6 +378,7 @@ Sub GetVirtualServers( _
 		Exit Sub
 	End If
 	
+		NQTrace "GetVirtualServers: objCluster.Open" 
 	objCluster.Open ""
 	
 	If Err.Number <> 0 Then
@@ -371,18 +392,20 @@ Sub GetVirtualServers( _
 	For Each objGroup In objCluster.ResourceGroups
 		strGroup = objGroup.Name
 		strOwner = GetOwnerNode(objCluster, strGroup)
-		'QT "Owner of Group: " & strGroup & " is " & strOwner & ", I am: " & strMe
+		NQTrace "GetVirtualServers: 'QT " & "Owner of Group: " & strGroup & " Is " & strOwner & ", I am: " & strMe
+		
 		
 		If UCase(strOwner) = UCase(strMe) Then	' If this nodes owns the group...
 			'QT "So I am the owner"
 			
 			For Each objRes In objGroup.Resources
 				'QT "Res: " & objRes.Name
-				
+				NQTrace "GetVirtualServers: objGroup.Resources Res:" &  objRes.Name & "objRes.TypeName: " & objRes.TypeName
 				If UCase(objRes.TypeName) = "NETWORK NAME" Then
 
 					For Each objProp In objRes.PrivateProperties
-
+						
+						NQTrace "GetVirtualServers: objRes.PrivateProperties:" &  objProp.Name & "objProp.Value: " & objProp.Value
 						If UCase(objProp.Name) = "NAME" Then
 							'QT "Prop: " & objProp.Name & " - " & objProp.Value
 							strNodes = strNodes & "," & objProp.Value
@@ -411,7 +434,11 @@ Function GetVSNodes()
 	Dim strMe
 	Dim prodType, agentVer, installDir
 
+	NQTrace "GetVSNodes: Start"
 	NQExt.GetAgentInfo prodType, agentVer, installDir
+	
+	NQTrace "GetVSNodes: agentVer="& agentVer  '9.2.0.569
+	
 	If CompVal(agentVer, "7.0.25142") = 2 Then
 		strMe = NQExt.GetMachName()
 	Else
@@ -419,6 +446,7 @@ Function GetVSNodes()
 	End If
 	strNodes = strMe
 	
+	NQTrace "GetVSNodes: strMe="& strMe 'VM89N010
 	If IAmCluster Then
 		If g_blnUseFailoverAPI Then 
 			Dim strErrorMsg
@@ -429,18 +457,23 @@ Function GetVSNodes()
 				strShortMsg = "Failed to retrieve list of SQL virtual servers details"				
 				NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName , 0, strErrorMsg, "", 0, False, False 
 			End If
+			
+		   NQTrace "GetVSNodes: g_blnUseFailoverAPI=true "& strMe & strSQLServers
+	
 			strNodes = strMe & strSQLServers			
 		Else	
 			GetVirtualServers strMe, strNodes
 		End If
 	End If
 	
+		   NQTrace "GetVSNodes: strNodes "& strNodes 'VM89N010
 	GetVSNodes = strNodes		
 End Function
 
 Function IOwnNode( _
 	Byval strNode)
 
+		   NQTrace "IOwnNode: Start " 
 	Dim strServer
 	Dim strNodes
 	Dim I
@@ -451,20 +484,24 @@ Function IOwnNode( _
 		
 	bFound = False
 	
+	NQTrace "IOwnNode: strNode=" & strNode 'VM89N010
 	If Instr(strNode, "\") > 0 Then
 		strServer = NQExt.Item(strNode, 1, "\")
 	Else
 		strServer = strNode
 	End If
 	
+	NQTrace "IOwnNode: strServer=" & strServer 'VM89N010
 	strNodes = GetVSNodes()
 	'QT "Checking VSNode: " & strServer & " against: " & strNodes
 	
+	NQTrace "IOwnNode: strNodes " & strNodes
 	If strNodes = "" Then Exit Function
 	
 	For I = 1 To NQExt.ItemCount(strNodes, ",")
 		strSrv = UCase(NQExt.Item(strNodes, I, ","))
 
+	NQTrace "IOwnNode: strSrv " & strSrv
 		If IsNumeric( NQExt.Item(strSrv, 1,".") ) Then ' IP Address
 		lngRet = NQWinExt.nqGetIPAddr(strSrv, strIP)
 			
@@ -485,11 +522,14 @@ Function IOwnNode( _
 		End If
 		
 	Next	
+	
+	NQTrace "IOwnNode: bFound " & bFound 'True
 	IOwnNode = bFound
 End Function
 
 ' Is the SQL Server 7.x? or higher the reason we cannot sure servversion is coz that function is needs login details tt Eng79263
 Function IsSQL7(I)
+	NQTrace "IsSQL7: g_objs(I).V " & g_objs(I).V
 	If (CLng(Left(g_objs(I).V,(InStr(1, g_objs(I).V, ".") - 1))) <= CLng(6)) Then
 		IsSQL7 = False
 	Else
@@ -516,7 +556,7 @@ End Sub
 Function CompVal( _
   Str1, _
   Str2)
-  
+  	NQTrace "CompVal: Str1=" & Str1 & ";Str2=" & Str2
 	Dim item1
 	Dim item2
 	Dim nCount1
@@ -561,6 +601,9 @@ Sub DataEvent(      _
   MaxstrErrorMsg, _
   streamid)
 
+
+  	NQTrace "DataEvent: resname=" & resname & ";streamid=" & streamid
+  	
 	Dim detailmsg
 	Dim used
 	Dim ManagedBySql
@@ -601,6 +644,10 @@ Sub DataEvent(      _
 	    	detailmsg = "The current number of used connections is " & CStr(CurConn) & NL & "The configured SQL Server max user connections is " & _
 						CStr(MaxConn) & NL & "The percentage used is " & FormatPercent(used/100,2) & _
 						"; >TH = " & CStr(TH_CONN) & NL & "Use sp_configure to reconfigure the max user connection, if needed." 	'Darrell Mod (Format statement)
+
+  	NQTrace "DataEvent: resname=" & resname 
+  	NQTrace "g_objs(streamid).ServName="& g_objs(streamid).ServName & ";detailmsg=" & detailmsg
+  	
 	    	NQExt.MSActions Severity, "User Connections Usage High @" & g_objs(streamid).ServName, AKPID, resname, detailmsg
 		End If
 	End If
@@ -661,6 +708,9 @@ Function BuildXMLNoPct( _
   detailXML = detailXML & "</TABLE>"
   detailXML = detailXML & "</EVENTDETAIL>"   
   detailXML = detailXML & "</APPMANAGER>"
+  
+    	NQTrace "BuildXMLNoPct: detailXML=" & detailXML 
+    	
   BuildXMLNoPct = detailXML
 
 End Function
@@ -692,6 +742,9 @@ Function BuildXML( _
   detailXML = detailXML & "</TABLE>"
   detailXML = detailXML & "</EVENTDETAIL>"   
   detailXML = detailXML & "</APPMANAGER>"
+  
+  NQTrace "BuildXML: detailXML=" & detailXML
+  
   BuildXML = detailXML
 
 End Function
@@ -704,6 +757,7 @@ Function MyGetProgID( _
 	NQExt.MCVersion "netiqmc.exe", version
 	MyGetProgID = NQExt.MCGetMOID (progid,AppManID)
 
+  NQTrace "MyGetProgID: progid=" & progid 'NetiQAgent.SQL
 End Function
 
 Sub Main2()
@@ -733,11 +787,14 @@ Sub Main2()
 	Dim strAuthErr
 	NL = Chr(10)
 
-	'178197
+  NQTrace "Main2: Start" 
+  	'178197
 	On Error Resume Next
 
-      NQTrace "SQL_NearMaxConnect: Main2 - Entering ...                                 "
+      NQTrace "Main2 - Entering ..."
 
+	 NQTrace "Main2: SQLT_Server:" & SQLT_Server
+	
 	If SQLT_Server <> "" Then
 		If Instr(SQLT_Server, ":") > 0 Then
 			strSQLServer = NQExt.Item(SQLT_Server, 2, ":")
@@ -749,8 +806,8 @@ Sub Main2()
 	End If
 
 	resname = "SQLT_Server = SQL Server:" & strSQLServer
-      
-      NQTrace "SQL_NearMaxConnect: strSQLServer = " & strSQLServer & "                       "
+		
+      NQTrace "Main2: strSQLServer = " & strSQLServer 'VM89N010
 
   If (NQExt.IterationCount() = 1) Then
 	    version = ""
@@ -761,13 +818,13 @@ Sub Main2()
 		    If (version = "") Then
 			    NQExt.NQSleep(40)
 			    NQExt.MCVersion "qsqla.dll", version
-			    NQTrace "SQL_NearMaxConnect: sleep and find version = " & version
+			    NQTrace "Main2: sleep and find version = " & version
 		    Else
 			    Exit For
 		    End If
 	    Next
 	
-	    NQTrace "SQL_NearMaxConnect: SQL MO version = " & version & "                          "
+	    NQTrace "Main2: SQL MO version = " & version '7.5.17.0 
 
 	    If (CompVal(version, "4.6") = 2) Then		
 		    Dim eventMsg
@@ -775,7 +832,7 @@ Sub Main2()
 		    eventMsg = eventMsg &  "Please contact NetIQ Technical Services for assistance." 
 		    NQExt.MCAbort resname, eventMsg, FAILURE_EVENT_SEVERITY, True, True		
 	    End If
-
+		
 	    progid = MyGetProgId("NetiQAgent.SQL")
 	    Set SQL = CreateObject(progid)
 
@@ -784,6 +841,9 @@ Sub Main2()
 	    Redim Preserve g_objs(g_objcnt+1)
 	    ParseObj 2, 2, 3
 	    varResName = resname
+	    
+	    NQTrace "Main2: varResName = " & varResName  'SQLT_Server = SQL Server:VM89N010
+	    
 	    g_blnUseFailoverAPI = UseClusterFailoverAPI
   End If
 
@@ -791,23 +851,27 @@ Sub Main2()
 	UserName = UName
 	For I = 1 To g_objcnt
 		resname = "SQLT_Server = #" & g_objs(I).ObjId & ":" & g_objs(I).FullObj
-              NQTrace "SQL_NearMaxConnect: Executing on SQL object -> " & resname & "                          "
+              NQTrace "Main2: Executing on SQL object -> " & resname 'SQLT_Server = #:SQL Server:VM89N010:165
+              
 		ServName = g_objs(I).ServName
-              NQTrace "SQL_NearMaxConnect: ServName = " & ServName & "                          "
+              NQTrace "Main2: ServName = " & ServName 'VM89N010
 		strData1 = ""
 		strData2 = ""		
 		strData3 = ""		
 		If IOwnNode(ServName) Then
 		    If UserName <> "" Then
 				label = "sql$" & g_objs(I).ServName
-	            NQTrace "SQL_NearMaxConnect: Calling GetContextEx for label = " & label & " UserName=" & UserName & "                 "
+																'sql$VM89N010 				'fileadmin
+	            NQTrace "Main2: Calling GetContextEx for label = " & label & " UserName=" & UserName 
 				RetVal = NQExt.GetContextEx ("label", label, "sub-label", UserName, "val1", passwd)
-	            NQTrace "SQL_NearMaxConnect: GetContextEx returned RetVal = " & CBool(RetVal) & " (Not found if False)"
-	            NQTrace "label = " & label
-	            NQTrace "Username = " & Username & "; Password= " & passwd
+																    'False
+	            NQTrace "Main2: GetContextEx returned RetVal = " & CBool(RetVal) & " (Not found if False)"
+	            NQTrace "Main2:label = " & label	'sql$VM89N010
           End If 
           
-          
+	            NQTrace "Main2: Username = " & Username & "; Password= " & passwd
+          			'Main2: Username = fileadmin; Password= G&zFk2}GCFBUQTPEAD
+          			
 			 If UserName <> "" And passwd = "" Then
             
               strAuthErr = "Warning - Unable to retrieve a password for" & NL
@@ -819,29 +883,71 @@ Sub Main2()
 
           
           Dim Query
-                      
-            Query = "select DF.*, FG.*,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.name as DFname, FG.name as FileGroup from sys.database_files AS DF RIGHT JOIN sys.filegroups AS FG ON DF.[data_space_id]=FG.[data_space_id]"
+              Dim agtMsgArray        
+Query = "USE PIC_SRMWEB Select CAST(FILEPROPERTY('SRMWEB_DATA_1', 'SpaceUsed')AS int ) as SpaceUsed"
 			NQTrace "FileGroup Query: " & Query
+
 			
 			Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query, 0, "n", 0, "value", AgtMsg, MaxErrorCode, MaxstrErrorMsg, Legend)
-          NQTrace "FileGroup: Row = " & Row 
-          NQTrace "agtMsg = " & vbCrlf & AgtMsg & vbCrlf & "===================="
-NQTrace "Legend = " & vbCrlf & Legend & vbCrlf & "===================="
-NQTrace "MaxErrorCode = " & vbCrlf & MaxErrorCode & vbCrlf & "===================="
-NQTrace "MaxstrErrorMsg = " & vbCrlf & MaxstrErrorMsg & vbCrlf & "===================="
+          NQTrace "Main2: FileGroup: Row = " & Row 
+          NQTrace "Main2: agtMsg = " & vbCrlf & "["& AgtMsg &"]"& vbCrlf & "===================="
+NQTrace "Main2: Legend = " & vbCrlf & Legend & vbCrlf & "===================="
+NQTrace "Main2: MaxErrorCode = " & vbCrlf & MaxErrorCode & vbCrlf & "===================="
+NQTrace "Main2: MaxstrErrorMsg = " & vbCrlf & MaxstrErrorMsg & vbCrlf & "===================="
+agtMsgArray = Split(AgtMsg, vblf)
+NQTrace "Main2: UBound:agtMsgArray:" & UBound(agtMsgArray)
 
+For Each line In agtMsgArray 
+	NQTrace "Main2: line: <<" & line & ">>"
+Next
 
+'Query = "USE PIC_SRMWEB Select CAST(FILEPROPERTY('SRMWEB_DATA_1', 'SpaceUsed')AS int ) as SpaceUsed"
+'				NQTrace "GetFileGroup: SpaceUsed Query: " & Query
+
+'    			Set adoRec = SQL.RunSqlValue4(ServName, UserName, passwd, Query, 0, _
+'								    "y", 0, "", varErrorCode, varErrorMessage)
+'						    		    
+'				NQTrace "GetFileGroup: TypeName(adoRec)" & Typename(adoRec)		   
+'				NQTrace "GetFileGroup: Err.Number=" & Err.Number  
+'				NQTrace "GetFileGroup: varErrorCode=" & varErrorCode
+'				NQTrace	"GetFileGroup: varErrorMessage="&varErrorMessage
+'				Do While NOT adoRec.Eof
+'					NQTrace "GetFileGroup: SpaceUsed=" & adoRec("SpaceUsed")	
+'					adoRec.MoveNext
+'				Loop
+'					'Close the connection and recordset objects to free up resources
+'				adoRec.Close
+'				Set adoRec=Nothing		
+'
+           Err.Clear
+			NQTrace "FileGroup Query: " & Query
+			
+
+Query = "USE PIC_SRMWEB; Select CAST(FILEPROPERTY('SRMWEB_DATA_1', 'SpaceUsed')AS int ) as SpaceUsed"
+	Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query, 0, "y", 0, "value", AgtMsg, MaxErrorCode, MaxstrErrorMsg, Legend)
+          NQTrace "Main2: FileGroup: Row = " & Row 
+          NQTrace "Main2: agtMsg = " & vbCrlf &"["& AgtMsg &"]"& vbCrlf & "===================="
+NQTrace "Main2: Legend = " & vbCrlf & Legend & vbCrlf & "===================="
+NQTrace "Main2: MaxErrorCode = " & vbCrlf & MaxErrorCode & vbCrlf & "===================="
+NQTrace "Main2: MaxstrErrorMsg = " & vbCrlf & MaxstrErrorMsg & vbCrlf & "===================="
+
+agtMsgArray = Split(AgtMsg, vblf)
+NQTrace "Main2: UBound:agtMsgArray:" & UBound(agtMsgArray)
+
+For Each line In agtMsgArray 
+	NQTrace "Main2: line: <<" & line & ">>"
+Next
 			
 			If (IsSQL7(I) = True) Then
-              NQTrace "SQL_NearMaxConnect: For SQL 7 instance, calling RunSQLValue3 with ServName = " & ServName & ", UserName = " & UserName & "      "
-              NQTrace "SQL_NearMaxConnect:             passwd = " & passwd & "             "
+              NQTrace "Main2: For SQL 7 instance, calling RunSQLValue3 with ServName = " & ServName & ", UserName = " & UserName & "      "
+              NQTrace "Main2:             passwd = " & passwd & "             "
                Query = "Select count(*) from master..sysprocesses where spid > 5"
-              NQTrace "Query: " & Query
+              NQTrace "Main2: Query: " & Query
               
 				Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query , 0, "y", 1, "", AgtMsg, CurErrorCode, CurstrErrorMsg, Legend)
-              NQTrace "SQL_NearMaxConnect: RunSQLValue3 returned Row = " & Row & ", AgtMsg = "& vbCrlf & AgtMsg & vbCrlf &"==================="
+              NQTrace "Main2: RunSQLValue3 returned Row = " & Row & ", AgtMsg = "& vbCrlf & AgtMsg & vbCrlf &"==================="
               
-              NQTrace "SQL_NearMaxConnect: RunSQLValue3 returned Errorcode = " & CurErrorCode & ", ErrorMessage = " & CurstrErrorMsg & "            "
+              NQTrace "Main2: RunSQLValue3 returned Errorcode = " & CurErrorCode & ", ErrorMessage = " & CurstrErrorMsg & "            "
               
               
                               
@@ -849,32 +955,32 @@ NQTrace "MaxstrErrorMsg = " & vbCrlf & MaxstrErrorMsg & vbCrlf & "==============
 				For ix = 1 To len(AgtMsg)
 					If isnumeric(mid(AgtMsg, ix, 1) ) Then
 	   					strData1 = strData1 & mid(AgtMsg, ix, 1)
-                                              NQTrace "SQL_NearMaxConnect: strData1 = " & strData1 & "               "
+                        NQTrace "SQL_NearMaxConnect: strData1 = " & strData1 
 					End If
 				Next
 				CurConn = strData1
 			Else
-                              NQTrace "SQL_NearMaxConnect: For non-SQL 7 instance, calling RunSQLValue3 with ServName = " & ServName & ", UserName = " & UserName & "      "
-                              NQTrace "SQL_NearMaxConnect:             passwd = " & passwd & "             "
+                              NQTrace "Main2: For non-SQL 7 instance, calling RunSQLValue3 with ServName = " & ServName & ", UserName = " & UserName & "      "
+                              NQTrace "Main2:             passwd = " & passwd & "             "
               Query = "select count(*) from master..sysprocesses where spid > 9"
               NQTrace "Query: " & Query
 
 
 				Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query , 0, "y", 1, "", AgtMsg, CurErrorCode, CurstrErrorMsg, Legend)
-                              NQTrace "SQL_NearMaxConnect: RunSQLValue3 returned Row = " & Row & ", AgtMsg = "& vbCrlf  & AgtMsg & vbCrlf & "================="
-                              NQTrace "SQL_NearMaxConnect: RunSQLValue3 returned Errorcode = " & CurErrorCode & ", ErrorMessage = " & CurstrErrorMsg & "            "
+                              NQTrace "Main2: RunSQLValue3 returned Row = " & Row & ", AgtMsg = "& vbCrlf  & AgtMsg & vbCrlf & "================="
+                              NQTrace "Main2: RunSQLValue3 returned Errorcode = " & CurErrorCode & ", ErrorMessage = " & CurstrErrorMsg & "            "
 				For ix = 1 To len(AgtMsg)
 					If isnumeric(mid(AgtMsg, ix, 1) ) Then
 	   					strData2 = strData2 & mid(AgtMsg, ix, 1)
-                                              NQTrace "SQL_NearMaxConnect: strData2 = " & strData2 & "               "
+                          NQTrace "Main2: strData2 = " & strData2 
 					End If
 				Next
 				CurConn = strData2
 			End If
 			Query = "select value from syscurconfigs where config = 103"
-                      NQTrace "SQL_NearMaxConnect: Calling RunSQLValue3 again to get value of config=103 from syscurconfigs                    "
+                      NQTrace "Main2: Calling RunSQLValue3 again to get value of config=103 from syscurconfigs                    "
 			Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query, 0, "n", 0, "value", AgtMsg, MaxErrorCode, MaxstrErrorMsg, Legend)
-                      NQTrace "SQL_NearMaxConnect: Second call to RunSQLValue3 returned Row = " & Row & ", AgtMsg = " & AgtMsg & "            "
+                      NQTrace "Main2: Second call to RunSQLValue3 returned Row = " & Row & ", AgtMsg = " & AgtMsg & "            "
 
 	
 			For ix = 1 To len(AgtMsg)
@@ -888,7 +994,7 @@ NQTrace "MaxstrErrorMsg = " & vbCrlf & MaxstrErrorMsg & vbCrlf & "==============
 		End If
 	Next
 
-      NQTrace "SQL_NearMaxConnect: Main2 - Exiting ...                                 "
+      NQTrace "Main2: Main2 - Exiting ... "
 	'178197
 	On Error goto 0
 
@@ -898,9 +1004,9 @@ Sub Main()
 	Dim strDetailMessage
 	
   On Error Resume Next
+   NQTrace "Main: Start"
   
   Main2
-  
   If (Err.Number <> 0) Then
      strDetailMessage = Err.Description
   
