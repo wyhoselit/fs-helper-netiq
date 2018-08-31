@@ -10,7 +10,7 @@
   <Name>SQL_NearMaxConnect</Name>
   <Desc>Monitors SQL Server File Group </Desc>
   <Version>
-    <AppManID>9.18.0831.114</AppManID>
+    <AppManID>9.18.0831.115</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>1</NeedPWD>
@@ -300,7 +300,7 @@
 '### Please do not remove the following comments.
 '### Version string added by setQMLVersion.exe during build process.
 '### Copyright (c) 2013 NetIQ Corporation. All rights reserved.
-'### VERSION: 7.5.17.0
+'### VERSION: 9.18.0831.115
 
 '###
 '### Filename:  PICRD_SQL_FileGroupMonitor.qml
