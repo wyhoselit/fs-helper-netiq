@@ -10,7 +10,7 @@
   <Name>SQL_NearMaxConnect</Name>
   <Desc>Monitors SQL Server File Group </Desc>
   <Version>
-    <AppManID>9.18.0830.106</AppManID>
+    <AppManID>9.18.0831.114</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>1</NeedPWD>
@@ -321,12 +321,12 @@ Const cstKSShortName 		= "FileGroupMonitor"
 Const DB_SEC_E_AUTH_FAILED	= -2147217843
 
 Dim SQL
-Dim objDynamicLegend
+'Dim objDynamicLegend
 Dim version
-Dim g_objs()
-Dim g_objcnt
-Dim NL
-Dim FullObj
+'Dim g_objs()
+'Dim g_objcnt
+'Dim NL
+'Dim FullObj
 Private varResName
 Private g_blnUseFailoverAPI
 
@@ -345,89 +345,7 @@ Private ThresholdList
 Private objNT ' Object
 
 
-Sub GetOSDetails(ByRef nOSMajor, _ 
-               Byref nOSMinor)    'sh             
-           
-	NQTrace "GetOSDetails: Start"
-    Dim strShortMsg 
-    Dim strDetailMessage 
-    Dim longmsg
-    Dim strProgID
-    'Dim objNT
-    Dim rc, OSMajorVer, OSMinorVer, BuildNum, PlatformId, CSDVer, SPMajorVer, SPMinorVer, SuiteMask, ProductType, Reserved
-            
-    On Error Resume Next
-    Err.Clear      
-    strProgID	= MyGetProgID("NetIQAgent.NT")
-	  Set objNT = CreateObject(strProgID) 
-	  If Err.Number <> 0 Then
-		  strShortMsg = "Unable to initiate NT object"
-		  NQTrace strShortMsg
-		  NQTrace Err.Description
-		  strDetailMessage = "Unable to use COM object NetIQAgent.NT. Error was:" & vbCrlf & vbCrlf & Err.Description
-	  	  NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName, 0, strDetailMessage, "", 0, False, False	  	 
-		  Err.Clear
-		  On Error goto 0
-		  Exit Sub
-	  End If	
-		     
-    rc = objNT.OSVersionInfo(OSMajorVer, OSMinorVer, BuildNum, PlatformId, CSDVer, SPMajorVer, SPMinorVer, SuiteMask, ProductType, Reserved, longmsg)
-    If rc <> 0 Or Err.Number <> 0 Then            
-          strShortMsg = "Error - Failed to get OS version information"          
-          strDetailMessage = "An error occurred while attempting to get OS version information on this Windows computer." & vbCrlf & vbCrlf & _
-                            "Agent computer " & NQExt.GetMachName() & " is not running a supported version of Microsoft " & vbCrlf & _
-                            "Windows, or the AppManager for Windows managed object is not installed on this " & vbCrlf & _
-                            "agent computer." & vbCrlf & vbCrlf & Err.Description
-			NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName, 0, strDetailMessage, "", 0, False, False 
-			On Error goto 0
-			Set objNT = Nothing
-		  	Exit Sub                                                     
-    End If
-    On Error Goto 0
-                   
-    ' Set values to return
-    nOSMajor = CInt(OSMajorVer)
-    nOSMinor = CInt(OSMinorVer) 
-    
-	NQTrace "GetOSDetails: nOSMajor: " & nOSMajor '6
-	NQTrace "GetOSDetails: nOSMinor: " & nOSMinor '3
-	 
-    Set  objNT = Nothing                          
-End Sub
-
-Function UseClusterFailoverAPI() 'sh
-
-	NQTrace "UseClusterFailoverAPI: Start"
-    Dim osmajorVer 
-    Dim osminorVer 
-    Dim strMOVersion 
-    Dim strShortMsg 
-    Dim strDetailMessage 
-    
-    UseClusterFailoverAPI = False
-    
-    GetOSDetails osmajorVer, osminorVer     
-    
-    If (osmajorVer > 6 Or (osmajorVer  = 6 And osminorVer >= 2)) Then 
-            If (CompVal(version, MIN_MO_VER_FOR_FAILOVER) = 2) Then                            
-                strShortMsg = "Backlevel managed object not supported for this knowledge script."         
-            	  strDetailMessage = "This version of " & cstKSShortName & " job cannot be run against a " & vbCrlf & _
-                           "SQL virtual server on Microsoft Windows Server 2012 and above unless the agent computer is running " & vbCrlf & _
-                           "version " & MIN_MO_VER_FOR_FAILOVER & " or later of AppManager for Microsoft SQL Server. Agent computer " & vbCrlf & _
-                           NQExt.GetMachName() & " is running version " & version & "."
-                NQTrace "UseClusterFailoverAPI: " & strShortMsg
-                NQTrace "UseClusterFailoverAPI: " & strDetailMessage
-                NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName , 0, strDetailMessage, "", 0, False, False 
-                NQEXT.AbortScript ,,, vbFalse                                 
-            Else
-				NQTrace "UseClusterFailoverAPI: True"
-                UseClusterFailoverAPI = True
-            End If  
-    End If                      
-
-End Function
-
-
+' NetIQ common Use Function
 ' Turn on QTrace debugging on KS level
 Sub NQTrace(strMessage)
 	Dim  gstrResourceName
@@ -443,299 +361,6 @@ Sub NQTrace(strMessage)
   End If
 End Sub
 
-
-Function IOwnNode( _
-	Byval strNode)
-
-		   NQTrace "IOwnNode: Start " 
-	Dim strServer
-	Dim strNodes
-	Dim I
-	Dim bFound
-	Dim strSrv
-	Dim lngRet
-	Dim strIP
-		
-	bFound = False
-	
-	NQTrace "IOwnNode: strNode=" & strNode 'VM89N010
-	If Instr(strNode, "\") > 0 Then
-		strServer = NQExt.Item(strNode, 1, "\")
-	Else
-		strServer = strNode
-	End If
-	
-	NQTrace "IOwnNode: strServer=" & strServer 'VM89N010
-	strNodes = GetVSNodes()
-	'QT "Checking VSNode: " & strServer & " against: " & strNodes
-	
-	NQTrace "IOwnNode: strNodes " & strNodes
-	If strNodes = "" Then Exit Function
-	
-	For I = 1 To NQExt.ItemCount(strNodes, ",")
-		strSrv = UCase(NQExt.Item(strNodes, I, ","))
-
-	NQTrace "IOwnNode: strSrv " & strSrv
-		If IsNumeric( NQExt.Item(strSrv, 1,".") ) Then ' IP Address
-		lngRet = NQWinExt.nqGetIPAddr(strSrv, strIP)
-			
-			If instr(strIP, strServer) > 0 Then
-				bFound = True
-				Exit For
-			End If
-
-	Else  ' Qualified domain like machine.something.domain.com
-
-			strServer = NQExt.Item(strServer, 1,".")
-
-		If strSrv = UCase(strServer) Then
-				bFound = True
-				Exit For
-			End If
-		
-		End If
-		
-	Next	
-	
-	NQTrace "IOwnNode: bFound " & bFound 'True
-	IOwnNode = bFound
-End Function
-
-Function GetSpaceUsed(ServName, UserName, passwd, database, FGName)
-	
-
-    Dim Query
-    Dim agtMsgArray        
-	Query = "USE "& database &" Select CAST(FILEPROPERTY('"& FGName &"', 'SpaceUsed')AS int ) as SpaceUsed"
-	NQTrace "GetSpaceUsed Query: " & Query
-
-	
-	Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query, 0, "n", 0, "value", AgtMsg, MaxErrorCode, MaxstrErrorMsg, Legend)
-	NQTrace "GetSpaceUsed: FileGroup: Row = " & Row 
-	NQTrace "GetSpaceUsed: agtMsg = " & vbCrlf & "["& AgtMsg &"]"& vbCrlf & "===================="
-	NQTrace "GetSpaceUsed: Legend = " & vbCrlf & Legend & vbCrlf & "===================="
-	NQTrace "GetSpaceUsed: MaxErrorCode = " & vbCrlf & MaxErrorCode & vbCrlf & "===================="
-	NQTrace "GetSpaceUsed: MaxstrErrorMsg = " & vbCrlf & MaxstrErrorMsg & vbCrlf & "===================="
-	agtMsgArray = Split(AgtMsg, vblf)
-	NQTrace "GetSpaceUsed: UBound:agtMsgArray:" & UBound(agtMsgArray)
-
-	Dim dataStart : dataStart = False
-	Dim spaceUsed : spaceUsed =0
-	'Set objRegEx =   CreateObject("VBScript.RegExp")
-	'objRegEx.Global = True
-	'objRegEx.IgnoreCase = True
-	'objRegEx.Pattern = "\s\s+"
-	
-	For Each line In agtMsgArray
-		NQTrace "GetSpaceUsed: line: <<" & line & ">>"	
-		NQTrace "GetSpaceUsed: dataStart=" & dataStart
-		'NQTrace "GetSpaceUsed: len(trim(line)) " & len(trim(line))
-		
-	  If dataStart = True And len(trim(line)) > 0  Then
-		NQTrace "GetSpaceUsed: Cdbl(trim(line))  " & Cdbl(trim(line)) 
-		
-		spaceUsed = Cdbl(trim(line)) 
-		NQTrace "GetSpaceUsed: spaceUsed = " & spaceUsed
-		'Exit For
-		'GetSpaceUsed = spaceUsed
-		'NQTrace "GetSpaceUsed: get data exit; spaceUsed = " & spaceUsed
-		'Exit Function
-	'    line = objRegEx.Replace(line," ")
-	 '   wscript.echo "getData: " & line
-	  '  Dim result: result = Split(line, " ")
-	   ' wscript.echo "Ubound: "& UBound(result)
-	    'wscript.echo "result(0): "& result(0)
-	    'wscript.echo "result(6): "& result(6)
-	    'wscript.echo "result(7): "& result(7)
-	  End If
-	  If InStr(1, line, "-----") = 1 then
-	      NQTrace "GetSpaceUsed: line with ---------------"
-	      dataStart = TRUE
-	  End If
-	Next
-	NQTrace "GetSpaceUsed: cannot get data for db="& database &"; filegroup="& FGName &"?; spaceUsed = " & spaceUsed
-	GetSpaceUsed = spaceUsed
-
-
-End Function 'GetSpaceUsed
-
-
-Function GetFileGroup(ServName, sqldatabase) 'sh
-	NQTrace "GetFileGroup: ServName=" &ServName & ";sqldatabase=" & sqldatabase
-
-	Dim UserName, passwd
-	
-	passwd = ""
-	UserName = UName
-	
-		If IOwnNode(ServName) Then
-		 If UserName <> "" Then
-				label = "sql$" & ServName
-	            NQTrace "GetFileGroup: Calling GetContextEx for label = " & label & " UserName=" & UserName & "                 "
-				RetVal = NQExt.GetContextEx ("label", label, "sub-label", UserName, "val1", passwd)
-	            NQTrace "GetFileGroup: GetContextEx returned RetVal = " & CBool(RetVal) & " (Not found if False)                           "
-          End If  'If UserName <> "" Then
-          
-          If UserName <> "" And passwd = "" Then
-            
-              strAuthErr = "Warning - Unable to retrieve a password for" & NL
-              strAuthErr = strAuthErr & "SQL login " & UserName & ", so attempting to use Windows" & NL
-              strAuthErr = strAuthErr & "authentication." & NL
-              NQTrace "GetFileGroup: " & UserName & " cannot get password"
-              NQTrace "GetFileGroup: "& strAuthErr
-              
-              NQExt.MSActions Sev_Monitor_Issue, "SQL authentication failed for " & ServName, AKPID, resname, strAuthErr
-              UserName = ""
-           End If
-            
-			NQTrace "GetFileGroup: Call RunSqlValue4 " & ServName & "UserName: " & UserName & "Passwd: " & passwd
-     
-           Err.Clear
-		          
-			  
-		   On Error Resume Next
-				   
-			
-			Dim fileGroupList
-			Set fileGroupList = CreateObject("System.Collections.SortedList")
-		   						
-		   Dim adoRec,varErrorCode, varErrorMessage
-		   Dim Query
-              Dim agtMsgArray        
-'	When constructing a SQL statement for use with this script, include the database name in the syntax.
-'Here are some examples:
-' select categoryid from Northwind.dbo.categories
-' use northwind select dbo.categories.categoryid from dbo.categories
-'This script might encounter problems if you employ the USE command to qualify queries. Instead,
-'specify select * from mydatabase..mytable to fully qualify queries. Do not run a command such
-'as
-'use mydatabase select * from mytable.
-'AppManager does not provide a syntax-checking mechanism. Syntax checking is performed by the
-'Microsoft SQL Server on the monitored server when the job is run. If an error is detected, the
-'Microsoft SQL Server passes an Error To the Knowledge Script.
-
-
-
-			 	Query = "select DF.name as DFname,DF.size,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.max_size,DF.growth,df.is_percent_growth,Replace(df.physical_name,' ','_') as physical_name, FG.name as FileGroup from "& sqldatabase &".sys.database_files As DF RIGHT JOIN "& sqldatabase &".sys.filegroups As FG On DF.[data_space_id]=FG.[data_space_id]"
-				NQTrace "GetFileGroup Query: " & Query
-
-    			Set adoRec = SQL.RunSqlValue4(ServName, UserName, passwd, Query, 0, _
-								    "y", 0, "", varErrorCode, varErrorMessage)
-						    		    
-				NQTrace "GetFileGroup: TypeName(adoRec)" & Typename(adoRec)		   
-				NQTrace "GetFileGroup: Err.Number=" & Err.Number  
-				NQTrace "GetFileGroup: varErrorCode=" & varErrorCode
-				NQTrace	"GetFileGroup: varErrorMessage="&varErrorMessage
-
-
-				If Not Err.Number = 0 Or Not varErrorCode = 0 Then
-		
-				    If Err.Number = 423 Then
-					    strDetailMessage = "This version of this KS is only supported on" & ebCrLf & _
-										    "AppManager 5.0.1 and higher agents, but this agent is" & ebCrLf & _
-										    "version " & gstrAgentVersion & ".  If you need to run this KS on older" & ebCrLf & _
-										    "agents such as this one, please check in and run the" & ebCrLf & _
-										    "version of this KS that shipped with AppManager 5.0.1." & ebCrLf & ebCrLf & _
-										    "Please refer to the documentation for this Knowledge" & ebCrLf & _
-										    "Script for more information on how to resolve this issue."
-				    NQTrace "GetFileGroup: " & strDetailMessage
-				    
-				    End If 'If Err.Number = 423 Then
-				    
-				    If Err.Number = DB_SEC_E_AUTH_FAILED Then
-					    varErrorMessage = "Login failed for user [" & UserName & "]." 
-					     NQTrace "GetFileGroup: " & varErrorMessage
-				    
-				    End If 'If Err.Number = DB_SEC_E_AUTH_FAILED
-		
-				    strDetailMessage = strDetailMessage & vbCrlf & _
-				    					 "Error Message: " & varErrorMessage & vCrLf & _
-							    			"Error Code: " & Err.Number & vbCrlf & _
-							   			 "MO Error Code: " & CStr(varErrorCode)
-					
-					DoEvent Sev_Monitor_Issue,  "SQL query/command failed" , resname, strDetailMessage, True
-       				GetFileGroup = fileGroupList
-					Exit Function
-				Else
-				
-					
-					NQTrace "GetFileGroup: adoRec.EOF=" 
-					NQTrace adoRec.EOF
-					If adoRec.BOF And adoRec.EOF Then
-
-						strDetailMessage = "No FileGroup data returned while executing query for db: " & sqldatabase
-						DoEvent Sev_Monitor_Issue,  sqldatabase & ": No FileGroup data returned" , resname, strDetailMessage, True	
-					    GetFileGroup = fileGroupList
-					    Exit Function
-					Else
-
-			
-						'if there are records then loop through the fields
-						Do While NOT adoRec.Eof
-						  'Dim thisData
-				
-							  Dim thisData, thisSpaceUsed
-								
-							  thisSpaceUsed = GetSpaceUsed(ServName, UserName, passwd, sqldatabase, CStr(adoRec("DFname")))
-								
-								
-							  ' Creates a list.
-							  Set thisData = CreateObject("System.Collections.SortedList")
-							  thisData.Add "DFname", CStr(adoRec("DFname"))
-							  thisData.Add "size", CDbl(adoRec("size"))
-							  NQTrace "GetFileGroup: adoRecSpaceUsed= " &  CDbl(adoRec("SpaceUsed")) & "thisSpaceUsed=" & thisSpaceUsed
-							  thisData.Add "SpaceUsed", Cdbl(thisSpaceUsed)
-							  
-							  
-							  thisData.Add "max_size", CDbl(adoRec("max_size"))
-							  thisData.Add "growth",  CDbl(adoRec("growth"))
-							  thisData.Add  "is_percent_growth",  CStr(adoRec("is_percent_growth"))
-							  thisData.Add  "physical_name",  CStr(adoRec("physical_name"))
-							  thisData.Add  "FileGroup",  CStr(adoRec("FileGroup"))
-							  thisData.Add "Server", ServName
-							  
-							  NQTrace "GetFileGroup: FileGroup=" & CStr(adoRec("FileGroup")) 
-							  NQTrace "GetFileGroup: DFname=" & CStr(adoRec("DFname")) 
-							  
-							  
-							  
-							  'https://gist.github.com/simply-coded/feb68898fad5b900116b479035ab7f05
-							 If Not fileGroupList.contains(CStr(adoRec("FileGroup"))) Then
-								  ' wscript.echo "fileGroupList.Add : ",  thisKey
-								  Dim thisGroup
-					
-								  ' Creates a list.
-								  Set thisGroup = CreateObject("System.Collections.ArrayList")
-								  thisGroup.Add thisData
-								  NQTrace "GetFileGroup: FileGroup Modified " & CStr(adoRec("FileGroup"))
-								 
-								   
-								  fileGroupList.Add CStr(adoRec("FileGroup")) , thisGroup
-							Else
-								NQTrace "GetFileGroup: FileGroup Add " & CStr(adoRec("FileGroup"))
-								 
-								  ' wscript.echo "fileGroupList.Modified : ",  Recordset("FileGroup"), Recordset("DFname")
-					
-								  fileGroupList.Item(CStr(adoRec("FileGroup"))).add thisData
-							End If
-						  adoRec.MoveNext
-						Loop
-							'Close the connection and recordset objects to free up resources
-						adoRec.Close
-						Set adoRec=Nothing
-						NQTrace "GetFileGroup: fileGroupList.Count: " & fileGroupList.Count
-					
-						Set GetFileGroup =  fileGroupList
-						
-					End If ' If adoRec.BOF And adoRec.EOF Then
-				
-				End If ' Not Err.Number = 0 Or Not varErrorCode = 0
-				
-        End If 'If IOwnNode(ServName) Then
-          
-
-	NQTrace "GetFileGroup: End"
-End Function
 
 
 
@@ -772,14 +397,330 @@ Sub MyCreateData(i_info,legend,value,detail ,strObj) 'sh
 
 End Sub
 
+' NetIQ common Use Function
+
+
+' FILEPROPERTY cannot get with RunSqlValue4
+Function GetSpaceUsed(ServName, UserName, passwd, database, FGName)
+		
+	  NQTrace "GetSpaceUsed: Start "
+	  NQTrace "GetSpaceUsed: ServName=" & ServName
+	  NQTrace "GetSpaceUsed: UserName=" & UserName
+	  'NQTrace "GetSpaceUsed: passwd=" & passwd
+	  NQTrace "GetSpaceUsed: database=" & database
+			
+	 If (Err.Number <> 0) Then
+	     
+	  	NQTrace "GetSpaceUsed: Start with Err=" & Err.Number& " desc:"& Err.Description
+	  	
+  	  End If	
+
+    Dim Query
+    Dim agtMsgArray        
+	Query = "USE "& database &" Select CAST(FILEPROPERTY('"& FGName &"', 'SpaceUsed')AS int ) as SpaceUsed"
+	NQTrace "GetSpaceUsed Query: " & Query
+
+	
+	Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query, 0, "n", 0, "value", AgtMsg, MaxErrorCode, MaxstrErrorMsg, Legend)
+
+	 If (Err.Number <> 0) Then
+	    
+	  	NQTrace "GetSpaceUsed: After RunSqlValue3 with Err=" & Err.Number& " desc:"& Err.Description
+	  	
+  	  End If	
+  	  
+	NQTrace "GetSpaceUsed: FileGroup: Row = " & Row 
+	NQTrace "GetSpaceUsed: agtMsg = " & vbCrlf & "["& AgtMsg &"]"& vbCrlf & "===================="
+	NQTrace "GetSpaceUsed: Legend = " & vbCrlf & Legend & vbCrlf & "===================="
+	NQTrace "GetSpaceUsed: MaxErrorCode = " & vbCrlf & MaxErrorCode & vbCrlf & "===================="
+	NQTrace "GetSpaceUsed: MaxstrErrorMsg = " & vbCrlf & MaxstrErrorMsg & vbCrlf & "===================="
+	agtMsgArray = Split(AgtMsg, vblf)
+	NQTrace "GetSpaceUsed: UBound:agtMsgArray:" & UBound(agtMsgArray)
+
+	Dim dataStart : dataStart = False
+	Dim spaceUsed : spaceUsed =0
+	'Set objRegEx =   CreateObject("VBScript.RegExp")
+	'objRegEx.Global = True
+	'objRegEx.IgnoreCase = True
+	'objRegEx.Pattern = "\s\s+"
+	
+	For Each line In agtMsgArray
+		NQTrace "GetSpaceUsed: line: <<" & line & ">>"	
+		NQTrace "GetSpaceUsed: dataStart=" & dataStart
+		'NQTrace "GetSpaceUsed: len(trim(line)) " & len(trim(line))
+		
+	  If dataStart = True And len(trim(line)) > 0  Then
+		NQTrace "GetSpaceUsed: Cdbl(trim(line))  " & Cdbl(trim(line)) 
+		
+		spaceUsed = Cdbl(trim(line)) 
+		NQTrace "GetSpaceUsed: spaceUsed = " & spaceUsed
+		Exit For
+		datastart = False
+		'GetSpaceUsed = spaceUsed
+		'NQTrace "GetSpaceUsed: get data exit; spaceUsed = " & spaceUsed
+		'Exit Function
+	'    line = objRegEx.Replace(line," ")
+	 '   wscript.echo "getData: " & line
+	  '  Dim result: result = Split(line, " ")
+	   ' wscript.echo "Ubound: "& UBound(result)
+	    'wscript.echo "result(0): "& result(0)
+	    'wscript.echo "result(6): "& result(6)
+	    'wscript.echo "result(7): "& result(7)
+	  End If
+	  If InStr(1, line, "-----") = 1 then
+	      NQTrace "GetSpaceUsed: line with ---------------"
+	      dataStart = TRUE
+	  End If
+	Next
+'	NQTrace "GetSpaceUsed: cannot get data for db="& database &"; filegroup="& FGName &"; spaceUsed = " & spaceUsed
+	GetSpaceUsed = spaceUsed
+	Erase agtMsgArray 
+	
+	 If (Err.Number <> 0) Then
+	    
+	  	NQTrace "GetSpaceUsed: with Err=" & Err.Number& " desc:"& Err.Description
+	  	
+  	  End If		
+	 Err.Clear
+	 
+End Function 'GetSpaceUsed
+
+
+'Get query using runsqlvalue4
+Function GetFileGroup(ServName, sqldatabase) 'sh
+	NQTrace "GetFileGroup: ServName=" &ServName & ";sqldatabase=" & sqldatabase
+
+	Dim UserName, passwd
+	
+	passwd = ""
+	UserName = UName
+	 If (Err.Number <> 0) Then
+	
+	  	NQTrace "GetFileGroup: Before funtion with Err=" & Err.Number& " desc:"& Err.Description
+	  End If	
+  	  	
+		If IOwnNode(ServName) Then
+
+	 If (Err.Number <> 0) Then
+	  	NQTrace "GetFileGroup: After IOwnNode with Err=" & Err.Number& " desc:"& Err.Description
+	  	
+  	  End If	
+  	  
+		 If UserName <> "" Then
+				label = "sql$" & ServName
+	            NQTrace "GetFileGroup: Calling GetContextEx for label = " & label & " UserName=" & UserName
+				RetVal = NQExt.GetContextEx ("label", label, "sub-label", UserName, "val1", passwd)
+	            NQTrace "GetFileGroup: GetContextEx returned RetVal = " & CBool(RetVal) & " (Not found if False)"
+          End If  'If UserName <> "" Then
+          
+   	 If (Err.Number <> 0) Then
+	
+	  	NQTrace "GetFileGroup: After GetContextEx with Err=" & Err.Number& " desc:"& Err.Description
+	  	
+  	  End If	       
+  	  
+          If UserName <> "" And passwd = "" Then
+            
+              strAuthErr = "Warning - Unable to retrieve a password for" & NL
+              strAuthErr = strAuthErr & "SQL login " & UserName & ", so attempting to use Windows" & NL
+              strAuthErr = strAuthErr & "authentication." & NL
+              
+              NQTrace "GetFileGroup: " & UserName & " cannot get password"
+              NQTrace "GetFileGroup: "& strAuthErr
+              
+              NQExt.MSActions Sev_Monitor_Issue, "SQL authentication failed for " & ServName, AKPID, resname, strAuthErr
+              UserName = ""
+           End If
+            
+			NQTrace "GetFileGroup: Call RunSqlValue4 " & ServName & "UserName: " & UserName & "Passwd: " & passwd
+     
+           Err.Clear
+		          
+			  
+		   On Error Resume Next
+				   
+			
+			Dim fileGroupList
+			Set fileGroupList = CreateObject("System.Collections.SortedList")
+		   						
+		   Dim adoRec,varErrorCode, varErrorMessage
+		   Dim Query     
+	'	When constructing a SQL statement for use with this script, include the database name in the syntax.
+	'Here are some examples:
+	' select categoryid from Northwind.dbo.categories
+	' use northwind select dbo.categories.categoryid from dbo.categories
+	'This script might encounter problems if you employ the USE command to qualify queries. Instead,
+	'specify select * from mydatabase..mytable to fully qualify queries. Do not run a command such
+	'as
+	'use mydatabase select * from mytable.
+	'AppManager does not provide a syntax-checking mechanism. Syntax checking is performed by the
+	'Microsoft SQL Server on the monitored server when the job is run. If an error is detected, the
+	'Microsoft SQL Server passes an Error To the Knowledge Script.
+
+
+
+			 	'Query = "select DF.name as DFname,DF.size,(CAST(FILEPROPERTY(DF.[name], 'SpaceUsed')AS int) ) AS [SpaceUsed],DF.max_size,DF.growth,df.is_percent_growth,Replace(df.physical_name,' ','_') as physical_name, FG.name as FileGroup from "& sqldatabase &".sys.database_files As DF RIGHT JOIN "& sqldatabase &".sys.filegroups As FG On DF.[data_space_id]=FG.[data_space_id]"
+				Query = "select DF.name as DFname,DF.size,DF.max_size,DF.growth,df.is_percent_growth,Replace(df.physical_name,' ','_') as physical_name, FG.name as FileGroup from "& sqldatabase &".sys.database_files As DF RIGHT JOIN "& sqldatabase &".sys.filegroups As FG On DF.[data_space_id]=FG.[data_space_id]"
+				
+				NQTrace "GetFileGroup Query: " & Query
+
+    			Set adoRec = SQL.RunSqlValue4(ServName, UserName, passwd, Query, 0, _
+								    "y", 0, "", varErrorCode, varErrorMessage)
+						    		    
+				NQTrace "GetFileGroup: TypeName(adoRec)" & Typename(adoRec)		
+				   
+				NQTrace "GetFileGroup: Err.Number=" & Err.Number  
+				NQTrace "GetFileGroup: varErrorCode=" & varErrorCode
+				NQTrace	"GetFileGroup: varErrorMessage="&varErrorMessage
+
+
+				If Not Err.Number = 0 Or Not varErrorCode = 0 Or Typename(adoRec) <> "Recordset" Then
+		
+				    If Err.Number = 423 Then
+					    strDetailMessage = "This version of this KS is only supported on" & ebCrLf & _
+										    "AppManager 5.0.1 and higher agents, but this agent is" & ebCrLf & _
+										    "version " & gstrAgentVersion & ".  If you need to run this KS on older" & ebCrLf & _
+										    "agents such as this one, please check in and run the" & ebCrLf & _
+										    "version of this KS that shipped with AppManager 5.0.1." & ebCrLf & ebCrLf & _
+										    "Please refer to the documentation for this Knowledge" & ebCrLf & _
+										    "Script for more information on how to resolve this issue."
+				    NQTrace "GetFileGroup: " & strDetailMessage
+				    
+				    End If 'If Err.Number = 423 Then
+				    
+				    If Err.Number = DB_SEC_E_AUTH_FAILED Then
+					    varErrorMessage = "Login failed for user [" & UserName & "]." 
+					     NQTrace "GetFileGroup: " & varErrorMessage
+				    
+				    End If 'If Err.Number = DB_SEC_E_AUTH_FAILED
+		
+				    strDetailMessage = strDetailMessage & vbCrlf & _
+				    					 "Error Message: " & varErrorMessage & vCrLf & _
+							    			"Error Code: " & Err.Number & vbCrlf & _
+							   			 "MO Error Code: " & CStr(varErrorCode) & vbCrlf & _
+							   			 "Typename(adoRec): " & Typename(adoRec) & vbCrlf & _
+							   			 "adoRec: " & CSTr(adoRec)
+							   			 
+					
+					DoEvent Sev_Monitor_Issue,  "SQL query/command failed" , resname, strDetailMessage, True
+       				GetFileGroup = fileGroupList
+					NQTrace "GetFileGroup: Error Exit"
+					Exit Function
+				Else
+				
+					
+					'NQTrace "GetFileGroup: adoRec.EOF=" 
+					'NQTrace adoRec.EOF
+					If adoRec.BOF And adoRec.EOF Then
+
+						strDetailMessage = "No FileGroup data returned while executing query for db: " & sqldatabase
+						DoEvent Sev_Monitor_Issue,  sqldatabase & ": No FileGroup data returned" , resname, strDetailMessage, True	
+					    GetFileGroup = fileGroupList
+					    
+						NQTrace "GetFileGroup: Error Exit"
+	
+					    Exit Function
+					Else
+	If (Err.Number <> 0) Then
+	  	NQTrace "GetFileGroup: Before Do While with Err=" & Err.Number& " desc:"& Err.Description
+  	  End If	
+			
+						'if there are records then loop through the fields
+						Do While NOT adoRec.Eof
+						  'Dim thisData
+				
+							  Dim thisData, thisSpaceUsed
+	If (Err.Number <> 0) Then
+	  	NQTrace "GetFileGroup: Before GetSpaceUsed with Err=" & Err.Number& " desc:"& Err.Description
+  	  End If	       
+  	  					
+							  thisSpaceUsed = GetSpaceUsed(ServName, UserName, passwd, sqldatabase, CStr(adoRec("DFname")))
+								
+		If (Err.Number <> 0) Then
+		  	NQTrace "GetFileGroup: After GetSpaceUsed with Err=" & Err.Number& " desc:"& Err.Description
+  	  End If								
+							  ' Creates a list.
+							  Set thisData = CreateObject("System.Collections.SortedList")
+							  thisData.Add "DFname", CStr(adoRec("DFname"))
+							  thisData.Add "size", CDbl(adoRec("size"))
+							  
+							  'NQTrace "GetFileGroup: adoRecSpaceUsed= " &  CDbl(adoRec("SpaceUsed")) & "thisSpaceUsed=" & thisSpaceUsed
+							  
+							  thisData.Add "SpaceUsed", Cdbl(thisSpaceUsed)
+							  
+							  
+							  thisData.Add "max_size", CDbl(adoRec("max_size"))
+							  thisData.Add "growth",  CDbl(adoRec("growth"))
+							  thisData.Add  "is_percent_growth",  CStr(adoRec("is_percent_growth"))
+							  thisData.Add  "physical_name",  CStr(adoRec("physical_name"))
+							  thisData.Add  "FileGroup",  CStr(adoRec("FileGroup"))
+							  thisData.Add "Server", ServName
+							  
+							  NQTrace "GetFileGroup: FileGroup=" & CStr(adoRec("FileGroup")) 
+							  NQTrace "GetFileGroup: DFname=" & CStr(adoRec("DFname")) 
+							  
+							  
+							  
+							  'https://gist.github.com/simply-coded/feb68898fad5b900116b479035ab7f05
+							 If Not fileGroupList.contains(CStr(adoRec("FileGroup"))) Then
+								  ' wscript.echo "fileGroupList.Add : ",  thisKey
+								  Dim thisGroup
+					
+								  ' Creates a list.
+								  Set thisGroup = CreateObject("System.Collections.ArrayList")
+								  thisGroup.Add thisData
+								  NQTrace "GetFileGroup: FileGroup Modified " & CStr(adoRec("FileGroup"))
+								 
+								   
+								  fileGroupList.Add CStr(adoRec("FileGroup")) , thisGroup
+							Else
+								NQTrace "GetFileGroup: FileGroup Add " & CStr(adoRec("FileGroup"))
+								 
+								  ' wscript.echo "fileGroupList.Modified : ",  Recordset("FileGroup"), Recordset("DFname")
+					
+								  fileGroupList.Item(CStr(adoRec("FileGroup"))).add thisData
+							End If
+							
+		If (Err.Number <> 0) Then
+		  	NQTrace "GetFileGroup: before adoRec.MoveNext with Err=" & Err.Number& " desc:"& Err.Description
+  	  End If
+  	  
+						  adoRec.MoveNext
+						Loop
+							'Close the connection and recordset objects to free up resources
+						adoRec.Close
+						Set adoRec=Nothing
+						NQTrace "GetFileGroup: fileGroupList.Count: " & fileGroupList.Count
+					
+						Set GetFileGroup =  fileGroupList
+						
+					End If ' If adoRec.BOF And adoRec.EOF Then
+				
+				End If ' Not Err.Number = 0 Or Not varErrorCode = 0
+				
+        End If 'If IOwnNode(ServName) Then
+	 If (Err.Number <> 0) Then
+	
+	  	NQTrace "GetFileGroup: with Err=" & Err.Number& " desc:"& Err.Description
+  	  End If	
+	NQTrace "GetFileGroup: Normal End"
+End Function 'GetFileGroup
+
+
 
 Function ThresholdSetting()
 'Primary,80,200;Log,99,10
 'Set fileGroupList = GetFileGroup(sqlserver, sqldatabase)
-
+	
 	' Creates a list.
 	Set ThresholdList = CreateObject("System.Collections.SortedList")
-	NQTrace "ThresholdSetting: PRM_Threshold =" & PRM_Threshold
+		NQTrace "ThresholdSetting: PRM_Threshold =" & PRM_Threshold
+	
+	If len(trim(PRM_THreshold) ) <= 0 Then
+		NQTrace "ThresholdSetting: No Individual Threshold Setting"
+		Exit Function
+	End If
+	
 	Dim threshold : threshold = Split (PRM_Threshold, ";")
 
 	Dim tData(4)
@@ -896,11 +837,22 @@ Function FileGroupCalc(databaseObj)
 
 	resname = "SQLT_DatabaseObj = #" & thisObjId & ":" & databaseObj
 	varResName = resname
-	
+
+	  If (Err.Number <> 0) Then
+
+	  	NQTrace "FileGroupCalc: Before GetFileGroup with Err=" & Err.Number& " desc:"& Err.Description
+  	  End If	
+	  
+	  	
 	NQTrace "FileGroupCalc: resname= "& resname		
 	NQTrace "FileGroupCalc: thisServer: " & thisServer & "; thisDb: " & thisDb
 	Set fileGroupList = GetFileGroup(thisServer,thisDb)
-	
+	 If (Err.Number <> 0) Then
+
+	  	NQTrace "FileGroupCalc: After GetFileGroup with Err=" & Err.Number& " desc:"& Err.Description
+  	  End If	
+	  
+	  
 	NQTrace "FileGroupCalc: GetFileGroup Return : " & Typename(fileGroupList)
 
 	For i = 0 To fileGroupList.Count - 1
@@ -1096,45 +1048,13 @@ Function FileGroupCalc(databaseObj)
 	set fileGroupList = Nothing
 	set fso = nothing
 
-
+		  If (Err.Number <> 0) Then
+		  	NQTrace "FileGroupCalc: with Err=" & Err.Number& " desc:"& Err.Description
+	  	  End If	
+		  
+	NQTrace "FileGroupCalc: End"
 End Function ' FileGroupCalc
 
-Function CompVal( _
-  Str1, _
-  Str2) 'sh 
-  	NQTrace "CompVal: Str1=" & Str1 & ";Str2=" & Str2
-	Dim item1
-	Dim item2
-	Dim nCount1
-	Dim nCount2
-	Dim i
-	nCount1 = NQExt.ItemCount(Str1, ".")
-	nCount2 = NQExt.ItemCount(Str2, ".")
-
-	CompVal = 0
-	i = 1
-	While (i <= nCount1 Or i <= nCount2)
-		If (i > nCount1) Then
-			item1 = "0"
-		Else
-			item1 = NQExt.Item(Str1,i,".")
-		End If
-		If (i > nCount2) Then
-			item2 = "0"
-		Else
-			item2 = NQExt.Item(Str2,i,".")
-		End If
-		If CLng(item1) > Clng(item2) Then
-			CompVal = 1
-			Exit Function
-		Elseif clng(item1) < clng(item2) Then			
-			CompVal = 2
-			Exit Function
-		End If
-		i = i+1
-	Wend
-
-End Function
 
 Function CheckFileGroup()
 
@@ -1192,7 +1112,11 @@ Function CheckFileGroup()
 
 		'Calc and create event data..
 		FileGroupCalc(databaseObj)
+		  If (Err.Number <> 0) Then
 		
+		  	NQTrace "CheckFileGroup: with Err=" & Err.Number& " desc:"& Err.Description
+	  	  Err.Clear
+		  End If	
 		Set fileGroupList = Nothing 'Reset
 		
 	Next 'For Each databaseObj In dblist
@@ -1205,16 +1129,22 @@ Sub Main()
 
 	
   ThresholdSetting()
-  	
+  
+    If (Err.Number <> 0) Then
+  	NQTrace "Main: with Err=" & Err.Number& " desc:"& Err.Description
+  End If
+	Err.Clear
+	  	
   CheckFileGroup()
   	
-  'Main2
   If (Err.Number <> 0) Then
-     strDetailMessage = Err.Description
-  
-     NQExt.CreateEvent 5, "Internal error", AKPID, strResName, 0, strDetailMessage, "", 0, False, False
+
+  	NQTrace "Main: with Err=" & Err.Number& " desc:"& Err.Description
+  	
+     NQExt.CreateEvent Sev_Monitor_Issue, "Internal error After CheckFileGroup ", AKPID, strResName, 0, strDetailMessage, "", 0, False, False
   End If
-  
+	Err.Clear
+	  
   Set objDynamicLegend = Nothing
   
 	
@@ -1223,89 +1153,198 @@ Sub Main()
 	  
 End Sub
 
-'Origin SQL_NearMaxConnect Function,need to check
+'Origin SQL_NearMaxConnect Function,used 
 
 
-Class ObjStruct
-	Public FullObj
-	Public ServName
-	Public ObjName
-	Public ObjId
-	Public V
-End Class
-Function BuildDynamicLegend( _
-  strStaticDescription, _
-  strDynamicDescription, _
-  strOriginKsName, _
-  strApplication, _
-  strObjectTypeAndName, _
-  strUnits, _
-  strFullPath, _
-  strFullPathDelimiter)
+'Class ObjStruct
+'	Public FullObj
+'	Public ServName
+'	Public ObjName
+'	Public ObjId
+'	Public V
+'End Class
 
-				NQTrace "BuildDynamicLegend: Start"
-  Dim strDynamicLegendXML
-  Dim strVersion
 
-  Set objDynamicLegend = Nothing
-  strDynamicLegendXML = ""
-  
-  Nqext.MCVersion "NQACUtil.dll", strVersion
-  
-  If (strVersion <> "") Then
-	    Set objDynamicLegend = CreateObject("NQACUtil.NQDynamicLegend")
-	    
-	    If (Err.Number = 0) Then
-	        objDynamicLegend.Initialize _
-	            strStaticDescription, _
-	            strDynamicDescription, _
-	            strOriginKsName, _
-	            strApplication, _
-	            strObjectTypeAndName, _
-	            strUnits, _
-	            strFullPath, _
-			    strFullPathDelimiter
-	            
-	        strDynamicLegendXML = objDynamicLegend.AsXML()
-	    End If
-  End If
+Sub GetOSDetails(ByRef nOSMajor, _ 
+               Byref nOSMinor)    'sh             
+           
+	NQTrace "GetOSDetails: Start"
+    Dim strShortMsg 
+    Dim strDetailMessage 
+    Dim longmsg
+    Dim strProgID
+    'Dim objNT
+    Dim rc, OSMajorVer, OSMinorVer, BuildNum, PlatformId, CSDVer, SPMajorVer, SPMinorVer, SuiteMask, ProductType, Reserved
+            
+    On Error Resume Next
+    Err.Clear      
+    strProgID	= MyGetProgID("NetIQAgent.NT")
+	  Set objNT = CreateObject(strProgID) 
+	  If Err.Number <> 0 Then
+		  strShortMsg = "Unable to initiate NT object"
+		  NQTrace strShortMsg
+		  NQTrace Err.Description
+		  strDetailMessage = "Unable to use COM object NetIQAgent.NT. Error was:" & vbCrlf & vbCrlf & Err.Description
+	  	  NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName, 0, strDetailMessage, "", 0, False, False	  	 
+		  Err.Clear
+		  On Error goto 0
+		  Exit Sub
+	  End If	
+		     
+    rc = objNT.OSVersionInfo(OSMajorVer, OSMinorVer, BuildNum, PlatformId, CSDVer, SPMajorVer, SPMinorVer, SuiteMask, ProductType, Reserved, longmsg)
+    If rc <> 0 Or Err.Number <> 0 Then            
+          strShortMsg = "Error - Failed to get OS version information"          
+          strDetailMessage = "An error occurred while attempting to get OS version information on this Windows computer." & vbCrlf & vbCrlf & _
+                            "Agent computer " & NQExt.GetMachName() & " is not running a supported version of Microsoft " & vbCrlf & _
+                            "Windows, or the AppManager for Windows managed object is not installed on this " & vbCrlf & _
+                            "agent computer." & vbCrlf & vbCrlf & Err.Description
+			NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName, 0, strDetailMessage, "", 0, False, False 
+			On Error goto 0
+			Set objNT = Nothing
+		  	Exit Sub                                                     
+    End If
+    On Error Goto 0
+                   
+    ' Set values to return
+    nOSMajor = CInt(OSMajorVer)
+    nOSMinor = CInt(OSMinorVer) 
+    
+	NQTrace "GetOSDetails: nOSMajor: " & nOSMajor '6
+	NQTrace "GetOSDetails: nOSMinor: " & nOSMinor '3
+	 
+    Set  objNT = Nothing                          
+End Sub
 
-  BuildDynamicLegend = strDynamicLegendXML
+Function UseClusterFailoverAPI() 'sh
+
+	NQTrace "UseClusterFailoverAPI: Start"
+    Dim osmajorVer 
+    Dim osminorVer 
+    Dim strMOVersion 
+    Dim strShortMsg 
+    Dim strDetailMessage 
+    
+    UseClusterFailoverAPI = False
+    
+    GetOSDetails osmajorVer, osminorVer     
+    
+    If (osmajorVer > 6 Or (osmajorVer  = 6 And osminorVer >= 2)) Then 
+            If (CompVal(version, MIN_MO_VER_FOR_FAILOVER) = 2) Then                            
+                strShortMsg = "Backlevel managed object not supported for this knowledge script."         
+            	  strDetailMessage = "This version of " & cstKSShortName & " job cannot be run against a " & vbCrlf & _
+                           "SQL virtual server on Microsoft Windows Server 2012 and above unless the agent computer is running " & vbCrlf & _
+                           "version " & MIN_MO_VER_FOR_FAILOVER & " or later of AppManager for Microsoft SQL Server. Agent computer " & vbCrlf & _
+                           NQExt.GetMachName() & " is running version " & version & "."
+                NQTrace "UseClusterFailoverAPI: " & strShortMsg
+                NQTrace "UseClusterFailoverAPI: " & strDetailMessage
+                NQExt.CreateEvent PRM_KSERR, strShortMsg, AKPID, varResName , 0, strDetailMessage, "", 0, False, False 
+                NQEXT.AbortScript ,,, vbFalse                                 
+            Else
+				NQTrace "UseClusterFailoverAPI: True"
+                UseClusterFailoverAPI = True
+            End If  
+    End If                      
 
 End Function
 
-' Extract server name, object name and object id
-Sub ParseObj( _
-  ServNum,  _
-  ObjNum,   _
-  ObjIdNum)
+
+Function IOwnNode( _
+	Byval strNode) 'sh
+
+		   NQTrace "IOwnNode: Start " 
+	Dim strServer
+	Dim strNodes
 	Dim I
-
-
-	NQTrace "ParseObj: Start"
-	FullObj = SQLT_Server
+	Dim bFound
+	Dim strSrv
+	Dim lngRet
+	Dim strIP
+		
+	bFound = False
 	
-	NQTrace "ParseObj: FullObj=" & FullObj 'SQL Server:VM89N010:165
+	NQTrace "IOwnNode: strNode=" & strNode 'VM89N010
+	If Instr(strNode, "\") > 0 Then
+		strServer = NQExt.Item(strNode, 1, "\")
+	Else
+		strServer = strNode
+	End If
 	
-	For I = 1 To g_objcnt
-		Set m_objStruct = new ObjStruct
-		Set g_objs(I) = m_objStruct
-		g_objs(I).FullObj = NQExt.Item(SQLT_Server, I, ",")
-		NQTrace "g_objs("& I &").FullObj: " & g_objs(I).FullObj
-		'SQL Server:VM89N010:165
-		g_objs(I).ServName = NQExt.Item(g_objs(I).FullObj, ServNum, ":")
-		NQTrace "g_objs("& I &").ServNum: " & g_objs(I).ServNum
-		g_objs(I).ObjName = NQExt.Item(g_objs(I).FullObj, ObjNum, ":")
-		NQTrace "g_objs("& I &").ObjName: " & g_objs(I).ObjName
-		g_objs(I).ObjId = NQExt.Item(g_objs(I).FullObj, ObjIdNum, ":")
-		NQTrace "g_objs("& I &").ObjId: " & g_objs(I).ObjId
-		g_objs(I).V = NQExt.Item(Detail_2, I, ",")
-		NQTrace "g_objs("& I &").V: " & g_objs(I).V
-	Next
+	NQTrace "IOwnNode: strServer=" & strServer 'VM89N010
+	strNodes = GetVSNodes()
+	'QT "Checking VSNode: " & strServer & " against: " & strNodes
+	
+	NQTrace "IOwnNode: strNodes " & strNodes
+	If strNodes = "" Then Exit Function
+	
+	For I = 1 To NQExt.ItemCount(strNodes, ",")
+		strSrv = UCase(NQExt.Item(strNodes, I, ","))
 
-End Sub
+	NQTrace "IOwnNode: strSrv " & strSrv
+		If IsNumeric( NQExt.Item(strSrv, 1,".") ) Then ' IP Address
+		lngRet = NQWinExt.nqGetIPAddr(strSrv, strIP)
+			
+			If instr(strIP, strServer) > 0 Then
+				bFound = True
+				Exit For
+			End If
 
-Function IAmCluster()
+	Else  ' Qualified domain like machine.something.domain.com
+
+			strServer = NQExt.Item(strServer, 1,".")
+
+		If strSrv = UCase(strServer) Then
+				bFound = True
+				Exit For
+			End If
+		
+		End If
+		
+	Next	
+	
+	NQTrace "IOwnNode: bFound " & bFound 'True
+	IOwnNode = bFound
+End Function
+
+
+Function CompVal( _
+  Str1, _
+  Str2) 'sh 
+  	NQTrace "CompVal: Str1=" & Str1 & ";Str2=" & Str2
+	Dim item1
+	Dim item2
+	Dim nCount1
+	Dim nCount2
+	Dim i
+	nCount1 = NQExt.ItemCount(Str1, ".")
+	nCount2 = NQExt.ItemCount(Str2, ".")
+
+	CompVal = 0
+	i = 1
+	While (i <= nCount1 Or i <= nCount2)
+		If (i > nCount1) Then
+			item1 = "0"
+		Else
+			item1 = NQExt.Item(Str1,i,".")
+		End If
+		If (i > nCount2) Then
+			item2 = "0"
+		Else
+			item2 = NQExt.Item(Str2,i,".")
+		End If
+		If CLng(item1) > Clng(item2) Then
+			CompVal = 1
+			Exit Function
+		Elseif clng(item1) < clng(item2) Then			
+			CompVal = 2
+			Exit Function
+		End If
+		i = i+1
+	Wend
+
+End Function
+
+
+Function IAmCluster() 'sh
 
 	NQTrace "IAmCluster: Start"
 	If g_blnUseFailoverAPI Then 
@@ -1329,7 +1368,7 @@ End Function
 	
 Function GetOwnerNode( _
   Byval objCluster,  _
-  strGroup)
+  strGroup) 'sh
   
 		NQTrace "GetOwnerNode: Start" 
 	Dim objGroup
@@ -1346,7 +1385,7 @@ End Function
 
 Sub GetVirtualServers( _
   Byval strMe, _
-  byref strNodes)
+  byref strNodes) 'sh
   
 		NQTrace "GetVirtualServers: Start" 
 	Dim objCluster
@@ -1418,7 +1457,7 @@ Sub GetVirtualServers( _
 	Set objROProp = Nothing
 End Sub
 
-Function GetVSNodes()
+Function GetVSNodes() 'sh
 	Dim bRet
 	Dim strNodes
 	Dim strMe
@@ -1461,179 +1500,8 @@ Function GetVSNodes()
 End Function
 
 
-' Is the SQL Server 7.x? or higher the reason we cannot sure servversion is coz that function is needs login details tt Eng79263
-Function IsSQL7(I)
-	NQTrace "IsSQL7: g_objs(I).V " & g_objs(I).V
-	If (CLng(Left(g_objs(I).V,(InStr(1, g_objs(I).V, ".") - 1))) <= CLng(6)) Then
-		IsSQL7 = False
-	Else
-		IsSQL7 = True
-	End If
-
-End Function
-
-
-' Send data and event
-Sub DataEvent(      _
-  resname,        _
-  CurConn,        _ 
-  MaxConn,        _ 
-  CurErrorCode,   _ 
-  CurstrErrorMsg, _ 
-  MaxErrorCode,   _
-  MaxstrErrorMsg, _
-  streamid)
-
-
-  	NQTrace "DataEvent: resname=" & resname & ";streamid=" & streamid
-  	
-	Dim detailmsg
-	Dim used
-	Dim ManagedBySql
-
-	ManagedBySql = False
-
-	If (CurErrorCode < 0) Then
-		CurConn = -1
-		MaxConn = -1
-		used = -1
-		NQExt.MSActions Severity, "Failed to get # of current connections @" & g_objs(streamid).ServName, AKPID, resname, CurstrErrorMsg
-		Exit Sub
-	End If
-
-	If (MaxErrorCode < 0) Then
-		MaxConn = -1
-		used = -1
-		NQExt.MSActions Severity, "Failed to get # of max connections @" & g_objs(streamid).ServName, AKPID, resname, MaxstrErrorMsg
-		Exit Sub
-	End If
-
-	If (IsSQL7(streamid) = True) Then
-		If MaxConn = 0 Then
-			ManagedBySql = True
-			used = 0
-		Else
-			used = (CurConn/MaxConn) * 100
-		End If
-	End If
-
-	If (DO_EVENT = "y") Then
-		If (used > TH_CONN) Then
-			Dim TempUsed
-			If used <> 0 Then
-				TempUsed = used / 100
-			End If
-
-	    	detailmsg = "The current number of used connections is " & CStr(CurConn) & NL & "The configured SQL Server max user connections is " & _
-						CStr(MaxConn) & NL & "The percentage used is " & FormatPercent(used/100,2) & _
-						"; >TH = " & CStr(TH_CONN) & NL & "Use sp_configure to reconfigure the max user connection, if needed." 	'Darrell Mod (Format statement)
-
-  	NQTrace "DataEvent: resname=" & resname 
-  	NQTrace "g_objs(streamid).ServName="& g_objs(streamid).ServName & ";detailmsg=" & detailmsg
-  	
-	    	NQExt.MSActions Severity, "User Connections Usage High @" & g_objs(streamid).ServName, AKPID, resname, detailmsg
-		End If
-	End If
-
-  If (DO_DATA = "y") Then
-		If (ManagedBySql = True) Then
-			detaildata = BuildXMLNoPct(cstr(curconn), cstr(maxconn))
-		Else
-			Dim TempUsed1
-			If used <> 0 Then
-				TempUsed1 = used / 100
-			End If
-			Dim strCurConn
-			Dim strMaxConn
-			Dim strPctConnUsed
-			Dim strDetailXML
-			strCurConn = CStr(CurConn)
-			strMaxConn = CStr(MaxConn)
-			strPctConnUsed = cstr(FormatPercent(TempUsed1, 0))
-			detaildata = BuildXML(strCurConn, strMaxConn, strPctConnUsed)
-		End If
-		Dim strDynamicLegendXML
-		Dim strLegend
-		Dim strXMLSchema
-		
-		strLegend = "User Connection Utilization^^% @" & g_objs(streamid).ServName
-		
-		strDynamicLegendXML = BuildDynamicLegend( _
-		   "% User Connection Utilization", g_objs(streamid).ServName, "SQL_NearMaxConnect", _
-		   "SQL", "SQLT_Server = SQL Server:" & g_objs(streamid).ServName, "%", g_objs(streamid).FullObj, ":")
-		
-		NQExt.CreateData g_objs(streamid).ServName, strLegend, strDynamicLegendXML, resname, used, detaildata,0
-		
-	End If
-End Sub
-
-Function BuildXMLNoPct( _
-  CurrConnections, _
-  MaxConnections)
-  
-  Dim detailXML
-
-  On Error Resume Next
-
-  detailXML = detailXML & "<?xml version='1.0'?>" 
-  detailXML = detailXML & "<APPMANAGER>"
-  detailXML = detailXML & "<EVENTDETAIL>"
-  detailXML = detailXML & "<TABLE NAME="""" UUID="""">"                                     
-	detailXML = detailXML & "<EXTENDEDNAME>Near Max Connection Details</EXTENDEDNAME>"
-	detailXML = detailXML & "<CDEF>"                                                         
-  detailXML = detailXML & "<CURRCONN NAME=""Current Connections"" Type=""String""/>"
-  detailXML = detailXML & "<MAXCONN NAME=""Maximum Connections"" Type=""String""/>"
-  detailXML = detailXML & "</CDEF>"
-  detailXML = detailXML & "<R>"    
-  detailXML = detailXML & "<CURRCONN>" & CurrConnections & "</CURRCONN>"
-  detailXML = detailXML & "<MAXCONN>" & MaxConnections & " (SQL Server self-configuring option.)</MAXCONN>"
-  detailXML = detailXML & "</R>"
-  detailXML = detailXML & "</TABLE>"
-  detailXML = detailXML & "</EVENTDETAIL>"   
-  detailXML = detailXML & "</APPMANAGER>"
-  
-    	NQTrace "BuildXMLNoPct: detailXML=" & detailXML 
-    	
-  BuildXMLNoPct = detailXML
-
-End Function
-
-Function BuildXML( _
-  CurrConnections, _ 
-  MaxConnections,  _
-  PctConnectionsUsed)
-  
-  Dim detailXML
-
-  On Error Resume Next
-
-  detailXML = detailXML & "<?xml version='1.0'?>" 
-  detailXML = detailXML & "<APPMANAGER>"
-  detailXML = detailXML & "<EVENTDETAIL>"
-  detailXML = detailXML & "<TABLE NAME="""" UUID="""">"                                     
-	detailXML = detailXML & "<EXTENDEDNAME>Near Max Connection Details</EXTENDEDNAME>"
-	detailXML = detailXML & "<CDEF>"                                                         
-  detailXML = detailXML & "<CURRCONN NAME=""Current Connections"" Type=""String""/>"
-  detailXML = detailXML & "<MAXCONN NAME=""Maximum Connections"" Type=""String""/>"
-  detailXML = detailXML & "<USEDCONN NAME=""% Connections Used"" Type=""String""/>"    
-  detailXML = detailXML & "</CDEF>"
-  detailXML = detailXML & "<R>"    
-  detailXML = detailXML & "<CURRCONN>" & CurrConnections & "</CURRCONN>"
-  detailXML = detailXML & "<MAXCONN>" & MaxConnections & "</MAXCONN>"
-  detailXML = detailXML & "<USEDCONN>" & PctConnectionsUsed & "</USEDCONN>"    
-  detailXML = detailXML & "</R>"
-  detailXML = detailXML & "</TABLE>"
-  detailXML = detailXML & "</EVENTDETAIL>"   
-  detailXML = detailXML & "</APPMANAGER>"
-  
-  NQTrace "BuildXML: detailXML=" & detailXML
-  
-  BuildXML = detailXML
-
-End Function
-
 Function MyGetProgID( _
-  progid)
+  progid)'sh 
   
 	Dim version
 
@@ -1642,195 +1510,6 @@ Function MyGetProgID( _
 
   NQTrace "MyGetProgID: progid=" & progid 'NetiQAgent.SQL
 End Function
-
-
-Sub Main2()
-	Dim passwd
-	Dim detailmsg
-	Dim CurConn
-	Dim MaxConn
-	Dim resname
-	Dim CurErrorCode
-	Dim CurstrErrorMsg
-	Dim MaxErrorCode
-	Dim MaxstrErrorMsg
- 	Dim AgtMsg
-	Dim Legend
-	Dim detaildata
-	Dim RetVal
- 	Dim UserName
-	Dim label
-	Dim I
-	Dim ServName
-	Dim progid
-	Dim strSQLServer
-	Dim strData1
-	Dim strData2
-	Dim strData3	
-	Dim Row
-	Dim strAuthErr
-	NL = Chr(10)
-
-  NQTrace "Main2: Start" 
-  	'178197
-	On Error Resume Next
-
-      NQTrace "Main2 - Entering ..."
-
-	 NQTrace "Main2: SQLT_Server:" & SQLT_Server
-	
-	If SQLT_Server <> "" Then
-		If Instr(SQLT_Server, ":") > 0 Then
-			strSQLServer = NQExt.Item(SQLT_Server, 2, ":")
-		Else
-			strSQLServer = SQLT_Server
-		End If
-	Else
-		strSQLServer = NQExt.Item(SQLT_DatabaseObj, 2, ":") ' We always drop on an object at least!
-	End If
-
-	resname = "SQLT_Server = SQL Server:" & strSQLServer
-		
-      NQTrace "Main2: strSQLServer = " & strSQLServer 'VM89N010
-
-  If (NQExt.IterationCount() = 1) Then
-	    version = ""
-	    NQExt.MCVersion "qsqla.dll", version
-      
-      'ENG235420 / ENG236722 - for loop added
-	    For I = 1 To 5
-		    If (version = "") Then
-			    NQExt.NQSleep(40)
-			    NQExt.MCVersion "qsqla.dll", version
-			    NQTrace "Main2: sleep and find version = " & version
-		    Else
-			    Exit For
-		    End If
-	    Next
-	
-	    NQTrace "Main2: SQL MO version = " & version '7.5.17.0 
-
-	    If (CompVal(version, "4.6") = 2) Then		
-		    Dim eventMsg
-		    eventMsg = "SQL_NearMaxConnect cannot run on the 4.3 or 5.0 version of the SQL module." & vbCrlf 
-		    eventMsg = eventMsg &  "Please contact NetIQ Technical Services for assistance." 
-		    NQExt.MCAbort resname, eventMsg, FAILURE_EVENT_SEVERITY, True, True		
-	    End If
-		
-	    progid = MyGetProgId("NetiQAgent.SQL")
-	    Set SQL = CreateObject(progid)
-
-	    ' Parse the obj list
-	    g_objcnt = NQExt.ItemCount(SQLT_Server, ",")
-	    Redim Preserve g_objs(g_objcnt+1)
-	    ParseObj 2, 2, 3
-	    varResName = resname
-	    
-	    NQTrace "Main2: varResName = " & varResName  'SQLT_Server = SQL Server:VM89N010
-	    
-	    g_blnUseFailoverAPI = UseClusterFailoverAPI
-  End If
-
-	passwd = ""
-	UserName = UName
-	For I = 1 To g_objcnt
-		resname = "SQLT_Server = #" & g_objs(I).ObjId & ":" & g_objs(I).FullObj
-              NQTrace "Main2: Executing on SQL object -> " & resname 'SQLT_Server = #:SQL Server:VM89N010:165
-              
-		ServName = g_objs(I).ServName
-              NQTrace "Main2: ServName = " & ServName 'VM89N010
-		strData1 = ""
-		strData2 = ""		
-		strData3 = ""		
-		If IOwnNode(ServName) Then
-		    If UserName <> "" Then
-				label = "sql$" & g_objs(I).ServName
-																'sql$VM89N010 				'fileadmin
-	            NQTrace "Main2: Calling GetContextEx for label = " & label & " UserName=" & UserName 
-				RetVal = NQExt.GetContextEx ("label", label, "sub-label", UserName, "val1", passwd)
-																    'False
-	            NQTrace "Main2: GetContextEx returned RetVal = " & CBool(RetVal) & " (Not found if False)"
-	            NQTrace "Main2:label = " & label	'sql$VM89N010
-          End If 
-          
-	            NQTrace "Main2: Username = " & Username & "; Password= " & passwd
-          			'Main2: Username = fileadmin; Password= G&zFk2}GCFBUQTPEAD
-          			
-			 If UserName <> "" And passwd = "" Then
-            
-              strAuthErr = "Warning - Unable to retrieve a password for" & NL
-              strAuthErr = strAuthErr & "SQL login " & UserName & ", so attempting to use Windows" & NL
-              strAuthErr = strAuthErr & "authentication." & NL
-              NQExt.MSActions 14, "SQL authentication failed for " & ServName, AKPID, resname, strAuthErr
-              UserName = ""
-           End If
-
-          
-          NQTrace "Main2: GetFileGroup: ServName="& ServName &"; UserName="& UserName
-          GetFileGroup ServName, UserName, passwd 
-          NQTrace "Main2: GetFileGroup: End"
-           
-			If (IsSQL7(I) = True) Then
-              NQTrace "Main2: For SQL 7 instance, calling RunSQLValue3 with ServName = " & ServName & ", UserName = " & UserName & "      "
-              NQTrace "Main2:             passwd = " & passwd & "             "
-               Query = "Select count(*) from master..sysprocesses where spid > 5"
-              NQTrace "Main2: Query: " & Query
-              
-				Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query , 0, "y", 1, "", AgtMsg, CurErrorCode, CurstrErrorMsg, Legend)
-              NQTrace "Main2: RunSQLValue3 returned Row = " & Row & ", AgtMsg = "& vbCrlf & AgtMsg & vbCrlf &"==================="
-              
-              NQTrace "Main2: RunSQLValue3 returned Errorcode = " & CurErrorCode & ", ErrorMessage = " & CurstrErrorMsg & "            "
-              
-              
-                              
-                              
-				For ix = 1 To len(AgtMsg)
-					If isnumeric(mid(AgtMsg, ix, 1) ) Then
-	   					strData1 = strData1 & mid(AgtMsg, ix, 1)
-                        NQTrace "SQL_NearMaxConnect: strData1 = " & strData1 
-					End If
-				Next
-				CurConn = strData1
-			Else
-                              NQTrace "Main2: For non-SQL 7 instance, calling RunSQLValue3 with ServName = " & ServName & ", UserName = " & UserName & "      "
-                              NQTrace "Main2:             passwd = " & passwd & "             "
-              Query = "select count(*) from master..sysprocesses where spid > 9"
-              NQTrace "Query: " & Query
-
-
-				Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query , 0, "y", 1, "", AgtMsg, CurErrorCode, CurstrErrorMsg, Legend)
-                              NQTrace "Main2: RunSQLValue3 returned Row = " & Row & ", AgtMsg = "& vbCrlf  & AgtMsg & vbCrlf & "================="
-                              NQTrace "Main2: RunSQLValue3 returned Errorcode = " & CurErrorCode & ", ErrorMessage = " & CurstrErrorMsg & "            "
-				For ix = 1 To len(AgtMsg)
-					If isnumeric(mid(AgtMsg, ix, 1) ) Then
-	   					strData2 = strData2 & mid(AgtMsg, ix, 1)
-                          NQTrace "Main2: strData2 = " & strData2 
-					End If
-				Next
-				CurConn = strData2
-			End If
-			Query = "select value from syscurconfigs where config = 103"
-                      NQTrace "Main2: Calling RunSQLValue3 again to get value of config=103 from syscurconfigs                    "
-			Row = SQL.RunSqlValue3(ServName, UserName, passwd, True, Query, 0, "n", 0, "value", AgtMsg, MaxErrorCode, MaxstrErrorMsg, Legend)
-                      NQTrace "Main2: Second call to RunSQLValue3 returned Row = " & Row & ", AgtMsg = " & AgtMsg & "            "
-
-	
-			For ix = 1 To len(AgtMsg)
-				If isnumeric(mid(AgtMsg, ix, 1) ) Then
-					strData3 = strData3 & mid(AgtMsg, ix, 1)
-				End If
-			Next
-			MaxConn = strData3
-	
-			DataEvent resname, CurConn, MaxConn, CurErrorCode, CurstrErrorMsg, MaxErrorCode, MaxstrErrorMsg, I
-		End If
-	Next
-
-      NQTrace "Main2: Main2 - Exiting ... "
-	'178197
-	On Error goto 0
-
-End Sub
 ]]>
 </Script>
 </ScriptDef>
