@@ -10,7 +10,7 @@
   <Name>SQL_NearMaxConnect</Name>
   <Desc>Monitors SQL Server File Group </Desc>
   <Version>
-    <AppManID>9.18.0904.119</AppManID>
+    <AppManID>9.18.0904.120</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>1</NeedPWD>
@@ -300,7 +300,7 @@
 '### Please do not remove the following comments.
 '### Version string added by setQMLVersion.exe during build process.
 '### Copyright (c) 2013 NetIQ Corporation. All rights reserved.
-'### VERSION: 9.18.0904.119
+'### VERSION: 9.18.0904.120
 
 '###
 '### Filename:  PICRD_SQL_FileGroupMonitor.qml
@@ -372,6 +372,9 @@ Sub DoEvent(ByVal lngSev, ByVal strShort, ByVal strRes, Byval strLong, ByVal bAc
 
       NQTrace "DoEvent: Enter - short msg = " & strShort
       NQTrace "strRes = " & strRes 
+      If Len(strRes) = 0 Then
+      	strRes = varResName
+      End If
       If bAction Then
           strAction = AKPID
       Else
@@ -404,6 +407,9 @@ End Sub
 ' FILEPROPERTY cannot get with RunSqlValue4
 Function GetSpaceUsed(ServName, UserName, passwd, database, FGName)
 		
+		
+	Dim spaceUsed : spaceUsed =0
+	
 	  NQTrace "GetSpaceUsed: Start "
 	  NQTrace "GetSpaceUsed: ServName=" & ServName
 	  NQTrace "GetSpaceUsed: UserName=" & UserName
@@ -426,8 +432,14 @@ Function GetSpaceUsed(ServName, UserName, passwd, database, FGName)
 
 	 If (Err.Number <> 0) Then
 	    
-	  	NQTrace "GetSpaceUsed: After RunSqlValue3 with Err=" & Err.Number& " desc:"& Err.Description
-	  	
+	  	NQTrace "GetSpaceUsed: After RunSqlValue3 with Err=" & Err.Number & " desc:"& Err.Description
+	  	Dim strDetailMessage : strDetailMessage = " db=" & database & "; FileGroup=" & FGName  & Vbcrlf _
+	  				& "Err: " & Err.Description & vbCrlf _
+	  				& "Error Msg: " & MaxstrErrorMsg
+	  	DoEvent Sev_Monitor_Issue,  "Get SpaceUsed for db="& database &"; FileGroup=" & FGName , varResName, strDetailMessage, True
+       	GetSpaceUsed = spaceUsed
+       	Exit Function
+       	
   	  End If	
   	  
 	NQTrace "GetSpaceUsed: FileGroup: Row = " & Row 
@@ -439,7 +451,6 @@ Function GetSpaceUsed(ServName, UserName, passwd, database, FGName)
 	NQTrace "GetSpaceUsed: UBound:agtMsgArray:" & UBound(agtMsgArray)
 
 	Dim dataStart : dataStart = False
-	Dim spaceUsed : spaceUsed =0
 	'Set objRegEx =   CreateObject("VBScript.RegExp")
 	'objRegEx.Global = True
 	'objRegEx.IgnoreCase = True
@@ -777,7 +788,7 @@ Function GetDisk(thisDrive, resname)
 		  NQTrace "GetDisk: " & strShortMsg
 		  NQTrace "GetDisk: " & Err.Description
 		  strDetailMessage = "Unable to use COM object NetIQAgent.NT. Error was:" & vbCrlf & vbCrlf & Err.Description
-	  	 	DoEvent Sev_Monitor_Issue, strShortMsg, resname, strDetailMessage, True
+	  	 	DoEvent Sev_Monitor_Issue, strShortMsg, varResName, strDetailMessage, True
        		Err.Clear
        		GetDisk = 0
   			 NQTrace "GetDisk: Error Exit"
@@ -794,7 +805,7 @@ Function GetDisk(thisDrive, resname)
 		  NQTrace "GetDisk: " & strShortMsg
 		  NQTrace "GetDisk: " & Err.Description
 		  strDetailMessage = "Unable to Get LogicalDisk info. Error was:" & vbCrlf & vbCrlf & Err.Description
-	  	 	DoEvent Sev_Monitor_Issue, strShortMsg, resname, strDetailMessage, True
+	  	 	DoEvent Sev_Monitor_Issue, strShortMsg, varResName, strDetailMessage, True
        		Err.Clear
        		GetDisk = 0
   			 NQTrace "GetDisk: Error Exit"
@@ -836,10 +847,10 @@ Function FileGroupCalc(databaseObj)
 	
 	  Set allFGList = CreateObject("System.Collections.SortedList")
 	  
-	Dim resname 
+	'Dim resname 
 
-	resname = "SQLT_DatabaseObj = #" & thisObjId & ":" & databaseObj
-	varResName = resname
+	varResName = "SQLT_DatabaseObj = #" & thisObjId & ":" & databaseObj
+	'varResName = resname
 
 	  If (Err.Number <> 0) Then
 
@@ -847,7 +858,7 @@ Function FileGroupCalc(databaseObj)
   	  End If	
 	  
 	  	
-	NQTrace "FileGroupCalc: resname= "& resname		
+	NQTrace "FileGroupCalc: varResName= "& varResName		
 	NQTrace "FileGroupCalc: thisServer: " & thisServer & "; thisDb: " & thisDb
 	Set fileGroupList = GetFileGroup(thisServer,thisDb)
 	 If (Err.Number <> 0) Then
@@ -909,7 +920,7 @@ Function FileGroupCalc(databaseObj)
 	        
 	        If Not DriveSpace.contains(thisDrive) Then
 				Dim thisDisk 
-				thisDisk = GetDisk(thisDrive, resname)
+				thisDisk = GetDisk(thisDrive, varResName)
 				strEventMsg = strEventMsg & thisDrive & " Free "& thisDisk & "MB;" & vbCrlf
 						
 		        DriveSpace.Add thisDrive ,thisDisk 
@@ -980,7 +991,7 @@ Function FileGroupCalc(databaseObj)
 	 		If Sev_UsagePercent > 0 And thisUsageThreshold > -1 And usagePercent >= thisUsageThreshold Then
 			  
 			  thisDetail = fileGroup & " usage Percent: "& usagePercent &" >= " & thisUsageThreshold  & vbCrlf & detailmsg & vbCrlf & strEventMsg
-			  DoEvent Sev_UsagePercent, thisDb & " FileGroup [" & fileGroup & "] Usage Percent has exceeded thresholds.", resname, thisDetail, True
+			  DoEvent Sev_UsagePercent, thisDb & " FileGroup [" & fileGroup & "] Usage Percent has exceeded thresholds.", varResName, thisDetail, True
        		
        		End If 'If Sev_UsagePercent > 0 
 
@@ -992,7 +1003,7 @@ Function FileGroupCalc(databaseObj)
        		If Sev_FreeMb > 0 And thisFreeMBThreshold > -1 And freeMB <= thisFreeMBThreshold  Then
 
 			  thisDetail = fileGroup & " free MB: "& freeMB &" <= " & thisFreeMBThreshold  & vbCrlf & detailmsg & vbCrlf & strEventMsg
-			  DoEvent Sev_FreeMb, thisDb & " FileGroup [" & fileGroup & "] Free MB has exceeded thresholds.", resname, thisDetail, True
+			  DoEvent Sev_FreeMb, thisDb & " FileGroup [" & fileGroup & "] Free MB has exceeded thresholds.", varResName, thisDetail, True
        		
        		End If 'If Sev_FreeMb > 0
        		
@@ -1002,16 +1013,16 @@ Function FileGroupCalc(databaseObj)
         	Dim legend
         	
         	legend = thisDb & " - Filegroup: " & fileGroup & " usage Percent^^%"
-        	MyCreateData thisDb &"::" & fileGroup &"::" & "usagePercent" ,legend, usagePercent, detailmsg, resname
+        	MyCreateData thisDb &"::" & fileGroup &"::" & "usagePercent" ,legend, usagePercent, detailmsg, varResName
         	
         	legend =  thisDb & " - Filegroup: " & fileGroup & " free MB^^MB"
-        	MyCreateData thisDb &"::" & fileGroup &"::" & "freeMB",legend, freeMB, detailmsg, resname
+        	MyCreateData thisDb &"::" & fileGroup &"::" & "freeMB",legend, freeMB, detailmsg, varResName
         	
         	legend = thisDb & " - Filegroup: " & fileGroup & " total filesize^^MB"
-        	MyCreateData thisDb &"::" & fileGroup &"::" & "totalsize" ,legend, totalFileSizeMB, detailmsg, resname
+        	MyCreateData thisDb &"::" & fileGroup &"::" & "totalsize" ,legend, totalFileSizeMB, detailmsg, varResName
         	
         	legend = thisDb & " - Filegroup: " & fileGroup & " total Used^^MB"
-        	MyCreateData thisDb &"::" & fileGroup&"::" & "totalUsed" ,legend, totalSpaceUsedMB, detailmsg, resname
+        	MyCreateData thisDb &"::" & fileGroup&"::" & "totalUsed" ,legend, totalSpaceUsedMB, detailmsg, varResName
         
         End If ' If PRM_DODATA = "y"    
 	
@@ -1041,7 +1052,7 @@ Function FileGroupCalc(databaseObj)
 	  'Dim tValue : tValue = ThresholdList.GetByIndex(i)
 	  'If tValue(2) < 1 Then
 	  
-	  	DoEvent Sev_Monitor_Issue, "FileGroup [" & tFileGroup & "] Not Found in " & thisDb &".", resname, "Filegroup [" & tFileGroup &"] Not Found In db:" & thisDb & vbCrlf & "===========================" &vbCrlf  & msgDetail, True
+	  	DoEvent Sev_Monitor_Issue, "FileGroup [" & tFileGroup & "] Not Found in " & thisDb &".", varResName, "Filegroup [" & tFileGroup &"] Not Found In db:" & thisDb & vbCrlf & "===========================" &vbCrlf  & msgDetail, True
 	  
 	  End If
 	  'NQTrace "FileGroupCalc: tValue: " & Join(tValue, ",")
