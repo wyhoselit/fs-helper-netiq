@@ -10,7 +10,7 @@
   <Name>SQL_NearMaxConnect</Name>
   <Desc>Monitors SQL Server File Group </Desc>
   <Version>
-    <AppManID>9.18.0904.117</AppManID>
+    <AppManID>9.18.0904.119</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>1</NeedPWD>
@@ -300,7 +300,7 @@
 '### Please do not remove the following comments.
 '### Version string added by setQMLVersion.exe during build process.
 '### Copyright (c) 2013 NetIQ Corporation. All rights reserved.
-'### VERSION: 9.18.0904.117
+'### VERSION: 9.18.0904.119
 
 '###
 '### Filename:  PICRD_SQL_FileGroupMonitor.qml
@@ -325,7 +325,8 @@ Dim SQL
 Dim version
 'Dim g_objs()
 'Dim g_objcnt
-'Dim NL
+Dim NL : NL = Chr(10)
+
 'Dim FullObj
 Private varResName
 Private g_blnUseFailoverAPI
@@ -531,7 +532,7 @@ Function GetFileGroup(ServName, sqldatabase) 'sh
               NQTrace "GetFileGroup: " & UserName & " cannot get password"
               NQTrace "GetFileGroup: "& strAuthErr
               
-              NQExt.MSActions Sev_Monitor_Issue, "SQL authentication failed for " & ServName, AKPID, resname, strAuthErr
+              NQExt.MSActions Sev_Monitor_Issue, "SQL authentication failed for " & ServName, AKPID, varResName, strAuthErr
               UserName = ""
            End If
             
@@ -596,11 +597,11 @@ Function GetFileGroup(ServName, sqldatabase) 'sh
 				    End If 'If Err.Number = DB_SEC_E_AUTH_FAILED
 		
 				    strDetailMessage = strDetailMessage & vbCrlf & _
-				    					 "Error Message: " & varErrorMessage & vCrLf & _
-							    			"Error Code: " & Err.Number & vbCrlf & _
+				    					 "Error Message: " & varErrorMessage & vbCrlf & _
+							    		  "Error Code: " & Err.Number & vbCrlf & _
 							   			 "MO Error Code: " & CStr(varErrorCode) & vbCrlf 
 					
-					DoEvent Sev_Monitor_Issue,  "SQL query/command failed" , resname, strDetailMessage, True
+					DoEvent Sev_Monitor_Issue,  "SQL query/command failed" , varResName, strDetailMessage, True
        				
        				
        				Set GetFileGroup = fileGroupList
@@ -616,7 +617,7 @@ Function GetFileGroup(ServName, sqldatabase) 'sh
 					If adoRec.BOF And adoRec.EOF Then
 
 						strDetailMessage = "No FileGroup data returned while executing query for db: " & sqldatabase
-						DoEvent Sev_Monitor_Issue,  sqldatabase & ": No FileGroup data returned" , resname, strDetailMessage, True	
+						DoEvent Sev_Monitor_Issue,  sqldatabase & ": No FileGroup data returned" , varResName, strDetailMessage, True	
 					    Set GetFileGroup = fileGroupList
 					    
 						NQTrace "GetFileGroup: Error Exit"
@@ -1098,7 +1099,7 @@ Function CheckFileGroup()
 		    eventMsg = "SQL_NearMaxConnect cannot run on the 4.3 or 5.0 version of the SQL module." & vbCrlf 
 		    NQTrace "CheckFileGroup: " & eventMsg
 		    eventMsg = eventMsg &  "Please contact NetIQ Technical Services for assistance." 
-		    NQExt.MCAbort resname, eventMsg, FAILURE_EVENT_SEVERITY, True, True		
+		    NQExt.MCAbort varResName, eventMsg, FAILURE_EVENT_SEVERITY, True, True		
 	    End If
 		
 	    progid = MyGetProgId("NetiQAgent.SQL")
@@ -1143,7 +1144,7 @@ Sub Main()
 
   	NQTrace "Main: with Err=" & Err.Number& " desc:"& Err.Description
   	
-     NQExt.CreateEvent Sev_Monitor_Issue, "Internal error After CheckFileGroup ", AKPID, strResName, 0, strDetailMessage, "", 0, False, False
+     NQExt.CreateEvent Sev_Monitor_Issue, "Internal error After CheckFileGroup ", AKPID, varResName, 0, strDetailMessage, "", 0, False, False
   End If
 	Err.Clear
 	  
