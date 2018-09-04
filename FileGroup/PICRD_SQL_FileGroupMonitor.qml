@@ -10,7 +10,7 @@
   <Name>SQL_NearMaxConnect</Name>
   <Desc>Monitors SQL Server File Group </Desc>
   <Version>
-    <AppManID>9.18.0831.115</AppManID>
+    <AppManID>9.18.0904.117</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>1</NeedPWD>
@@ -300,7 +300,7 @@
 '### Please do not remove the following comments.
 '### Version string added by setQMLVersion.exe during build process.
 '### Copyright (c) 2013 NetIQ Corporation. All rights reserved.
-'### VERSION: 9.18.0831.115
+'### VERSION: 9.18.0904.117
 
 '###
 '### Filename:  PICRD_SQL_FileGroupMonitor.qml
@@ -490,6 +490,9 @@ End Function 'GetSpaceUsed
 Function GetFileGroup(ServName, sqldatabase) 'sh
 	NQTrace "GetFileGroup: ServName=" &ServName & ";sqldatabase=" & sqldatabase
 
+	Dim fileGroupList
+	Set fileGroupList = CreateObject("System.Collections.SortedList")
+	
 	Dim UserName, passwd
 	
 	passwd = ""
@@ -540,8 +543,6 @@ Function GetFileGroup(ServName, sqldatabase) 'sh
 		   On Error Resume Next
 				   
 			
-			Dim fileGroupList
-			Set fileGroupList = CreateObject("System.Collections.SortedList")
 		   						
 		   Dim adoRec,varErrorCode, varErrorMessage
 		   Dim Query     
@@ -597,14 +598,15 @@ Function GetFileGroup(ServName, sqldatabase) 'sh
 				    strDetailMessage = strDetailMessage & vbCrlf & _
 				    					 "Error Message: " & varErrorMessage & vCrLf & _
 							    			"Error Code: " & Err.Number & vbCrlf & _
-							   			 "MO Error Code: " & CStr(varErrorCode) & vbCrlf & _
-							   			 "Typename(adoRec): " & Typename(adoRec) & vbCrlf & _
-							   			 "adoRec: " & CSTr(adoRec)
-							   			 
+							   			 "MO Error Code: " & CStr(varErrorCode) & vbCrlf 
 					
 					DoEvent Sev_Monitor_Issue,  "SQL query/command failed" , resname, strDetailMessage, True
-       				GetFileGroup = fileGroupList
+       				
+       				
+       				Set GetFileGroup = fileGroupList
 					NQTrace "GetFileGroup: Error Exit"
+					NQTrace "GetFileGroup: typename(fileGroupList)" & TypeName(fileGroupList)
+					
 					Exit Function
 				Else
 				
@@ -615,7 +617,7 @@ Function GetFileGroup(ServName, sqldatabase) 'sh
 
 						strDetailMessage = "No FileGroup data returned while executing query for db: " & sqldatabase
 						DoEvent Sev_Monitor_Issue,  sqldatabase & ": No FileGroup data returned" , resname, strDetailMessage, True	
-					    GetFileGroup = fileGroupList
+					    Set GetFileGroup = fileGroupList
 					    
 						NQTrace "GetFileGroup: Error Exit"
 	
