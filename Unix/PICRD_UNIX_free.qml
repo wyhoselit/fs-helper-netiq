@@ -10,7 +10,7 @@
   <Name>UNIX_Syslog</Name>
   <Desc>Monitors Memory Overload using free command</Desc>
   <Version>
-    <AppManID>9.18.0817.016</AppManID>
+    <AppManID>9.18.0817.018</AppManID>
     <KSVerID>1.1</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -129,7 +129,7 @@
 ### Please do not remove the following comments.
 ### Version string added by setQMLVersion.exe during build process.
 ### Copyright (c) 2017 NetIQ Corporation. All rights reserved.
-### VERSION: 9.18.0817.016
+### VERSION: 9.18.0817.018
 ### Copyright (c) 1995 - 2010 NetIQ Corp. All rights reserved.
 ###
 ### Filename:  PICRD_UNIX_free.qml
@@ -205,7 +205,7 @@ foreach my $line (@free)
     # print "Memtotal: <$memTotal>\n";
     # print "MemUsed: <$memUsed>\n";
   }#if( $line =~ /Mem:
-  if( $line =~ /-.+ buffers.Cache:\s+(\d+)\s+(\d+)\s+(\d+)/)
+  if( $line =~ /-.+.buffers.cache:\s+(\d+)\s+(\d+)/)
   {
     $bufferUsed  = $1;
     $bufferFree = $2;
