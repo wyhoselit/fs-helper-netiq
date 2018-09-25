@@ -8,9 +8,9 @@
 <KSID>
   <Type>Regular</Type>
   <Name>FS_NSPing_MachineGroup</Name>
-  <Desc>NSPing V9.1.2018 Eng Edition: Run Ping to server or device, verify Availability and Response time.</Desc>
+  <Desc>NSPing V9.18.0918.32 Eng Edition: Run Ping to server or device, verify Availability and Response time.</Desc>
   <Version>
-    <AppManID>9.18.0917.031</AppManID>
+    <AppManID>9.18.0918.032</AppManID>
     <KSVerID>1.13</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -49,7 +49,7 @@
 <DataSrc></DataSrc>
 
 <Parameter>
-  <Desc>NSPing Eng Edition: Run ICMP Ping to server or device, verify the availability and response time. *V8.0.0 Note: 1. Use OSPing.dll technology. (You must install OSPingSetup.msi before use this KS) 2. NeSpeed Version 3. Extra double thresholds configure. (First threshold value must large than second threshold value) 4. Add ping timeout configure value. 5. Add send package size configure. (Max value to 128 bytes)</Desc>
+  <Desc><![CDATA[Group Machine Format [serverA&serverB,serverC,serverD&serverE]  NSPing Eng Edition: Run ICMP Ping to server or device, verify the availability and response time. *V8.0.0 Note: 1. Use OSPing.dll technology. (You must install OSPingSetup.msi before use this KS) 2. NeSpeed Version 3. Extra double thresholds configure. (First threshold value must large than second threshold value) 4. Add ping timeout configure value. 5. Add send package size configure. (Max value to 128 bytes)]]></Desc>
   <Param name="CData_FDR">
     <Desc>Collect Data Configuration</Desc>
     <ReqInput>0</ReqInput>
@@ -202,25 +202,34 @@
     <NoQuote>0</NoQuote>
   </Param>
   <Param name="MachineList">
-    <Desc>Machine list? (Hostname or IP address, separate with ',' no space)</Desc>
+    <Desc><![CDATA[Machine list? (Hostname or IP address, separate with ',' no space) Group format ServerA&ServerB]]></Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>10000</Size>
-    <Value>vm89n012,vm89n013</Value>
+    <Range></Range>
+    <Unit></Unit>
+    <Value><![CDATA[vm89n012,vm89n013,vm89n012&vm89n013]]></Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>DevList_FDR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="MachineFile">
-    <Desc>Filename and path for machine list? (Ex:C:\Pinghosts.txt)</Desc>
+    <Desc><![CDATA[Filename and path for machine list? (Ex:C:\Pinghosts.txt) Group Format: serverA&serverB]]></Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>2000</Size>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>DevList_FDR</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="ICMP_FDR">
     <Desc>Ping Configuration</Desc>
@@ -409,7 +418,7 @@
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>2</Max>
-    <Value>1</Value>
+    <Value>0</Value>
     <Unit></Unit>
     <ReqInput>0</ReqInput>
     <I_Type>I_SPIN</I_Type>
@@ -441,7 +450,7 @@
 <![CDATA['### Copyright (c) 1996 - 2007 Foreshow Corp. All rights reserved.
 '###
 '### Filename:  GPG_NSPing.qml
-'### Version: V9.18.09.17.031
+'### Version: V9.18.0918.032
 '### Date: 2018/09/17 add features slowhand ; 2013/11/18 release 4.0.1
 '### Designer by N.H
 '### Note: 1. Use dll(osping.dll) to check icmp response. please register component first.
