@@ -1,9 +1,16 @@
+<PROLOGUE>
+<![CDATA[
+
+]]>
+</PROLOGUE>
+
+
 <KSID>
   <Type>Regular</Type>
   <Name>PICRD_NSMLog_BCE</Name>
   <Desc>Monitors an ASCII text file for specific strings and messages logged since the last monitoring  interval(ver: 8.12.20.2).</Desc>
   <Version>
-    <AppManID>8.12.20.5</AppManID>
+    <AppManID>9.18.0927.003</AppManID>
     <KSVerID>1.7</KSVerID>
   </Version>
   <NeedPWD>0</NeedPWD>
@@ -12,7 +19,6 @@
   <DataSrcID>0</DataSrcID>
   <Platform>-1</Platform>
   <OptionExplicit>0</OptionExplicit>
-  <OriginKSName></OriginKSName>
 </KSID>
 
 <ObjType fullpath="0" dropfolderlist="0" styleversion="3">
@@ -69,12 +75,16 @@ Scans a specified text file for changes since the last interval. After the first
   </Param>
   <Param name="$Do_event">
     <Desc>Event? (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_COMBOBOX(y,n)</I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Do_event_if_log_missing">
     <Desc>Event if log missing? (y/n)</Desc>
@@ -103,17 +113,48 @@ Scans a specified text file for changes since the last interval. After the first
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
   </Param>
+  <Param name="$Format_ShortMessage">
+    <Desc>Short Message:  $all$, $time$, $event$, $alarm$, $job$, $machine$, $jobkey$</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>$alarm$ | $time$ | $jobkey$ | $job$| $machine$</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>$FDR_Event</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="$Format_DetailMessage">
+    <Desc>DetailMessage: $all$, $time$, $event$, $alarm$, $job$, $machine$, $jobkey$</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>$all$</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>$FDR_Event</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
   <Param name="$Limit_lines">
     <Desc>Do you want to limit the number of matching lines returned? (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>n</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_COMBOBOX(y,n)</I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Max_lines">
     <Desc>Maximum number of matching lines to return</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>9999</Max>
@@ -124,41 +165,57 @@ Scans a specified text file for changes since the last interval. After the first
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Parse_first_iter">
     <Desc>Parse the log file the first time? (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>n</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_COMBOBOX(y,n)</I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$mmEventsEnabled">
     <Desc>Create events for lines generated during maintenance mode? (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Do_data">
     <Desc>Collect data? (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_COMBOBOX(y,n)</I_Type>
     <Parent>$FDR_Data</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Logfiles">
     <Desc>File names to parse (full path, UNIX-like shell pattern matching notation and comma-separated)</Desc>
     <Delim>,</Delim>
     <Type>String</Type>
     <Size>8000</Size>
+    <Range></Range>
+    <Unit></Unit>
     <Value>/opt/CA/WorkloadAutomationAE/autouser.BCE/out/event_demon.BCE</Value>
     <ReqInput>1</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Log</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
@@ -166,6 +223,7 @@ Scans a specified text file for changes since the last interval. After the first
   </Param>
   <Param name="$MaxLogfiles">
     <Desc>Maximum number of log files to parse (value 0 equals infinite) </Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>100</Max>
@@ -176,121 +234,199 @@ Scans a specified text file for changes since the last interval. After the first
     <Parent>FDR_Log</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_include">
     <Desc>Filter Combine</Desc>
     <Delim>,</Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>$FDR_Filter</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="$Include_file">
+    <Desc><![CDATA[Optional file with specifying the include filter format: <EVENT>,<ALARM>,<JOB>,<MACHINE>,<CustomMACHINE>,<MESSAGE> ]]></Desc>
+    <Delim></Delim>
+    <Type>String</Type>
+    <Size>8000</Size>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>/usr/netiq/AM/data/nsnfilter.txt</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>$FDR_Filter</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
+  </Param>
+  <Param name="$Filter_Event">
+    <Desc><![CDATA[<EVENT>]]></Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value>ALARM</Value>
+    <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
+    <Parent>$FDR_Filter</Parent>
+    <Folder>0</Folder>
+    <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_Alarm">
     <Desc>Event Type</Desc>
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>2048</Size>
+    <Range></Range>
+    <Unit></Unit>
     <Value>JOBFAILURE</Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Filter</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_Job">
     <Desc>JOB: (can use Regular expression) </Desc>
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>2048</Size>
+    <Range></Range>
+    <Unit></Unit>
     <Value>(aaa)</Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Filter</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$FDR_Machine">
     <Desc>Machine</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Filter</Parent>
     <Folder>2</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_Machine">
     <Desc>Machine: (can Use Regular expression)</Desc>
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>1024</Size>
+    <Range></Range>
+    <Unit></Unit>
     <Value>bujs3tm</Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Machine</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Machine_Replace_with">
     <Desc>Machine name to replace or add</Desc>
     <Delim>^</Delim>
     <Type>String</Type>
     <Size>1024</Size>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Machine</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
-  <Param name="$Include_file">
-    <Desc>Optional file with regular expressions specifying the include filter</Desc>
-    <Type>String</Type>
-    <Size>8000</Size>
+  <Param name="$Filter_msg">
+    <Desc>Filter string</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
-    <Parent>$FDR_Log</Parent>
+    <I_Type></I_Type>
+    <Parent>$FDR_Filter</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_include_opt">
     <Desc>Modifier for the regular expression include filter</Desc>
+    <Delim></Delim>
     <Range>cgimosx</Range>
+    <Unit></Unit>
     <Value>i</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>$FDR_Filter</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_exclude">
     <Desc>Regular expression specifying the exclude filter</Desc>
     <Delim>,</Delim>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>$FDR_Data</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Exclude_file">
     <Desc>Optional file with regular expressions specifying the exclude filter</Desc>
+    <Delim></Delim>
     <Type>String</Type>
     <Size>8000</Size>
+    <Range></Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>$FDR_Log</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Filter_exclude_opt">
     <Desc>Modifier for the regular expression exclude filter</Desc>
+    <Delim></Delim>
     <Range>cgimosx</Range>
+    <Unit></Unit>
+    <Value></Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>$FDR_Filter</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Threshold">
     <Desc>Threshold for matching lines</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>99999</Max>
     <Value>0</Value>
     <Unit>#</Unit>
     <ReqInput>1</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
@@ -298,42 +434,55 @@ Scans a specified text file for changes since the last interval. After the first
   </Param>
   <Param name="$check">
     <Desc>Avoid unix file permission check on monitored log file?</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>n</Value>
     <ReqInput>1</ReqInput>
     <I_Type>I_CHECKBOX(Yes,y,n)</I_Type>
     <Parent>$FDR_Log</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Do_crc">
     <Desc>Validate previously scanned lines with CRC? (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>n</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_COMBOBOX(y,n)</I_Type>
     <Parent>$FDR_Log</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$numLogFiles">
     <Desc>Maximum number of log files to keep</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>0</Min>
     <Max>9999</Max>
     <Value>10</Value>
+    <Unit></Unit>
     <ReqInput>1</ReqInput>
     <I_Type>I_HIDDEN()</I_Type>
     <Parent>$FDR_Log</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Sev_thresh">
     <Desc>Event severity level for threshold crossing</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
     <Value>8</Value>
     <Unit>Severity</Unit>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
@@ -341,53 +490,72 @@ Scans a specified text file for changes since the last interval. After the first
   </Param>
   <Param name="$Sev_fail">
     <Desc>Event severity level for all other errors</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
     <Value>40</Value>
     <Unit>Severity</Unit>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Akpid">
     <Desc>Action taken</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>AKP_NULL</Value>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$Int_Fail_Sev">
     <Desc>Event severity for internal failure</Desc>
+    <Delim></Delim>
     <Type>Integer</Type>
     <Min>1</Min>
     <Max>40</Max>
     <Value>40</Value>
     <Unit>Severity</Unit>
     <ReqInput>0</ReqInput>
+    <I_Type></I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$debug">
     <Desc>Enable debugging? (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>n</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_COMBOBOX(y,n)</I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
   <Param name="$trace">
     <Desc>Enable Trace?  (y/n)</Desc>
+    <Delim></Delim>
+    <Range></Range>
+    <Unit></Unit>
     <Value>y</Value>
     <ReqInput>0</ReqInput>
     <I_Type>I_COMBOBOX(y,n)</I_Type>
     <Parent>$FDR_Event</Parent>
     <Folder>0</Folder>
     <NoQuote>0</NoQuote>
+    <OldParameter></OldParameter>
   </Param>
 </Parameter>
 
@@ -491,6 +659,7 @@ our ($sre, $NeTime, $NeJob, $NeMachine);
 # Debug function
 our $debug_file_max_size=5000000;    # in bytes
 my $DEBUG;
+my $TRACELOG;
 my $debug_file_name = "$ENV{NQMAGT_HOME}/log/UNIX_$KSName\_$job_id";
 my $current =  localtime();
 my $tm = localtime(timelocal(0,0,0,$current->mday,$current->mon,$current->year+1900) - 24*60*60);
@@ -515,18 +684,19 @@ sub printd {
 sub trace {
       if($trace eq 'y' && defined($trace_file_name))
       {
-            open($DEBUG, ">>$trace_file_name.$saveDate");
-            print $DEBUG "@_\n";
-            close($DEBUG);
+            open($TRACELOG, ">>$trace_file_name.$saveDate");
+            print $TRACELOG "@_\n";
+            close($TRACELOG);
       }
 }
 
 
-$Filter_include = "ALARM:.*$Filter_Alarm.*JOB:.*$Filter_Job";
-if(length($Filter_Machine)){
-	$Filter_include .= ".*MACHINE:.*$Filter_Machine";
+if($Filter_Event ne "" || $Filter_Alarm ne "" || Filter_Job ne "" || Filter_Machine ne "" || $Filter_msg ne ""){
+
+	$Filter_include = "$Filter_Event,$Filter_Alarm,$Filter_Job,$Filter_Machine,$Machine_Replace_with,$Filter_msg,$Format_ShortMessage,$Format_DetailMessage"
+	printd( "Filter: $Filter_include");
 }
-printd( "Filter: $Filter_include");
+
 our $useNQACUtil = 1;
 eval 'require "NetIQ/NQACUtil.pm"';
 if($@)
@@ -794,11 +964,46 @@ trace("line: $msg");
               # Execute search based on each search string    
 =old
               my $index;
+              my $Format_Short,$Format_Detail
+              
               printd("******** Starting per string search through $Logfile********\n");
               for ($index = 0; $index < @include_strings; $index++) {
                   # Initialize regular expression variables      
                   printd("Doing search for string: $include_strings[$index] .......\n");
-                  $include_re = "/$include_strings[$index]/$Filter_include_opt";
+                  #$Filter_include = "$Filter_Event,$Filter_Alarm,$Filter_Job,$Filter_Machine,$Machine_Replace_with,$Filter_msg,$Format_ShortMessage,$Format_DetailMessage"
+					# split input format  $include_strings[$index]
+					my ($f_event,$f_alarm,$f_job,$f_machine,$m_Replace_with,$filter_msg,$format_ShortMessage,$format_DetailMessage) = split (/,/,$include_strings[$index]);
+					#trim $str =~ s/^\s+|\s+$//g
+					my $filter = "";
+					if(length($f_event)){
+						$filter = "EVENT:.*$f_event";
+					}
+					if(length($f_alarm)){
+						$filter .= ".*ALARM:.*$f_alarm";
+					}
+					if(length($f_job)){
+						$filter .= ".*JOB:.*$f_job";
+					}
+					if(length($f_machine)){
+						$filter .= ".*MACHINE:.*$f_machine";
+					}
+					if(length($filter_msg)){
+						$filter .= ".*filter_msg";
+					}
+					if(length($format_ShortMessage)){
+						$Format_Short = $format_DetailMessage;
+					}
+					else { 
+					 	$Format_Short = $Format_ShortMessage;
+					}
+					if(length($format_DetailMessage)){
+						$Format_Detail = $format_DetailMessage;
+					} else {
+						$Format_Detail = $Format_DetailMessage;
+					}
+
+                  # split input format 
+                  $include_re = "/$filter/$Filter_include_opt";
                   $include_op = '($msg =~ ' . $include_re . ') ? 1 : 0';
                   printd("include code about to test: $include_op\n");
                   if ((eval $include_op) == 1) {
@@ -815,8 +1020,10 @@ trace("line: $msg");
                               last;             # only one exclusion filter needs to match to quit checking
                           }
                       }
+                      #if match_found exit for
+                      last;
                   }
-              }
+              } 
 =cut
 			#printd("include_regex: $msg: $include_regex \n");
 			#http://www.perlmonks.org/?node_id=1191670
@@ -1571,6 +1778,7 @@ end:
 %P_file = ();
 
 close($DEBUG) if(defined($DEBUG));
+close($TRACELOG) if(defined($TRACELOG));
 # end of main
 ]]>
 </Script>
