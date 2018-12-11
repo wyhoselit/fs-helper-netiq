@@ -1,0 +1,22 @@
+[m][12/11/2018 09:17:16]      CAUAJM_I_402466 EVENT: ALARM            ALARM: JOBFAILURE       JOB: ddaech_chase2     MACHINE: 3gautopr1;ALARM,JOBFAILURE,\w{2}aech*,3gautopr1,,,, <09:17:41>
+[nm]  <09:17:41>
+[m][12/11/2018 09:17:16]      CAUAJM_I_402466 EVENT: ALARM            ALARM: JOBFAILURE       JOB: daaech_chase2     MACHINE: 3gautopr1;ALARM,JOBFAILURE,\w{2}aech*,3gautopr1,,,, <09:17:41>
+[nm]  <09:17:41>
+[m][12/11/2018 09:17:16]      CAUAJM_I_402466 EVENT: ALARM            ALARM: JOBFAILURE       JOB: ddaeck_chase2     MACHINE: 3gautopr1;ALARM,JOBFAILURE,\w{2}aech*,3gautopr1,,,, <09:17:41>
+[nm]  <09:17:41>
+[m][12/11/2018 09:17:19]      CAUAJM_I_402466 EVENT: ALARM            ALARM: JOBFAILURE       JOB: daaeck_chase2     MACHINE: 3gautopr1;ALARM,JOBFAILURE,\w{2}aech*,3gautopr1,,,, <09:17:41>
+[nm]  <09:17:41>
+[m][12/11/2018 09:32:17]      CAUAJM_I_402466 EVENT: CHANGE_STATUS            STATUS: FAILURE       JOB: daaeck_chase2     MACHINE: 3gautopr1;,,,,,EVENT: CHANGE_STATUS+\s+STATUS: FAILURE*,, <09:32:41>
+[nm]  <09:32:41>
+[m][12/11/2018 09:36:12]      CAUAJM_I_402466 EVENT: CHANGE_STATUS            STATUS: STARTING       JOB: dymthk02001     MACHINE: 3gautopr1;,,,,,EVENT: CHANGE_STATUS+\s+STATUS: STARTING+\s+JOB: dymthk02001*,, <09:36:41>
+[nm]  <09:36:41>
+[m][12/11/2018 09:36:12]      CAUAJM_I_402466 EVENT: CHANGE_STATUS            STATUS: STARTING       JOB: dymthk0200     MACHINE: 3gautopr1;,,,,,EVENT: CHANGE_STATUS+\s+STATUS: STARTING+\s+JOB: dymthk02001*,, <09:36:41>
+[nm]  <09:36:41>
+[m][12/11/2018 09:36:15]      CAUAJM_I_402466 EVENT: CHANGE_STATUS            STATUS: STARTING       JOB: dymthk0200911     MACHINE: 3gautopr1;,,,,,EVENT: CHANGE_STATUS+\s+STATUS: STARTING+\s+JOB: dymthk02001*,, <09:36:41>
+[nm]  <09:36:41>
+[m][12/11/2018 09:41:24]      CAUAJM_I_402466 EVENT: ALARM            ALARM: JOBFAILURE       JOB: dyace_chk013     MACHINE: 3gautopr1 ;ALARM,JOBFAILURE,dyace_*,,,,, <09:41:41>
+[m][12/11/2018 09:41:24]      CAUAJM_I_402466 EVENT: ALARM            ALARM: JOBFAILURE       JOB: dyace_chk01     MACHINE: 3gautopr1 ;ALARM,JOBFAILURE,dyace_*,,,,, <09:41:41>
+[m][12/11/2018 09:41:24]      CAUAJM_I_402466 EVENT: ALARM            ALARM: JOBFAILURE       JOB: dyace_chk019     MACHINE: 3gautopr1 ;ALARM,JOBFAILURE,dyace_*,,,,, <09:41:41>
+[m][12/11/2018 09:41:24]      CAUAJM_I_402466 EVENT: ALARM            STATUS: STARTING       JOB: dyace_chk013     MACHINE: 3gautopr1 ;,,dyace_chk01*,,,,, <09:41:41>
+[m][12/11/2018 09:41:24]      CAUAJM_I_402466 EVENT: ALARM            STATUS: SUCCESS       JOB: dyace_chk01     MACHINE: 3gautopr1 ;,,dyace_chk01*,,,,, <09:41:41>
+[m][12/11/2018 09:41:24]      CAUAJM_I_402466 EVENT: ALARM            ALARM: MAXRUNALARM       JOB: dyace_chk019     MACHINE: 3gautopr1 ;ALARM,MAXRUNALARM,\w{2}ad*,,,,, <09:41:41>

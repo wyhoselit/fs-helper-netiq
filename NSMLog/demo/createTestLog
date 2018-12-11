@@ -1,0 +1,21 @@
+#!/bin/bash
+
+echo "[`date '+%m/%d/%Y %H:%M:%S'`]      CAUAJM_I_40245 EVENT: ALARM            ALARM: MAXRUNALARM      JOB: Cdywsec0043     MACHINE: WDSDBPD1"  >> /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3
+sleep 3
+echo "[`date '+%m/%d/%Y %H:%M:%S'`]      CAUAJM_I_40245 EVENT: ALARM            ALARM: MAXRUNALARM      JOB: Bdysdcs90042"  >> /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3
+sleep 2
+#echo "[`date '+%m/%d/%Y %H:%M:%S'`]      CAUAJM_I_40245 EVENT: ALARM            ALARM: MAXRUNALARM      JOB: Cdywsec0093A    MACHINE: WDSDBPD1"  >> /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3
+sleep 1
+#echo "[`date '+%m/%d/%Y %H:%M:%S'`]      CAUAJM_I_40245 EVENT: CHANGE_STATUS    STATUS: FAILURE         JOB: Cdywsnw0168     MACHINE: WDSDBPD1        EXITCODE:  1"  >> /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3
+sleep 2
+for letter in {a..z}
+do
+	for i in {1..5}
+	do
+		echo "[`date '+%m/%d/%Y %H:%M:%S'`]      CAUAJM_I_40245 EVENT: ALARM            ALARM: JOBFAILURE       JOB: dyaaa"$letter"_test00$i    MACHINE: bujs3tm        EXITCODE:  127"  >> /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3
+	done
+done
+
+
+
+
