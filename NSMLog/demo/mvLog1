@@ -1,0 +1,4 @@
+#!/bin/bash
+mv /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3 /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3.`date +%m%d%Y`
+
+

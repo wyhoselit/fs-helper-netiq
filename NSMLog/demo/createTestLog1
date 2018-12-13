@@ -1,0 +1,3 @@
+#!/bin/bash
+echo "[`date '+%m/%d/%Y %H:%M:%S'`]      CAUAJM_I_40245 EVENT: ALARM            ALARM: JOBFAILURE       JOB: Cdywsnw0168     MACHINE: WDSDBPD1        EXITCODE:  000"  >> /opt/CA/WorkloadAutomationAE/autouser.BU3/out/event_demon.BU3
+
