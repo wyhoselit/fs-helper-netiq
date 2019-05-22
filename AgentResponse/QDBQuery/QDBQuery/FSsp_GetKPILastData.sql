@@ -12,12 +12,14 @@ GO
 -- Modified date: <2014/09/17>
 -- Modified date: <2019/04/24>
 -- Modified date: <2019/04/26>
+-- Modified date: <2019/05/22>
 -- Description:	<Get Last UpdateData>
 -- Version:		<2019.04.26001>
 /*
 EXEC         [dbo].[FSsp_GetKPILastData] 
                 @MachineName =  'VM88N' -- 預設：全部 
                ,@KPName =  'PICRD' -- 預設：全部 
+               ,@KPNameExclude =  'PICRD' -- 預設：全部 
                ,@Legend =  'm.ibon' -- 預設：全部 
                 ,@Comparison = '>' -- 預設 >（大於）   大於= '1' or '>' , 小於 = '2' or '<' ,  等於 = '3' or '=' 
                ,@TimeElaspe    =  60  -- 分鐘  預設：60分鐘 
@@ -233,6 +235,7 @@ ALTER
  PROCEDURE dbo.FSsp_GetKPILastData
 	@MachineName varchar(max) = NULL,
 	@KPName varchar(max) = NULL,
+	@KPNameExclude varchar(max) = NULL,
 	@Legend varchar(max) = NULL,
 	@Comparison varchar(10) ='>',
 	@TimeElaspe	varchar(20) = 60,
@@ -245,7 +248,8 @@ BEGIN
 	
 	Declare @TempData Table
 	(
-		[JobID] [int] 
+		[DataId] [int]
+		,[JobID] [int] 
 		,[MachineName] [varchar](128)
 		,[Legend] [varchar](128)
 		,[KPName] [varchar](256) 
@@ -259,7 +263,9 @@ BEGIN
 		--,DataAgeMin Datetime
 	)
 	  insert into @TempData
-		select j.JobID
+		select 
+			dh.DataID
+			, j.JobID
 			,MachineName
 			,Legend
 			, KPName as JobName
@@ -281,6 +287,14 @@ BEGIN
 		--	,DataAgeMin  = (DATEDIFF(s, '19700101 8:0:0', GETDATE()) - (select top 1 Time From data where dataid = dh.DataID))/60 
 			from [DataHeader] dh 
 						join Job j on j.JobID = dh.JobID 
+						inner join (select txt_value from dbo.FSsp_ParseText2Table( @KPName, ',')
+						
+						) ki
+						ON dh.KPName like '%'+ki.txt_value+'%'
+												or @KPName is null 
+												or @KPName = ''
+						
+
 			where
 					(
 						@MachineName is null
@@ -289,16 +303,19 @@ BEGIN
 					)
 					AND
 					(
-						@KPName is null
-						OR  @KPName = ''
-						OR dh.KPName like '%' + @KPName +'%'
-					)
-					AND
-					(
 						@Legend is null
 						OR  @Legend = ''
 						OR dh.Legend like '%' + @Legend +'%'
 					)
+	if not (@KPNameExclude is null  or @KPNameExclude = '')
+	begin
+		delete from @TempData where DataId in (
+		select dh.DataId from @TempData dh
+		inner join (select txt_value from dbo.FSsp_ParseText2Table( @KPNameExclude, ',')
+							) kx
+							ON dh.KPName like '%'+kx.txt_value+'%' 
+													)
+	End
 
 	if @Comparison = '2' or @Comparison = '<'
 		Begin
@@ -333,8 +350,6 @@ BEGIN
 							and (@jobStatusExclude is null or @jobStatusExclude ='' or  JobStatus not in (select txt_value from dbo.FSsp_ParseText2Table( @jobStatusExclude,',')))
 				order by LostTimeMin desc, JobStatus
 		End
-
-
 /*
 and (@ObjectName is NULL OR 
 
