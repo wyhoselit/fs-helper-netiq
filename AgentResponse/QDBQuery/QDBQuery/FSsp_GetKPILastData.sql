@@ -18,14 +18,14 @@ GO
 /*
 EXEC         [dbo].[FSsp_GetKPILastData] 
                 @MachineName =  'VM88N' -- 預設：全部 
-               ,@KPName =  'PICRD' -- 預設：全部 
-               ,@KPNameExclude =  'PICRD' -- 預設：全部 
+               ,@KPName =  'PICRD' -- 預設：全部 ,多筆範例: 'PICRD,PICRD2'
+               ,@KPNameExclude =  'PICRD' -- 預設：全部 ,多筆範例: 'PICRD,PICRD2'
                ,@Legend =  'm.ibon' -- 預設：全部 
                 ,@Comparison = '>' -- 預設 >（大於）   大於= '1' or '>' , 小於 = '2' or '<' ,  等於 = '3' or '=' 
                ,@TimeElaspe    =  60  -- 分鐘  預設：60分鐘 
                ,@jobStatusInclude ='Running'  -- 預設：All ,多筆範例: 'Running,Stopped,Error,Unknown' ( 'All', 'Running', 'Pending', 'Stopped','Closed', 'Error','Unknown') 
 			   ,@jobStatusExclude='Closed' -- 預設：不排除, 多筆範例: 'Stopped,Closed' (Running, Pending, Stopped,Closed,Error,Unknown) 
-               
+               ,@jobIdExclude= null -- 預設：不排除, 多筆範例: '1,2,3'
 */
 
 -- =============================================
@@ -240,12 +240,15 @@ ALTER
 	@Comparison varchar(10) ='>',
 	@TimeElaspe	varchar(20) = 60,
 	@jobStatusInclude varchar(255) = NULL,
-	@jobStatusExclude varchar(255) = NULL
+	@jobStatusExclude varchar(255) = NULL,
+	@JobIdExclude varchar(255) = NULL
 -- WITH ENCRYPTION -- sp?蹎? -- 
 AS
 BEGIN
 	SET NOCOUNT ON;
 	
+
+	if(@KPName = '') set @KPName = '[all]'
 	Declare @TempData Table
 	(
 		[DataId] [int]
@@ -288,11 +291,11 @@ BEGIN
 			from [DataHeader] dh 
 						join Job j on j.JobID = dh.JobID 
 						inner join (select txt_value from dbo.FSsp_ParseText2Table( @KPName, ',')
-						
 						) ki
-						ON dh.KPName like '%'+ki.txt_value+'%'
+						ON (dh.KPName like '%'+ki.txt_value+'%'
 												or @KPName is null 
-												or @KPName = ''
+												or @KPName ='[all]'
+												)
 						
 
 			where
@@ -307,6 +310,9 @@ BEGIN
 						OR  @Legend = ''
 						OR dh.Legend like '%' + @Legend +'%'
 					)
+					and (@JobIdExclude is null or @JobIdExclude ='' or  dh.JobID not in (select Int_Value from dbo.FSsp_ParseText2Table( @JobIdExclude,',')))
+
+
 	if not (@KPNameExclude is null  or @KPNameExclude = '')
 	begin
 		delete from @TempData where DataId in (
